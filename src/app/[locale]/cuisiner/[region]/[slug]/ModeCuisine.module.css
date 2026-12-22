@@ -742,9 +742,14 @@
   font-size: 15px;
 }
 
-.notif > :last-child {
-  max-width: 60%;
-  text-align: right;
+.notif > span {
+  display: grid;
+}
+
+.notifAide {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .notif [data-etat="granted"] {

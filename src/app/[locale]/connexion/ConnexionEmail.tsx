@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
+import { lireCompte } from "@/lib/compte/client";
 import { useTurnstile } from "@/lib/contribuer/useTurnstile";
 import styles from "../compte/compte.module.css";
 
@@ -47,6 +49,14 @@ export function ConnexionEmail({ langue, cleSite }: { langue: "fr" | "en"; cleSi
   });
   // Venu de l'éditeur d'une fiche ? (/connexion?suite=…) On y revient après la connexion.
   const suite = () => new URLSearchParams(window.location.search).get("suite") ?? undefined;
+
+  // Déjà connecté (l'en-tête ne le savait pas encore sur cet appareil) : droit au compte.
+  const router = useRouter();
+  useEffect(() => {
+    void lireCompte().then((c) => {
+      if (c?.connecte && !suite()) router.replace("/reglages");
+    });
+  }, [router]);
 
   useEffect(() => {
     if (attente <= 0) return;

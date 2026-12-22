@@ -4,6 +4,7 @@
  * de façon synchrone, avant le premier affichage, pour éviter un éclair de la mauvaise couleur.
  */
 import { CLE_TABLE } from "./eviter";
+import { CLE_COMPTE, montrerInitiale } from "./initiale";
 import { CLE_NOUVEAU } from "./pastille";
 import { CLE_RACCOURCIS } from "./raccourcis";
 
@@ -20,13 +21,14 @@ export const CLES_APPAREIL = [
   CLE_NOUVEAU,
   CLE_RACCOURCIS,
   CLE_TABLE,
+  CLE_COMPTE,
 ] as const;
 
 /**
  * Script lancé dans le <head>, avant l'affichage : pose `data-theme`, `data-texte`,
- * `data-carnet-nouveau` et `data-table` sur <html>. Sans localStorage (navigation privée stricte), rien ne change.
+ * `data-carnet-nouveau`, `data-table` et `data-compte` sur <html>. Sans localStorage (navigation privée stricte), rien ne change.
  */
-export const SCRIPT_APPAREIL = `try{var d=document.documentElement,s=localStorage,t=s.getItem("${CLE_THEME}"),x=s.getItem("${CLE_TAILLE}"),m=s.getItem("${CLE_TABLE}");if(t==="clair"||t==="sombre")d.dataset.theme=t;if(x==="grande"||x==="tres-grande")d.dataset.texte=x;if(s.getItem("${CLE_NOUVEAU}"))d.dataset.carnetNouveau="";if(m)d.dataset.table=m}catch(e){}`;
+export const SCRIPT_APPAREIL = `try{var d=document.documentElement,s=localStorage,t=s.getItem("${CLE_THEME}"),x=s.getItem("${CLE_TAILLE}"),m=s.getItem("${CLE_TABLE}"),c=s.getItem("${CLE_COMPTE}");if(t==="clair"||t==="sombre")d.dataset.theme=t;if(x==="grande"||x==="tres-grande")d.dataset.texte=x;if(s.getItem("${CLE_NOUVEAU}"))d.dataset.carnetNouveau="";if(m)d.dataset.table=m;if(c){d.dataset.compte="";d.style.setProperty("--initiale",JSON.stringify(c))}}catch(e){}`;
 
 function lireCle(cle: string): string | null {
   try {
@@ -79,4 +81,5 @@ export function effacerPreferences(): void {
   delete d.texte;
   delete d.carnetNouveau;
   delete d.table;
+  montrerInitiale(null);
 }

@@ -40,7 +40,7 @@ test("garder une recette, la retrouver dans le carnet, même après rechargement
     /Courses/,
     /Déjà/,
   ]);
-  await expect(page.getByText("Gardé sur cet appareil seulement.")).toBeVisible();
+  await expect(page.getByText("il est gardé seulement sur cet appareil")).toBeVisible();
   // La pastille s'efface une fois le carnet ouvert.
   await expect(page.locator("html")).not.toHaveAttribute("data-carnet-nouveau");
 
@@ -206,9 +206,9 @@ test("mes données : le fichier contient le carnet, puis le téléphone est effa
   expect(Object.keys(donnees.appareil.carnet)).toContain("favori:asie-du-sud/dal-tadka");
 
   page.once("dialog", (d) => void d.accept());
-  await page.getByRole("button", { name: "Effacer ce téléphone" }).click();
+  await page.getByRole("button", { name: "Effacer cet appareil" }).click();
   await expect(
-    page.getByText("C’est fait : plus rien n’est gardé sur ce téléphone."),
+    page.getByText("C’est fait : plus rien n’est gardé sur cet appareil."),
   ).toBeVisible();
   await page.goto("/fr/carnet?onglet=favoris");
   await expect(page.getByText("Pas encore de favori")).toBeVisible();

@@ -7,6 +7,7 @@ import { REGIONS } from "@/lib/contenu/regions";
 import { toutesLesFiches } from "@/lib/data/recettes";
 import { ChampRecherche } from "@/components/Recherche/ChampRecherche";
 import { Icone, type NomIcone } from "./icones";
+import { LiensCompte } from "./LiensCompte";
 import styles from "./Navigation.module.css";
 
 export type Rubrique = "accueil" | "chercher" | "regions" | "avec" | "lexique" | "carnet";
@@ -82,6 +83,7 @@ export async function Navigation({
         </button>
         {rail("lexique", "/lexique", "lexique", t("lexique"))}
         {rail("carnet", "/carnet", "carnet", t("carnet"))}
+        <LiensCompte rail={{ entree: styles.entree!, icone: styles.icone!, nom: styles.nom! }} />
         <Link
           prefetch={false}
           href={cuisiner ?? "/avec-ce-que-j-ai"}
@@ -144,6 +146,7 @@ export async function Navigation({
             {t("monCarnet")}
             <span className={styles.pastille} aria-hidden="true" />
           </Link>
+          <LiensCompte />
         </div>
         <div
           className={styles.bande}

@@ -57,6 +57,43 @@
   color: var(--galet);
 }
 
+/* « Retrouvez ce carnet partout » : l'invitation à se connecter, sans compte seulement. */
+.partout {
+  display: grid;
+  gap: var(--e-3);
+  margin: var(--e-4) 0 0;
+  padding: var(--e-3) var(--e-4) var(--e-4);
+  border-radius: var(--arrondi-bouton);
+  background: var(--surface-2);
+}
+
+.partout p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.partout strong {
+  display: block;
+  margin-bottom: var(--e-1);
+  font: 650 18px/1.25 var(--police-titre);
+}
+
+.partout a {
+  display: grid;
+  place-items: center;
+  min-height: var(--zone-tactile);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+:global(html[data-compte]) .partout {
+  display: none;
+}
+
 .bandeau {
   min-height: 1.5em;
   margin: var(--e-3) 0 0;

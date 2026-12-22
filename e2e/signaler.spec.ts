@@ -142,7 +142,7 @@ test("échecs : trop d'envois, anti-robot, serveur en panne ; le texte reste gar
   for (const rep of reponses) {
     await page.getByRole("button", { name: "Envoyer" }).click();
     await expect(page.locator("main").getByRole("alert")).toContainText(rep.texte);
-    await expect(page.getByText("Votre texte est gardé sur ce téléphone")).toBeVisible();
+    await expect(page.getByText("Votre texte est gardé sur cet appareil")).toBeVisible();
     await page.getByRole("button", { name: "Réessayer" }).click();
     await expect(page.getByLabel("Ce qui serait juste")).toHaveValue("25 g de ghee");
   }

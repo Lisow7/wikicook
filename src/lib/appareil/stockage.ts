@@ -62,7 +62,7 @@ export async function toutLire(): Promise<Record<string, unknown>> {
   }
 }
 
-/** Efface tout ce qui est gardé sur l'appareil (« Effacer ce téléphone », CA8.3). */
+/** Efface tout ce qui est gardé sur l'appareil (« Effacer cet appareil », CA8.3). */
 export async function toutEffacer(): Promise<boolean> {
   try {
     await operation("readwrite", (m) => m.clear());

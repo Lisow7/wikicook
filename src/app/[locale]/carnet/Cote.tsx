@@ -24,6 +24,7 @@ export function Cote({
   children: ReactNode;
 }) {
   const t = useTranslations("Carnet");
+  const tc = useTranslations("Compte");
   return (
     <div className={styles.cote} data-ferme={!!vue || undefined}>
       <h1 ref={ref} tabIndex={-1}>
@@ -46,6 +47,15 @@ export function Cote({
           ))}
         </ul>
       </nav>
+      {/* Sans compte seulement : caché par `data-compte`, donc sans saut à l'affichage. */}
+      <div className={styles.partout}>
+        <p>
+          <strong>{t("partoutTitre")}</strong> {t("partoutTexte")}
+        </p>
+        <Link prefetch={false} href="/connexion">
+          {tc("seConnecter")}
+        </Link>
+      </div>
       {children}
     </div>
   );

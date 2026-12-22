@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Dessin } from "@/components/Navigation/Dessin";
 import { Link } from "@/i18n/navigation";
 import { ecouter, lireCarnet, vivants, type Carnet } from "@/lib/appareil/carnet";
 import { synchroniser, type EtatSynchro } from "@/lib/appareil/synchro";
 import { lireCompte } from "@/lib/compte/client";
-import reglages from "../reglages/reglages.module.css";
 import styles from "./carnet.module.css";
 
 type Etat = EtatSynchro | "lecture" | "en-cours";
@@ -28,7 +26,6 @@ const DELAI = 2000;
  */
 export function Synchro() {
   const t = useTranslations("Compte");
-  const tc = useTranslations("Carnet");
   const [etat, setEtat] = useState<Etat>("lecture");
   const [fusion, setFusion] = useState<{
     favoris: number;
@@ -108,20 +105,7 @@ export function Synchro() {
           </button>
         </div>
       )}
-      {etat === "sans-compte" && (
-        <Link href="/connexion" prefetch={false} className={reglages.lien}>
-          <span className={reglages.avecIcone}>
-            <Dessin>
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
-            </Dessin>
-            {t("seConnecter")}
-          </span>
-          <span className={reglages.valeur}>{tc("facultatif")}</span>
-        </Link>
-      )}
       <p className={styles.bandeau} data-synchro={etat}>
-        {etat === "sans-compte" && tc("surCetAppareil")}
         {etat === "profil-a-creer" && (
           <Link href="/compte/bienvenue" prefetch={false}>
             {t("terminerCompte")}

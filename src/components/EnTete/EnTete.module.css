@@ -11,8 +11,10 @@
   grid-template-columns: var(--zone-tactile) 1fr var(--zone-tactile);
 }
 
+/* Très grand texte sur un petit écran : « Se connecter » passe à la ligne, sans déborder. */
 .telephone {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
 }
 

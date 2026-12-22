@@ -227,7 +227,11 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
   const aDesMinuteurs = minuteurs.length > 0;
   useEffect(() => {
     if (!aDesMinuteurs) return;
-    const tic = () => setMaintenant(Date.now());
+    const tic = () => {
+      setMaintenant(Date.now());
+      // Autorisation donnée ou retirée dans le navigateur, sans passer par notre bouton.
+      setNotif(permissionNotifications());
+    };
     const id = setInterval(tic, 1000);
     document.addEventListener("visibilitychange", tic);
     return () => {
