@@ -1,0 +1,63 @@
+/* Un seul des deux se montre ; le script du <head> a déjà posé `data-compte`. */
+:global(html:not([data-compte])) .avec,
+:global(html[data-compte]) .sans {
+  display: none;
+}
+
+/* 44 px à toucher, 36 px à voir : l'en-tête reste calme. */
+.bouton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  color: var(--encre);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bouton > span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--e-3) 0 10px;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+}
+
+.bouton:hover > span {
+  background: var(--surface-2);
+}
+
+.rond {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  text-decoration: none;
+}
+
+.initiale {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--arrondi-pilule);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font: 650 17px/1 var(--police-titre);
+}
+
+.initiale::before {
+  content: var(--initiale, "");
+}
+
+/* Sur téléphone, le compte est en haut de l'écran : le menu du bas garde ses cinq entrées. */
+@media (max-width: 599.98px) {
+  nav .rail {
+    display: none;
+  }
+}

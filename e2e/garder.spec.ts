@@ -40,7 +40,7 @@ test("garder une recette, la retrouver dans le carnet, même après rechargement
     /Courses/,
     /Déjà/,
   ]);
-  await expect(page.getByText("Gardé sur cet appareil seulement.")).toBeVisible();
+  await expect(page.getByText("il est gardé seulement sur cet appareil")).toBeVisible();
   // La pastille s'efface une fois le carnet ouvert.
   await expect(page.locator("html")).not.toHaveAttribute("data-carnet-nouveau");
 

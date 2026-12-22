@@ -26,6 +26,9 @@
     "carnet": "Carnet",
     "monCarnet": "Mon carnet",
     "compte": "Compte et réglages",
+    "connexion": "Connexion",
+    "seConnecter": "Se connecter",
+    "compteCourt": "Compte",
     "retour": "Retour :",
     "cuisiner": "Cuisiner",
     "fiches": "{n, plural, =0 {aucune fiche} one {# fiche} other {# fiches}}"
@@ -470,11 +473,12 @@
     "suite": "{n, plural, one {autre} other {autres}}"
   },
   "Carnet": {
+    "partoutTitre": "Retrouvez ce carnet partout",
+    "partoutTexte": "Pour l’instant, il est gardé seulement sur cet appareil.",
     "titre": "Mon carnet",
     "description": "Vos favoris, collections, courses et recettes déjà cuisinées.",
     "retour": "Retour",
     "chargement": "Ouverture du carnet…",
-    "surCetAppareil": "Gardé sur cet appareil seulement.",
     "onglets": "Mon carnet",
     "favoris": "Favoris",
     "collections": "Collections",

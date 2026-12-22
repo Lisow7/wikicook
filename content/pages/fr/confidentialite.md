@@ -33,6 +33,7 @@ Pour envoyer un signalement ou une note sans compte, nous ouvrons une session an
 - Le **nom affiché** que vous choisissez : il est public quand vous contribuez.
 - La date à laquelle vous avez coché « J’ai 15 ans ou plus », et celle où vous avez accepté les règles de la communauté. Jamais votre date de naissance.
 - Votre **carnet synchronisé** (favoris, collections, courses, nombre de personnes, recette en cours). Votre régime et vos allergies n’en font pas partie : ils **restent sur votre appareil**.
+- L’**initiale** de votre nom affiché, gardée **sur votre appareil seulement**, pour vous montrer en haut des pages que vous êtes connecté. Elle s’efface quand vous vous déconnectez.
 - Vos **contributions** (modifications proposées, avec leur motif), vos signalements et vos notes.
 
 **Pourquoi** : vous fournir le compte et la synchronisation que vous demandez (exécution du service). **Combien de temps** : jusqu’à la suppression du compte, qui est immédiate. Une connexion commencée mais jamais terminée (case « 15 ans » non cochée) est effacée au bout de 24 heures.

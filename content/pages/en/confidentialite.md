@@ -33,6 +33,7 @@ To send a report or a rating without an account, we open an anonymous session: a
 - The **display name** you choose: it is public when you contribute.
 - The date you ticked “I am 15 or over”, and the date you accepted the community rules. Never your date of birth.
 - Your **synced notebook** (favourites, collections, shopping, number of people, recipe in progress). Your diet and allergies are not part of it: they **stay on your device**.
+- The **initial** of your display name, kept **on your device only**, to show at the top of the pages that you are signed in. It is erased when you sign out.
 - Your **contributions** (suggested changes, with their reason), your reports and your ratings.
 
 **Why**: to provide the account and sync you ask for (performance of the service). **For how long**: until the account is deleted, which is immediate. A sign-in that was started but never finished (“15 or over” box not ticked) is erased after 24 hours.

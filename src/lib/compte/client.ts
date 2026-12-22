@@ -3,6 +3,8 @@
  * navigateur : la session vit dans des cookies HttpOnly que seul notre serveur lit.
  */
 
+import { retenirCompte } from "@/lib/appareil/initiale";
+
 export interface EtatCompte {
   connecte: boolean;
   profil?: boolean;
@@ -19,7 +21,10 @@ export async function lireCompte(): Promise<EtatCompte | null> {
   try {
     const r = await fetch("/api/compte", { credentials: "same-origin", cache: "no-store" });
     if (!r.ok) return { connecte: false, indisponible: true };
-    return (await r.json()) as EtatCompte;
+    const compte = (await r.json()) as EtatCompte;
+    if (!compte.indisponible)
+      retenirCompte(compte.connecte ? compte.pseudo || compte.nomPropose || "" : null);
+    return compte;
   } catch {
     return null;
   }

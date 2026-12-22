@@ -26,6 +26,9 @@
     "carnet": "Notebook",
     "monCarnet": "My notebook",
     "compte": "Account and settings",
+    "connexion": "Sign in",
+    "seConnecter": "Sign in",
+    "compteCourt": "Account",
     "retour": "Back to",
     "cuisiner": "Cook",
     "fiches": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}"
@@ -470,11 +473,12 @@
     "suite": "more"
   },
   "Carnet": {
+    "partoutTitre": "Find this notebook everywhere",
+    "partoutTexte": "For now, it is kept only on this device.",
     "titre": "My notebook",
     "description": "Your favourites, collections, shopping list and recipes you have cooked.",
     "retour": "Back",
     "chargement": "Opening your notebook…",
-    "surCetAppareil": "Kept on this device only.",
     "onglets": "My notebook",
     "favoris": "Favourites",
     "collections": "Collections",

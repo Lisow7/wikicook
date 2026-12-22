@@ -2,6 +2,7 @@ import type { ComponentProps, CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { NOM_DU_SITE } from "@/config/site";
 import { Icone } from "@/components/Navigation/icones";
+import { LiensCompte } from "@/components/Navigation/LiensCompte";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { Link } from "@/i18n/navigation";
 import styles from "./EnTete.module.css";
@@ -39,14 +40,7 @@ export function EnTete({ retour, ...props }: Props) {
               {NOM_DU_SITE}
               <span aria-hidden="true">.</span>
             </Link>
-            <Link
-              prefetch={false}
-              href="/reglages"
-              className={styles.icone}
-              aria-label={t("compte")}
-            >
-              <Icone nom="profil" />
-            </Link>
+            <LiensCompte />
           </>
         )}
       </header>
