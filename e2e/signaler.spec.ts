@@ -32,7 +32,8 @@ async function fauxTurnstile(page: Page) {
 
 test("la fiche mène à « Signaler », qui propose les deux chemins", async ({ page }) => {
   await page.goto("/fr/recettes/asie-du-sud/dal-tadka");
-  await page.getByRole("link", { name: "Signaler" }).click();
+  await page.getByRole("button", { name: "Plus d’actions" }).click();
+  await page.getByRole("link", { name: /Signaler un problème/ }).click();
   await expect(page).toHaveURL(FICHE);
   await expect(page.getByRole("heading", { name: /Que voulez-vous signaler/ })).toBeVisible();
   await expect(page.getByText("Sur la fiche Dal tadka.")).toBeVisible();
@@ -141,7 +142,7 @@ test("échecs : trop d'envois, anti-robot, serveur en panne ; le texte reste gar
   for (const rep of reponses) {
     await page.getByRole("button", { name: "Envoyer" }).click();
     await expect(page.locator("main").getByRole("alert")).toContainText(rep.texte);
-    await expect(page.getByText("Votre texte est gardé sur ce téléphone")).toBeVisible();
+    await expect(page.getByText("Votre texte est gardé sur cet appareil")).toBeVisible();
     await page.getByRole("button", { name: "Réessayer" }).click();
     await expect(page.getByLabel("Ce qui serait juste")).toHaveValue("25 g de ghee");
   }

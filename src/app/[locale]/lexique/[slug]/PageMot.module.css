@@ -1,0 +1,235 @@
+/* Un mot du lexique (planche F16, C1) : une colonne sur téléphone ; recettes à droite sur
+   ordinateur (planche F12, D4). */
+.tete {
+  display: flex;
+  gap: var(--e-3);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.titre {
+  min-width: 0;
+  margin-top: 0;
+  overflow-wrap: break-word;
+  font-size: 42px;
+}
+
+.noms {
+  margin: 6px 0 0;
+  color: var(--galet);
+  font: 14px/1.5 var(--police-chiffres);
+}
+
+.definition {
+  margin: 10px 0 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.etiquettes {
+  margin-top: 14px;
+}
+
+.note {
+  margin: 10px 0 0;
+  color: var(--galet);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.blocs {
+  margin-top: var(--e-5);
+  border-top: 1.5px solid var(--encre);
+}
+
+/* Sur téléphone, les recettes suivent les blocs du mot, sans second trait. */
+.blocs:empty,
+.colonnes > .blocs {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.bloc,
+.pli {
+  border-bottom: 1px solid var(--filet);
+}
+
+.bloc {
+  padding: 14px 0;
+  scroll-margin-top: var(--e-4);
+}
+
+.bloc h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 var(--e-2);
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.bloc h2 svg {
+  flex: none;
+}
+
+.options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.options li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  align-items: baseline;
+}
+
+.options li + li {
+  margin-top: 10px;
+}
+
+.options strong {
+  font-size: 17px;
+}
+
+.dose {
+  color: var(--safran-texte);
+  font: 14px/1.5 var(--police-chiffres);
+}
+
+.options p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--galet);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.apporte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 2px;
+}
+
+.apporte > span > span {
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+.pratique {
+  margin: 0;
+}
+
+.pratique > div {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: var(--e-3);
+  padding: 6px 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.pratique dt {
+  font-weight: 700;
+}
+
+.pratique dd {
+  margin: 0;
+}
+
+.ou::first-letter {
+  text-transform: uppercase;
+}
+
+.pli summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  font: 650 18px var(--police-titre);
+  list-style: none;
+  cursor: pointer;
+}
+
+.pli summary::-webkit-details-marker {
+  display: none;
+}
+
+.pli summary::after {
+  font: 400 22px var(--police-chiffres);
+  content: "+" / "";
+}
+
+.pli[open] summary::after {
+  content: "−" / "";
+}
+
+.pli > p {
+  margin-bottom: var(--e-3);
+}
+
+.sources {
+  margin: 0 0 var(--e-3);
+  padding: 0;
+  list-style: none;
+}
+
+.sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+}
+
+.sources span {
+  display: block;
+  color: var(--galet);
+  font-size: 14px;
+}
+
+.statut {
+  margin-top: 14px;
+}
+
+@media (min-width: 600px) {
+  .titre {
+    font-size: 48px;
+  }
+
+  .pratique > div {
+    grid-template-columns: 130px 1fr;
+  }
+}
+
+@media (min-width: 1200px) {
+  .colonnes {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 640px) minmax(240px, 1fr);
+    gap: 0 56px;
+  }
+
+  .titre {
+    font-size: 60px;
+  }
+
+  .definition {
+    font-size: 20px;
+  }
+
+  .colonnes > .blocs:not(:empty) {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: start;
+    margin-top: var(--e-2);
+    border-top: 1.5px solid var(--encre);
+  }
+}
+
+@media print {
+  .pli summary::after {
+    content: none;
+  }
+}

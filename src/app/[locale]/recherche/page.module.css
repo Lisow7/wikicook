@@ -1,5 +1,304 @@
+/* Recherche : planche F16, C4 sur téléphone ; planche F12, D1 et D2 sur ordinateur. */
 .page {
   max-width: 40rem;
   margin: 0 auto;
   padding: var(--e-3) var(--e-5) var(--e-8);
+}
+
+/* Sur téléphone, le champ rempli et l'onglet choisi disent déjà le titre. */
+.titre,
+.genres p {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.genres ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e-2);
+  margin: var(--e-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genres small {
+  font: inherit;
+  font-family: var(--police-chiffres);
+}
+
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e-3);
+  align-items: center;
+  margin-top: var(--e-1);
+  border-bottom: 1.5px solid var(--encre);
+}
+
+.outils:has(button) {
+  padding-bottom: var(--e-1);
+}
+
+.outils > p {
+  margin: 0;
+  color: var(--galet);
+  font: 13px/2 var(--police-chiffres);
+}
+
+/* Le nombre est déjà dans l'onglet, sauf quand un filtre le change. */
+.outils > button ~ p:not([data-filtre]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.filtrer {
+  display: inline-flex;
+  gap: var(--e-2);
+  align-items: center;
+  min-height: var(--zone-tactile);
+  margin-right: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 700 17px var(--police-texte);
+  cursor: pointer;
+}
+
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste > li {
+  border-bottom: 1px solid var(--filet);
+}
+
+.liste > li[aria-hidden] {
+  border-bottom: 0;
+}
+
+/* Une définition trop longue se lit sur la page du mot. */
+.detail {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* Une feuille en bas ; ne jamais poser `display` ici hors de :popover-open. */
+.filtres {
+  position: fixed;
+  inset: auto 0 0;
+  /* Déjà au-dessus de tout dans un navigateur ; pour les outils qui ignorent les popovers. */
+  z-index: 20;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85dvh;
+  margin: 0 auto;
+  padding: var(--e-5) var(--e-5) var(--e-6);
+  overflow-y: auto;
+  border: 0;
+  border-top: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-feuille) var(--arrondi-feuille) 0 0;
+  background: var(--surface);
+  color: var(--encre);
+}
+
+.filtres::backdrop {
+  background: rgb(18 20 23 / 0.5);
+}
+
+.filtres h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.filtres > p {
+  margin: var(--e-3) 0 0;
+  color: var(--galet);
+  font: 14px/1.5 var(--police-chiffres);
+}
+
+.filtres > button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: var(--e-4);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: none;
+  color: var(--encre);
+  font: 700 17px var(--police-texte);
+  cursor: pointer;
+}
+
+.vide {
+  display: grid;
+  gap: var(--e-5);
+  margin-top: var(--e-5);
+}
+
+.vide h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.vide p {
+  margin: var(--e-2) 0 var(--e-3);
+}
+
+.vide h3 {
+  margin: var(--e-3) 0 var(--e-1);
+  color: var(--galet);
+  font: 14px/1.5 var(--police-chiffres);
+}
+
+@media (min-width: 600px) {
+  .page {
+    max-width: 48rem;
+    padding: var(--e-5) 40px var(--e-8);
+  }
+}
+
+@media (min-width: 1200px) {
+  .page {
+    max-width: 1360px;
+    padding-block: var(--e-6) var(--e-8);
+  }
+
+  .page[data-trouve] {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 0 56px;
+  }
+
+  .champ {
+    display: none;
+  }
+
+  .cote {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .titre {
+    position: static;
+    grid-column: 2;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    font-size: 44px;
+    line-height: 1.1;
+    white-space: normal;
+  }
+
+  .corps {
+    grid-column: 2;
+  }
+
+  .genres p {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 var(--e-1);
+    overflow: visible;
+    clip-path: none;
+    color: var(--galet);
+    font: 13px/1.5 var(--police-chiffres);
+  }
+
+  .genres ul {
+    display: block;
+    margin: 0;
+  }
+
+  .genres li > a {
+    display: flex;
+  }
+
+  .genres li > a > span[data-genre] {
+    justify-content: space-between;
+    width: 100%;
+    min-height: var(--zone-tactile);
+    border-color: transparent;
+  }
+
+  .genres li > a:not([aria-current], :hover) > span[data-genre] {
+    background: none;
+  }
+
+  .filtrer,
+  .filtres > button {
+    display: none;
+  }
+
+  .outils,
+  .outils:has(button) {
+    justify-content: flex-end;
+    min-height: 48px;
+    padding: 0;
+  }
+
+  .outils > p,
+  .outils > button ~ p:not([data-filtre]) {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-right: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .liste[data-liste-table] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+    reading-flow: grid-rows;
+  }
+
+  .liste > li[aria-hidden] {
+    grid-column: 1 / -1;
+  }
+
+  /* Toujours ouverts : la feuille du téléphone devient une colonne. */
+  .filtres {
+    position: static;
+    display: block;
+    max-height: none;
+    margin: var(--e-6) 0 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .filtres h2 {
+    padding-bottom: var(--e-1);
+    border-bottom: 1.5px solid var(--encre);
+    font-size: 20px;
+  }
+
+  .vide {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .vide h2 {
+    font-size: 44px;
+  }
 }

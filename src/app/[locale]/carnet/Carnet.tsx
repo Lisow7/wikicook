@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Onglets } from "@/components";
-import { Link } from "@/i18n/navigation";
+import { Carre } from "@/components/Etiquette/Carre";
+import { Dessin } from "@/components/Navigation/Dessin";
+import { Link, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { oublierNouveau } from "@/lib/appareil/pastille";
 import {
@@ -19,17 +21,30 @@ import {
 } from "@/lib/appareil/carnet";
 import { REGIONS } from "@/lib/contenu/regions";
 import { listeDeCourses, listeEnTexte, type ArticleCourses } from "@/lib/domain/courses";
+import { Cote, LISTES, type IdListe } from "./Cote";
 import { Synchro } from "./Synchro";
 import styles from "./carnet.module.css";
-
-const ONGLETS = ["favoris", "collections", "courses", "cuisine"] as const;
-type IdOnglet = (typeof ONGLETS)[number];
 
 type Message = { texte: string; annuler?: () => void };
 
 const nouvelId = () => Math.random().toString(36).slice(2, 10);
 
-function LienRecette({ r, locale }: { r: RecetteGardee; locale: Locale }) {
+const Croix = ({ taille }: { taille: number }) => (
+  <Dessin taille={taille}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Dessin>
+);
+
+function LienRecette({
+  r,
+  locale,
+  suite,
+}: {
+  r: RecetteGardee;
+  locale: Locale;
+  /** Ajouté après la région : date et nombre de personnes. */
+  suite?: string;
+}) {
   const region = REGIONS.find((x) => x.id === r.region);
   if (!region) return <span className={styles.nom}>{r.titre}</span>;
   return (
@@ -41,8 +56,11 @@ function LienRecette({ r, locale }: { r: RecetteGardee; locale: Locale }) {
       className={styles.lienRecette}
       prefetch={false}
     >
-      <span className={styles.nom}>{r.titre}</span>
-      <span className={styles.meta}>{region[locale].nom}</span>
+      <span className={styles.nom}>
+        <Carre region={r.region} />
+        {r.titre}
+      </span>
+      <span className={styles.meta}>{[region[locale].nom, suite].filter(Boolean).join(" · ")}</span>
     </Link>
   );
 }
@@ -64,26 +82,29 @@ const Vide = ({
 );
 
 /**
- * Le carnet (planche J4, A2 à B4) : favoris, collections, courses, déjà cuisiné.
+ * Le carnet : favoris, collections, courses, déjà cuisinés (planche J4, A2 à B4). Sur téléphone,
+ * quatre compteurs puis « Moi », et chaque liste sur son écran (planche F16, D2) ; dès 900 px, les
+ * compteurs restent à gauche de la liste (planche F12, E1). La liste ouverte est dans l'adresse :
+ * le bouton retour du téléphone marche.
  * Tout est lu et écrit sur l'appareil ; rien ne part au serveur sans compte (CA7.3).
+ * `children` : la rubrique « Moi », rendue par le serveur.
  */
-export function Carnet() {
+export function Carnet({ children }: { children: ReactNode }) {
   const t = useTranslations("Carnet");
   const locale = useLocale() as Locale;
+  const router = useRouter();
+  const params = useSearchParams();
+  const vue = LISTES.find((id) => id === params.get("onglet")) ?? null;
+  const ouverte = vue === "collections" ? params.get("collection") : null;
   const [carnet, setCarnet] = useState<DonneesCarnet | null>(null);
-  const [initial, setInitial] = useState<IdOnglet>("favoris");
   const [message, setMessage] = useState<Message | null>(null);
-  const [ouverte, setOuverte] = useState<string | null>(null);
   const [nomCollection, setNomCollection] = useState("");
   const [article, setArticle] = useState("");
 
   useEffect(() => {
     let actif = true;
     void lireCarnet().then((c) => {
-      if (!actif) return;
-      const onglet = new URLSearchParams(window.location.search).get("onglet");
-      if (ONGLETS.includes(onglet as IdOnglet)) setInitial(onglet as IdOnglet);
-      setCarnet(c);
+      if (actif) setCarnet(c);
     });
     oublierNouveau();
     const arreter = ecouter(setCarnet);
@@ -92,6 +113,17 @@ export function Carnet() {
       arreter();
     };
   }, []);
+
+  // Changer de liste, c'est changer d'écran : le clavier et les lecteurs d'écran suivent.
+  const titrePage = useRef<HTMLHeadingElement>(null);
+  const titreListe = useRef<HTMLHeadingElement>(null);
+  const ecran = `${vue}/${ouverte}`;
+  const precedent = useRef(ecran);
+  useEffect(() => {
+    if (precedent.current === ecran) return;
+    precedent.current = ecran;
+    (vue ? titreListe : titrePage).current?.focus({ preventScroll: true });
+  }, [ecran, vue]);
 
   useEffect(() => {
     if (!message) return;
@@ -123,11 +155,21 @@ export function Carnet() {
   );
   const liste = useMemo(() => (carnet ? listeDeCourses(carnet, locale) : null), [carnet, locale]);
 
+  const cote = (nombres?: Record<IdListe, number>) => (
+    <Cote ref={titrePage} vue={vue} nombres={nombres}>
+      {children}
+      <Synchro />
+    </Cote>
+  );
+
   if (!carnet || !liste) {
     return (
-      <p className={styles.chargement} role="status">
-        {t("chargement")}
-      </p>
+      <>
+        {cote()}
+        <p className={styles.panneau} role="status">
+          {t("chargement")}
+        </p>
+      </>
     );
   }
 
@@ -161,7 +203,7 @@ export function Carnet() {
   function supprimerCollection(cle: string) {
     const avant = valeur(carnet!, "collection", cle);
     if (!avant) return;
-    setOuverte(null);
+    router.replace({ pathname: "/carnet", query: { onglet: "collections" } });
     changer((c, m) => poser(c, "collection", cle, null, m));
     setMessage({
       texte: t("collectionSupprimee", { nom: avant.nom }),
@@ -274,21 +316,28 @@ export function Carnet() {
           aria-label={t("mettreAuPlacard", { nom: a.nom })}
           onClick={() => placard(a, true)}
         >
-          <svg
-            aria-hidden="true"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          >
+          <Dessin taille={20}>
             <path d="M7 4h10v3H7zM6 7h12v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z" />
-          </svg>
+          </Dessin>
         </button>
       )}
     </li>
+  );
+
+  const formulaireArticle = (
+    <form onSubmit={ajouterArticle} className={styles.formulaire}>
+      <label htmlFor="carnet-article">{t("ajouterArticle")}</label>
+      <div>
+        <input
+          id="carnet-article"
+          value={article}
+          maxLength={80}
+          placeholder={t("ajouterArticleExemple")}
+          onChange={(e) => setArticle(e.target.value)}
+        />
+        <button type="submit">{t("ajouter")}</button>
+      </div>
+    </form>
   );
 
   const ouverteCol = ouverte ? valeur(carnet, "collection", ouverte) : null;
@@ -304,14 +353,9 @@ export function Carnet() {
           </Vide>
         ) : (
           <>
-            <p className={styles.compte}>{t("nbRecettes", { n: favoris.length })}</p>
             <ul className={styles.liste}>
               {favoris.map(([id, f]) => (
-                <li
-                  key={id}
-                  className={styles.recette}
-                  style={{ "--couleur-region": `var(--region-${f.region})` } as React.CSSProperties}
-                >
+                <li key={id} className={styles.recette}>
                   <LienRecette r={f} locale={locale} />
                   <button
                     type="button"
@@ -319,15 +363,9 @@ export function Carnet() {
                     aria-label={t("retirerFavori", { titre: f.titre })}
                     onClick={() => retirerFavori(id)}
                   >
-                    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24">
-                      <path
-                        d="M7 4h10v17l-5-3.5L7 21z"
-                        fill="currentColor"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <Dessin>
+                      <path d="M7 4h10v17l-5-3.5L7 21z" fill="currentColor" />
+                    </Dessin>
                   </button>
                 </li>
               ))}
@@ -338,10 +376,6 @@ export function Carnet() {
     ),
     collections: ouverteCol ? (
       <>
-        <button type="button" className={styles.lienRetour} onClick={() => setOuverte(null)}>
-          ← {t("toutesCollections")}
-        </button>
-        <h2 className={styles.titreCollection}>{ouverteCol.nom}</h2>
         {ouverteCol.fiches.length === 0 ? (
           <p className={styles.aide}>{t("collectionVide")}</p>
         ) : (
@@ -350,11 +384,7 @@ export function Carnet() {
               const r = recetteConnue(id);
               if (!r) return null;
               return (
-                <li
-                  key={id}
-                  className={styles.recette}
-                  style={{ "--couleur-region": `var(--region-${r.region})` } as React.CSSProperties}
-                >
+                <li key={id} className={styles.recette}>
                   <LienRecette r={r} locale={locale} />
                   <button
                     type="button"
@@ -362,18 +392,7 @@ export function Carnet() {
                     aria-label={t("retirerDeCollection", { titre: r.titre })}
                     onClick={() => retirerDeCollection(ouverte!, id)}
                   >
-                    <svg
-                      aria-hidden="true"
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    >
-                      <path d="M6 6l12 12M18 6 6 18" />
-                    </svg>
+                    <Croix taille={18} />
                   </button>
                 </li>
               );
@@ -398,11 +417,14 @@ export function Carnet() {
               const regions = [...new Set(col.fiches.map((f) => f.split("/")[0]))].slice(0, 4);
               return (
                 <li key={cle}>
-                  <button
-                    type="button"
+                  <Link
+                    prefetch={false}
                     className={styles.collection}
                     aria-label={t("ouvrirCollection", { nom: col.nom })}
-                    onClick={() => setOuverte(cle)}
+                    href={{
+                      pathname: "/carnet",
+                      query: { onglet: "collections", collection: cle },
+                    }}
                   >
                     <span className={styles.vignette} aria-hidden="true">
                       {(regions.length ? regions : ["vide"]).map((r) => (
@@ -427,9 +449,9 @@ export function Carnet() {
                       </span>
                     </span>
                     <span aria-hidden="true" className={styles.fleche}>
-                      →
+                      ›
                     </span>
-                  </button>
+                  </Link>
                 </li>
               );
             })}
@@ -455,19 +477,7 @@ export function Carnet() {
       recettesCourses.length === 0 && nbArticles === 0 ? (
         <>
           <Vide titre={t("coursesVideTitre")} texte={t("coursesVideTexte")} />
-          <form onSubmit={ajouterArticle} className={styles.formulaire}>
-            <label htmlFor="carnet-article">{t("ajouterArticle")}</label>
-            <div>
-              <input
-                id="carnet-article"
-                value={article}
-                maxLength={80}
-                placeholder={t("ajouterArticleExemple")}
-                onChange={(e) => setArticle(e.target.value)}
-              />
-              <button type="submit">{t("ajouter")}</button>
-            </div>
-          </form>
+          {formulaireArticle}
         </>
       ) : (
         <>
@@ -481,18 +491,7 @@ export function Carnet() {
                     aria-label={t("retirerDesCourses", { titre: r.titre })}
                     onClick={() => retirerDesCourses(id)}
                   >
-                    <svg
-                      aria-hidden="true"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    >
-                      <path d="M6 6l12 12M18 6 6 18" />
-                    </svg>
+                    <Croix taille={16} />
                   </button>
                 </li>
               ))}
@@ -501,21 +500,23 @@ export function Carnet() {
           <p className={styles.compte} role="status">
             {t("restants", { n: liste.restants })}
           </p>
-          {liste.rayons.map((r) => (
-            <section key={r.rayon} aria-labelledby={`rayon-${r.rayon}`}>
-              <h2 id={`rayon-${r.rayon}`} className={styles.rubrique}>
-                <span>{t(`rayons.${r.rayon}`)}</span>
-                <span>{r.articles.length}</span>
-              </h2>
-              <ul className={styles.liste}>{r.articles.map(ligneArticle)}</ul>
-            </section>
-          ))}
+          <div className={styles.rayons}>
+            {liste.rayons.map((r) => (
+              <section key={r.rayon} aria-labelledby={`rayon-${r.rayon}`}>
+                <h3 id={`rayon-${r.rayon}`} className={styles.rubrique}>
+                  <span>{t(`rayons.${r.rayon}`)}</span>
+                  <span>{r.articles.length}</span>
+                </h3>
+                <ul className={styles.liste}>{r.articles.map(ligneArticle)}</ul>
+              </section>
+            ))}
+          </div>
           {liste.placard.length > 0 && (
-            <section aria-labelledby="rayon-placard">
-              <h2 id="rayon-placard" className={styles.rubrique}>
+            <section aria-labelledby="rayon-placard" className={styles.pasImprime}>
+              <h3 id="rayon-placard" className={styles.rubrique}>
                 <span>{t("dansPlacard")}</span>
                 <span>{liste.placard.length}</span>
-              </h2>
+              </h3>
               <p className={styles.aide}>{t("placardAide")}</p>
               <ul className={styles.placard}>
                 {liste.placard.map((a) => (
@@ -532,50 +533,27 @@ export function Carnet() {
               </ul>
             </section>
           )}
-          <form onSubmit={ajouterArticle} className={styles.formulaire}>
-            <label htmlFor="carnet-article">{t("ajouterArticle")}</label>
-            <div>
-              <input
-                id="carnet-article"
-                value={article}
-                maxLength={80}
-                placeholder={t("ajouterArticleExemple")}
-                onChange={(e) => setArticle(e.target.value)}
-              />
-              <button type="submit">{t("ajouter")}</button>
-            </div>
-          </form>
-          <div className={styles.actions}>
-            <button type="button" className={styles.boutonContour} onClick={() => void partager()}>
-              {t("partager")}
+          {formulaireArticle}
+          {nbCoches > 0 && (
+            <button type="button" className={styles.lienBouton} onClick={viderCoches}>
+              {t("viderCoches")}
             </button>
-            {nbCoches > 0 && (
-              <button type="button" className={styles.boutonContour} onClick={viderCoches}>
-                {t("viderCoches")}
-              </button>
-            )}
-          </div>
+          )}
         </>
       ),
     cuisine: (
       <>
-        <p className={styles.aide}>{t("cuisineAide")}</p>
         {cuisinees.length === 0 ? (
           <Vide titre={t("cuisineVideTitre")} texte={t("cuisineVideTexte")} />
         ) : (
           <ul className={styles.liste}>
             {cuisinees.map(([id, c]) => (
-              <li
-                key={id}
-                className={styles.recette}
-                style={{ "--couleur-region": `var(--region-${c.region})` } as React.CSSProperties}
-              >
-                <span className={styles.lienRecetteBloc}>
-                  <LienRecette r={c} locale={locale} />
-                  <span className={styles.meta}>
-                    {t("cuisineLigne", { date: date.format(c.derniere), n: c.personnes })}
-                  </span>
-                </span>
+              <li key={id} className={styles.recette}>
+                <LienRecette
+                  r={c}
+                  locale={locale}
+                  suite={t("cuisineLigne", { date: date.format(c.derniere), n: c.personnes })}
+                />
                 <span className={styles.quantite}>{t("fois", { n: c.fois })}</span>
               </li>
             ))}
@@ -583,29 +561,61 @@ export function Carnet() {
         )}
       </>
     ),
-  } satisfies Record<IdOnglet, React.ReactNode>;
+  } satisfies Record<IdListe, React.ReactNode>;
 
-  const nombres: Record<IdOnglet, number> = {
-    favoris: favoris.length,
-    collections: collections.length,
-    courses: liste.restants,
-    cuisine: cuisinees.length,
-  };
+  /** Sans liste choisie, l'ordinateur montre les favoris ; le téléphone, les compteurs seuls. */
+  const affichee = vue ?? "favoris";
 
   return (
     <>
-      <Synchro />
-      <Onglets
-        key={initial}
-        libelle={t("onglets")}
-        initial={initial}
-        onglets={ONGLETS.map((id) => ({
-          id,
-          titre: t(id),
-          nombre: nombres[id],
-          contenu: panneaux[id],
-        }))}
-      />
+      {cote({
+        favoris: favoris.length,
+        collections: collections.length,
+        courses: liste.restants,
+        cuisine: cuisinees.length,
+      })}
+      <section className={styles.panneau} data-ferme={!vue || undefined} aria-labelledby="liste">
+        <Link
+          prefetch={false}
+          href={
+            ouverteCol
+              ? { pathname: "/carnet", query: { onglet: "collections" } }
+              : { pathname: "/carnet" }
+          }
+          className={styles.retour}
+          data-collection={!!ouverteCol || undefined}
+        >
+          <Dessin taille={20}>
+            <path d="M15 5l-7 7 7 7" />
+          </Dessin>
+          {ouverteCol ? t("toutesCollections") : t("titre")}
+        </Link>
+        <div className={styles.haut}>
+          <h2 id="liste" ref={titreListe} tabIndex={-1}>
+            {ouverteCol ? ouverteCol.nom : t(affichee)}
+          </h2>
+          {affichee === "favoris" && favoris.length > 0 && (
+            <p className={styles.compte}>{t("nbRecettes", { n: favoris.length })}</p>
+          )}
+          {affichee === "courses" && nbArticles > 0 && (
+            <div className={styles.actions}>
+              <button type="button" onClick={() => void partager()}>
+                <Dessin taille={20}>
+                  <path d="M12 15V4M8 7l4-4 4 4M5 12v8h14v-8" />
+                </Dessin>
+                {t("partager")}
+              </button>
+              <button type="button" onClick={() => window.print()} className={styles.imprimer}>
+                <Dessin taille={20}>
+                  <path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z" />
+                </Dessin>
+                {t("imprimer")}
+              </button>
+            </div>
+          )}
+        </div>
+        {panneaux[affichee]}
+      </section>
       <div className={styles.toast} role="status">
         {message && (
           <p>

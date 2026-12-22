@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { retenirCompte } from "@/lib/appareil/initiale";
 import { envoyer, lireCompte } from "@/lib/compte/client";
 import styles from "../../compte/compte.module.css";
 
@@ -24,8 +25,10 @@ export function Supprimer() {
     setEnvoi(true);
     const r = await envoyer("/api/compte/supprimer", { confirmation: true });
     setEnvoi(false);
-    if (r.statut === 200 || r.statut === 401) setEtat("supprime");
-    else setErreur(t("indisponible"));
+    if (r.statut === 200 || r.statut === 401) {
+      retenirCompte(null);
+      setEtat("supprime");
+    } else setErreur(t("indisponible"));
   }
 
   if (etat === "supprime") {

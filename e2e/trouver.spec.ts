@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 test("« cilantro » trouve la coriandre et dit pourquoi", async ({ page }) => {
   await page.goto("/fr/recherche?q=cilantro");
   await expect(page.getByText("« cilantro » : c’est Coriandre fraîche.")).toBeVisible();
-  await page.getByRole("link", { name: /^Ingrédient Coriandre fraîche/ }).click();
+  await page.getByRole("link", { name: /^Coriandre fraîche/ }).click();
   await expect(page).toHaveURL(/\/fr\/lexique\/coriandre$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Coriandre fraîche");
 });
@@ -50,18 +50,60 @@ test("la fiche relie ses ingrédients au lexique et propose de les remplacer", a
   await expect(page).toHaveURL(/\/fr\/lexique\/asa-foetida$/);
 });
 
-test("la loupe de l'en-tête ouvre la recherche", async ({ page }) => {
-  await page.goto("/fr/lexique");
-  await page.getByRole("link", { name: "Rechercher" }).click();
-  await expect(page).toHaveURL(/\/fr\/recherche$/);
-  await expect(page.getByRole("searchbox")).toBeFocused();
-});
-
 test("les adresses anglaises marchent", async ({ page }) => {
   await page.goto("/en/search?q=hing");
   await expect(page.getByRole("link", { name: /Asa-fœtida/ }).first()).toBeVisible();
   await page.goto("/en/glossary/asa-foetida");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("les recettes se filtrent : une feuille sur téléphone, une colonne sur ordinateur", async ({
+  page,
+  isMobile,
+}) => {
+  await page.setViewportSize(isMobile ? { width: 390, height: 844 } : { width: 1280, height: 900 });
+  await page.goto("/fr/recherche?q=coriandre");
+  const genres = page.getByRole("navigation", { name: "Chercher dans" });
+  await expect(genres.getByRole("link", { name: /^Tout/ })).toHaveAttribute("aria-current", "page");
+  await genres.getByRole("link", { name: /^Recettes/ }).click();
+  await expect(page).toHaveURL(/genre=recette/);
+
+  const filtres = page.getByRole("group", { name: "Filtrer" });
+  const bouton = page.getByRole("button", { name: "Filtrer" });
+  if (isMobile) {
+    await expect(filtres).toBeHidden();
+    await bouton.click();
+  } else {
+    await expect(bouton).toBeHidden();
+  }
+  // Jamais un choix qui ne mène à rien.
+  await expect(filtres.getByRole("link", { name: "Amériques" })).toBeVisible();
+  await expect(filtres.getByRole("link", { name: "Europe" })).toHaveCount(0);
+  await filtres.getByRole("link", { name: "20 min ou moins" }).click();
+  await expect(page).toHaveURL(/temps=20/);
+  const resultats = page.locator("[data-liste-table]").getByRole("link");
+  await expect(resultats).toHaveCount(1);
+  await expect(resultats).toHaveAccessibleName(/^Guacamole/);
+  await page.getByRole("link", { name: "Retirer le filtre 20 min ou moins" }).click();
+  await expect(resultats).toHaveCount(4);
+});
+
+test("les recettes qui ne vont pas à ma table sont séparées, et le réglage est à portée", async ({
+  page,
+}) => {
+  await page.goto("/fr/recherche?q=coriandre&genre=recette");
+  const limite = page.locator("[data-liste-table] > li[aria-hidden]");
+  await expect(limite).toBeHidden();
+  await page.evaluate(() => localStorage.setItem("wk-table", "gluten"));
+  await page.reload();
+  await expect(limite).toHaveText("Pas pour votre table");
+  const haut = async (nom: RegExp) =>
+    (await page.locator("[data-liste-table]").getByRole("link", { name: nom }).boundingBox())!.y;
+  const y = (await limite.boundingBox())!.y;
+  expect(await haut(/^Guacamole/)).toBeLessThan(y);
+  expect(await haut(/^Dal tadka/)).toBeGreaterThan(y);
+  await page.getByRole("link", { name: /^Ma table : Gluten/ }).click();
+  await expect(page).toHaveURL(/\/fr\/ma-table$/);
 });
 
 for (const schema of ["light", "dark"] as const) {
@@ -71,6 +113,8 @@ for (const schema of ["light", "dark"] as const) {
       "/fr",
       "/fr/recherche",
       "/fr/recherche?q=cilantro",
+      "/fr/recherche?q=coriandre&genre=recette&temps=60",
+      "/fr/recherche?q=zzz%20qqq",
       "/fr/avec-ce-que-j-ai?i=oignon&i=ail",
       "/fr/lexique",
       "/fr/lexique/herbes-et-epices",
@@ -85,3 +129,17 @@ for (const schema of ["light", "dark"] as const) {
     }
   });
 }
+
+test("ma table : une recette trouvée qui ne va pas porte une étiquette rouge", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("wk-table", "gluten"));
+  await page.goto("/fr/recherche?q=dal%20tadka&genre=recette");
+  const dal = page.getByRole("listitem").filter({ has: page.getByRole("link", { name: /^Dal/ }) });
+  await expect(dal.getByText("Gluten", { exact: true })).toBeVisible();
+  await expect(dal.getByText("Lait", { exact: true })).toBeHidden();
+  await expect(dal.getByTitle(/gluten$/i)).toHaveCount(1);
+  // Le dessin du gluten s'efface devant l'étiquette rouge ; celui du lait reste.
+  await expect(dal.getByTitle(/gluten$/i)).toBeHidden();
+  await expect(dal.getByTitle(/lait$/i)).toBeVisible();
+  await page.goto("/fr/avec-ce-que-j-ai?i=ghee&i=cumin&i=curcuma");
+  await expect(dal.getByText("Gluten", { exact: true })).toBeVisible();
+});

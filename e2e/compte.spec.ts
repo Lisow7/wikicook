@@ -57,9 +57,46 @@ test("carnet sans compte : rien n'est envoyé, lien pour se connecter", async ({
     return r.fulfill({ status: 401, json: {} });
   });
   await page.goto("/fr/carnet");
-  await expect(page.getByText("Gardé sur ce téléphone seulement.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Se connecter" })).toBeVisible();
+  await expect(page.getByText("il est gardé seulement sur cet appareil")).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "Se connecter" })).toBeVisible();
+  await sansViolation(page, "carnet-sans-compte");
   expect(envois).toBe(0);
+});
+
+test("la connexion est visible partout, puis l'initiale la remplace sans clignoter", async ({
+  page,
+}) => {
+  await page.goto("/fr");
+  const connexion = page.getByRole("link", { name: /^(Se connecter|Connexion)$/ });
+  const rond = page.getByRole("link", { name: /^Compte( et réglages)?$/ });
+  for (const largeur of [390, 820, 1280]) {
+    await page.setViewportSize({ width: largeur, height: 800 });
+    await expect(connexion).toBeVisible();
+    await expect(rond).toBeHidden();
+  }
+  await sansViolation(page, "accueil-sans-compte");
+
+  // Connecté : le carnet lit le compte, l'initiale est gardée sur l'appareil.
+  await compte(page, CONNECTE);
+  await page.route("**/api/carnet", (r) => r.fulfill({ json: { elements: {} } }));
+  await page.goto("/fr/carnet");
+  await expect(rond).toBeVisible();
+  await expect(page.getByText("il est gardé seulement sur cet appareil")).toBeHidden();
+  await page.goto("/fr", { waitUntil: "commit" });
+  for (const largeur of [390, 820, 1280]) {
+    await page.setViewportSize({ width: largeur, height: 800 });
+    await expect(rond).toBeVisible();
+    await expect(connexion).toBeHidden();
+  }
+  await sansViolation(page, "accueil-connecte");
+
+  // Déjà connecté, la page de connexion mène au compte ; se déconnecter ramène « Se connecter ».
+  await page.goto("/fr/connexion");
+  await expect(page).toHaveURL(/\/fr\/reglages$/);
+  await page.route("**/api/compte/deconnexion", (r) => r.fulfill({ json: { ok: true } }));
+  await page.getByRole("button", { name: "Se déconnecter" }).click();
+  await expect(rond).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem("wk-compte"))).toBeNull();
 });
 
 test("carnet connecté : première synchronisation et résumé de la fusion", async ({ page }) => {
@@ -81,7 +118,7 @@ test("carnet connecté : première synchronisation et résumé de la fusion", as
   await expect(page.getByText("Tout est réuni, rien n’est perdu.")).toBeVisible();
   await expect(page.getByText(/1 favori, 1 collection, 0 recette aux courses/)).toBeVisible();
   await expect(page.getByText("Synchronisé avec votre compte.")).toBeVisible();
-  await expect(page.getByRole("link", { name: /Dal tadka/ }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "1 Favoris" })).toBeVisible();
   await expect(page).toHaveURL(/\/fr\/carnet$/);
   await sansViolation(page, "carnet-connecte");
 });
@@ -128,7 +165,7 @@ test("réglages et mes données connectés, puis suppression du compte", async (
   await expect(page.getByText("Lina")).toBeVisible();
   await expect(page.getByText("par Google")).toBeVisible();
   await page.getByRole("button", { name: "Se déconnecter" }).click();
-  await expect(page.getByText("Déconnecté. Votre carnet reste sur ce téléphone.")).toBeVisible();
+  await expect(page.getByText("Déconnecté. Votre carnet reste sur cet appareil.")).toBeVisible();
 
   await page.goto("/fr/reglages/donnees");
   await expect(page.getByRole("heading", { name: "Sur votre compte" })).toBeVisible();

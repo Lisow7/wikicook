@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { captureException } from "@sentry/nextjs";
-import { EnTete } from "@/components";
+import { EnTete } from "@/components/EnTete/EnTete";
+import { Carre } from "@/components/Etiquette/Carre";
+import { PasPourTable } from "@/components/Etiquette/PasPourTable";
+import { Signes } from "@/components/Etiquette/Signes";
+import { LimiteTable } from "@/components/Etiquette/TableEvite";
 import { ChoixIngredients, type Choisi } from "@/components/Recherche/ChoixIngredients";
 import styles from "@/components/Recherche/Recherche.module.css";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -12,7 +15,9 @@ import { routing, type Locale } from "@/i18n/routing";
 import { alternatesTraduites } from "@/lib/referencement/adresses";
 import { estIngredient } from "@/lib/contenu/lexique";
 import { regionParId } from "@/lib/contenu/regions";
+import { bilansParAdresse } from "@/lib/data/etiquettes";
 import { entreeParSlug } from "@/lib/data/lexique";
+import { pasPour } from "@/lib/domain/etiquettes";
 import {
   avecCeQueJai,
   nettoyer,
@@ -78,12 +83,14 @@ export default async function PageAvec({
     else captureException(e);
   }
 
+  // Étiquettes rouges de « ma table » : dans la page de tous, montrées sur l'appareil.
+  const bilans = await bilansParAdresse(resultats ?? []);
   const action = getPathname({ locale, href: "/avec-ce-que-j-ai" });
   const fleche = <span className={styles.fleche}> → </span>;
 
   return (
     <>
-      <EnTete />
+      <EnTete actif="avec" />
       <main className={page.page}>
         <h1>{t("question")}</h1>
         <ChoixIngredients
@@ -109,39 +116,33 @@ export default async function PageAvec({
             {resultats.length === 0 ? (
               <p className={styles.message}>{t("aucune")}</p>
             ) : (
-              <ul className={`${styles.resultats} ${styles.sansFilet}`}>
+              <ul className={`${styles.resultats} ${styles.sansFilet}`} data-liste-table>
+                <LimiteTable
+                  bilans={resultats.map((r) => bilans.get(`${r.region_id}/${r.slug}`))}
+                />
                 {resultats.map((r) => {
                   const region = regionParId(r.region_id);
+                  const bilan = bilans.get(`${r.region_id}/${r.slug}`);
                   const pct = Math.round((100 * r.presents) / r.total);
                   const aGouter = r.manques.filter((m) => m.a_gouter);
                   const autres = r.manques.filter((m) => !m.a_gouter);
                   return (
-                    <li key={r.slug}>
+                    <li key={r.slug} data-pas-pour={bilan && pasPour(bilan)}>
                       <Link
+                        prefetch={false}
                         href={{
                           pathname: "/recettes/[region]/[slug]",
                           params: { region: region?.[locale].slug ?? "", slug: r.slug },
                         }}
                         className={styles.resultat}
                       >
-                        <span className={styles.titre}>
-                          <span
-                            className={styles.carre}
-                            aria-hidden="true"
-                            style={
-                              {
-                                "--couleur-region": `var(--region-${r.region_id})`,
-                              } as CSSProperties
-                            }
-                          />
-                          {r.titre}
+                        <span className={styles.ligne}>
+                          <Carre region={r.region_id} />
+                          <span className={styles.titre}>{r.titre}</span>
+                          {bilan && <Signes bilan={bilan} dessous />}
                         </span>
                         <span className={styles.sousTitre}>
-                          {[
-                            region?.[locale].nom,
-                            t("minutes", { n: r.minutes }),
-                            t(`statut.${r.statut}`),
-                          ]
+                          {[region?.[locale].nom, t("minutes", { n: r.minutes })]
                             .filter(Boolean)
                             .join(" · ")}
                         </span>
@@ -177,6 +178,7 @@ export default async function PageAvec({
                             ].join(" · ")}
                           </span>
                         )}
+                        {bilan && <PasPourTable bilan={bilan} />}
                       </Link>
                     </li>
                   );

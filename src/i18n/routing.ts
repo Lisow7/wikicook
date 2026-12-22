@@ -20,6 +20,7 @@ export const routing = defineRouting({
       en: "/recipes/[region]/[slug]",
     },
     "/carnet": { fr: "/carnet", en: "/notebook" },
+    "/ma-table": { fr: "/ma-table", en: "/my-table" },
     "/reglages": { fr: "/reglages", en: "/settings" },
     "/reglages/donnees": { fr: "/reglages/donnees", en: "/settings/data" },
     "/reglages/supprimer": { fr: "/reglages/supprimer", en: "/settings/delete-account" },

@@ -20,13 +20,12 @@ function empreinte(c: Carnet): string {
 const DELAI = 2000;
 
 /**
- * Bandeau du carnet (planche J4 A2, C3) : sans compte, rien ne quitte l'appareil ; connecté,
+ * État du carnet, sous « Moi » (planches J4 C3 et F16 D2) : sans compte, rien ne quitte l'appareil ; connecté,
  * le carnet est réuni avec le compte à l'ouverture, 2 s après chaque changement et au retour
  * du réseau.
  */
 export function Synchro() {
   const t = useTranslations("Compte");
-  const tc = useTranslations("Carnet");
   const [etat, setEtat] = useState<Etat>("lecture");
   const [fusion, setFusion] = useState<{
     favoris: number;
@@ -107,15 +106,6 @@ export function Synchro() {
         </div>
       )}
       <p className={styles.bandeau} data-synchro={etat}>
-        {etat === "lecture" && tc("chargement")}
-        {etat === "sans-compte" && (
-          <>
-            {tc("surCetAppareil")}{" "}
-            <Link href="/connexion" prefetch={false}>
-              {t("seConnecter")}
-            </Link>
-          </>
-        )}
         {etat === "profil-a-creer" && (
           <Link href="/compte/bienvenue" prefetch={false}>
             {t("terminerCompte")}

@@ -11,6 +11,8 @@ const garder = (page: Page) => page.getByRole("button", { name: /^(Garder|Gardé
 async function sansViolation(page: Page, nom: string) {
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
+    // Page défilée : la barre collante couvre des boutons, ce n'est pas un défaut de taille.
+    await page.evaluate(() => window.scrollTo(0, 0));
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -20,6 +22,7 @@ async function sansViolation(page: Page, nom: string) {
 
 test("garder une recette, la retrouver dans le carnet, même après rechargement", async ({
   page,
+  isMobile,
 }) => {
   await page.goto(DAL);
   await expect(page.locator("html")).not.toHaveAttribute("data-carnet-nouveau");
@@ -30,14 +33,36 @@ test("garder une recette, la retrouver dans le carnet, même après rechargement
 
   await page.getByRole("link", { name: "Mon carnet" }).click();
   await expect(page).toHaveURL("/fr/carnet");
-  await expect(page.getByRole("tab", { name: /Favoris/ })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("link", { name: /Dal tadka/ })).toBeVisible();
-  await expect(page.getByText("Gardé sur ce téléphone seulement.")).toBeVisible();
+  const compteurs = page.getByRole("navigation", { name: "Mon carnet" });
+  await expect(compteurs.getByRole("link")).toHaveText([
+    "1Favoris",
+    /Collections/,
+    /Courses/,
+    /Déjà/,
+  ]);
+  await expect(page.getByText("il est gardé seulement sur cet appareil")).toBeVisible();
   // La pastille s'efface une fois le carnet ouvert.
   await expect(page.locator("html")).not.toHaveAttribute("data-carnet-nouveau");
 
   await page.reload();
-  await expect(page.getByRole("link", { name: /Dal tadka/ })).toBeVisible();
+  // Sur téléphone, les compteurs d'abord ; sur ordinateur, les favoris sont déjà ouverts à droite.
+  const dal = page.getByRole("link", { name: /Dal tadka/ });
+  await expect(compteurs.getByRole("link", { name: "1 Favoris" })).toBeVisible();
+  if (isMobile) await expect(dal).toBeHidden();
+  else await expect(dal).toBeVisible();
+  await sansViolation(page, "carnet");
+  await compteurs.getByRole("link", { name: "1 Favoris" }).click();
+  await expect(page).toHaveURL("/fr/carnet?onglet=favoris");
+  await expect(dal).toBeVisible();
+  // Le clavier suit : la liste ouverte prend le focus.
+  await expect(page.getByRole("heading", { level: 2, name: "Favoris" })).toBeFocused();
+  if (isMobile) {
+    await expect(compteurs).toBeHidden();
+    await page.goBack();
+    await expect(compteurs).toBeVisible();
+    await expect(dal).toBeHidden();
+    await page.goForward();
+  }
   await sansViolation(page, "favoris");
 
   // Retirer, puis annuler.
@@ -61,10 +86,17 @@ test("« Gardée » ouvre la feuille : ranger dans une collection ou retirer", a
   await expect(feuille).toBeHidden();
 
   await page.goto("/fr/carnet?onglet=collections");
-  await page.getByRole("button", { name: "Ouvrir la collection Semaine" }).click();
+  await page.getByRole("link", { name: "Ouvrir la collection Semaine" }).click();
   await expect(page.getByRole("heading", { name: "Semaine" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Dal tadka/ })).toBeVisible();
   await sansViolation(page, "collection");
+  // L'adresse retient la collection ouverte ; la supprimer ramène à la liste, et s'annule.
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Semaine" })).toBeVisible();
+  await page.getByRole("button", { name: "Supprimer la collection" }).click();
+  await expect(page).toHaveURL("/fr/carnet?onglet=collections");
+  await page.getByRole("button", { name: "Annuler" }).click();
+  await expect(page.getByRole("link", { name: "Ouvrir la collection Semaine" })).toBeVisible();
 
   await page.goto(DAL);
   await garder(page).click();
@@ -74,16 +106,21 @@ test("« Gardée » ouvre la feuille : ranger dans une collection ou retirer", a
 
 test("aux courses pour 6 : rangées par rayon, doses additionnées, placard à part", async ({
   page,
+  isMobile,
 }) => {
   await page.goto(DAL);
   const plus = page.getByRole("button", { name: "Une personne de plus" });
   await plus.click();
   await plus.click();
-  await page.getByRole("button", { name: "Aux courses" }).click();
+  // Sur téléphone, « Aux courses » est rangé dans « Plus » (planche F16, B4).
+  if (isMobile) {
+    await page.getByRole("button", { name: "Plus d’actions" }).click();
+    await page.getByRole("button", { name: /Ajouter aux courses pour 6 personnes/ }).click();
+  } else await page.getByRole("button", { name: "Aux courses" }).click();
   await expect(page.getByText("Ingrédients ajoutés aux courses, pour 6 personnes.")).toBeVisible();
   await page.getByRole("link", { name: "Voir" }).click();
 
-  await expect(page.getByRole("tab", { name: /Courses/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("heading", { level: 2, name: "Courses" })).toBeVisible();
   await expect(page.getByText("Dal tadka · 6")).toBeVisible();
   const epicerie = page.getByRole("region", { name: "Épicerie" });
   await expect(epicerie.getByText("toor dal")).toBeVisible();
@@ -101,6 +138,13 @@ test("aux courses pour 6 : rangées par rayon, doses additionnées, placard à p
     await expect(page.getByRole("checkbox", { name: /toor dal/ })).toBeChecked({ timeout: 1000 });
   }).toPass({ timeout: 10_000 });
   await sansViolation(page, "courses");
+
+  // Sur papier : la liste, sans menu ni boutons.
+  await page.emulateMedia({ media: "print" });
+  await expect(epicerie.getByText("toor dal")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Partager" })).toBeHidden();
+  await expect(page.getByRole("heading", { level: 1 })).toBeHidden();
+  await page.emulateMedia({ media: "screen" });
 
   await page.getByRole("button", { name: "Retirer Dal tadka des courses" }).click();
   await expect(page.getByText("Rien à acheter")).toBeVisible();
@@ -162,18 +206,18 @@ test("mes données : le fichier contient le carnet, puis le téléphone est effa
   expect(Object.keys(donnees.appareil.carnet)).toContain("favori:asie-du-sud/dal-tadka");
 
   page.once("dialog", (d) => void d.accept());
-  await page.getByRole("button", { name: "Effacer ce téléphone" }).click();
+  await page.getByRole("button", { name: "Effacer cet appareil" }).click();
   await expect(
-    page.getByText("C’est fait : plus rien n’est gardé sur ce téléphone."),
+    page.getByText("C’est fait : plus rien n’est gardé sur cet appareil."),
   ).toBeVisible();
-  await page.goto("/fr/carnet");
+  await page.goto("/fr/carnet?onglet=favoris");
   await expect(page.getByText("Pas encore de favori")).toBeVisible();
 });
 
 test("en anglais : adresses traduites", async ({ page }) => {
   await page.goto("/en/notebook");
   await expect(page.getByRole("heading", { level: 1, name: "My notebook" })).toBeVisible();
-  await page.getByRole("link", { name: "Settings" }).click();
+  await page.getByRole("link", { name: "Settings", exact: true }).click();
   await expect(page).toHaveURL("/en/settings");
   await page.getByRole("link", { name: /My data/ }).click();
   await expect(page).toHaveURL("/en/settings/data");

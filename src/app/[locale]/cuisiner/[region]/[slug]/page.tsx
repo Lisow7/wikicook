@@ -9,7 +9,7 @@ import { ficheParAdresse, toutesLesFiches } from "@/lib/data/recettes";
 import { TextesDePage } from "@/i18n/TextesDePage";
 import { cleSiteTurnstile } from "@/lib/contribuer/turnstile";
 import { ModeCuisine } from "./ModeCuisine";
-import { NoterRecette } from "./NoterRecette";
+import { NoterALaFin } from "./NoterALaFin";
 
 /**
  * Mode cuisine (SPEC F3, planche J2) : une page à part, plein écran, pour que la fiche garde son
@@ -73,7 +73,7 @@ export default async function PageCuisiner({ params }: { params: Promise<Params>
       }}
       noter={
         <TextesDePage espaces={["Noter"]}>
-          <NoterRecette
+          <NoterALaFin
             fiche={`${fiche.region}/${fiche.slug}`}
             langue={locale}
             cleSite={cleSiteTurnstile()}

@@ -1,7 +1,7 @@
 ---
 titre: Mentions légales
 description: Qui édite WikiCook, qui l’héberge et comment nous joindre.
-maj: 2026-12-17
+maj: 2026-12-22
 ---
 
 ## Éditeur
@@ -25,6 +25,8 @@ Pour un contenu illicite, utilisez plutôt le lien « Signaler » en bas de 
 ## Contenus et licence
 
 Les textes du wiki sont publiés sous licence [Creative Commons Attribution, partage dans les mêmes conditions 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) (CC BY-SA 4.0). Les photos ont chacune leur licence et leur auteur, indiqués sous la photo.
+
+Le code du site est publié sous licence GNU AGPL 3.0, [sur GitHub](https://github.com/Lisow7/wikicook). Le nom WikiCook et son icône ne sont pas couverts par ces licences.
 
 Les noms d’ingrédients dans d’autres langues viennent de [Wikidata](https://www.wikidata.org/) (domaine public, CC0).
 

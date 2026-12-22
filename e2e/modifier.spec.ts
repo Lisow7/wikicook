@@ -43,7 +43,8 @@ async function changerAccroche(page: Page, texte: string) {
 test("la fiche mène à « Modifier » ; sans compte, on propose de se connecter", async ({ page }) => {
   await serveur(page, { connecte: false, profil: false, regles: false, nouveau: false });
   await page.goto("/fr/recettes/asie-du-sud/dal-tadka");
-  await page.getByRole("link", { name: "Modifier", exact: true }).click();
+  await page.getByRole("button", { name: "Plus d’actions" }).click();
+  await page.getByRole("link", { name: /Proposer une modification/ }).click();
   await expect(page).toHaveURL(EDITEUR);
   await expect(page.getByRole("heading", { name: "Modifier demande un compte" })).toBeVisible();
   const google = page.getByRole("link", { name: "Continuer avec Google" });
@@ -97,7 +98,7 @@ test("une petite correction se publie tout de suite, avec un motif", async ({ pa
   });
   await page.goto(EDITEUR);
   await changerAccroche(page, "Des lentilles fondantes, relevées d’un ghee brûlant aux épices.");
-  await expect(page.getByText("1 modification · brouillon gardé sur ce téléphone")).toBeVisible();
+  await expect(page.getByText("1 modification · brouillon gardé sur cet appareil")).toBeVisible();
   await page.getByRole("button", { name: "Publier…" }).click();
   await expect(page.getByRole("heading", { name: "Envoyer 1 modification" })).toBeVisible();
   await expect(

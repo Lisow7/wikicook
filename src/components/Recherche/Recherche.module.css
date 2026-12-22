@@ -9,8 +9,8 @@
   white-space: nowrap;
 }
 
-.barre form {
-  margin: 0;
+.barre kbd {
+  display: none;
 }
 
 .champ {
@@ -140,13 +140,17 @@
   line-height: 1.15;
 }
 
-.carre {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 7px;
-  vertical-align: 2px;
-  background: var(--couleur-region);
+/* Titre d'un résultat, son carré de région et ses allergènes au bout. */
+.ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  align-items: center;
+}
+
+.ligne small {
+  color: var(--galet);
+  font-size: 14px;
 }
 
 .sousTitre {
@@ -162,35 +166,6 @@
   color: var(--encre);
   font-family: var(--police-chiffres);
   font-size: 14px;
-}
-
-/* Onglets par genre : de simples liens (la page est rendue par le serveur). */
-.onglets {
-  display: flex;
-  gap: var(--e-5);
-  margin: var(--e-3) calc(-1 * var(--e-5)) 0;
-  padding: 0 var(--e-5);
-  overflow-x: auto;
-  border-bottom: 1px solid var(--filet);
-  scrollbar-width: none;
-}
-
-.onglets a {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--zone-tactile);
-  border-bottom: 3px solid transparent;
-  color: var(--galet);
-  font-family: var(--police-titre);
-  font-size: 16px;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.onglets a[aria-current="page"] {
-  border-bottom-color: var(--safran);
-  color: var(--encre);
 }
 
 .groupe {
@@ -219,30 +194,6 @@
   border-top: 0;
 }
 
-.meilleur {
-  margin-top: var(--e-3);
-  padding: var(--e-4);
-  border: 1px solid var(--filet);
-  border-radius: var(--arrondi-bouton);
-  background: var(--surface);
-}
-
-.meilleur .titre {
-  font-size: 28px;
-}
-
-.alerte {
-  color: var(--etat-a-relire);
-  font-size: 15px;
-}
-
-.filtres {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e-2);
-  margin-top: var(--e-3);
-}
-
 .listePuces {
   display: flex;
   flex-wrap: wrap;
@@ -264,8 +215,7 @@
   cursor: pointer;
 }
 
-.listePuces a,
-.filtres a {
+.listePuces a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -277,32 +227,6 @@
   font-size: 15px;
   text-decoration: none;
   white-space: nowrap;
-}
-
-.filtres a[aria-current="true"] {
-  border-color: var(--plein-fond);
-  background: var(--plein-fond);
-  color: var(--plein-texte);
-}
-
-.filtresTitre {
-  margin: var(--e-4) 0 0;
-  color: var(--galet);
-  font-family: var(--police-chiffres);
-  font-size: 13px;
-}
-
-.vide {
-  margin-top: var(--e-6);
-}
-
-.vide h2 {
-  margin: 0;
-  font-size: 28px;
-}
-
-.vide p {
-  color: var(--galet);
 }
 
 .encadre {
@@ -382,13 +306,6 @@
 
 .fleche {
   color: var(--genre-remplacement);
-}
-
-.puces {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e-2);
-  margin-top: var(--e-3);
 }
 
 .case {

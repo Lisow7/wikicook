@@ -82,7 +82,8 @@ test("la fiche mène à l'historique : versions, proposition cachée, comparaiso
 }) => {
   await serveur(page, false);
   await page.goto("/fr/recettes/asie-du-sud/dal-tadka");
-  await page.getByRole("link", { name: "Historique" }).click();
+  await page.getByRole("button", { name: "Plus d’actions" }).click();
+  await page.getByRole("link", { name: /Historique/ }).click();
   await expect(page).toHaveURL(HISTORIQUE);
   await expect(page.getByText("Dal tadka · 2 versions, 1 proposition")).toBeVisible();
   await expect(page.getByText(/Une modification attend sa relecture/)).toBeVisible();

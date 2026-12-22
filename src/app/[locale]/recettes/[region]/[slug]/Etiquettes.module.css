@@ -1,0 +1,107 @@
+.groupe {
+  margin-top: var(--e-2);
+}
+
+.groupe > p {
+  margin: 0;
+  color: var(--galet);
+  font: 13px/1.5 var(--police-chiffres);
+}
+
+.explication {
+  margin-top: var(--e-2);
+  padding: var(--e-3) 14px;
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.explication p {
+  margin: 0;
+}
+
+.explication p + p {
+  margin-top: 6px;
+}
+
+.rien {
+  margin: var(--e-3) 0 0;
+  color: var(--galet);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.explication a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  margin: -6px 0 -10px;
+  color: inherit;
+  font-size: 15px;
+}
+
+/* « Pas pour votre table » (planche F16, B3) : dans toutes les pages, caché par défaut. */
+.table {
+  display: var(--evite, none);
+  margin: 0 0 var(--e-4);
+  padding: var(--e-1) 14px var(--e-2);
+  border: 2px solid var(--etat-urgent);
+  border-radius: var(--arrondi-bouton);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.table[data-genre="traces"] {
+  padding: var(--e-2) 14px;
+  border: 1.5px dashed var(--etat-urgent);
+}
+
+.table h2 {
+  display: flex;
+  gap: var(--e-2);
+  align-items: center;
+  margin: 0;
+  font-size: 18px;
+}
+
+.table h2 svg {
+  flex: none;
+  color: var(--etat-urgent);
+}
+
+.table li {
+  display: var(--evite, none);
+}
+
+.table ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.table > div,
+.table li > div {
+  display: flex;
+  gap: 0 var(--e-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.table button,
+.table a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--safran-texte);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}

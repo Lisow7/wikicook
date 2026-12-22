@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { Bouton, Champ, Ligne, Lignes, Onglets } from "@/components";
+import { Etiquette } from "@/components/Etiquette/Etiquette";
+import etiquette from "@/components/Etiquette/Etiquette.module.css";
+import { Picto } from "@/components/Etiquette/pictos";
+import { ALLERGENES } from "@/lib/contenu/lexique";
 import { PucesDemo } from "./PucesDemo";
 import styles from "./page.module.css";
 
@@ -15,6 +19,8 @@ export default function Composants({ params }: PageProps<"/[locale]/composants">
   const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("Composants");
+  const te = useTranslations("Etiquettes");
+  const tl = useTranslations("Lexique");
 
   return (
     <main className={styles.page}>
@@ -41,6 +47,44 @@ export default function Composants({ params }: PageProps<"/[locale]/composants">
           retirable={{ texte: t("sansGluten"), libelle: t("retirerFiltre") }}
           action={t("ajouterFiltre")}
         />
+      </section>
+
+      <section aria-labelledby="t-etiquettes">
+        <h2 id="t-etiquettes">{t("etiquettes")}</h2>
+        <ul className={etiquette.liste}>
+          {ALLERGENES.map((a) => (
+            <li key={a}>
+              <Etiquette genre="contient" picto={<Picto nom={a} />}>
+                {tl(`allergene.${a}`)}
+              </Etiquette>
+            </li>
+          ))}
+          <li>
+            <Etiquette genre="traces" picto={<Picto nom="celeri" />}>
+              {tl("allergene.celeri")}
+            </Etiquette>
+          </li>
+          <li>
+            <Etiquette genre="eviter" picto={<Picto nom="gluten" />}>
+              {tl("allergene.gluten")}
+            </Etiquette>
+          </li>
+          <li>
+            <Etiquette genre="regime" picto={<Picto nom="feuille" />}>
+              {te("vegan")}
+            </Etiquette>
+          </li>
+          <li>
+            <Etiquette genre="attention" picto={<Picto nom="piment" />}>
+              {te("attentions.piment")}
+            </Etiquette>
+          </li>
+          <li>
+            <Etiquette genre="pratique" picto={<Picto nom="gel" />}>
+              {te("congele.mois", { n: 3 })}
+            </Etiquette>
+          </li>
+        </ul>
       </section>
 
       <section aria-labelledby="t-champs">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { EnTetePage } from "@/components";
+import { EnTetePage } from "@/components/EnTete/EnTetePage";
 import { routing } from "@/i18n/routing";
 import { MesDonnees } from "./MesDonnees";
 import styles from "../reglages.module.css";
@@ -24,7 +24,12 @@ export default async function PageDonnees({ params }: PageProps<"/[locale]/regla
   const tc = await getTranslations("Carnet");
   return (
     <>
-      <EnTetePage retour="/reglages" libelleRetour={tc("retour")} titre={t("titre")} />
+      <EnTetePage
+        actif="carnet"
+        retour="/reglages"
+        libelleRetour={tc("retour")}
+        titre={t("titre")}
+      />
       <main className={styles.page}>
         <p className={styles.texte}>{t("intro")}</p>
         <h2 className={styles.rubrique}>{t("surAppareil")}</h2>

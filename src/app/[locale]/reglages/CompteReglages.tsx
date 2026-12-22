@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { retenirCompte } from "@/lib/appareil/initiale";
 import { envoyer, lireCompte, nomFournisseur, type EtatCompte } from "@/lib/compte/client";
 import styles from "./reglages.module.css";
 
@@ -19,6 +20,7 @@ export function CompteReglages() {
 
   async function deconnecter() {
     await envoyer("/api/compte/deconnexion");
+    retenirCompte(null);
     setCompte({ connecte: false });
     setMessage(t("deconnecte"));
   }

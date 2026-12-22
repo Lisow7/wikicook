@@ -227,7 +227,11 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
   const aDesMinuteurs = minuteurs.length > 0;
   useEffect(() => {
     if (!aDesMinuteurs) return;
-    const tic = () => setMaintenant(Date.now());
+    const tic = () => {
+      setMaintenant(Date.now());
+      // Autorisation donnée ou retirée dans le navigateur, sans passer par notre bouton.
+      setNotif(permissionNotifications());
+    };
     const id = setInterval(tic, 1000);
     document.addEventListener("visibilitychange", tic);
     return () => {
@@ -468,20 +472,6 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
         );
       })}
 
-      {enCours.length > 0 && (
-        <section className={styles.minuteurs} aria-label={t("minuteurs")}>
-          {enCours.map((m) => (
-            <PastilleMinuteur
-              key={m.id}
-              libelle={libelleMinuteur(m)}
-              minuteur={m}
-              maintenant={maintenant}
-              onClick={() => feuille.current?.showModal()}
-            />
-          ))}
-        </section>
-      )}
-
       <main
         id="zone-etape"
         className={styles.zone}
@@ -490,6 +480,20 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
         onPointerUp={toucherFin}
         onPointerCancel={() => (depart.current = null)}
       >
+        {enCours.length > 0 && (
+          <section className={styles.minuteurs} aria-label={t("minuteurs")}>
+            {enCours.map((m) => (
+              <PastilleMinuteur
+                key={m.id}
+                libelle={libelleMinuteur(m)}
+                minuteur={m}
+                maintenant={maintenant}
+                onClick={() => feuille.current?.showModal()}
+              />
+            ))}
+          </section>
+        )}
+
         {ecran === 0 && (
           <>
             <p className={styles.surTitre}>{t("avantDeCommencer")}</p>
@@ -544,51 +548,54 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
 
         {etape && (
           <>
-            <p className={styles.surTitre}>
-              {t("etape", { n: etape.numero, temps: etape.temps })}
-              {etape.duree_min !== undefined && ` · ${t("minutes", { n: etape.duree_min })}`}
-            </p>
-            <p className={styles.texteEtape}>
-              {segments(etape).map((s, k) =>
-                s.type === "dose" ? <strong key={k}>{s.valeur}</strong> : s.valeur,
+            <div className={styles.etape}>
+              <p className={styles.surTitre}>
+                {t("etape", { n: etape.numero, temps: etape.temps })}
+                {etape.duree_min !== undefined && ` · ${t("minutes", { n: etape.duree_min })}`}
+              </p>
+              <p className={styles.texteEtape}>
+                {segments(etape).map((s, k) =>
+                  s.type === "dose" ? <strong key={k}>{s.valeur}</strong> : s.valeur,
+                )}
+              </p>
+              {etape.note && <p className={styles.note}>{etape.note}</p>}
+              {(() => {
+                const aGouter = segments(etape).flatMap((s) =>
+                  s.type === "dose" && s.aGouter ? [parId.get(s.id)?.nom ?? s.id] : [],
+                );
+                return aGouter.length > 0 ? (
+                  <p className={styles.note}>{t("aGouter", { liste: aGouter.join(", ") })}</p>
+                ) : null;
+              })()}
+              {lecture && <p className={styles.lecture}>{t("lectureEnCours")}</p>}
+              {voix && (lecture || lireEnArrivant) && (
+                <label className={styles.interrupteur}>
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    checked={lireEnArrivant}
+                    onChange={() => void basculerLireEnArrivant()}
+                  />
+                  <span>{t("lireEnArrivant")}</span>
+                </label>
               )}
-            </p>
-            {etape.note && <p className={styles.note}>{etape.note}</p>}
-            {(() => {
-              const aGouter = segments(etape).flatMap((s) =>
-                s.type === "dose" && s.aGouter ? [parId.get(s.id)?.nom ?? s.id] : [],
-              );
-              return aGouter.length > 0 ? (
-                <p className={styles.note}>{t("aGouter", { liste: aGouter.join(", ") })}</p>
-              ) : null;
-            })()}
-            {lecture && <p className={styles.lecture}>{t("lectureEnCours")}</p>}
-            {voix && (lecture || lireEnArrivant) && (
-              <label className={styles.interrupteur}>
-                <input
-                  type="checkbox"
-                  role="switch"
-                  checked={lireEnArrivant}
-                  onChange={() => void basculerLireEnArrivant()}
-                />
-                <span>{t("lireEnArrivant")}</span>
-              </label>
-            )}
-            {choixMinuteurs(etape).length > 0 && !enCours.some((m) => m.etape === etape.numero) && (
-              <div className={styles.lancers}>
-                {choixMinuteurs(etape).map((c, i) => (
-                  <button
-                    key={c.minutes}
-                    type="button"
-                    className={i === 0 ? styles.lancerPrincipal : styles.lancerAutre}
-                    onClick={() => void lancer(etape.numero, etape.temps, c.minutes)}
-                  >
-                    <span className={styles.lancerDuree}>{t("lancer", { n: c.minutes })}</span>
-                    {c.precision && <span className={styles.mono}>{c.precision}</span>}
-                  </button>
-                ))}
-              </div>
-            )}
+              {choixMinuteurs(etape).length > 0 &&
+                !enCours.some((m) => m.etape === etape.numero) && (
+                  <div className={styles.lancers}>
+                    {choixMinuteurs(etape).map((c, i) => (
+                      <button
+                        key={c.minutes}
+                        type="button"
+                        className={i === 0 ? styles.lancerPrincipal : styles.lancerAutre}
+                        onClick={() => void lancer(etape.numero, etape.temps, c.minutes)}
+                      >
+                        <span className={styles.lancerDuree}>{t("lancer", { n: c.minutes })}</span>
+                        {c.precision && <span className={styles.mono}>{c.precision}</span>}
+                      </button>
+                    ))}
+                  </div>
+                )}
+            </div>
             {etape.ingredients.length > 0 && (
               <fieldset className={styles.ingredients}>
                 <legend className={styles.lecteur}>{t("ingredientsEtape")}</legend>

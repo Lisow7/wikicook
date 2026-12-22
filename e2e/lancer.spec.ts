@@ -83,11 +83,14 @@ test("pied de page : liens légaux, don inactif, autre langue", async ({ page })
 
 test("accueil de lancement : plus de « en construction », les régions avec leurs fiches", async ({
   page,
+  isMobile,
 }) => {
   await page.goto("/fr");
   await expect(page.getByText("Le site est en construction.")).toHaveCount(0);
   const regions = page.getByRole("region", { name: /Par région/ });
-  await expect(regions.getByRole("link")).toHaveCount(8);
+  // Téléphone : les 8 régions. Dès 600 px (planche F12) : leurs recettes en plus.
+  await expect(regions.getByRole("link")).toHaveCount(isMobile ? 8 : 28);
+  await expect(regions.getByRole("link", { name: /^Dal tadka/ })).toHaveCount(isMobile ? 0 : 1);
   await regions.getByRole("link", { name: /Asie du Sud\b(?!-Est)/ }).click();
   await expect(page).toHaveURL(/\/fr\/recettes\/asie-du-sud$/);
   await expect(page.getByRole("link", { name: /Dal tadka/ })).toBeVisible();

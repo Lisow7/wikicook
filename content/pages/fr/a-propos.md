@@ -1,7 +1,7 @@
 ---
 titre: À propos
 description: Ce qu’est WikiCook, qui le fait et comment l’aider.
-maj: 2026-12-17
+maj: 2026-12-22
 ---
 
 WikiCook rassemble des recettes du monde, expliquées simplement, avec leurs sources, et ce qu’on peut remplacer quand il manque un ingrédient.
@@ -12,6 +12,7 @@ Le projet est tenu par une seule personne, en France, sans publicité ni pistage
 
 - [Signaler une erreur](/fr/signaler) : sans compte, en une minute.
 - Corriger une fiche : le lien « Modifier » en bas de chaque fiche.
+- Participer au code : il est ouvert, [sur GitHub](https://github.com/Lisow7/wikicook).
 - Parler du site autour de vous.
 
 ## Soutenir

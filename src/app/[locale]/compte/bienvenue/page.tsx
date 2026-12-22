@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { EnTetePage } from "@/components";
+import { EnTetePage } from "@/components/EnTete/EnTetePage";
 import { routing } from "@/i18n/routing";
 import { Bienvenue } from "./Bienvenue";
 import styles from "../compte.module.css";
@@ -28,7 +28,13 @@ export default async function PageBienvenue({ params }: PageProps<"/[locale]/com
   const tc = await getTranslations("Carnet");
   return (
     <>
-      <EnTetePage retour="/carnet" libelleRetour={tc("retour")} titre={t("bienvenueTitre")} />
+      <EnTetePage
+        actif="carnet"
+        tache
+        retour="/carnet"
+        libelleRetour={tc("retour")}
+        titre={t("bienvenueTitre")}
+      />
       <main className={styles.page}>
         <Bienvenue langue={locale} />
       </main>

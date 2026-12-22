@@ -69,3 +69,30 @@
   text-decoration-color: var(--safran-texte);
   text-underline-offset: 3px;
 }
+
+/* Grands écrans (planche F12) : aligné sur la barre, quatre colonnes sur ordinateur. */
+@media (min-width: 600px) {
+  .pied {
+    max-width: 1280px;
+    width: calc(100% - 80px);
+    padding: var(--e-4) 0 28px;
+  }
+
+  .soutien {
+    max-width: 480px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .pied {
+    display: grid;
+    grid-template-columns: 2fr 1.3fr 1.3fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .don,
+  .contact {
+    margin-top: 0;
+  }
+}

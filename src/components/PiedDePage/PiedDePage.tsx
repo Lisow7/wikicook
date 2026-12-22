@@ -66,26 +66,30 @@ export function PiedDePage() {
         </nav>
       </div>
       {/* Dons : bouton visible mais inactif tant que le site n'est pas complet (choix de Lisow). */}
-      <p className={styles.don} aria-disabled="true">
-        {coeur}
-        <span>{t("soutenir")}</span>
-        <span className={styles.bientot}>{t("bientot")}</span>
-      </p>
-      <p className={styles.petit}>{t("dons")}</p>
-      <p className={styles.contact}>
-        {t("ecrire")} <a href="mailto:contact@wikicook.fr">contact@wikicook.fr</a>
-      </p>
-      <p className={styles.petit}>
-        {t("licence")} ·{" "}
-        <Link
-          href="/"
-          locale={langue === "fr" ? "en" : "fr"}
-          prefetch={false}
-          lang={langue === "fr" ? "en" : "fr"}
-        >
-          {langue === "fr" ? "English" : "Français"}
-        </Link>
-      </p>
+      <div className={styles.soutien}>
+        <p className={styles.don} aria-disabled="true">
+          {coeur}
+          <span>{t("soutenir")}</span>
+          <span className={styles.bientot}>{t("bientot")}</span>
+        </p>
+        <p className={styles.petit}>{t("dons")}</p>
+      </div>
+      <div>
+        <p className={styles.contact}>
+          {t("ecrire")} <a href="mailto:contact@wikicook.fr">contact@wikicook.fr</a>
+        </p>
+        <p className={styles.petit}>
+          {t("licence")} ·{" "}
+          <Link
+            href="/"
+            locale={langue === "fr" ? "en" : "fr"}
+            prefetch={false}
+            lang={langue === "fr" ? "en" : "fr"}
+          >
+            {langue === "fr" ? "English" : "Français"}
+          </Link>
+        </p>
+      </div>
     </footer>
   );
 }

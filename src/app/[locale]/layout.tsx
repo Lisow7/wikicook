@@ -8,8 +8,20 @@ import { routing } from "@/i18n/routing";
 import { chiffres, texte, titre } from "@/styles/polices";
 import "../globals.css";
 
-/** Textes servis seulement par leurs pages (voir `TextesDePage`). */
-const TEXTES_A_PART = ["Signaler", "Participation", "Modifier", "Relecture", "Historique", "Noter"];
+/** Textes servis seulement par leurs pages (voir `TextesDePage`), ou jamais au navigateur. */
+const TEXTES_A_PART = [
+  "Navigation",
+  "Lexique",
+  "Region",
+  "Etiquettes",
+  "MaTable",
+  "Signaler",
+  "Participation",
+  "Modifier",
+  "Relecture",
+  "Historique",
+  "Noter",
+];
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

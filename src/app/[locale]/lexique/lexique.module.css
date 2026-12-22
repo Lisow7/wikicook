@@ -1,3 +1,4 @@
+/* Le lexique : une catégorie par ligne sur téléphone, tous les mots dès 600 px (F12, D3). */
 .page {
   max-width: 40rem;
   margin: 0 auto;
@@ -12,314 +13,167 @@
 
 .accroche {
   margin: var(--e-2) 0 0;
-  color: var(--galet);
-}
-
-.meta {
-  margin: var(--e-4) 0 0;
-  color: var(--galet);
-  font-family: var(--police-chiffres);
-  font-size: 13px;
-}
-
-.meta a {
-  color: var(--galet);
-}
-
-.categories {
-  margin: var(--e-4) 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1.5px solid var(--encre);
-}
-
-.categories li {
-  border-bottom: 1px solid var(--filet);
-}
-
-.categories a {
-  display: flex;
-  align-items: center;
-  gap: var(--e-3);
-  min-height: 60px;
-  padding: var(--e-2) 0;
-  color: var(--encre);
-  text-decoration: none;
-}
-
-.categories a > span:nth-child(2) {
-  flex: 1;
-  display: grid;
-}
-
-.numero {
-  width: 24px;
-  color: var(--safran-texte);
-  font-family: var(--police-chiffres);
-  font-size: 13px;
-}
-
-.nomCategorie {
-  font-family: var(--police-titre);
-  font-size: 19px;
-  font-weight: 650;
-}
-
-.categories a:hover .nomCategorie {
-  text-decoration: underline;
-}
-
-.exemples {
-  color: var(--galet);
-  font-size: 14px;
-}
-
-.compte {
-  color: var(--galet);
-  font-family: var(--police-chiffres);
-  font-size: 13px;
-}
-
-/* Catégorie, de A à Z (planche J3 D2) */
-.ariane {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e-2);
-  margin: var(--e-2) 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--galet);
-  font-family: var(--police-chiffres);
-  font-size: 13px;
-}
-
-.ariane li {
-  display: flex;
-  align-items: center;
-  min-height: var(--zone-tactile);
-}
-
-.ariane li + li::before {
-  content: "›";
-  padding-right: var(--e-2);
-}
-
-.ariane a {
-  color: var(--galet);
-}
-
-.lettres {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin: var(--e-3) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lettres a,
-.lettres span {
-  display: grid;
-  place-items: center;
-  min-width: 32px;
-  min-height: var(--zone-tactile);
-  font-family: var(--police-chiffres);
-  font-size: 14px;
-}
-
-.lettres a {
-  color: var(--encre);
-}
-
-.lettres span {
-  color: var(--galet);
-  opacity: 0.6;
-}
-
-.lettre {
-  margin: var(--e-5) 0 0;
-  padding-bottom: 2px;
-  border-bottom: 1.5px solid var(--encre);
-  color: var(--safran-texte);
-  font-size: 22px;
-}
-
-.entrees {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.entrees li {
-  border-bottom: 1px solid var(--filet);
-}
-
-.entrees a {
-  display: block;
-  min-height: 56px;
-  padding: var(--e-2) 0;
-  color: var(--encre);
-  text-decoration: none;
-}
-
-.entrees a:hover strong {
-  text-decoration: underline;
-}
-
-.entrees strong {
-  font-family: var(--police-titre);
-  font-size: 18px;
-  font-weight: 650;
-}
-
-.entrees small {
-  color: var(--galet);
-  font-size: 13px;
-}
-
-.entrees span {
-  display: block;
-  color: var(--galet);
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.4;
 }
 
-/* Fiche d'un mot (planche J3 D3) */
-.aussi {
-  margin: var(--e-1) 0 0;
+.meta {
+  margin: var(--e-2) 0 0;
+  color: var(--galet);
+  font: 13px/1.5 var(--police-chiffres);
+}
+
+.tete {
+  padding-bottom: var(--e-4);
+  border-bottom: 1.5px solid var(--encre);
+}
+
+/* Toute la ligne ouvre la catégorie : le lien du titre la recouvre. */
+.categorie {
+  position: relative;
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.categorie h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.categorie h2 a {
+  display: flex;
+  gap: var(--e-3);
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.categorie h2 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.categorie h2 a:hover span {
+  text-decoration: underline;
+}
+
+.categorie small {
+  color: var(--galet);
+  font: 13px var(--police-chiffres);
+}
+
+.categorie p {
+  margin: 2px 0 0;
   color: var(--galet);
   font-size: 15px;
+  line-height: 1.4;
 }
 
-.aussi b {
-  color: var(--encre);
-  font-weight: 600;
-}
-
-.definition {
-  margin: var(--e-3) 0 0;
-}
-
-.remplacer {
-  margin-top: var(--e-4);
-  padding: var(--e-3) var(--e-4) var(--e-4);
-  border-radius: var(--arrondi-bouton);
-  background: var(--surface-2);
-  scroll-margin-top: var(--e-4);
-}
-
-.remplacer h2 {
-  margin: 0;
-  color: var(--genre-remplacement);
-  font-family: var(--police-chiffres);
-  font-size: 13px;
-  font-weight: 400;
-}
-
-.options {
+.categorie ul {
+  display: none;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.options li + li {
-  margin-top: var(--e-3);
-  padding-top: var(--e-3);
-  border-top: 1px solid var(--filet);
-}
-
-.options strong {
-  display: block;
-  font-family: var(--police-titre);
-  font-size: 20px;
-  font-weight: 650;
-  line-height: 1.2;
-}
-
-.dose {
-  display: block;
-  color: var(--safran-texte);
-  font-family: var(--police-chiffres);
-  font-size: 13px;
-}
-
-.options p {
-  margin: 2px 0 0;
-  color: var(--galet);
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.plis {
-  margin-top: var(--e-4);
-  border-top: 1.5px solid var(--encre);
-}
-
-.pli {
-  border-bottom: 1px solid var(--filet);
-}
-
-.pli summary {
+.categorie li a {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--e-2);
-  min-height: 52px;
-  font-family: var(--police-titre);
-  font-size: 18px;
-  font-weight: 650;
-  list-style: none;
-  cursor: pointer;
-}
-
-.pli summary::-webkit-details-marker {
-  display: none;
-}
-
-.pli summary small {
-  color: var(--galet);
-  font-family: var(--police-chiffres);
-  font-size: 13px;
-  font-weight: 400;
-}
-
-.pli summary::after {
-  content: "+";
-  font-family: var(--police-chiffres);
-}
-
-.pli[open] summary::after {
-  content: "−";
-}
-
-.pli > :not(summary) {
-  margin: 0 0 var(--e-3);
-}
-
-.pli dt {
-  font-weight: 700;
-}
-
-.pli dd {
-  margin: 0 0 var(--e-2);
-  color: var(--galet);
-}
-
-.alerte {
-  color: var(--etat-a-relire);
-}
-
-.liens {
-  padding-left: 1.2em;
-}
-
-.liens li {
-  min-height: var(--zone-tactile);
-  display: list-item;
-}
-
-.liens a {
-  display: inline-flex;
   align-items: center;
   min-height: var(--zone-tactile);
+  border-bottom: 1px solid var(--filet);
+  color: var(--encre);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.categorie li a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 600px) {
+  .page {
+    max-width: 64rem;
+    padding: var(--e-2) 40px var(--e-8);
+  }
+
+  .categorie {
+    padding: var(--e-3) 0 var(--e-5);
+    border-bottom: 1.5px solid var(--encre);
+  }
+
+  .categorie:last-child {
+    border-bottom: 0;
+  }
+
+  .categorie p {
+    display: none;
+  }
+
+  .categorie h2 a::after {
+    content: none;
+  }
+
+  .categorie h2 a {
+    min-height: var(--zone-tactile);
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .categorie ul {
+    display: block;
+    columns: 4 150px;
+    column-gap: var(--e-6);
+  }
+
+  .categorie li {
+    break-inside: avoid;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page {
+    max-width: 1360px;
+    padding-inline: 40px;
+  }
+
+  .tete {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding-bottom: var(--e-6);
+  }
+
+  .titre {
+    grid-column: 1 / -1;
+    font-size: 72px;
+  }
+
+  .accroche {
+    font-size: 20px;
+  }
+
+  .categorie {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--e-8);
+    align-items: start;
+  }
+
+  .categorie h2 a {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+    font-size: 22px;
+  }
+
+  .categorie ul {
+    column-gap: var(--e-8);
+  }
+
+  .categorie li a {
+    min-height: 36px;
+  }
 }

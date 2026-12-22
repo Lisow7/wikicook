@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Bouton, Onglets } from "@/components";
 import { Link } from "@/i18n/navigation";
@@ -10,14 +10,14 @@ import {
   PERSONNES_MIN,
   retenirPersonnes,
 } from "@/lib/appareil/table";
-import { annoncerPersonnes } from "@/lib/appareil/personnesAffichees";
 import { doseAffichee, segmenterEtape, type LangueFiche } from "@/lib/domain/doses";
 import { avertirTemps } from "@/lib/domain/portions";
 import type { Fiche } from "@/lib/contenu/schema";
 import styles from "./CorpsRecette.module.css";
+import { useFiche } from "./Vivante";
 
 /** Ce dont la partie interactive a besoin : rien de plus ne part vers le navigateur. */
-export type DonneesCorps = Pick<Fiche, "portions" | "ingredients" | "temps" | "conseils"> & {
+export type DonneesCorps = Pick<Fiche, "portions" | "ingredients" | "temps"> & {
   langue: LangueFiche;
 };
 
@@ -29,17 +29,28 @@ export type LiensLexique = Record<
     nom: string;
     pour?: string;
     options: { texte: string; dose?: string; effet: string }[];
+    /** Ses allergènes, dessinés par le serveur. */
+    allergenes?: ReactNode;
   }
 >;
 
 /**
- * Ingrédients et étapes (CA1.2 à CA1.4) avec le nombre de personnes (CA2.2).
+ * Ingrédients, étapes et astuces (CA1.2 à CA1.5) avec le nombre de personnes (CA2.2).
  * Le calcul part toujours des quantités d'origine ; la table est lue sur l'appareil après l'affichage,
  * pour que la page reste statique et identique pour tous.
  */
-export function CorpsRecette({ fiche, lexique }: { fiche: DonneesCorps; lexique: LiensLexique }) {
+export function CorpsRecette({
+  fiche,
+  lexique,
+  astuces,
+}: {
+  fiche: DonneesCorps;
+  lexique: LiensLexique;
+  /** Troisième onglet, rendu par le serveur. */
+  astuces: ReactNode;
+}) {
   const t = useTranslations("Recette");
-  const [personnes, setPersonnes] = useState(fiche.portions);
+  const { choix, personnes, changerPersonnes } = useFiche();
   const [table, setTable] = useState<number | null>(null);
   const [retenue, setRetenue] = useState(false);
 
@@ -48,15 +59,13 @@ export function CorpsRecette({ fiche, lexique }: { fiche: DonneesCorps; lexique:
     void lirePersonnes().then((p) => {
       if (actif && p !== null) {
         setTable(p);
-        setPersonnes(p);
+        changerPersonnes(p);
       }
     });
     return () => {
       actif = false;
     };
-  }, []);
-
-  useEffect(() => annoncerPersonnes(personnes), [personnes]);
+  }, [changerPersonnes]);
 
   const facteur = personnes / fiche.portions;
   const parId = useMemo(
@@ -66,7 +75,7 @@ export function CorpsRecette({ fiche, lexique }: { fiche: DonneesCorps; lexique:
 
   function changer(delta: number) {
     setRetenue(false);
-    setPersonnes((p) => Math.min(PERSONNES_MAX, Math.max(PERSONNES_MIN, p + delta)));
+    changerPersonnes(Math.min(PERSONNES_MAX, Math.max(PERSONNES_MIN, personnes + delta)));
   }
 
   async function retenir() {
@@ -81,9 +90,52 @@ export function CorpsRecette({ fiche, lexique }: { fiche: DonneesCorps; lexique:
     fiche.temps.slice(0, i).reduce((n, tps) => n + tps.etapes.length, 1),
   );
 
+  const allumes = choix?.ids.length ? choix.ids : null;
+
   const ingredients = (
     <>
-      <h2 className={styles.titreColonne}>{t("ingredients")}</h2>
+      <div className={styles.portions}>
+        <h2 className={styles.titreColonne}>{t("ingredients")}</h2>
+        <span className={styles.combien} aria-hidden="true">
+          {t("pourPersonnes", { n: personnes })}
+        </span>
+        <div className={styles.compteur} role="group" aria-label={t("combien")}>
+          <button
+            type="button"
+            className={styles.pas}
+            onClick={() => changer(-1)}
+            disabled={personnes <= PERSONNES_MIN}
+            aria-label={t("moins")}
+          >
+            −
+          </button>
+          <output className={styles.nombre} aria-live="polite">
+            <span aria-hidden="true">{personnes}</span>
+            <span className={styles.lecteur}>{t("pourPersonnes", { n: personnes })}</span>
+          </output>
+          <button
+            type="button"
+            className={styles.pas}
+            onClick={() => changer(1)}
+            disabled={personnes >= PERSONNES_MAX}
+            aria-label={t("plus")}
+          >
+            +
+          </button>
+        </div>
+      </div>
+      <div className={styles.infoPortions} aria-live="polite">
+        {table === personnes && personnes !== fiche.portions && !retenue && (
+          <p>{t("adapteTable")}</p>
+        )}
+        {retenue && <p>{t("tableRetenue")}</p>}
+        {personnes !== (table ?? fiche.portions) && (
+          <Bouton variante="discret" onClick={() => void retenir()}>
+            {t("retenirTable", { n: personnes })}
+          </Bouton>
+        )}
+        {avertirTemps(facteur) && <p className={styles.avertissement}>{t("avertissementTemps")}</p>}
+      </div>
       {fiche.ingredients.map((g) => (
         <section key={g.groupe} aria-labelledby={`groupe-${g.liste[0]?.id}`}>
           <h3 id={`groupe-${g.liste[0]?.id}`} className={styles.groupe}>
@@ -93,7 +145,12 @@ export function CorpsRecette({ fiche, lexique }: { fiche: DonneesCorps; lexique:
             {g.liste.map((i) => {
               const d = doseAffichee(i, facteur, fiche.langue);
               return (
-                <li key={i.id} className={styles.ingredient}>
+                <li
+                  key={i.id}
+                  className={styles.ingredient}
+                  data-cause={allumes?.includes(i.id) || undefined}
+                  data-efface={(allumes && !allumes.includes(i.id)) || undefined}
+                >
                   <span className={styles.quantite}>{d.quantite}</span>
                   <span>
                     {lexique[i.id] ? (
@@ -118,21 +175,17 @@ export function CorpsRecette({ fiche, lexique }: { fiche: DonneesCorps; lexique:
                       </span>
                     )}
                   </span>
-                  {lexique[i.id]?.options.length ? (
-                    <FeuilleRemplacer id={`remplacer-${i.id}`} mot={lexique[i.id]!} />
-                  ) : (
-                    <span />
-                  )}
+                  <span className={styles.droite}>
+                    {lexique[i.id]?.allergenes}
+                    {lexique[i.id]?.options.length ? (
+                      <FeuilleRemplacer id={`remplacer-${i.id}`} mot={lexique[i.id]!} />
+                    ) : null}
+                  </span>
                 </li>
               );
             })}
           </ul>
         </section>
-      ))}
-      {fiche.conseils.map((c) => (
-        <p key={c} className={styles.conseil}>
-          <strong>{t("bonASavoir")}</strong> {c}
-        </p>
       ))}
     </>
   );
@@ -186,53 +239,13 @@ export function CorpsRecette({ fiche, lexique }: { fiche: DonneesCorps; lexique:
 
   return (
     <div className={styles.corps}>
-      <div className={styles.portions}>
-        <span className={styles.combien} id="combien">
-          {t("combien")}
-        </span>
-        <div className={styles.compteur} role="group" aria-labelledby="combien">
-          <button
-            type="button"
-            className={styles.pas}
-            onClick={() => changer(-1)}
-            disabled={personnes <= PERSONNES_MIN}
-            aria-label={t("moins")}
-          >
-            −
-          </button>
-          <output className={styles.nombre} aria-live="polite">
-            <span aria-hidden="true">{personnes}</span>
-            <span className={styles.lecteur}>{t("pourPersonnes", { n: personnes })}</span>
-          </output>
-          <button
-            type="button"
-            className={styles.pas}
-            onClick={() => changer(1)}
-            disabled={personnes >= PERSONNES_MAX}
-            aria-label={t("plus")}
-          >
-            +
-          </button>
-        </div>
-      </div>
-      <div className={styles.infoPortions} aria-live="polite">
-        {table === personnes && personnes !== fiche.portions && !retenue && (
-          <p>{t("adapteTable")}</p>
-        )}
-        {retenue && <p>{t("tableRetenue")}</p>}
-        {personnes !== (table ?? fiche.portions) && (
-          <Bouton variante="discret" onClick={() => void retenir()}>
-            {t("retenirTable", { n: personnes })}
-          </Bouton>
-        )}
-        {avertirTemps(facteur) && <p className={styles.avertissement}>{t("avertissementTemps")}</p>}
-      </div>
       <Onglets
         libelle={t("recette")}
         colonnes
         onglets={[
           { id: "ingredients", titre: t("ingredients"), contenu: ingredients },
           { id: "etapes", titre: t("etapes"), contenu: etapes },
+          { id: "astuces", titre: t("astuces"), contenu: astuces },
         ]}
       />
     </div>
@@ -253,7 +266,17 @@ function FeuilleRemplacer({ id, mot }: { id: string; mot: LiensLexique[string] }
         className={styles.remplacerBouton}
         aria-label={t("remplacerNom", { nom: mot.nom })}
       >
-        {t("remplacerCourt")}
+        <svg
+          aria-hidden="true"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        >
+          <path d="M4 8h15l-4-4M20 16H5l4 4" />
+        </svg>
       </button>
       <div
         id={id}
