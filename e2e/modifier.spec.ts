@@ -43,7 +43,8 @@ async function changerAccroche(page: Page, texte: string) {
 test("la fiche mène à « Modifier » ; sans compte, on propose de se connecter", async ({ page }) => {
   await serveur(page, { connecte: false, profil: false, regles: false, nouveau: false });
   await page.goto("/fr/recettes/asie-du-sud/dal-tadka");
-  await page.getByRole("link", { name: "Modifier", exact: true }).click();
+  await page.getByRole("button", { name: "Plus d’actions" }).click();
+  await page.getByRole("link", { name: /Proposer une modification/ }).click();
   await expect(page).toHaveURL(EDITEUR);
   await expect(page.getByRole("heading", { name: "Modifier demande un compte" })).toBeVisible();
   const google = page.getByRole("link", { name: "Continuer avec Google" });

@@ -1,0 +1,159 @@
+/**
+ * Étiquettes d'une fiche (planche F16) : tout est calculé depuis les ingrédients et les textes,
+ * rien n'est saisi à la main (CA2.4). On ne dit jamais qu'un plat est « sans » un allergène.
+ */
+import type { ALLERGENES, Entree } from "../contenu/lexique.ts";
+import { normaliser } from "../contenu/lexique.ts";
+
+export type Allergene = (typeof ALLERGENES)[number];
+
+type EntreeLexique = Pick<Entree, "nom" | "allergenes" | "vegetarien" | "vegan" | "remplacer">;
+type Trouver = (slug: string) => EntreeLexique | undefined;
+/** Un ingrédient de la fiche : son `id`, et l'adresse de son entrée du lexique. */
+export type IngredientFiche = { id: string; entree: string; facultatif?: boolean };
+
+/** Un allergène de la fiche, et les ingrédients (par `id`) qui en contiennent ou peuvent en contenir. */
+export type AllergeneFiche = { allergene: Allergene; contient: string[]; traces: string[] };
+
+export type Bilan = {
+  contient: AllergeneFiche[];
+  /** Présents nulle part de façon certaine : « lisez l'étiquette ». */
+  traces: AllergeneFiche[];
+  /** Ingrédients absents du lexique : on ne sait rien d'eux, la fiche le dit. */
+  inconnus: string[];
+  regime: "vegan" | "vegetarien" | null;
+};
+
+/** `ordre` : la liste des 14 allergènes, dans l'ordre du règlement européen. */
+export function bilanEtiquettes(
+  ingredients: readonly IngredientFiche[],
+  trouver: Trouver,
+  ordre: readonly Allergene[],
+): Bilan {
+  const connus = ingredients.map((i) => ({ i, e: trouver(i.entree) }));
+  const parAllergene = ordre
+    .map((allergene) => ({
+      allergene,
+      contient: connus
+        .filter(({ e }) => e?.allergenes?.contient.includes(allergene))
+        .map(({ i }) => i.id),
+      traces: connus
+        .filter(
+          ({ e }) =>
+            e?.allergenes?.peut_contenir.includes(allergene) &&
+            !e.allergenes.contient.includes(allergene),
+        )
+        .map(({ i }) => i.id),
+    }))
+    .filter((a) => a.contient.length > 0 || a.traces.length > 0);
+  const tous = (regime: "vegan" | "vegetarien") => connus.every(({ e }) => e?.[regime] === true);
+  return {
+    contient: parAllergene.filter((a) => a.contient.length > 0),
+    traces: parAllergene.filter((a) => a.contient.length === 0),
+    inconnus: connus.filter(({ e }) => !e).map(({ i }) => i.id),
+    regime: tous("vegan") ? "vegan" : tous("vegetarien") ? "vegetarien" : null,
+  };
+}
+
+/**
+ * Ce qu'on peut mettre à la place d'un ingrédient quand on évite un allergène. Prudence : un
+ * remplacement n'est proposé que si le lexique connaît tous ses ingrédients et n'y voit aucune
+ * trace de cet allergène (« crème de soja » pour éviter le lait, oui ; pour éviter le soja, non).
+ */
+export function remplacementSans(
+  entree: EntreeLexique,
+  allergene: Allergene,
+  trouver: Trouver,
+): Entree["remplacer"][number] | undefined {
+  const sur = (slug: string) => {
+    const e = trouver(slug);
+    if (!e) return false;
+    const { contient = [], peut_contenir = [] } = e.allergenes ?? {};
+    return !contient.includes(allergene) && !peut_contenir.includes(allergene);
+  };
+  return (
+    entree.remplacer.find((r) => r.par.length > 0 && r.par.every(sur)) ??
+    entree.remplacer.find((r) => r.omettre)
+  );
+}
+
+/** Comment une note du lexique parle de chaque allergène (texte normalisé). */
+const MOTS: Record<Allergene, RegExp> = {
+  gluten: /\b(gluten|ble)\b/,
+  crustaces: /\b(crustaces?|crevettes?)\b/,
+  oeufs: /\boeufs?\b/,
+  poissons: /\bpoissons?\b/,
+  arachides: /\barachides?\b/,
+  soja: /\bsoja\b/,
+  lait: /\b(lait|laitiers?|lactose|fromages?)\b/,
+  "fruits-a-coque": /\b(fruits? a coque|noix|amandes?|noisettes?)\b/,
+  celeri: /\bceleris?\b/,
+  moutarde: /\bmoutarde\b/,
+  sesame: /\bsesame\b/,
+  sulfites: /\bsulfites?\b/,
+  lupin: /\blupin\b/,
+  mollusques: /\bmollusques?\b/,
+};
+
+/**
+ * La note d'un ingrédient, si elle éclaire cet allergène : « la plupart sont faites avec du blé »
+ * n'aide pas quelqu'un qui a touché « Soja ».
+ */
+export function notePour(entree: EntreeLexique, allergene: Allergene): string | undefined {
+  const { contient = [], peut_contenir = [], note } = entree.allergenes ?? {};
+  if (!note) return undefined;
+  const n = normaliser(note);
+  const cites = [...contient, ...peut_contenir].filter((a) => MOTS[a].test(n));
+  return cites.length === 0 || cites.includes(allergene) ? note : undefined;
+}
+
+export type Duree = {
+  lieu: "frais" | "congele";
+  n: number;
+  unite: "heures" | "jours" | "mois";
+};
+
+const UNITE: Record<string, Duree["unite"]> = {
+  h: "heures",
+  jour: "jours",
+  jours: "jours",
+  mois: "mois",
+};
+const DUREE = /(\d+)\s(h|jours?|mois)\sau\s(réfrigérateur|congélateur)/g;
+const CONGELE = /se\scongèle[^.]*?(\d+)\smois/i;
+/** La phrase commence par la durée : l'étiquette la dit déjà, on ne garde que la suite. */
+const DEBUT =
+  /^(?:\d+\s(?:h|jours?|mois)\sau\s(?:réfrigérateur|congélateur)|se\scongèle\s\d+\smois)/i;
+
+/**
+ * « 3 mois au congélateur, sans le tadka. » → étiquette « 3 mois congelé » + « Sans le tadka. »
+ * Un conseil dont la forme n'est pas reconnue reste entier, sans étiquette : rien ne se perd.
+ */
+export function lireConservation(texte: string): { durees: Duree[]; reste: string } {
+  const durees: Duree[] = [...texte.matchAll(DUREE)].map((m) => ({
+    lieu: m[3] === "réfrigérateur" ? "frais" : "congele",
+    n: Number(m[1]),
+    unite: UNITE[m[2]!]!,
+  }));
+  const congele = CONGELE.exec(texte);
+  if (congele) durees.push({ lieu: "congele", n: Number(congele[1]), unite: "mois" });
+  const suite = texte.replace(DEBUT, "");
+  if (suite === texte) return { durees, reste: texte };
+  const reste = suite.replace(/^[\s,;:.]+/, "");
+  return { durees, reste: reste.charAt(0).toLocaleUpperCase("fr") + reste.slice(1) };
+}
+
+export type Attention = "oeuf" | "riz" | "piment" | "cuire";
+
+/**
+ * Les conseils de sécurité qui reviennent d'une fiche à l'autre deviennent une étiquette ; le
+ * texte complet s'ouvre quand on la touche. Un conseil non reconnu reste dans « Astuces ».
+ */
+export function attentionDe(conseil: string): Attention | null {
+  const c = normaliser(conseil);
+  if (/\b(oeufs?|jaunes?)\b/.test(c) && /\b(enceintes?|fragiles?)\b/.test(c)) return "oeuf";
+  if (/\briz\b/.test(c) && /rendre malade|temperature ambiante/.test(c)) return "riz";
+  if (/\btoxiques?\b/.test(c)) return "cuire";
+  if (/\bpiments?\b/.test(c) && /tres fort|plus forts?\b/.test(c)) return "piment";
+  return null;
+}

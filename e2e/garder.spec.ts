@@ -74,12 +74,17 @@ test("« Gardée » ouvre la feuille : ranger dans une collection ou retirer", a
 
 test("aux courses pour 6 : rangées par rayon, doses additionnées, placard à part", async ({
   page,
+  isMobile,
 }) => {
   await page.goto(DAL);
   const plus = page.getByRole("button", { name: "Une personne de plus" });
   await plus.click();
   await plus.click();
-  await page.getByRole("button", { name: "Aux courses" }).click();
+  // Sur téléphone, « Aux courses » est rangé dans « Plus » (planche F16, B4).
+  if (isMobile) {
+    await page.getByRole("button", { name: "Plus d’actions" }).click();
+    await page.getByRole("button", { name: /Ajouter aux courses pour 6 personnes/ }).click();
+  } else await page.getByRole("button", { name: "Aux courses" }).click();
   await expect(page.getByText("Ingrédients ajoutés aux courses, pour 6 personnes.")).toBeVisible();
   await page.getByRole("link", { name: "Voir" }).click();
 

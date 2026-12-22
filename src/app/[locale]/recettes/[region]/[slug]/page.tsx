@@ -16,16 +16,21 @@ import {
   notesPubliques,
   toutesLesFiches,
 } from "@/lib/data/recettes";
-import { etoilesPleines } from "@/lib/domain/note";
 import { adresseAbsolue, alternatesOriginale } from "@/lib/referencement/adresses";
 import { recetteJsonLd, serialiserJsonLd } from "@/lib/referencement/recette";
 import { EnTete } from "@/components/EnTete/EnTete";
+import { Etiquette } from "@/components/Etiquette/Etiquette";
+import etiquette from "@/components/Etiquette/Etiquette.module.css";
+import { Picto } from "@/components/Etiquette/pictos";
 import type { IngredientCourses, Rayon } from "@/lib/appareil/carnet";
 import { ActionsFiche } from "./ActionsFiche";
-import { GarderFiche } from "./GarderFiche";
+import { Allergenes, bilanDe } from "./Allergenes";
+import { Astuces } from "./Astuces";
 import { CorpsRecette, type LiensLexique } from "./CorpsRecette";
 import { Reprendre } from "./Reprendre";
+import { Vivante } from "./Vivante";
 import styles from "./page.module.css";
+import actions from "./ActionsFiche.module.css";
 
 // Pages entièrement statiques : une adresse inconnue donne la page 404.
 export const dynamicParams = false;
@@ -63,12 +68,15 @@ function hrefFiche(fiche: Fiche) {
   });
 }
 
-/** Lien vers le lexique et remplacements de chaque ingrédient (CA5.4, CA6.2). */
-function liensLexique(fiche: Fiche): LiensLexique {
+/** Lien vers le lexique, remplacements et allergènes de chaque ingrédient (CA5.4, CA6.2). */
+async function liensLexique(fiche: Fiche): Promise<LiensLexique> {
+  const t = await getTranslations("Etiquettes");
+  const tl = await getTranslations("Lexique");
   const liens: LiensLexique = {};
   for (const i of fiche.ingredients.flatMap((g) => g.liste)) {
     const e = entreeParSlug(entreeDe(i));
     if (!e) continue;
+    const contient = e.allergenes?.contient ?? [];
     liens[i.id] = {
       slug: e.slug,
       nom: e.nom,
@@ -78,6 +86,19 @@ function liensLexique(fiche: Fiche): LiensLexique {
         dose: r.pour && r.ratio ? `${r.pour} → ${r.ratio}` : undefined,
         effet: r.effet,
       })),
+      allergenes: contient.length > 0 && (
+        <span
+          className={styles.pictos}
+          role="img"
+          aria-label={t("contientListe", {
+            liste: contient.map((a) => tl(`allergene.${a}`)).join(", "),
+          })}
+        >
+          {contient.map((a) => (
+            <Picto key={a} nom={a} taille={20} />
+          ))}
+        </span>
+      ),
     };
   }
   return liens;
@@ -106,6 +127,24 @@ function ingredientsCourses(fiche: Fiche): IngredientCourses[] {
         facultatif: i.facultatif,
       };
     }),
+  );
+}
+
+function Icone({ children }: { children: React.ReactNode }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {children}
+    </svg>
   );
 }
 
@@ -184,6 +223,22 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
   const url = adresseAbsolue(hrefFiche(fiche), locale);
   const jsonLd = serialiserJsonLd(recetteJsonLd(fiche, url, [image(fiche)], NOM_DU_SITE));
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
+  const te = await getTranslations("Etiquettes");
+  const bilan = bilanDe(fiche);
+  const adresse = (
+    pathname:
+      "/modifier/[region]/[slug]" | "/signaler/[region]/[slug]" | "/historique/[region]/[slug]",
+  ) =>
+    getPathname({
+      locale,
+      href: { pathname, params: { region: region[locale].slug, slug: fiche.slug } },
+    });
+  const nombre = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const cuisiner = {
+    pathname: "/cuisiner/[region]/[slug]",
+    params: { region: region[fiche.langue].slug, slug: fiche.slug },
+  } as const;
+  const { preparation_min: preparation, cuisson_min: cuisson } = fiche;
 
   return (
     <>
@@ -216,284 +271,206 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
           className={styles.fiche}
           style={{ "--couleur-region": `var(--region-${fiche.region})` } as React.CSSProperties}
         >
-          <div className={styles.intro}>
-            <p className={styles.surTitre}>
-              <span>{fiche.origine.join(" · ")}</span>
-              <span className={styles.statut} data-statut={fiche.statut}>
-                {t(`statut.${fiche.statut}`)} · {t(`statutAide.${fiche.statut}`)}
-              </span>
-            </p>
-            <h1 className={styles.titre}>{fiche.titre}</h1>
-            {fiche.nom_origine && (
-              <p className={styles.nomOrigine}>
-                <span lang={fiche.nom_origine.langue}>{fiche.nom_origine.texte}</span>
-                {fiche.nom_origine.transcription && (
-                  <>
-                    {" · "}
-                    <span lang={`${fiche.nom_origine.langue}-Latn`}>
-                      {fiche.nom_origine.transcription}
+          <Vivante portions={fiche.portions}>
+            <div className={styles.tete}>
+              <div className={styles.intro}>
+                {alerteAllergene ? (
+                  <p className={styles.alerteAllergene} role="note">
+                    <svg
+                      aria-hidden="true"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01" />
+                    </svg>
+                    <span>
+                      <strong>{t("allergeneTitre")}</strong> {t("allergeneTexte")}
                     </span>
-                  </>
-                )}
-              </p>
-            )}
-            <p className={styles.accroche}>{fiche.accroche}</p>
-            {alerteAllergene ? (
-              <p className={styles.alerteAllergene} role="note">
-                <svg
-                  aria-hidden="true"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01" />
-                </svg>
-                <span>
-                  <strong>{t("allergeneTitre")}</strong> {t("allergeneTexte")}
-                </span>
-              </p>
-            ) : null}
-            <GarderFiche
-              region={fiche.region}
-              slug={fiche.slug}
-              titre={fiche.titre}
-              langue={fiche.langue}
-              portions={fiche.portions}
-              ingredients={ingredientsCourses(fiche)}
-            />
-          </div>
-
-          {/* Pas encore de photo libre : une carte typographique à la place (CA1.1). */}
-          <figure className={styles.carte}>
-            <div className={styles.carteFond} aria-hidden="true">
-              <span lang={fiche.nom_origine?.langue}>
-                {fiche.nom_origine?.texte ?? fiche.titre}
-              </span>
-            </div>
-            <figcaption>{t("photoAVenir")}</figcaption>
-          </figure>
-
-          <dl className={styles.reperes}>
-            <div>
-              <dt>{t("preparation")}</dt>
-              <dd>{t("minutes", { n: fiche.preparation_min })}</dd>
-            </div>
-            <div>
-              <dt>{t("cuisson")}</dt>
-              <dd>{t("minutes", { n: fiche.cuisson_min })}</dd>
-            </div>
-            <div>
-              <dt>{t("niveau")}</dt>
-              <dd>{t(`niveaux.${fiche.niveau}`)}</dd>
-            </div>
-            <div>
-              <dt>{t("prix")}</dt>
-              <dd>
-                <span aria-hidden="true">{"€".repeat(fiche.prix)}</span>
-                <span className={styles.lecteur}>{t(`prixNiveaux.${fiche.prix}`)}</span>
-              </dd>
-            </div>
-          </dl>
-          {note ? (
-            <p className={styles.avis}>
-              <span className={styles.etoiles} aria-hidden="true">
-                {"★".repeat(etoilesPleines(note.moyenne).pleines)}
-                {etoilesPleines(note.moyenne).demie ? "½" : ""}
-              </span>{" "}
-              {t("noteMoyenne", {
-                moyenne: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(
-                  note.moyenne,
-                ),
-                avis: note.avis,
-              })}
-            </p>
-          ) : (
-            <p className={styles.avis}>{t("avis")}</p>
-          )}
-
-          {/* Mode cuisine (F3, planche J2 A1) : une page à part, qui garde la fiche légère.
-              Pas de préchargement : son JS (étoiles et anti-robot compris) compterait dans le
-              budget de la fiche. */}
-          <p className={styles.cuisiner}>
-            <Link
-              prefetch={false}
-              href={{
-                pathname: "/cuisiner/[region]/[slug]",
-                params: { region: region[locale].slug, slug: fiche.slug },
-              }}
-              className={styles.cuisinerBouton}
-            >
-              {t("cuisinerPasAPas")}
-              <span aria-hidden="true">→</span>
-            </Link>
-            <span className={styles.cuisinerAide}>
-              {t("cuisinerAide", { n: fiche.temps.reduce((n, tps) => n + tps.etapes.length, 0) })}
-            </span>
-          </p>
-
-          <CorpsRecette
-            lexique={liensLexique(fiche)}
-            fiche={{
-              langue: fiche.langue,
-              portions: fiche.portions,
-              ingredients: fiche.ingredients,
-              temps: fiche.temps,
-              conseils: fiche.conseils,
-            }}
-          />
-
-          <div className={styles.plis}>
-            {fiche.conservation.length > 0 && (
-              <details className={styles.pli}>
-                <summary>{t("conservation")}</summary>
-                <ul>
-                  {fiche.conservation.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
+                  </p>
+                ) : null}
+                <div className={styles.titreLigne}>
+                  <h1 className={styles.titre}>{fiche.titre}</h1>
+                  <Link prefetch={false} href="/comment-on-verifie" className={etiquette.bouton}>
+                    <Etiquette genre="pratique" picto={<Picto nom="info" />}>
+                      {t(`statut.${fiche.statut}`)}
+                      <span className={styles.lecteur}> : {t(`statutAide.${fiche.statut}`)}</span>
+                    </Etiquette>
+                  </Link>
+                </div>
+                <p className={styles.accroche}>{fiche.accroche}</p>
+                <ul className={`${etiquette.liste} ${styles.reperes}`} aria-label={t("enBref")}>
+                  <li>
+                    <Etiquette genre="pratique" picto={<Picto nom="horloge" />}>
+                      <span aria-hidden="true" className={styles.total}>
+                        {t("minutes", { n: preparation + cuisson })}
+                      </span>
+                      <span aria-hidden="true" className={styles.detail}>
+                        {[preparation, cuisson]
+                          .filter(Boolean)
+                          .map((n) => t("minutes", { n }))
+                          .join(" + ")}
+                      </span>
+                      <span className={styles.lecteur}>
+                        {t("durees", { preparation, cuisson })}
+                      </span>
+                    </Etiquette>
+                  </li>
+                  <li>
+                    <Etiquette genre="pratique">{t(`niveaux.${fiche.niveau}`)}</Etiquette>
+                  </li>
+                  <li>
+                    <Etiquette genre="pratique">
+                      <span aria-hidden="true">{"€".repeat(fiche.prix)}</span>
+                      <span className={styles.lecteur}>
+                        {t("prix")} : {t(`prixNiveaux.${fiche.prix}`)}
+                      </span>
+                    </Etiquette>
+                  </li>
+                  {bilan.regime && (
+                    <li>
+                      <Etiquette genre="regime" picto={<Picto nom="feuille" />}>
+                        {te(bilan.regime)}
+                      </Etiquette>
+                    </li>
+                  )}
+                  {note && (
+                    <li>
+                      <Etiquette genre="pratique">
+                        <span aria-hidden="true">
+                          ★ {nombre.format(note.moyenne)} ({note.avis})
+                        </span>
+                        <span className={styles.lecteur}>
+                          {t("noteMoyenne", {
+                            moyenne: nombre.format(note.moyenne),
+                            avis: note.avis,
+                          })}
+                        </span>
+                      </Etiquette>
+                    </li>
+                  )}
                 </ul>
-              </details>
-            )}
-            {fiche.si_ca_rate.length > 0 && (
-              <details className={styles.pli}>
-                <summary>{t("siCaRate")}</summary>
-                <dl>
-                  {fiche.si_ca_rate.map((c) => (
-                    <div key={c.probleme}>
-                      <dt>{c.probleme}</dt>
-                      <dd>{c.solution}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
-            )}
-            {fiche.remplacer.length > 0 && (
-              <details className={styles.pli}>
-                <summary>{t("remplacer")}</summary>
-                <dl>
-                  {fiche.remplacer.map((r) => (
-                    <div key={r.de}>
-                      <dt>
-                        {r.de} → {r.vers}
-                      </dt>
-                      <dd>
-                        {r.effet}
-                        {r.ratio && ` (${t("proportion", { ratio: r.ratio })})`}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
-            )}
-            {(fiche.variantes.length > 0 || fiche.histoire.length > 0) && (
-              <details className={styles.pli}>
-                <summary>{t("variantesHistoire")}</summary>
-                {fiche.histoire.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-                <dl>
-                  {fiche.variantes.map((v) => (
-                    <div key={v.nom}>
-                      <dt>{v.nom}</dt>
-                      <dd>{v.texte}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
-            )}
-            <details className={styles.pli}>
-              <summary>{t("sources")}</summary>
+                {/* Mode cuisine (F3) : dans le menu du bas sur téléphone, ici dès 600 px. Pas de
+                    préchargement : son JS (étoiles et anti-robot compris) compterait dans le
+                    budget de la fiche. */}
+                <div className={styles.barre}>
+                  <Link prefetch={false} href={cuisiner} className={styles.cuisinerBouton}>
+                    {t("cuisinerPasAPas")}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                  <ActionsFiche
+                    region={fiche.region}
+                    slug={fiche.slug}
+                    titre={fiche.titre}
+                    langue={fiche.langue}
+                    portions={fiche.portions}
+                    ingredients={ingredientsCourses(fiche)}
+                  >
+                    <li>
+                      <a href={adresse("/modifier/[region]/[slug]")}>
+                        <Icone>
+                          <path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" />
+                        </Icone>
+                        {t("modifier")}
+                        <small>{t("modifierAide")}</small>
+                      </a>
+                    </li>
+                    <li>
+                      <a href={adresse("/signaler/[region]/[slug]")}>
+                        <Icone>
+                          <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+                        </Icone>
+                        {t("signaler")}
+                        <small>{t("signalerAide")}</small>
+                      </a>
+                    </li>
+                    <li>
+                      <a href={adresse("/historique/[region]/[slug]")}>
+                        <Icone>
+                          <path d="M4 12a8 8 0 1 0 2.5-5.8L4 8M4 4v4h4M12 8v4l3 2" />
+                        </Icone>
+                        {t("historique")}
+                        <small>{t("historiqueAide")}</small>
+                      </a>
+                    </li>
+                    <li>
+                      <button type="button" popoverTarget="sources">
+                        <Icone>
+                          <circle cx="12" cy="12" r="8.5" />
+                          <path d="M12 11v5M12 8h.01" />
+                        </Icone>
+                        {t("sources")}
+                        <small>
+                          {t("nbSources", {
+                            n: fiche.sources.length,
+                            niveaux: [...new Set(fiche.sources.map((x) => x.niveau))]
+                              .sort()
+                              .join(", "),
+                          })}
+                        </small>
+                      </button>
+                    </li>
+                  </ActionsFiche>
+                </div>
+              </div>
+              <div className={styles.allergenes}>
+                <Allergenes fiche={fiche} bilan={bilan} />
+              </div>
+            </div>
+
+            <CorpsRecette
+              lexique={await liensLexique(fiche)}
+              fiche={{
+                langue: fiche.langue,
+                portions: fiche.portions,
+                ingredients: fiche.ingredients,
+                temps: fiche.temps,
+              }}
+              astuces={<Astuces fiche={fiche} />}
+            />
+
+            {/* Ouvertes depuis « Plus » ; toujours imprimées. */}
+            <section
+              id="sources"
+              popover="auto"
+              aria-labelledby="titre-sources"
+              className={`${actions.plus} ${styles.sources}`}
+            >
+              <div>
+                <h2 id="titre-sources">{t("sources")}</h2>
+                <button
+                  type="button"
+                  className={actions.icone}
+                  popoverTarget="sources"
+                  popoverTargetAction="hide"
+                  aria-label={t("fermer")}
+                >
+                  <Icone>
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </Icone>
+                </button>
+              </div>
               <ul>
-                {fiche.sources.map((s) => (
-                  <li key={s.url}>
-                    <a href={s.url} rel="noopener noreferrer external">
-                      {s.titre}
+                {fiche.sources.map((x) => (
+                  <li key={x.url}>
+                    <a href={x.url} rel="noopener noreferrer external">
+                      {x.titre}
                     </a>
                     <span className={styles.meta}>
-                      {s.auteur} · {t("niveauSource", { niveau: s.niveau })} ·{" "}
-                      {t("consulteLe", { date: date.format(new Date(s.consulte_le)) })}
+                      {x.auteur} · {t("niveauSource", { niveau: x.niveau })} ·{" "}
+                      {t("consulteLe", { date: date.format(new Date(x.consulte_le)) })}
                     </span>
                   </li>
                 ))}
               </ul>
               <p className={styles.meta}>{t("niveauxSources")}</p>
-            </details>
-          </div>
-
-          <div className={styles.contribuer}>
-            <div className={styles.deuxActions}>
-              <a
-                className={styles.signaler}
-                href={getPathname({
-                  locale,
-                  href: {
-                    pathname: "/modifier/[region]/[slug]",
-                    params: { region: region[locale].slug, slug: fiche.slug },
-                  },
-                })}
-              >
-                <svg
-                  aria-hidden="true"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" />
-                </svg>
-                {t("modifier")}
-              </a>
-              <a
-                className={styles.signaler}
-                href={getPathname({
-                  locale,
-                  href: {
-                    pathname: "/signaler/[region]/[slug]",
-                    params: { region: region[locale].slug, slug: fiche.slug },
-                  },
-                })}
-              >
-                <svg
-                  aria-hidden="true"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
-                </svg>
-                {t("signaler")}
-              </a>
-            </div>
-            <p className={styles.meta}>
-              {t("signalerAide")}{" "}
-              <a
-                href={getPathname({
-                  locale,
-                  href: {
-                    pathname: "/historique/[region]/[slug]",
-                    params: { region: region[locale].slug, slug: fiche.slug },
-                  },
-                })}
-              >
-                {t("historique")}
-              </a>
-            </p>
-          </div>
-
-          <ActionsFiche titre={fiche.titre} />
+            </section>
+          </Vivante>
         </article>
       </main>
       <PiedDePage />

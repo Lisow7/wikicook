@@ -1,0 +1,338 @@
+/* Actions de la fiche (planche F16) : dans l'en-tête sur téléphone (B1), à côté de « Cuisiner »
+   dès 600 px (D5). Un seul bloc dans la page, placé par CSS. */
+.actions {
+  position: absolute;
+  top: 0;
+  right: var(--e-2);
+  display: flex;
+  align-items: center;
+  height: 56px;
+}
+
+.bouton,
+.icone {
+  display: grid;
+  place-items: center;
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  border-radius: var(--arrondi-champ);
+  background: none;
+  color: var(--encre);
+  font: 700 17px var(--police-texte);
+  cursor: pointer;
+}
+
+.bouton:hover,
+.icone:hover {
+  background: var(--surface-2);
+}
+
+.bouton:disabled {
+  cursor: default;
+}
+
+.large {
+  display: none;
+}
+
+@media (max-width: 599.98px) {
+  .bouton span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 600px) {
+  .actions {
+    position: static;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    height: auto;
+  }
+
+  .bouton {
+    display: inline-flex;
+    gap: var(--e-2);
+    justify-content: center;
+    width: auto;
+    min-height: 48px;
+    padding: 0 var(--e-4);
+    border: 1.5px solid var(--encre);
+    border-radius: var(--arrondi-bouton);
+  }
+
+  .telephone {
+    display: none;
+  }
+}
+
+/* « Plus » et les sources (B4) : une feuille en bas, un menu sous le bouton sur ordinateur.
+   Ne jamais poser `display` hors de :popover-open. */
+.plus {
+  position: fixed;
+  inset: auto 0 0;
+  /* Déjà au-dessus de tout dans un navigateur ; pour les outils qui ignorent les popovers. */
+  z-index: 20;
+  width: 100%;
+  max-width: 40rem;
+  max-height: 85vh;
+  margin: 0 auto;
+  padding: var(--e-3) var(--e-5) calc(var(--e-5) + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  border: 0;
+  border-top: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-feuille) var(--arrondi-feuille) 0 0;
+  background: var(--surface);
+  color: var(--encre);
+}
+
+.plus::backdrop {
+  background: rgb(18 20 23 / 0.5);
+}
+
+.plus > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -10px;
+}
+
+.plus h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.plus ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plus li {
+  border-top: 1px solid var(--filet);
+}
+
+.actions ~ .plus li > a,
+.actions ~ .plus li > button {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 700 17px var(--police-texte);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actions ~ .plus li > a:hover,
+.actions ~ .plus li > button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Dès 600 px, un menu sous le bouton « … » si le navigateur sait l'ancrer. */
+.icone[aria-haspopup] {
+  anchor-name: --plus;
+}
+
+@media (min-width: 600px) {
+  @supports (position-area: bottom span-left) {
+    .actions ~ .plus {
+      inset: auto;
+      width: 400px;
+      margin: var(--e-1) 0 0;
+      padding-bottom: var(--e-2);
+      border: 1.5px solid var(--encre);
+      border-radius: var(--arrondi-feuille);
+      box-shadow: 0 18px 40px rgb(0 0 0 / 0.18);
+      position-anchor: --plus;
+      position-area: bottom span-left;
+      position-try-fallbacks: flip-block, flip-inline;
+    }
+
+    .actions ~ .plus::backdrop {
+      background: transparent;
+    }
+  }
+}
+
+.plus small {
+  margin-left: auto;
+  color: var(--galet);
+  font: 400 13px var(--police-chiffres);
+  white-space: nowrap;
+}
+
+.toast {
+  position: fixed;
+  left: var(--e-4);
+  right: var(--e-4);
+  bottom: calc(var(--menu-bas, 0px) + var(--e-6));
+  z-index: 10;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.toast p {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  margin: 0;
+  padding: var(--e-2) var(--e-2) var(--e-2) var(--e-4);
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.toast span {
+  flex: 1;
+}
+
+.toast a,
+.toast button {
+  display: grid;
+  place-items: center;
+  min-height: var(--zone-tactile);
+  padding: 0 var(--e-2);
+  border: 0;
+  background: none;
+  color: var(--plein-texte);
+  font: 700 15px var(--police-texte);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.feuille {
+  width: 100%;
+  max-width: 560px;
+  margin: auto auto 0;
+  padding: var(--e-5) var(--e-5) var(--e-6);
+  border: 0;
+  border-radius: var(--arrondi-feuille) var(--arrondi-feuille) 0 0;
+  background: var(--surface);
+  color: var(--encre);
+}
+
+.feuille::backdrop {
+  background: rgb(18 20 23 / 0.5);
+}
+
+.feuille h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.feuille > p {
+  margin: var(--e-1) 0 0;
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.feuille ul {
+  margin: var(--e-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feuille li label {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 52px;
+  border-bottom: 1px solid var(--filet);
+}
+
+.feuille input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--plein-fond);
+}
+
+.feuille li label span:nth-of-type(1) {
+  flex: 1;
+}
+
+.feuilleNombre {
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.feuilleNouvelle {
+  margin-top: var(--e-4);
+}
+
+.feuilleNouvelle label {
+  display: block;
+  margin-bottom: var(--e-1);
+  color: var(--galet);
+  font-size: 14px;
+}
+
+.feuilleNouvelle div {
+  display: flex;
+  gap: var(--e-2);
+}
+
+.feuilleNouvelle input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+  background: var(--fond);
+  color: var(--encre);
+  font: 16px var(--police-texte);
+}
+
+.feuilleNouvelle button,
+.feuilleTermine,
+.feuilleRetirer {
+  min-height: 48px;
+  padding: 0 var(--e-4);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: transparent;
+  color: var(--encre);
+  font: 700 16px var(--police-texte);
+  cursor: pointer;
+}
+
+.feuilleTermine {
+  width: 100%;
+  margin-top: var(--e-5);
+  background: var(--plein-fond);
+  border-color: var(--plein-fond);
+  color: var(--plein-texte);
+}
+
+.feuilleRetirer {
+  width: 100%;
+  margin-top: var(--e-2);
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media print {
+  .actions,
+  .toast {
+    display: none;
+  }
+}

@@ -1,0 +1,101 @@
+/* Étiquette (planche F16, A) : le dessin, le mot et la forme du trait disent la même chose. */
+.etiquette {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+  background: var(--surface);
+  color: var(--encre);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.etiquette > svg:first-child {
+  flex: none;
+  margin-left: -3px;
+}
+
+.etiquette[data-genre="traces"] {
+  border-color: var(--galet);
+  border-style: dashed;
+  background: transparent;
+  color: var(--galet);
+}
+
+.etiquette[data-genre="regime"] {
+  border-color: currentColor;
+  background: transparent;
+  color: var(--etat-verifiee);
+}
+
+.etiquette[data-genre="attention"] {
+  border-color: currentColor;
+  background: transparent;
+  color: var(--etat-a-relire);
+}
+
+.etiquette[data-genre="pratique"] {
+  border: 1px solid var(--filet);
+}
+
+.etiquette[data-genre="eviter"] {
+  border-color: var(--etat-urgent);
+  background: var(--etat-urgent);
+  color: var(--fond);
+  font-weight: 700;
+}
+
+/* Une étiquette qui se touche : 36 px à l'œil, 44 px au doigt. */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton:hover .etiquette {
+  background: var(--surface-2);
+}
+
+.bouton[aria-pressed="true"] .etiquette {
+  border-color: var(--plein-fond);
+  border-style: solid;
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-weight: 700;
+}
+
+/* Sans poids : chaque écran pose sa marge, quel que soit l'ordre des feuilles de style. */
+:where(.liste) {
+  margin: 0;
+}
+
+.liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  padding: 0;
+  list-style: none;
+}
+
+/* Les boutons ont déjà 4 px de marge en haut et en bas. */
+.liste:has(.bouton) {
+  gap: 0 var(--e-2);
+  align-items: center;
+}
+
+@media (forced-colors: active) {
+  .bouton[aria-pressed="true"] .etiquette {
+    border-width: 3px;
+  }
+}

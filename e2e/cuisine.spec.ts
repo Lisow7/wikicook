@@ -23,7 +23,7 @@ test("la fiche ouvre le mode cuisine, qui commence par « Avant de commencer »"
   page,
 }) => {
   await page.goto(DAL);
-  await page.getByRole("link", { name: /Cuisiner pas à pas/ }).click();
+  await page.getByRole("link", { name: /^Cuisiner( pas à pas)?/ }).click();
   await expect(page).toHaveURL(CUISINER);
   await expect(titre(page)).toHaveText("Dal tadka · 0 / 12");
   await expect(page.getByText("Sortez le matériel")).toBeVisible();
@@ -134,7 +134,7 @@ test("la recette en cours est reprise après un rechargement et depuis la fiche"
   await page.getByRole("button", { name: "Abandonner cette recette" }).click();
   await expect(page.getByText("Vous en étiez")).toBeHidden();
   await page.reload();
-  await expect(page.getByRole("link", { name: /Cuisiner pas à pas/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Cuisiner( pas à pas)?/ })).toBeVisible();
   await expect(page.getByText("Vous en étiez")).toBeHidden();
 });
 
