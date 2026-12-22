@@ -43,28 +43,29 @@ temps:
   - titre: Le curry
     duree_min: 25
     etapes:
-      - texte: Porter à ébullition un tiers de {lait-de-coco} dans le wok, puis y ajouter {pate-de-curry-vert} et remuer à feu moyen, jusqu’à ce que l’huile de coco se sépare de la pâte et que ça embaume.
+      - texte: Porter à ébullition un tiers de {lait-de-coco}, puis y cuire {pate-de-curry-vert} à feu moyen en remuant, jusqu’à ce que l’huile se sépare et que ça embaume.
         duree_min: 4
-      - texte: Ajouter {poulet}, {bouillon}, le reste du lait de coco, {sucre}, {sauce-poisson} et {combava}, jusqu’à ce que le curry frémisse.
+      - texte: Ajouter {poulet}, {bouillon}, {sucre}, {sauce-poisson}, {combava} et le reste du lait de coco, jusqu’à ce que le curry frémisse.
         duree_min: 3
       - texte: Laisser mijoter à feu doux, jusqu’à ce que le poulet soit tendre et cuit à cœur.
         duree_min: 12
-      - texte: Ajouter {aubergine} et cuire, jusqu’à ce qu’elle soit tendre mais encore entière.
+      - texte: Ajouter {aubergine} et cuire, jusqu’à ce que les morceaux soient tendres, mais encore entiers.
         duree_min: 4
-      - texte: Couper le feu, puis ajouter {poivron} et {basilic-thai}, jusqu’à ce que le basilic flétrisse. Goûter et ajuster la sauce poisson et le sucre. Servir avec {riz}.
+      - texte: Couper le feu, puis ajouter {poivron} et {basilic-thai}, jusqu’à ce que le basilic flétrisse.
         duree_min: 1
+      - texte: Goûter, ajuster la sauce poisson et le sucre, puis servir avec {riz}.
 
 conservation:
   - 3 jours au réfrigérateur ; le goût s’arrondit le lendemain.
-  - 2 mois au congélateur, sans les aubergines qui deviennent spongieuses.
+  - 2 mois au congélateur, sans les aubergines, qui deviennent spongieuses.
 
 si_ca_rate:
   - probleme: C’est trop piquant.
-    solution: Ajoutez du lait de coco et un peu de sucre. La prochaine fois, mettez moins de pâte, la force varie beaucoup selon les marques.
+    solution: "Ajoutez du lait de coco et un peu de sucre. La prochaine fois, mettez moins de pâte : sa force varie selon les marques."
   - probleme: C’est fade.
-    solution: Ajoutez de la sauce poisson pour le sel et un peu de pâte de curry revenue dans une cuillère de lait de coco.
+    solution: Ajoutez de la sauce poisson, ou un peu de pâte de curry revenue dans du lait de coco.
   - probleme: La sauce est trop liquide.
-    solution: C’est normal, le curry vert thaï est une sauce fluide qui imbibe le riz.
+    solution: "C’est normal : le curry vert est fluide et imbibe le riz."
 
 remplacer:
   - de: aubergines thaïes
@@ -74,15 +75,15 @@ remplacer:
   - de: basilic thaï
     vers: basilic
     ratio: "1:1"
-    effet: Moins anisé et moins poivré, mais bon.
+    effet: Moins anisé et moins poivré.
   - de: sauce poisson
     vers: sauce soja claire
     ratio: "1:1"
-    effet: Version sans poisson ; vérifiez aussi la pâte de curry, qui contient souvent de la pâte de crevettes.
+    effet: Remplace le poisson. Vérifiez aussi la pâte de curry, qui contient souvent de la pâte de crevettes.
 
 variantes:
   - nom: Pâte maison
-    texte: Piments verts, citronnelle, galanga, ail, échalote, zeste de combava, coriandre et pâte de crevettes, pilés au mortier. Plus long, beaucoup plus parfumé.
+    texte: Piments verts, citronnelle, galanga, ail, échalote, zeste de combava, coriandre et pâte de crevettes, pilés au mortier. Plus long, plus parfumé.
   - nom: Au bœuf ou aux crevettes
     texte: Les crevettes s’ajoutent à la fin, 3 min suffisent.
 
@@ -104,4 +105,4 @@ sources:
 
 Le curry vert, kaeng khiao wan, est un des grands currys de la cuisine thaïe. Sa couleur vient des piments verts frais et des herbes de la pâte.
 
-Les sources s’accordent sur la méthode : faire revenir la pâte dans le lait de coco jusqu’à ce que l’huile se sépare, puis cuire la viande, assaisonner à la sauce poisson et au sucre, et finir au basilic thaï et au combava. Elles divergent sur la pâte, maison ou du commerce ; cette fiche part d’une pâte du commerce et propose la pâte maison en variante.
+Les sources s’accordent sur la méthode : cuire la pâte dans le lait de coco, puis la viande, et finir au basilic thaï et au combava. Elles divergent sur la pâte ; cette fiche part d’une pâte du commerce, la pâte maison est en variante.

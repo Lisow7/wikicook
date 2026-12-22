@@ -32,56 +32,57 @@ temps:
   - titre: Les pommes de terre
     duree_min: 30
     etapes:
-      - texte: Éplucher {pomme-de-terre}, puis les couper en fines lamelles et les saler avec une partie de {sel}.
+      - texte: Éplucher {pomme-de-terre}, couper en fines lamelles, puis saler avec une partie de {sel}.
         duree_min: 8
-      - texte: Chauffer {huile-d-olive} dans la poêle à feu moyen, puis y plonger les pommes de terre et {oignon}, jusqu’à ce qu’elles soient couvertes d’huile.
+      - texte: Chauffer {huile-d-olive} dans la poêle à feu moyen, puis y plonger les pommes de terre et {oignon}, jusqu’à ce que l’huile les couvre.
         duree_min: 2
-      - texte: Cuire à feu doux, à couvert, en remuant de temps en temps, jusqu’à ce que les pommes de terre soient tendres et à peine dorées, pas croustillantes.
+      - texte: Cuire à couvert et à feu doux, en remuant parfois, jusqu’à ce que les pommes de terre soient tendres, à peine dorées.
         duree_min: 18
-      - texte: Égoutter à l’écumoire en gardant l’huile, puis laisser tiédir, jusqu’à ce que les pommes de terre ne fument plus.
+      - texte: Égoutter à l’écumoire et laisser tiédir, jusqu’à ce que les pommes de terre ne fument plus.
         duree_min: 3
+        note: garder l’huile
   - titre: La tortilla
     duree_min: 12
     etapes:
-      - texte: Battre {oeuf} avec le reste du sel, jusqu’à ce que blancs et jaunes soient juste mélangés, sans mousser.
+      - texte: Battre à peine {oeuf} avec le reste du sel, jusqu’à ce que blancs et jaunes soient juste mélangés.
         duree_min: 1
       - texte: Mêler les pommes de terre aux œufs et laisser reposer, jusqu’à ce qu’elles soient bien imprégnées.
         duree_min: 2
-      - texte: Chauffer 1 cuillère à soupe de l’huile gardée dans la poêle, puis y verser le mélange à feu moyen, jusqu’à ce que les bords soient pris et le centre encore tremblant.
+      - texte: Chauffer 1 cuillère à soupe de l’huile gardée, puis y verser le mélange à feu moyen, jusqu’à ce que les bords soient pris et le centre encore tremblant.
         duree_min: 4
-      - texte: Poser l’assiette sur la poêle et retourner d’un geste franc, puis faire glisser la tortilla dans la poêle, jusqu’à ce que l’autre face soit dorée.
+      - texte: Retourner la tortilla à l’aide de l’assiette, puis la glisser dans la poêle, jusqu’à ce que l’autre face soit dorée.
         duree_min: 2
         note: au-dessus de l’évier, avec un torchon sur la main
-      - texte: Glisser sur l’assiette de service et laisser reposer quelques minutes, jusqu’à ce que le cœur se tienne.
+      - texte: Glisser sur un plat et laisser reposer, jusqu’à ce que le cœur se tienne.
         duree_min: 3
 
 conservation:
-  - 2 jours au réfrigérateur, filmée. Elle se mange chaude, tiède ou froide, en tapas.
-  - L’huile de cuisson, filtrée, se réutilise pour une autre tortilla.
+  - 2 jours au réfrigérateur, filmée. Se mange chaude, tiède ou froide.
+  - L’huile filtrée se réutilise pour une autre tortilla.
 
 si_ca_rate:
   - probleme: La tortilla se casse en la retournant.
-    solution: "Rassemblez-la dans la poêle avec une spatule et pressez les bords : personne ne verra rien une fois retournée sur l’assiette."
+    solution: "Rassemblez-la dans la poêle et pressez les bords : une fois sur l’assiette, personne ne verra rien."
   - probleme: Elle colle à la poêle.
-    solution: La poêle n’était pas assez chaude ou pas assez huilée. Décollez les bords avec une spatule souple avant de la retourner.
+    solution: Décollez les bords avec une spatule souple. La prochaine fois, chauffez et huilez davantage.
   - probleme: Elle est sèche.
-    solution: Trop cuite. La prochaine fois, retournez-la quand le centre tremble encore, et battez moins les œufs.
+    solution: La prochaine fois, retournez-la quand le centre tremble encore, et battez moins les œufs.
 
 remplacer:
   - de: huile d’olive
     vers: huile de tournesol
     ratio: "1:1"
-    effet: Goût plus neutre, tortilla moins parfumée.
+    effet: Goût plus neutre, moins parfumé.
 
 variantes:
   - nom: Con o sin cebolla
-    texte: Avec ou sans oignon, c’est le grand débat espagnol. Sans, le goût de la pomme de terre domine ; avec, la tortilla est plus douce.
+    texte: "Avec ou sans oignon, c’est le grand débat espagnol : sans, la pomme de terre domine ; avec, c’est plus doux."
   - nom: Bien cuite
-    texte: Certains la préfèrent prise à cœur. Cuisez-la 2 min de plus de chaque côté.
+    texte: "Prise à cœur : 2 min de plus de chaque côté."
 
 conseils:
   - Les œufs restent moelleux à cœur. Pour une femme enceinte, un jeune enfant ou une personne fragile, cuisez la tortilla jusqu’à ce que le centre soit entièrement pris.
-  - Retourner une poêle pleine d’huile chaude est le seul geste délicat. Faites-le au-dessus de l’évier, en tenant l’assiette avec un torchon.
+  - "La poêle contient de l’huile chaude : retournez-la au-dessus de l’évier, en tenant l’assiette avec un torchon."
 
 sources:
   - titre: "Tortilla de patatas : la receta que siempre sale bien"
@@ -96,6 +97,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-La tortilla de patatas, ou tortilla española, est l’un des plats les plus partagés d’Espagne : en repas, en tapas dans les bars, ou froide en pique-nique.
+La tortilla de patatas, ou tortilla española, est l’un des plats les plus partagés d’Espagne : en repas, en tapas, ou froide en pique-nique.
 
-Les sources s’accordent sur l’essentiel : des pommes de terre cuites doucement dans beaucoup d’huile d’olive, des œufs à peine battus, un repos des pommes de terre dans l’œuf, puis un retournement à l’assiette. Elles laissent l’oignon au choix ; cette fiche le propose en facultatif.
+Les sources s’accordent sur la méthode : pommes de terre cuites doucement dans l’huile d’olive, œufs à peine battus, repos, puis retournement. Elles laissent l’oignon au choix ; ici, il est facultatif.

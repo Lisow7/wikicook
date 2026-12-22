@@ -41,33 +41,37 @@ temps:
     etapes:
       - texte: Porter à ébullition une grande casserole d’eau avec {sel}.
         duree_min: 10
-        note: pendant ce temps, préparer la sauce
-      - texte: Chauffer {huile-d-olive} dans la sauteuse à feu doux avec {ail} et {piment-rouge-seche}, jusqu’à ce que l’ail soit blond, puis les retirer.
+        note: préparer la sauce pendant ce temps
+      - texte: Chauffer {huile-d-olive} à feu doux avec {ail} et {piment-rouge-seche}, jusqu’à ce que l’ail soit blond.
         duree_min: 3
-      - texte: Ajouter {anchois} et les écraser à la fourchette, jusqu’à ce qu’ils fondent dans l’huile.
+        note: puis retirer l’ail et le piment
+      - texte: Ajouter {anchois} en les écrasant à la fourchette, jusqu’à ce que les anchois fondent.
         duree_min: 1
-      - texte: Ajouter {tomate} en les écrasant, puis laisser cuire à feu moyen, jusqu’à ce que la sauce épaississe.
+      - texte: Ajouter {tomate} en les écrasant, puis cuire à feu moyen, jusqu’à ce que la sauce épaississe.
         duree_min: 10
-      - texte: Ajouter {olive-noire}, {capres} et {persil-plat}, jusqu’à ce que la sauce soit bien chaude. Ne pas saler, les anchois et les câpres suffisent.
+      - texte: Ajouter {olive-noire}, {capres} et {persil-plat}, jusqu’à ce que la sauce soit bien chaude.
         duree_min: 2
+        note: "ne pas saler : les anchois et les câpres suffisent"
   - titre: Les pâtes
     duree_min: 12
     etapes:
-      - texte: Cuire {spaghetti} dans l’eau bouillante, jusqu’à ce qu’ils soient al dente, encore fermes sous la dent.
+      - texte: Cuire {spaghetti} dans l’eau bouillante, jusqu’à ce que les pâtes soient al dente.
         duree_min: 10
-        note: selon le temps indiqué sur le paquet
-      - texte: Égoutter en gardant une louche d’eau de cuisson, puis mélanger les pâtes à la sauce sur le feu, jusqu’à ce qu’elles soient bien enrobées.
+        note: selon le temps du paquet
+      - texte: Égoutter, puis mélanger à la sauce sur le feu, jusqu’à ce que les pâtes soient bien enrobées.
         duree_min: 1
+        note: garder une louche d’eau de cuisson
 
 conservation:
-  - La sauce seule se garde 3 jours au réfrigérateur et 3 mois au congélateur.
-  - Les pâtes mélangées se mangent de préférence tout de suite.
+  - 3 jours au réfrigérateur pour la sauce seule.
+  - 3 mois au congélateur pour la sauce seule.
+  - Les pâtes mélangées, de préférence tout de suite.
 
 si_ca_rate:
   - probleme: La sauce est trop salée.
-    solution: Ajoutez quelques cuillères de tomates pelées et une louche d’eau de cuisson non salée, ou servez avec plus de pâtes.
+    solution: Ajoutez des tomates pelées et une louche d’eau non salée, ou servez avec plus de pâtes.
   - probleme: Les pâtes sont sèches.
-    solution: Détendez avec un peu d’eau de cuisson gardée, en remuant sur le feu.
+    solution: Détendez avec l’eau de cuisson gardée, en remuant sur le feu.
 
 remplacer:
   - de: tomates pelées
@@ -76,14 +80,14 @@ remplacer:
     effet: Sauce plus lisse, prête un peu plus vite.
   - de: anchois
     vers: rien
-    effet: Version végétarienne, comme on la fait souvent à Naples. Salez un peu la sauce.
+    effet: Version végétarienne, fréquente à Naples. Salez un peu la sauce.
 
 variantes:
   - nom: Napolitaine
     texte: Sans anchois, parfois avec de l’origan à la place du persil.
 
 conseils:
-  - Les olives de Gaète sont celles des recettes italiennes. Des olives noires de Nyons ou de Kalamata font très bien l’affaire.
+  - En Italie, ce sont des olives de Gaète. Celles de Nyons ou de Kalamata vont très bien.
 
 sources:
   - titre: Spaghetti alla puttanesca
@@ -98,6 +102,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-La puttanesca est une sauce de la région de Naples. Une recette proche, des vermicelles à l’huile avec olives, câpres et anchois, figure dans un livre de cuisine napolitain du XIXe siècle ; le nom « puttanesca » n’apparaît par écrit qu’en 1961, dans un roman de Raffaele La Capria. L’origine de ce nom, qui évoque les maisons closes, reste discutée.
+La puttanesca vient de la région de Naples. Un livre napolitain du XIXe siècle donne déjà des vermicelles aux olives, câpres et anchois ; le nom n’apparaît par écrit qu’en 1961, et son origine reste discutée.
 
-Les sources s’accordent sur les ingrédients : ail, piment, anchois, tomates, olives noires, câpres, persil. Elles divergent sur la tomate, pelée ou en coulis, et sur l’ordre des ajouts ; cette fiche retient les tomates pelées et des olives et câpres ajoutées en fin de cuisson, pour qu’elles gardent leur goût.
+Les sources s’accordent sur les ingrédients, pas sur la tomate, pelée ou en coulis, ni sur l’ordre. Cette fiche ajoute olives et câpres en fin de cuisson, pour garder leur goût.

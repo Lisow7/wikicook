@@ -33,56 +33,58 @@ temps:
     duree_min: 25
     etapes:
       - texte: Préchauffer le four à 160 °C.
-      - texte: Éplucher {pomme-de-terre}, puis les trancher à 2 mm d’épaisseur, jusqu’à ce que les tranches soient presque translucides. Ne pas les rincer.
+      - texte: Éplucher {pomme-de-terre}, puis trancher à 2 mm, jusqu’à ce que les tranches soient presque translucides.
         duree_min: 15
-        note: l’amidon lie la crème
-      - texte: Couper {ail} en deux et en frotter le plat, puis le beurrer avec une partie de {beurre}.
+        note: "ne pas rincer : l’amidon lie la crème"
+      - texte: Frotter le plat avec {ail}, puis le beurrer avec une partie de {beurre}.
         duree_min: 2
+        note: ail coupé en deux
       - texte: Porter à frémissement {lait} avec {sel}, {poivre-noir} et {muscade}, jusqu’à ce que de petites bulles apparaissent au bord.
         duree_min: 5
   - titre: La cuisson
     duree_min: 95
     etapes:
-      - texte: Ranger les tranches en couches régulières dans le plat, en versant un peu de {creme} entre chaque couche.
+      - texte: Ranger les tranches en couches dans le plat, en répartissant {creme} entre les couches.
         duree_min: 3
-      - texte: Verser le lait chaud, jusqu’à ce que les pommes de terre soient juste couvertes, puis parsemer le dessus du reste de beurre en petits morceaux.
-      - texte: Cuire au four, jusqu’à ce que le dessus soit doré et qu’un couteau entre sans résistance au centre.
+      - texte: Verser le lait chaud, jusqu’à ce que les pommes de terre soient juste couvertes.
+        note: puis parsemer du reste de beurre
+      - texte: Cuire au four, jusqu’à ce que le dessus soit doré et qu’un couteau entre sans résistance.
         duree_min: 90
         note: entre 1 h 30 et 2 h selon le plat
       - texte: Laisser reposer hors du four, jusqu’à ce que la crème se tienne.
         duree_min: 10
 
 conservation:
-  - 2 jours au réfrigérateur, dans le plat filmé, une fois refroidi.
-  - Se réchauffe à couvert au four à 150 °C, 20 min environ. Il se congèle mal (les pommes de terre deviennent granuleuses).
+  - 2 jours au réfrigérateur, filmé, une fois refroidi.
+  - Pour réchauffer, 20 min environ au four à 150 °C, à couvert. Il se congèle mal.
 
 si_ca_rate:
   - probleme: Le gratin est liquide.
-    solution: Les pommes de terre ont été rincées ou n’ont pas assez cuit. Prolongez la cuisson de 20 min ; la prochaine fois, ne rincez pas les tranches.
+    solution: Prolongez de 20 min. La prochaine fois, ne rincez pas les tranches.
   - probleme: La crème a tranché, avec des grains et du gras en surface.
-    solution: Le four était trop chaud. Baissez à 150 °C et couvrez d’une feuille de papier cuisson si le dessus colore trop vite.
+    solution: Le four était trop chaud. Baissez à 150 °C et couvrez de papier cuisson si le dessus colore trop vite.
   - probleme: Le dessus brunit mais le centre est dur.
-    solution: Couvrez le plat et poursuivez la cuisson. Des tranches plus fines cuisent plus régulièrement.
+    solution: Couvrez le plat et poursuivez la cuisson. La prochaine fois, tranchez plus fin.
 
 remplacer:
   - de: crème liquide entière
     vers: lait entier
     ratio: "1:1"
-    effet: Gratin plus léger, un peu moins onctueux. Le plat doit cuire plus longtemps pour épaissir.
+    effet: Plus léger, un peu moins onctueux, plus long à cuire.
   - de: lait entier et crème
     vers: boisson végétale à l’avoine et crème d’avoine
     ratio: "1:1"
-    effet: Version sans lait de vache, au goût légèrement céréalier. Remplacez aussi le beurre par de l’huile d’olive.
+    effet: Version végétale, au léger goût de céréale. Remplacez aussi le beurre par de l’huile d’olive.
 
 variantes:
   - nom: Tout à la crème
-    texte: Certaines familles n’utilisent que de la crème. Le gratin est plus riche et plus court à cuire.
+    texte: Plus riche et plus court à cuire, comme dans certaines familles.
   - nom: Gratin savoyard
-    texte: Avec du bouillon à la place du lait et du fromage râpé (beaufort ou comté). Ce n’est plus un gratin dauphinois.
+    texte: Avec du bouillon et du fromage râpé (beaufort ou comté). Ce n’est plus un gratin dauphinois.
 
 conseils:
-  - Une mandoline tranche vite et régulièrement, mais protégez vos doigts avec le poussoir ou un gant anti-coupure.
-  - "Choisissez des pommes de terre qui se tiennent à la cuisson : les variétés à purée s’effondrent."
+  - "Avec une mandoline, protégez vos doigts : poussoir ou gant anti-coupure."
+  - Évitez les variétés à purée, elles s’effondrent.
 
 sources:
   - titre: Gratin dauphinois
@@ -97,6 +99,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-Le gratin dauphinois vient du Dauphiné, l’ancienne province autour de Grenoble. Selon la tradition rapportée par la presse culinaire, son nom apparaît par écrit lors d’un banquet en 1788. Les pommes de terre y étaient cultivées avant que Parmentier ne les popularise dans le reste du pays.
+Le gratin dauphinois vient du Dauphiné, l’ancienne province autour de Grenoble. Selon la tradition, son nom apparaît par écrit lors d’un banquet en 1788.
 
-Les sources s’accordent sur l’essentiel : pommes de terre à chair ferme en tranches fines, lait et crème, ail, cuisson longue et douce, et surtout pas de fromage. Elles divergent sur les proportions de lait et de crème ; cette fiche retient un mélange, plus onctueux qu’au lait seul et plus léger qu’à la crème seule.
+Les sources s’accordent sur l’essentiel : tranches fines, lait et crème, ail, cuisson longue et douce, et surtout pas de fromage. Elles divergent sur les proportions ; cette fiche mélange lait et crème, plus onctueux que le lait seul, plus léger que la crème seule.

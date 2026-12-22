@@ -41,6 +41,10 @@ describe("recetteJsonLd (dal tadka)", () => {
     const premiere = ld.recipeInstructions[0]?.itemListElement[0];
     expect(premiere?.text).toMatch(/^Rincer 200 g de toor dal à l’eau froide/);
     expect(premiere?.text).not.toContain("{");
+    // La note suit l'étape : elle peut porter un geste.
+    expect(ld.recipeInstructions[0]?.itemListElement[1]?.text).toMatch(
+      /cuillère\. \(en casserole · 8\s?min en autocuiseur\)$/,
+    );
     const derniere = ld.recipeInstructions.at(-1)?.itemListElement.at(-1);
     expect(derniere?.url).toBe(`${ADRESSE}#etape-12`);
   });

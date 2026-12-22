@@ -1,9 +1,9 @@
 "use client";
 
-import { Dessin } from "@/components/Navigation/Dessin";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Bouton, Onglets } from "@/components";
+import { Guet } from "@/components/Guet/Guet";
 import { Link } from "@/i18n/navigation";
 import {
   lirePersonnes,
@@ -219,15 +219,7 @@ export function CorpsRecette({
                       {segments.map((s, k) =>
                         s.type === "dose" ? <strong key={k}>{s.valeur}</strong> : s.valeur,
                       )}
-                      {guet && (
-                        <span className={styles.guet}>
-                          <Dessin taille={18}>
-                            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
-                            <circle cx="12" cy="12" r="3" />
-                          </Dessin>
-                          <span>{guet}</span>
-                        </span>
-                      )}
+                      {guet && <Guet>{guet}</Guet>}
                       {e.note && <span className={styles.note}>{e.note}</span>}
                       {aGouter.length > 0 && (
                         <span className={styles.note}>

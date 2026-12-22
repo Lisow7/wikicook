@@ -64,7 +64,9 @@ export function choixMinuteurs(etape: EtapeSource): ChoixMinuteur[] {
     if (m) autres.push({ minutes: Number(m[1]), precision: m[2] ?? "" });
     else if (!principal.precision) principal.precision = p;
   }
-  return [principal, ...autres.filter((a) => a.minutes > 0 && a.minutes <= 720)];
+  const choix = autres.filter((a) => a.minutes > 0 && a.minutes <= 720);
+  // Une précision sert à choisir : avec une seule durée, la note se lit déjà au-dessus.
+  return choix.length > 0 ? [principal, ...choix] : [{ ...principal, precision: "" }];
 }
 
 /**

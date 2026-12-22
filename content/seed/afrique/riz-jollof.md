@@ -46,35 +46,36 @@ temps:
     etapes:
       - texte: Mixer {poivron}, {tomate}, {oignon}, {ail} et {piment-antillais}, jusqu’à obtenir une purée lisse.
         duree_min: 3
-      - texte: Chauffer {huile-neutre} dans la cocotte, puis y cuire {concentre-de-tomate} en remuant, jusqu’à ce qu’il fonce et que l’huile se sépare.
+      - texte: Cuire {concentre-de-tomate} dans la cocotte avec {huile-neutre}, en remuant, jusqu’à ce que le concentré fonce et que l’huile se sépare.
         duree_min: 4
-      - texte: Verser la purée, puis ajouter {curry}, {thym}, {laurier} et {sel}. Couvrir et laisser mijoter, jusqu’à ce qu’une fine couche d’huile remonte à la surface.
+      - texte: Ajouter la purée, {curry}, {thym}, {laurier} et {sel}, puis laisser mijoter à couvert, jusqu’à ce que l’huile remonte à la surface.
         duree_min: 15
   - titre: Le riz
     duree_min: 35
     etapes:
-      - texte: Rincer {riz} trois fois à l’eau froide, jusqu’à ce que l’eau soit presque claire, puis bien l’égoutter.
+      - texte: Rincer {riz} trois fois à l’eau froide, jusqu’à ce que l’eau soit presque claire.
         duree_min: 3
-      - texte: Verser le riz dans la sauce avec {bouillon}, puis couvrir d’une feuille d’aluminium et du couvercle, jusqu’à ce que la vapeur ne s’échappe plus.
+        note: puis bien égoutter
+      - texte: Verser le riz et {bouillon} dans la sauce, puis couvrir d’aluminium et du couvercle, jusqu’à ce que la vapeur ne s’échappe plus.
         duree_min: 1
-      - texte: Cuire à feu doux sans remuer, jusqu’à ce que le riz ait absorbé presque tout le liquide.
+      - texte: Cuire à feu doux sans remuer, jusqu’à ce que le riz ait presque tout absorbé.
         duree_min: 20
-      - texte: Retourner délicatement le riz sans gratter le fond, recouvrir et cuire encore, jusqu’à ce que les grains soient tendres et détachés.
+      - texte: Retourner le riz sans gratter le fond, recouvrir et cuire encore, jusqu’à ce que les grains soient tendres et détachés.
         duree_min: 10
         note: "ajouter 2 ou 3 c. à soupe d’eau si le riz est encore ferme"
-      - texte: Retirer les feuilles de laurier et servir.
+      - texte: Retirer le laurier et servir.
 
 conservation:
-  - Refroidissez vite les restes, puis gardez-les 1 jour au réfrigérateur. Réchauffez-les jusqu’à ce qu’ils fument.
-  - Se congèle 1 mois, en portions.
+  - 1 jour au réfrigérateur pour les restes, refroidis vite. Réchauffez-les jusqu’à ce qu’ils fument.
+  - 1 mois au congélateur, en portions.
 
 si_ca_rate:
   - probleme: Le riz est cuit dessus mais dur dessous, ou l’inverse.
-    solution: Le couvercle n’était pas étanche. Retournez le riz, ajoutez un peu d’eau, refermez bien et prolongez de 10 min.
+    solution: Retournez le riz, ajoutez un peu d’eau, fermez bien et prolongez de 10 min.
   - probleme: Le riz est pâteux.
-    solution: Trop de liquide, ou il a été remué. Étalez-le sur une plaque quelques minutes à découvert, au four chaud.
+    solution: Étalez-le sur une plaque, quelques minutes au four chaud. La prochaine fois, ne remuez pas.
   - probleme: Le fond a attaché.
-    solution: Un peu, c’est voulu, c’est le goût de fumé apprécié dans les jollofs de fête. S’il est noir, ne le grattez pas.
+    solution: "Un peu, c’est voulu : c’est le goût fumé des jollofs de fête. S’il est noir, ne grattez pas."
 
 remplacer:
   - de: bouillon de volaille
@@ -84,14 +85,14 @@ remplacer:
   - de: riz long étuvé
     vers: riz basmati
     ratio: "1:1"
-    effet: Plus parfumé, mais plus fragile. Réduisez le liquide d’un quart.
+    effet: Plus parfumé, plus fragile. Réduisez le liquide d’un quart.
 
 variantes:
   - nom: Party jollof
-    texte: Au Nigeria, le jollof des fêtes cuit dans de grandes marmites au feu de bois, qui lui donnent un goût fumé.
+    texte: Au Nigeria, celui des fêtes cuit au feu de bois, en grandes marmites, et prend un goût fumé.
 
 conseils:
-  - Le piment antillais est l’un des plus forts. Gardez-le entier dans la sauce pour un plat parfumé et doux, mixez-le pour un plat piquant.
+  - Le piment antillais est l’un des plus forts. Entier dans la sauce, il parfume ; mixé, il pique.
 
 sources:
   - titre: "Nigerian party jollof : the king of rice"
@@ -106,6 +107,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-Le nom « jollof » vient de l’empire du Djolof, un royaume sénégambien. Le plat est aujourd’hui servi dans toute l’Afrique de l’Ouest, et le Nigeria et le Ghana se disputent le titre du meilleur jollof.
+Le nom « jollof » vient de l’empire du Djolof, un royaume sénégambien. Le plat est servi dans toute l’Afrique de l’Ouest ; le Nigeria et le Ghana se disputent le titre du meilleur jollof.
 
-Les sources s’accordent sur la méthode : une purée de poivrons, tomates, oignon et piment, cuite avec curry et thym, dans laquelle le riz cuit à l’étouffée. Elles divergent sur la cuisson du riz, précuit à part ou cuit cru dans la sauce ; cette fiche retient le riz cru, cuit sous un couvercle bien fermé.
+Les sources s’accordent sur la méthode : une purée de poivrons, tomates, oignon et piment, dans laquelle le riz cuit à l’étouffée. Elles divergent sur le riz, précuit ou cru ; cette fiche le met cru, sous un couvercle bien fermé.

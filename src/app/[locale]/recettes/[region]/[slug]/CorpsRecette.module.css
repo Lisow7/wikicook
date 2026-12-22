@@ -186,6 +186,7 @@
 
 .note {
   margin-top: var(--e-1);
+  font-size: 14px;
 }
 
 .etape {
@@ -201,19 +202,6 @@
 
 .etape strong {
   font-weight: 650;
-}
-
-/* Ce qu'il faut guetter : une ligne à part, repérable du coin de l'œil. */
-.guet {
-  display: flex;
-  gap: 6px;
-  margin-top: 2px;
-  color: var(--safran-texte);
-}
-
-.guet svg {
-  flex: none;
-  margin-top: 3px;
 }
 
 .numero {

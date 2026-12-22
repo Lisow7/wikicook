@@ -38,56 +38,58 @@ temps:
   - titre: Les lentilles
     duree_min: 15
     etapes:
-      - texte: Trier et rincer {lentilles-brunes}, puis les cuire dans la moitié de {eau}, jusqu’à ce qu’elles soient tendres à l’extérieur mais encore fermes au cœur. Égoutter.
+      - texte: Trier et rincer {lentilles-brunes}, puis les cuire dans la moitié de {eau}, jusqu’à ce qu’elles soient tendres dehors, encore fermes au cœur.
         duree_min: 12
+        note: puis égoutter
   - titre: Les oignons
     duree_min: 40
     etapes:
-      - texte: Chauffer {huile-d-olive} dans la sauteuse, puis y cuire {oignon} à feu moyen en remuant souvent, jusqu’à ce qu’ils soient d’un brun profond, presque croustillants.
+      - texte: Cuire {oignon} avec {huile-d-olive} à feu moyen, en remuant souvent, jusqu’à ce que les oignons soient brun foncé, presque croustillants.
         duree_min: 35
-        note: ne pas les laisser noircir, ils deviendraient amers
-      - texte: Retirer un tiers des oignons à l’écumoire et les égoutter sur du papier absorbant, jusqu’à ce qu’ils soient croustillants en refroidissant.
+        note: ne pas les noircir, ils deviendraient amers
+      - texte: Égoutter un tiers des oignons sur du papier absorbant, jusqu’à ce qu’ils croustillent en refroidissant.
         duree_min: 2
   - titre: Le mijotage
     duree_min: 30
     etapes:
-      - texte: Verser le reste de l’eau sur les oignons restés dans la sauteuse et porter à ébullition, jusqu’à ce que l’eau prenne une couleur brune.
+      - texte: Verser le reste de l’eau sur les autres oignons et porter à ébullition, jusqu’à ce que l’eau brunisse.
         duree_min: 3
       - texte: Ajouter {riz}, les lentilles, {cumin}, {sel} et {poivre-noir}, puis couvrir à feu très doux, jusqu’à ce que l’eau soit absorbée et le riz tendre.
         duree_min: 18
       - texte: Laisser reposer à couvert hors du feu, jusqu’à ce que les grains se détachent.
         duree_min: 10
-      - texte: Servir garni des oignons croustillants, avec un yaourt ou une salade de tomates et concombre.
+      - texte: Servir avec les oignons croustillants.
+        note: avec un yaourt ou une salade de tomates et concombre
 
 conservation:
-  - 4 jours au réfrigérateur ; elle se mange aussi froide ou tiède.
-  - Gardez les oignons croustillants à part, dans une boîte ouverte, pour qu’ils restent croquants.
+  - 4 jours au réfrigérateur, se mange aussi froide ou tiède.
+  - Les oignons croustillants à part, dans une boîte ouverte.
   - 3 mois au congélateur, sans les oignons.
 
 si_ca_rate:
   - probleme: Les oignons sont pâles et mous.
-    solution: Il faut du temps. Continuez la cuisson ; ils brunissent d’un coup en fin de cuisson, surveillez-les.
+    solution: Continuez la cuisson. Ils brunissent d’un coup à la fin, surveillez-les.
   - probleme: Le fond attache.
-    solution: Le feu était trop fort. Ne grattez pas le fond, servez le dessus, et ajoutez un peu d’eau la prochaine fois.
+    solution: Ne grattez pas, servez le dessus. La prochaine fois, baissez le feu et ajoutez un peu d’eau.
   - probleme: Les lentilles sont en purée.
-    solution: Elles ont trop précuit. Raccourcissez la première cuisson à 8 ou 10 min.
+    solution: La prochaine fois, précuisez-les 8 à 10 min seulement.
 
 remplacer:
   - de: riz long
     vers: boulgour gros
     ratio: "1:1"
-    effet: Version syrienne et libanaise du Nord, au goût de noisette. Cuisson un peu plus courte.
+    effet: Version syrienne et libanaise du Nord, au goût de noisette, un peu plus courte à cuire.
   - de: huile d’olive
     vers: huile neutre
     ratio: "1:1"
-    effet: Oignons tout aussi dorés, goût plus neutre.
+    effet: Goût plus neutre, oignons tout aussi dorés.
 
 variantes:
   - nom: Roz we ads
-    texte: En Égypte, le même duo riz-lentilles s’appelle roz we ads, et il est parent du koshari.
+    texte: Le même duo riz-lentilles en Égypte, parent du koshari.
 
 conseils:
-  - Le riz et les lentilles cuits ne doivent pas rester plus de 2 h à température ambiante. Refroidissez vite les restes et réchauffez-les jusqu’à ce qu’ils fument.
+  - Ne laissez pas le riz et les lentilles cuits plus de 2 h à température ambiante. Refroidissez vite les restes et réchauffez-les jusqu’à ce qu’ils fument.
 
 sources:
   - titre: Rice and lentils (mujadra)
@@ -102,6 +104,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-La mujaddara, plat de lentilles et de riz aux oignons frits, est répandue dans tout le Levant, du Liban à la Syrie et à la Jordanie. Plat simple et économique, elle est aussi, en Égypte, un repas des coptes pendant leur grand jeûne de printemps.
+Ce plat simple et économique est répandu dans tout le Levant, du Liban à la Syrie et à la Jordanie. En Égypte, c’est aussi un repas des coptes pendant leur grand jeûne de printemps.
 
-Les sources s’accordent sur le trio lentilles, riz, oignons bien bruns. Elles divergent sur la cuisson des lentilles, précuites ou non, et sur les épices ; cette fiche retient une précuisson courte et un peu de cumin, et garde une partie des oignons croustillants pour servir.
+Les sources s’accordent sur le trio lentilles, riz et oignons bien bruns. Elles divergent sur la précuisson des lentilles et sur les épices ; cette fiche retient une précuisson courte et un peu de cumin.

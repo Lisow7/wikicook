@@ -56,6 +56,12 @@ describe("choixMinuteurs", () => {
     expect(choixMinuteurs({ texte: "x" })).toEqual([]);
   });
 
+  it("ne répète pas la note quand il n'y a qu'une durée", () => {
+    expect(choixMinuteurs({ texte: "x", duree_min: 8, note: "puis égoutter" })).toEqual([
+      { minutes: 8, precision: "" },
+    ]);
+  });
+
   it("ignore une variante absurde", () => {
     expect(choixMinuteurs({ texte: "x", duree_min: 5, note: "0 min au micro-ondes" })).toEqual([
       { minutes: 5, precision: "" },
