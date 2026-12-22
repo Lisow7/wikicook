@@ -98,7 +98,7 @@ test("une petite correction se publie tout de suite, avec un motif", async ({ pa
   });
   await page.goto(EDITEUR);
   await changerAccroche(page, "Des lentilles fondantes, relevées d’un ghee brûlant aux épices.");
-  await expect(page.getByText("1 modification · brouillon gardé sur ce téléphone")).toBeVisible();
+  await expect(page.getByText("1 modification · brouillon gardé sur cet appareil")).toBeVisible();
   await page.getByRole("button", { name: "Publier…" }).click();
   await expect(page.getByRole("heading", { name: "Envoyer 1 modification" })).toBeVisible();
   await expect(

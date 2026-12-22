@@ -83,7 +83,7 @@ test("le résumé et l'effacement passent par les réglages", async ({ page }) =
 
   await page.goto("/fr/reglages/donnees");
   page.on("dialog", (d) => void d.accept());
-  await page.getByRole("button", { name: "Effacer ce téléphone" }).click();
+  await page.getByRole("button", { name: "Effacer cet appareil" }).click();
   await expect(page.getByRole("status").filter({ hasText: /./ })).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("wk-table"))).toBeNull();
   await page.goto(FICHE);

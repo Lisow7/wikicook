@@ -41,6 +41,7 @@ export function FeuilleMinuteurs({
 }) {
   const t = useTranslations("Cuisine");
   const [minutes, setMinutes] = useState(5);
+  const [demande, setDemande] = useState(false);
   const heure = new Intl.DateTimeFormat(langue, { hour: "numeric", minute: "2-digit" });
   const visibles = minuteurs.filter((m) => etat(m, maintenant) !== "fini");
   const plein = visibles.length >= MINUTEURS_MAX;
@@ -146,21 +147,32 @@ export function FeuilleMinuteurs({
           <strong>{t("promesseTel")}</strong> {t("promesseTelTexte")}
         </p>
       </div>
-      <p className={styles.notif}>
-        <span>{t("notifications")}</span>
-        {notif === "default" ? (
-          <button type="button" className={styles.petitBouton} onClick={onDemanderNotif}>
-            {t("notifDemander")}
-          </button>
-        ) : (
+      {/* L'état à gauche, l'action à droite : un bouton ne se confond pas avec un état. */}
+      <div className={styles.notif}>
+        <span>
+          {t("notifications")}
           <span className={styles.mono} data-etat={notif}>
-            {notif === "granted"
-              ? `● ${t("notifAutorisees")}`
-              : notif === "denied"
-                ? t("notifRefusees")
-                : t("notifIndisponibles")}
+            {t(`notif.${notif}`)}
           </span>
+        </span>
+        {notif === "default" && (
+          <button
+            type="button"
+            className={styles.petitBouton}
+            onClick={() => {
+              setDemande(true);
+              onDemanderNotif();
+            }}
+          >
+            {t("notifActiver")}
+          </button>
         )}
+      </div>
+      {/* Le navigateur réduit souvent sa question à une petite icône : on dit où la trouver. */}
+      <p className={styles.notifAide} role="status">
+        {notif === "denied"
+          ? t("notifBloquees")
+          : notif === "default" && demande && t("notifQuestion")}
       </p>
     </dialog>
   );

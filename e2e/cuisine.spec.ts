@@ -148,7 +148,7 @@ test("la liste des minuteurs : pause, minuteur libre et promesse honnête", asyn
   await page.getByRole("button", { name: /Étape 2 · Les lentilles/ }).click();
   const feuille = page.getByRole("dialog", { name: "Minuteurs" });
   await expect(feuille).toBeVisible();
-  await expect(feuille).toContainText("Ce qui dépend du téléphone");
+  await expect(feuille).toContainText("Ce qui dépend de l’appareil");
   await sansViolation(page, "feuille");
   await feuille.getByRole("button", { name: "Pause" }).click();
   await expect(feuille.getByRole("button", { name: "Reprendre" })).toBeVisible();
@@ -156,6 +156,38 @@ test("la liste des minuteurs : pause, minuteur libre et promesse honnête", asyn
   await expect(page.getByRole("region", { name: "Minuteurs" }).getByRole("button")).toHaveCount(2);
   await page.keyboard.press("Escape");
   await expect(feuille).toBeHidden();
+});
+
+test("notifications : l'état se lit, le bouton répond, une réponse tardive est vue", async ({
+  page,
+}) => {
+  // Un navigateur qui réduit sa question à une icône : la demande reste sans réponse.
+  await page.addInitScript(() => {
+    const faux = { permission: "default", requestPermission: () => new Promise(() => {}) };
+    Object.defineProperty(window, "Notification", { value: faux });
+  });
+  await page.goto(CUISINER);
+  await suivante(page).click();
+  await suivante(page).click();
+  await page.getByRole("button", { name: /Lancer 40 min/ }).click();
+  await page.getByRole("button", { name: /Étape 2 · Les lentilles/ }).click();
+  const feuille = page.getByRole("dialog", { name: "Minuteurs" });
+  await expect(feuille.getByText("désactivées")).toBeVisible();
+  await feuille.getByRole("button", { name: "Activer" }).click();
+  await expect(feuille.getByRole("status")).toContainText("Répondez à la question");
+  await sansViolation(page, "notifications");
+
+  const repondre = (permission: string) =>
+    page.evaluate((v) => {
+      (Notification as unknown as { permission: string }).permission = v;
+    }, permission);
+  await repondre("denied");
+  await expect(feuille.getByText("bloquées", { exact: true })).toBeVisible();
+  await expect(feuille.getByRole("status")).toContainText("à gauche de l’adresse");
+  await expect(feuille.getByRole("button", { name: "Activer" })).toBeHidden();
+  await repondre("granted");
+  await expect(feuille.getByText("activées", { exact: true })).toBeVisible();
+  await expect(feuille.getByRole("status")).toBeEmpty();
 });
 
 test("la recette en cours est reprise après un rechargement et depuis la fiche", async ({

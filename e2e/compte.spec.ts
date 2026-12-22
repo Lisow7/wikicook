@@ -128,7 +128,7 @@ test("réglages et mes données connectés, puis suppression du compte", async (
   await expect(page.getByText("Lina")).toBeVisible();
   await expect(page.getByText("par Google")).toBeVisible();
   await page.getByRole("button", { name: "Se déconnecter" }).click();
-  await expect(page.getByText("Déconnecté. Votre carnet reste sur ce téléphone.")).toBeVisible();
+  await expect(page.getByText("Déconnecté. Votre carnet reste sur cet appareil.")).toBeVisible();
 
   await page.goto("/fr/reglages/donnees");
   await expect(page.getByRole("heading", { name: "Sur votre compte" })).toBeVisible();
