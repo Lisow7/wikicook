@@ -8,9 +8,15 @@ test.describe("référencement", () => {
       (m) => m[1] ?? "",
     );
     expect(adresses.length).toBeGreaterThan(100);
-    for (const chemin of new Set(adresses)) {
-      const r = await request.get(chemin, { maxRedirects: 0 });
-      expect(r.status(), chemin).toBe(200);
+    // Par lots de 8 : une par une, les 150 pages prennent la moitié du temps permis.
+    const chemins = [...new Set(adresses)];
+    for (let i = 0; i < chemins.length; i += 8) {
+      await Promise.all(
+        chemins.slice(i, i + 8).map(async (chemin) => {
+          const r = await request.get(chemin, { maxRedirects: 0 });
+          expect(r.status(), chemin).toBe(200);
+        }),
+      );
     }
   });
 
