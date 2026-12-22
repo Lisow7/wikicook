@@ -1,4 +1,4 @@
-import { ALLERGENES } from "@/lib/contenu/lexique";
+import { ALLERGENES, type Entree } from "@/lib/contenu/lexique";
 import { entreeDe, type Fiche } from "@/lib/contenu/schema";
 import { bilanEtiquettes, type Bilan } from "@/lib/domain/etiquettes";
 import { entreeParSlug } from "./lexique";
@@ -11,6 +11,11 @@ export function bilanDe(fiche: Fiche): Bilan {
     entreeParSlug,
     ALLERGENES,
   );
+}
+
+/** Allergènes et régime d'un ingrédient du lexique, comme s'il était seul dans une fiche. */
+export function bilanEntree(e: Entree): Bilan {
+  return bilanEtiquettes([{ id: e.slug, entree: e.slug }], () => e, ALLERGENES);
 }
 
 /** Bilan des recettes trouvées par la recherche, qui ne connaît que leur adresse. */

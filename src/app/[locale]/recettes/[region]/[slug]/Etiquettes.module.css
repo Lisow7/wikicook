@@ -33,17 +33,6 @@
   line-height: 1.4;
 }
 
-/* Lu par les lecteurs d'écran quand « ma table » évite cet allergène (src/styles/table.css). */
-.lecteurEvite {
-  position: absolute;
-  display: var(--evite, none);
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .explication a {
   display: inline-flex;
   align-items: center;

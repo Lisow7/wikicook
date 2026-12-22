@@ -207,7 +207,8 @@
       "vegan": "Pas végan"
     },
     "tracesTable": "{allergene}, traces possibles : {liste}",
-    "inconnusTable": "Allergènes inconnus : {liste}"
+    "inconnusTable": "Allergènes inconnus : {liste}",
+    "tracesDe": "Traces : {allergene}"
   },
   "Cuisine": {
     "titrePage": "Cuisiner : {titre}",
@@ -405,14 +406,8 @@
     "categorieVide": "Aucun mot dans cette catégorie pour l’instant.",
     "lettres": "Aller à la lettre",
     "enFrancais": "Ce mot n’est pas encore traduit : il s’affiche en français.",
-    "aussi": "Aussi appelé",
-    "remplacer": "Le remplacer",
-    "pour": "pour {dose}",
-    "allergenes": "Allergènes",
-    "contient": "Contient : {liste}.",
-    "peutContenir": "Peut contenir : {liste}. Vérifiez l’étiquette.",
-    "aucunAllergene": "Aucun des 14 allergènes majeurs",
-    "aucunAllergeneTexte": "Selon la liste européenne. En cas d’allergie sévère, vérifiez toujours l’étiquette.",
+    "aussi": "Aussi appelé :",
+    "remplacer": "Remplacer",
     "allergene": {
       "gluten": "Gluten",
       "crustaces": "Crustacés",
@@ -436,22 +431,38 @@
     "bonASavoir": "Bon à savoir",
     "dansLesRecettes": "Dans les recettes",
     "voirAussi": "Voir aussi",
-    "autresLangues": "Dans d’autres langues",
+    "ailleurs": "Ailleurs dans le monde",
     "sources": "Sources",
     "statut": {
       "brouillon": "Brouillon",
       "a_relire": "À relire"
     },
     "nomsWikidata": "Noms dans d’autres langues copiés de Wikidata le {date}",
-    "allergenesMain": "allergènes complétés à la main",
-    "sansSource": "sans source pour l’instant"
+    "sansSource": "sans source pour l’instant",
+    "remplacerDose": "Remplacer {dose}",
+    "enBref": "En bref",
+    "sansAllergene": "Aucun des 14 allergènes majeurs. Vérifiez toujours l’étiquette.",
+    "mots": "{n, plural, one {# mot} other {# mots}}",
+    "lieux": {
+      "hors-frigo": "Hors du frigo",
+      "frais": "Au frais",
+      "congele": "Se congèle",
+      "placard": "Au placard",
+      "sec": "Au sec",
+      "bocal": "Bocal fermé",
+      "ferme": "Bien fermé",
+      "eau": "Dans un verre d’eau"
+    },
+    "partager": "Partager",
+    "lienCopie": "Lien copié.",
+    "partageImpossible": "Copiez l’adresse de la page pour la partager."
   },
   "Region": {
-    "numero": "Région {n} sur {total}",
     "recettes": "{n, plural, =0 {Recettes} one {# recette} other {# recettes}}",
     "aucune": "Pas encore de recette pour cette région.",
-    "ingredients": "Ingrédients clés",
-    "gestes": "Gestes et techniques"
+    "ingredients": "On y cuisine avec",
+    "gestes": "Gestes",
+    "suite": "{n, plural, one {autre} other {autres}}"
   },
   "Carnet": {
     "titre": "Mon carnet",

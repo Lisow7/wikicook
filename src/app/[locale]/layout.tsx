@@ -11,6 +11,8 @@ import "../globals.css";
 /** Textes servis seulement par leurs pages (voir `TextesDePage`), ou jamais au navigateur. */
 const TEXTES_A_PART = [
   "Navigation",
+  "Lexique",
+  "Region",
   "Etiquettes",
   "MaTable",
   "Signaler",

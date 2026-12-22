@@ -207,7 +207,8 @@
       "vegan": "Not vegan"
     },
     "tracesTable": "{allergene}, possible traces: {liste}",
-    "inconnusTable": "Allergens unknown: {liste}"
+    "inconnusTable": "Allergens unknown: {liste}",
+    "tracesDe": "Traces: {allergene}"
   },
   "Cuisine": {
     "titrePage": "Cook: {titre}",
@@ -405,14 +406,8 @@
     "categorieVide": "No words in this category yet.",
     "lettres": "Jump to letter",
     "enFrancais": "This word is not translated yet: it is shown in French.",
-    "aussi": "Also called",
-    "remplacer": "Swap it",
-    "pour": "for {dose}",
-    "allergenes": "Allergens",
-    "contient": "Contains: {liste}.",
-    "peutContenir": "May contain: {liste}. Check the label.",
-    "aucunAllergene": "None of the 14 major allergens",
-    "aucunAllergeneTexte": "According to the EU list. With a severe allergy, always check the label.",
+    "aussi": "Also called:",
+    "remplacer": "Swap",
     "allergene": {
       "gluten": "Gluten",
       "crustaces": "Crustaceans",
@@ -436,22 +431,38 @@
     "bonASavoir": "Good to know",
     "dansLesRecettes": "In recipes",
     "voirAussi": "See also",
-    "autresLangues": "In other languages",
+    "ailleurs": "Around the world",
     "sources": "Sources",
     "statut": {
       "brouillon": "Draft",
       "a_relire": "To review"
     },
     "nomsWikidata": "Names in other languages copied from Wikidata on {date}",
-    "allergenesMain": "allergens added by hand",
-    "sansSource": "no source yet"
+    "sansSource": "no source yet",
+    "remplacerDose": "Swap {dose}",
+    "enBref": "At a glance",
+    "sansAllergene": "None of the 14 major allergens. Always check the label.",
+    "mots": "{n, plural, one {# word} other {# words}}",
+    "lieux": {
+      "hors-frigo": "Not in the fridge",
+      "frais": "Keep chilled",
+      "congele": "Freezes well",
+      "placard": "In the cupboard",
+      "sec": "Keep dry",
+      "bocal": "Airtight jar",
+      "ferme": "Tightly closed",
+      "eau": "In a glass of water"
+    },
+    "partager": "Share",
+    "lienCopie": "Link copied.",
+    "partageImpossible": "Copy the page address to share it."
   },
   "Region": {
-    "numero": "Region {n} of {total}",
     "recettes": "{n, plural, =0 {Recipes} one {# recipe} other {# recipes}}",
     "aucune": "No recipes for this region yet.",
-    "ingredients": "Key ingredients",
-    "gestes": "Techniques"
+    "ingredients": "Cooked with",
+    "gestes": "Techniques",
+    "suite": "more"
   },
   "Carnet": {
     "titre": "My notebook",

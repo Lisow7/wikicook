@@ -1,0 +1,77 @@
+import type { ReactNode } from "react";
+import { getTranslations } from "next-intl/server";
+import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
+import { Link } from "@/i18n/navigation";
+import { CATEGORIES, type Categorie } from "@/lib/contenu/lexique";
+import { entreesDe, leLexique } from "@/lib/data/lexique";
+import styles from "./Cadre.module.css";
+
+/**
+ * Le cadre d'une catégorie et d'un mot : fil d'Ariane dès 600 px, catégories à gauche sur
+ * ordinateur (planche F12, D4). Sur téléphone, le retour de l'en-tête suffit (planche F16).
+ */
+export async function Cadre({
+  categorie,
+  mot,
+  langue,
+  children,
+}: {
+  categorie: Categorie;
+  /** Le mot ouvert, au bout du fil d'Ariane. */
+  mot?: string;
+  langue?: string;
+  children: ReactNode;
+}) {
+  const t = await getTranslations("Lexique");
+  const lien = (c: Categorie) => ({ pathname: "/lexique/[slug]" as const, params: { slug: c } });
+  return (
+    <>
+      <div className={styles.cadre}>
+        <nav className={styles.cote} aria-labelledby="cote-lexique">
+          <p id="cote-lexique">
+            {t("titre")} · {t("mots", { n: leLexique().entrees.length })}
+          </p>
+          <ul>
+            {CATEGORIES.map((c) => (
+              <li key={c}>
+                <Link
+                  prefetch={false}
+                  href={lien(c)}
+                  aria-current={c === categorie ? (mot ? "true" : "page") : undefined}
+                >
+                  {t(`categories.${c}`)}
+                  <small>{entreesDe(c).length}</small>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <main className={styles.page} lang={langue}>
+          <nav aria-label={t("filAriane")} className={styles.ariane}>
+            <ol>
+              <li>
+                <Link prefetch={false} href="/lexique">
+                  {t("titre")}
+                </Link>
+              </li>
+              {mot ? (
+                <>
+                  <li>
+                    <Link prefetch={false} href={lien(categorie)}>
+                      {t(`categories.${categorie}`)}
+                    </Link>
+                  </li>
+                  <li aria-current="page">{mot}</li>
+                </>
+              ) : (
+                <li aria-current="page">{t(`categories.${categorie}`)}</li>
+              )}
+            </ol>
+          </nav>
+          {children}
+        </main>
+      </div>
+      <PiedDePage />
+    </>
+  );
+}

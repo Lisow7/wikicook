@@ -23,47 +23,58 @@ export async function generateMetadata({
   };
 }
 
-/** Le lexique (CA5.3, planche J3 D1) : 7 catégories, chacune parcourue de A à Z. */
+/**
+ * Le lexique (CA5.3) : 7 catégories. Sur téléphone, on ouvre une catégorie ; dès 600 px, tous les
+ * mots sont sur la page (planche F12, D3).
+ */
 export default async function PageLexique({ params }: PageProps<"/[locale]/lexique">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("Lexique");
-  const total = leLexique().entrees.length;
 
   return (
     <>
       <EnTete actif="lexique" />
       <main className={styles.page}>
-        <h1 className={styles.titre}>{t("titre")}</h1>
-        <p className={styles.accroche}>{t("accroche")}</p>
-        <ol className={styles.categories}>
-          {CATEGORIES.map((c, i) => {
-            const entrees = entreesDe(c);
-            return (
-              <li key={c}>
-                <Link href={{ pathname: "/lexique/[slug]", params: { slug: c } }}>
-                  <span className={styles.numero} aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span>
-                    <span className={styles.nomCategorie}>{t(`categories.${c}`)}</span>
-                    <span className={styles.exemples}>
-                      {entrees.length
-                        ? entrees
-                            .slice(0, 4)
-                            .map((e) => e.nom.toLocaleLowerCase(locale))
-                            .join(", ")
-                        : t("bientot")}
-                    </span>
-                  </span>
-                  <span className={styles.compte}>{entrees.length}</span>
+        <div className={styles.tete}>
+          <h1 className={styles.titre}>{t("titre")}</h1>
+          <p className={styles.accroche}>{t("accroche")}</p>
+          <p className={styles.meta}>{t("compte", { n: leLexique().entrees.length })}</p>
+        </div>
+        {CATEGORIES.map((c) => {
+          const entrees = entreesDe(c);
+          return (
+            <section key={c} className={styles.categorie} aria-labelledby={`categorie-${c}`}>
+              <h2 id={`categorie-${c}`}>
+                <Link prefetch={false} href={{ pathname: "/lexique/[slug]", params: { slug: c } }}>
+                  <span>{t(`categories.${c}`)}</span>{" "}
+                  <small>{t("mots", { n: entrees.length })}</small>
                 </Link>
-              </li>
-            );
-          })}
-        </ol>
-        <p className={styles.meta}>{t("compte", { n: total })}</p>
+              </h2>
+              <p>
+                {entrees.length
+                  ? entrees
+                      .slice(0, 4)
+                      .map((e) => e.nom.toLocaleLowerCase(locale))
+                      .join(", ")
+                  : t("bientot")}
+              </p>
+              <ul>
+                {entrees.map((e) => (
+                  <li key={e.slug}>
+                    <Link
+                      prefetch={false}
+                      href={{ pathname: "/lexique/[slug]", params: { slug: e.slug } }}
+                    >
+                      {e.nom}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </main>
       <PiedDePage />
     </>

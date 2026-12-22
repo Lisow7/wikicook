@@ -1,0 +1,106 @@
+.titre {
+  margin-top: var(--e-2);
+}
+
+.lettres {
+  display: flex;
+  flex-wrap: wrap;
+  margin: var(--e-2) 0 0 calc(-1 * var(--e-3));
+  padding: 0;
+  list-style: none;
+}
+
+.lettres a {
+  display: grid;
+  place-items: center;
+  min-width: var(--zone-tactile);
+  min-height: var(--zone-tactile);
+  color: var(--encre);
+  font: 650 18px var(--police-titre);
+  text-decoration: underline;
+  text-decoration-color: var(--safran-texte);
+  text-underline-offset: 5px;
+}
+
+.mots {
+  margin: var(--e-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mots li {
+  border-bottom: 1px solid var(--filet);
+  scroll-margin-top: var(--e-4);
+}
+
+/* La lettre choisie se repère un instant sans animation : le mot est souligné. */
+.mots li:target strong {
+  text-decoration: underline;
+  text-decoration-color: var(--safran);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.mots a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: center;
+  min-height: 52px;
+  padding: 6px 0;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.mots a:hover strong {
+  text-decoration: underline;
+}
+
+.mots strong {
+  font-size: 17px;
+}
+
+.mots small {
+  color: var(--galet);
+  font-size: 14px;
+}
+
+.signes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.signes > span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--evite-bord, var(--encre));
+  font-size: 14px;
+}
+
+.signes > span[data-genre="traces"] {
+  color: var(--evite-bord, var(--galet));
+}
+
+.signes svg {
+  flex: none;
+}
+
+@media (min-width: 1200px) {
+  .titre {
+    margin-top: 0;
+    font-size: 60px;
+  }
+
+  .mots {
+    columns: 2;
+    column-gap: 40px;
+  }
+
+  .mots li {
+    break-inside: avoid;
+  }
+}
