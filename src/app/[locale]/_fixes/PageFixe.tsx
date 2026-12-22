@@ -83,7 +83,10 @@ export async function metaPageFixe(id: IdPageFixe, locale: string): Promise<Meta
   };
 }
 
-/** Une page fixe (CA13.1, planche J6 B3-B9) : résumé d'abord, sommaire, puis le détail. */
+/**
+ * Une page fixe (CA13.1, planches J6 B3-B9 et F12 D6) : résumé d'abord, sommaire, puis le détail.
+ * Dès 900 px, le sommaire passe à gauche et reste à l'écran.
+ */
 export async function PageFixe({ id, locale }: { id: IdPageFixe; locale: string }) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
@@ -95,7 +98,12 @@ export async function PageFixe({ id, locale }: { id: IdPageFixe; locale: string 
   );
   return (
     <>
-      <EnTetePage retour="/" libelleRetour={t("accueil")} titre={page.entete.titre} />
+      <EnTetePage
+        retour="/"
+        libelleRetour={t("accueil")}
+        titre={page.entete.titre}
+        colonne="sommaire"
+      />
       <main className={styles.page}>
         {!page.traduite ? (
           <p className={styles.langue} lang="en">
@@ -120,8 +128,12 @@ export async function PageFixe({ id, locale }: { id: IdPageFixe; locale: string 
             </ol>
           </section>
         ) : null}
-        {sommaire.length > 3 ? (
-          <nav aria-label={t("sommaire")} className={styles.sommaire}>
+        {sommaire.length > 1 ? (
+          <nav
+            aria-label={t("sommaire")}
+            className={styles.sommaire}
+            data-court={sommaire.length <= 3 || undefined}
+          >
             <p>{t("sommaire")}</p>
             <ul>
               {sommaire.map((b) =>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { ReactNode } from "react";
 import { EnTete } from "@/components/EnTete/EnTete";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
@@ -112,21 +113,24 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
             {ingredients.length > 0 && (
               <section aria-labelledby="titre-ingredients" className={styles.mots}>
                 <h2 id="titre-ingredients">{t("ingredients")}</h2>
-                <Mots entrees={ingredients.slice(0, visibles)} />
-                {visibles < ingredients.length && (
-                  <details>
-                    <summary className={etiquette.bouton}>
-                      <Etiquette genre="pratique">
-                        + {ingredients.length - visibles}
-                        <span className={etiquette.lecteur}>
-                          {" "}
-                          {t("suite", { n: ingredients.length - visibles })}
-                        </span>
-                      </Etiquette>
-                    </summary>
-                    <Mots entrees={ingredients.slice(visibles)} />
-                  </details>
-                )}
+                <Mots entrees={ingredients.slice(0, visibles)}>
+                  {visibles < ingredients.length && (
+                    <li className={styles.suite}>
+                      <details>
+                        <summary className={etiquette.bouton}>
+                          <Etiquette genre="pratique">
+                            + {ingredients.length - visibles}
+                            <span className={etiquette.lecteur}>
+                              {" "}
+                              {t("suite", { n: ingredients.length - visibles })}
+                            </span>
+                          </Etiquette>
+                        </summary>
+                        <Mots entrees={ingredients.slice(visibles)} />
+                      </details>
+                    </li>
+                  )}
+                </Mots>
               </section>
             )}
             {gestes.length > 0 && (
@@ -143,8 +147,8 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
   );
 }
 
-/** Des mots du lexique, en étiquettes. */
-function Mots({ entrees }: { entrees: Entree[] }) {
+/** Des mots du lexique, en étiquettes ; `children` = la suite repliée, sur la même ligne. */
+function Mots({ entrees, children }: { entrees: Entree[]; children?: ReactNode }) {
   return (
     <ul className={etiquette.liste}>
       {entrees.map((e) => (
@@ -158,6 +162,7 @@ function Mots({ entrees }: { entrees: Entree[] }) {
           </Link>
         </li>
       ))}
+      {children}
     </ul>
   );
 }

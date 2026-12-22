@@ -211,6 +211,26 @@ test.describe("ordinateur", () => {
     await expect(page.getByRole("searchbox")).not.toBeFocused();
   });
 
+  test("page fixe : le sommaire à gauche reste à l'écran et mène aux parties", async ({ page }) => {
+    await page.goto("/fr/comment-on-verifie");
+    const sommaire = page.getByRole("navigation", { name: "Sommaire" });
+    const texte = page.getByRole("heading", { name: "Les trois statuts" });
+    const [s, x] = [(await sommaire.boundingBox())!, (await texte.boundingBox())!];
+    expect(s.x + s.width).toBeLessThan(x.x);
+    await sommaire.getByRole("link", { name: "Tout est visible" }).click();
+    await expect(page.getByRole("heading", { name: "Tout est visible" })).toBeInViewport();
+    await expect(sommaire.getByRole("link").first()).toBeInViewport({ ratio: 1 });
+  });
+
+  test("région : « + 5 » reste sur la ligne des ingrédients", async ({ page }) => {
+    await page.goto("/fr/recettes/asie-du-sud");
+    const plus = (await page.locator("summary").boundingBox())!;
+    const dernier = (await page.getByRole("link", { name: "Piment rouge séché" }).boundingBox())!;
+    expect(Math.abs(plus.y - dernier.y)).toBeLessThan(2);
+    await page.locator("summary").click();
+    await expect(page.getByRole("link", { name: "Toor dal" })).toBeVisible();
+  });
+
   test("« Aller au contenu » saute la navigation", async ({ page }) => {
     await page.goto("/fr/lexique");
     await page.keyboard.press("Tab");
@@ -226,7 +246,7 @@ test("rien ne déborde, de 600 à 1 920 px", async ({ page, isMobile }) => {
   test.skip(isMobile, "grands écrans");
   for (const width of [600, 834, 1199, 1200, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const adresse of ["/fr", "/en", DAL, "/fr/carnet"]) {
+    for (const adresse of ["/fr", "/en", DAL, "/fr/carnet", "/fr/confidentialite"]) {
       await page.goto(adresse);
       const trop = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -262,7 +282,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     };
     for (const viewport of [TABLETTE, ORDINATEUR]) {
       await page.setViewportSize(viewport);
-      for (const adresse of ["/fr", DAL, "/fr/carnet", "/fr/reglages"]) {
+      for (const adresse of ["/fr", DAL, "/fr/carnet", "/fr/reglages", "/fr/regles"]) {
         await page.goto(adresse);
         await sansDefaut(`${adresse} à ${viewport.width}`);
       }

@@ -286,3 +286,144 @@
   color: var(--galet);
   cursor: not-allowed;
 }
+
+.depart h2:focus {
+  outline: none;
+}
+
+/* Sur téléphone, un écran à la fois : la file, ou ce qu'on relit. */
+.cadre[data-ouvert] > .cote,
+.cadre:not([data-ouvert]) > .panneau,
+.touches,
+.panneau kbd {
+  display: none;
+}
+
+/* La file à gauche, ce qu'on relit à droite (planche F12, E2). */
+@media (min-width: 900px) {
+  main.large {
+    max-width: 1360px;
+    padding: var(--e-3) 40px 80px;
+  }
+
+  .etroit {
+    max-width: 40rem;
+  }
+
+  .espace > div > [role="tablist"] {
+    max-width: 300px;
+  }
+
+  .cadre:not([data-ouvert]) {
+    max-width: 40rem;
+  }
+
+  .cadre[data-ouvert] {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 720px);
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .cadre[data-ouvert] > .cote {
+    display: block;
+  }
+
+  /* À côté des onglets : la place est libre au-dessus. */
+  .espace .panneau {
+    margin-top: -4.5rem;
+  }
+
+  .cote {
+    position: sticky;
+    top: 0;
+    max-height: 100dvh;
+    margin-inline: calc(-1 * var(--e-3));
+    padding: var(--e-1) var(--e-3) var(--e-5);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .cadre[data-ouvert] .depart,
+  .panneau .retour {
+    display: none;
+  }
+
+  .cadre[data-ouvert] section:first-of-type h3 {
+    margin-top: 0;
+  }
+
+  .cote > p + ul {
+    margin-top: var(--e-3);
+  }
+
+  .panneau > div > a {
+    width: fit-content;
+    padding-inline: var(--e-5);
+  }
+
+  .cote .file button {
+    min-height: 60px;
+    padding: var(--e-3);
+  }
+
+  .cote .file button:hover {
+    background: var(--surface);
+  }
+
+  .cote .file button[aria-current] {
+    border-radius: var(--arrondi-bouton);
+    background: var(--surface-2);
+  }
+
+  .cote .file .ficheRegion,
+  .cote .file .ficheRegion[aria-current] {
+    border-radius: 0 var(--arrondi-bouton) var(--arrondi-bouton) 0;
+  }
+
+  .panneau h2 {
+    font-size: 36px;
+  }
+
+  .decisions {
+    position: static;
+    grid-template-columns: auto auto 1fr;
+    margin-inline: 0;
+    padding-inline: 0;
+    border-top: 0;
+  }
+
+  .decisions button {
+    padding-inline: var(--e-5);
+  }
+}
+
+@media (min-width: 1200px) {
+  .cadre {
+    column-gap: 56px;
+  }
+
+  .cote {
+    top: 68px;
+    max-height: calc(100dvh - 68px);
+  }
+}
+
+/* Les lettres ne s'affichent qu'avec un vrai clavier : souris ou pavé tactile. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .touches {
+    display: block;
+    margin: var(--e-4) 0 0;
+    color: var(--galet);
+    font: 13px/1.5 var(--police-chiffres);
+  }
+
+  .panneau kbd {
+    display: inline-block;
+    margin-left: var(--e-2);
+    padding: 0 7px;
+    border: 1px solid currentcolor;
+    border-radius: 5px;
+    font: 13px/1.5 var(--police-chiffres);
+  }
+}

@@ -6,6 +6,7 @@ import { Onglets } from "@/components";
 import { FichesAVerifier, type FicheAVerifier } from "./FichesAVerifier";
 import { Relecture } from "./Relecture";
 import styles from "../modifier/[region]/[slug]/editeur.module.css";
+import r from "./relecture.module.css";
 
 /**
  * Espace relecteur : la file (planche J5 D) et les fiches à vérifier (planche « Fiches à vérifier »).
@@ -41,24 +42,26 @@ export function EspaceRelecture({ langue }: { langue: "fr" | "en" }) {
   }
   if (fiches === null) return <Relecture langue={langue} />;
   return (
-    <Onglets
-      libelle={t("espace")}
-      onglets={[
-        { id: "file", titre: t("ongletFile"), contenu: <Relecture langue={langue} /> },
-        {
-          id: "fiches",
-          titre: t("ongletFiches"),
-          nombre: fiches.length,
-          contenu: (
-            <FichesAVerifier
-              langue={langue}
-              fiches={fiches}
-              retirer={(v) => setFiches((f) => (f ? f.filter((x) => x.version !== v) : f))}
-              recharger={() => void charger()}
-            />
-          ),
-        },
-      ]}
-    />
+    <div className={r.espace}>
+      <Onglets
+        libelle={t("espace")}
+        onglets={[
+          { id: "file", titre: t("ongletFile"), contenu: <Relecture langue={langue} /> },
+          {
+            id: "fiches",
+            titre: t("ongletFiches"),
+            nombre: fiches.length,
+            contenu: (
+              <FichesAVerifier
+                langue={langue}
+                fiches={fiches}
+                retirer={(v) => setFiches((f) => (f ? f.filter((x) => x.version !== v) : f))}
+                recharger={() => void charger()}
+              />
+            ),
+          },
+        ]}
+      />
+    </div>
   );
 }

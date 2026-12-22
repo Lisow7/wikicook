@@ -3,6 +3,7 @@ import {
   doseAffichee,
   doseDansPhrase,
   etapeEnTexte,
+  quantiteExacte,
   segmenterEtape,
   type IngredientDose,
 } from "./doses";
@@ -129,5 +130,18 @@ describe("segmenterEtape", () => {
     expect(etapeEnTexte(segmenterEtape("Ajouter {inconnu}", ingredients, 1, "fr"))).toBe(
       "Ajouter {inconnu}",
     );
+  });
+});
+
+describe("quantiteExacte", () => {
+  it("écrit l'unité en clair, sans arrondir : un relecteur doit voir le vrai chiffre", () => {
+    expect(quantiteExacte(1, "c_soupe", "fr")).toBe("1 c. à soupe");
+    expect(quantiteExacte(2.125, "c_cafe", "fr")).toBe("2,125 c. à café");
+    expect(quantiteExacte(2, "pincee", "en")).toBe("2 pinches");
+    expect(quantiteExacte(3, "piece", "fr")).toBe("3");
+  });
+
+  it("garde une unité inconnue telle quelle", () => {
+    expect(quantiteExacte(1, "louche", "fr")).toBe("1 louche");
   });
 });

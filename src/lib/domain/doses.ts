@@ -55,6 +55,13 @@ function auPluriel(quantite: number, langue: LangueFiche): boolean {
   return langue === "fr" ? quantite >= 2 : quantite !== 1;
 }
 
+/** Une quantité telle qu'elle est écrite dans la fiche, sans arrondi (relecture) : « 2,25 c. à café ». */
+export function quantiteExacte(quantite: number, unite: string, langue: LangueFiche): string {
+  const noms = (UNITES[langue] as Record<string, readonly [string, string]>)[unite];
+  const nombre = quantite.toLocaleString(langue, { maximumFractionDigits: 10 });
+  return `${nombre} ${noms ? noms[auPluriel(quantite, langue) ? 1 : 0] : unite}`.trim();
+}
+
 // U+00A0 : le nombre et son unité ne sont jamais coupés en fin de ligne.
 const INSECABLE = "\u00a0";
 

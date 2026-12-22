@@ -87,3 +87,43 @@
     font-size: 30px;
   }
 }
+
+/* Une colonne à gauche (sommaire ou file de relecture) : le titre s'aligne sur la page. */
+@media (min-width: 900px) {
+  .page[data-colonne] {
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: 40px;
+    max-width: 1360px;
+    padding: 0 40px;
+  }
+
+  .page[data-colonne="file"] {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--e-1);
+  }
+
+  .page[data-colonne] .icone {
+    margin-left: -11px;
+  }
+
+  .page[data-colonne] .titrePage {
+    justify-self: start;
+    font-size: 34px;
+    line-height: 1.1;
+    text-align: start;
+  }
+
+  .page[data-colonne="sommaire"] .titrePage {
+    font-size: 48px;
+  }
+
+  .page[data-colonne] > span {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page[data-colonne="sommaire"] {
+    column-gap: 56px;
+  }
+}

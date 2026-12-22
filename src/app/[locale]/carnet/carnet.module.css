@@ -569,6 +569,18 @@
     font-size: 44px;
   }
 
+  /* Aligné sous le titre : centré, le message flotterait au milieu du vide. */
+  .vide {
+    margin-top: var(--e-5);
+    text-align: start;
+  }
+
+  .vide p {
+    max-width: 400px;
+    margin-inline: 0;
+    font-size: 16px;
+  }
+
   .retour:not([data-collection]) {
     display: none;
   }

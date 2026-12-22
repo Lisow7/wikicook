@@ -5,11 +5,16 @@ import { useTranslations } from "next-intl";
 import { getPathname, Link } from "@/i18n/navigation";
 import { regionParId } from "@/lib/contenu/regions";
 import { envoyer } from "@/lib/compte/client";
+import { quantiteExacte } from "@/lib/domain/doses";
 import type { Changement, Json } from "@/lib/domain/edition";
 import styles from "../modifier/[region]/[slug]/editeur.module.css";
 import r from "./relecture.module.css";
+import { grandEcran, useTouches } from "./useTouches";
 
-/** Espace relecteur (planche J5 D1-D4) : la file, une proposition à la fois, les signalements. */
+/**
+ * Espace relecteur (planches J5 D1-D4 et F12 E2) : la file, une proposition à la fois, les
+ * signalements. Dès 900 px, la file reste à gauche et ce qu'on relit s'ouvre à droite.
+ */
 
 interface Proposition {
   id: string;
@@ -67,13 +72,16 @@ type Ecran =
 const MOTIFS = ["source", "contredit", "sante", "copie", "pub", "autre"] as const;
 const STATUTS = ["received", "in_progress", "fixed", "refused"] as const;
 
-function texteCourt(v: Json | undefined): string {
+function texteCourt(v: Json | undefined, langue: "fr" | "en"): string {
   if (v === undefined || v === null) return "";
   if (typeof v !== "object") return String(v);
-  if (Array.isArray(v)) return v.map(texteCourt).join(", ");
+  if (Array.isArray(v)) return v.map((x) => texteCourt(x, langue)).join(", ");
   if (typeof v.texte === "string") return v.texte;
   if (typeof v.nom === "string") {
-    const dose = [v.quantite, v.unite].filter((x) => x !== undefined && x !== null).join(" ");
+    const dose =
+      typeof v.quantite === "number"
+        ? quantiteExacte(v.quantite, String(v.unite ?? ""), langue)
+        : "";
     return `${dose} ${v.nom}`.trim();
   }
   if (typeof v.titre === "string") return v.titre;
@@ -100,7 +108,35 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
   const [bandeau, setBandeau] = useState(false);
   const titre = useRef<HTMLHeadingElement>(null);
   const dialogue = useRef<HTMLDialogElement>(null);
+  const zone = useRef<HTMLDivElement>(null);
+  const boutonValider = useRef<HTMLButtonElement>(null);
   const date = new Intl.DateTimeFormat(langue, { dateStyle: "medium", timeStyle: "short" });
+
+  const ouvrir = useCallback((p: Proposition) => {
+    setCoches([false, false, false]);
+    setErreur("");
+    setEcran({ e: "proposition", id: p.id });
+  }, []);
+
+  const ouvrirSignalement = useCallback((s: Signalement) => {
+    setStatut(s.statut === "received" ? "in_progress" : s.statut);
+    setReponse(s.reponse ?? "");
+    setBandeau(s.bandeau);
+    setErreur("");
+    setEcran({ e: "signalement", id: s.id });
+  }, []);
+
+  /** La file ; sur grand écran, sa première ligne s'ouvre à droite, sans attendre un clic. */
+  const montrerLaFile = useCallback(
+    ({ propositions, signalements }: File) => {
+      const [p] = propositions;
+      const [s] = signalements;
+      if (grandEcran() && p) ouvrir(p);
+      else if (grandEcran() && s) ouvrirSignalement(s);
+      else setEcran({ e: "file" });
+    },
+    [ouvrir, ouvrirSignalement],
+  );
 
   const charger = useCallback(async () => {
     setEcran({ e: "chargement" });
@@ -112,12 +148,13 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
       if (reponse.status === 401) return setEcran({ e: "erreur", quoi: "connexion" });
       if (reponse.status === 403) return setEcran({ e: "erreur", quoi: "role" });
       if (!reponse.ok) throw new Error(String(reponse.status));
-      setFile((await reponse.json()) as File);
-      setEcran({ e: "file" });
+      const lue = (await reponse.json()) as File;
+      setFile(lue);
+      montrerLaFile(lue);
     } catch {
       setEcran({ e: "erreur", quoi: "indisponible" });
     }
-  }, []);
+  }, [montrerLaFile]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture au chargement
@@ -161,20 +198,6 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
     return tm(`elements.${c.genre}`);
   };
 
-  function ouvrir(p: Proposition) {
-    setCoches([false, false, false]);
-    setErreur("");
-    setEcran({ e: "proposition", id: p.id });
-  }
-
-  function ouvrirSignalement(s: Signalement) {
-    setStatut(s.statut === "received" ? "in_progress" : s.statut);
-    setReponse(s.reponse ?? "");
-    setBandeau(s.bandeau);
-    setErreur("");
-    setEcran({ e: "signalement", id: s.id });
-  }
-
   function ouvrirFeuille(decision: "asked" | "refused") {
     setFeuille(decision);
     setMotif(null);
@@ -188,13 +211,8 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
     setFile((f) =>
       f ? { ...f, propositions: f.propositions.filter((p) => p.id !== idTraite) } : f,
     );
-    const suivante = reste[0];
-    if (suivante) {
-      setCoches([false, false, false]);
-      setEcran({ e: "proposition", id: suivante.id });
-    } else {
-      setEcran({ e: "file" });
-    }
+    if (reste[0]) ouvrir(reste[0]);
+    else if (file) montrerLaFile({ ...file, propositions: [] });
   }
 
   async function decider(p: Proposition, decision: "validated" | "asked" | "refused") {
@@ -257,20 +275,43 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
       return;
     }
     setAnnonce(t("enregistre"));
-    setFile((f) => {
-      if (!f) return f;
-      const fini = statut === "fixed" || statut === "refused";
-      return {
-        ...f,
-        signalements: fini
-          ? f.signalements.filter((x) => x.id !== s.id)
-          : f.signalements.map((x) =>
-              x.id === s.id ? { ...x, statut, reponse: texte || x.reponse, bandeau } : x,
-            ),
-      };
-    });
-    setEcran({ e: "file" });
+    if (!file) return;
+    const fini = statut === "fixed" || statut === "refused";
+    const suivante: File = {
+      ...file,
+      signalements: fini
+        ? file.signalements.filter((x) => x.id !== s.id)
+        : file.signalements.map((x) =>
+            x.id === s.id ? { ...x, statut, reponse: texte || x.reponse, bandeau } : x,
+          ),
+    };
+    setFile(suivante);
+    // Pris en charge : il reste ouvert à droite, sa ligne à gauche a changé de statut.
+    if (fini || !grandEcran()) montrerLaFile(suivante);
   }
+
+  const ouvert = ecran.e === "proposition" || ecran.e === "signalement" ? ecran.id : null;
+
+  /** Ligne suivante ou précédente de la file, signalements compris (touches J et K). */
+  function changerDeLigne(pas: 1 | -1) {
+    const lignes = [
+      ...(file?.propositions ?? []).map((p) => ({ id: p.id, ouvrir: () => ouvrir(p) })),
+      ...(file?.signalements ?? []).map((s) => ({ id: s.id, ouvrir: () => ouvrirSignalement(s) })),
+    ];
+    const ici = lignes.findIndex((l) => l.id === ouvert);
+    lignes[ici < 0 ? 0 : ici + pas]?.ouvrir();
+  }
+
+  const enProposition = ecran.e === "proposition";
+  const touches = useTouches(zone, {
+    j: () => changerDeLigne(1),
+    k: () => changerDeLigne(-1),
+    // Valider publie : la touche place sur le bouton, Entrée confirme.
+    v: enProposition && (() => boutonValider.current?.focus()),
+    d: enProposition && (() => ouvrirFeuille("asked")),
+    r: enProposition && (() => ouvrirFeuille("refused")),
+  });
+  const lettre = (l: string) => (touches ? <kbd aria-hidden="true">{l}</kbd> : null);
 
   const zoneAnnonce = (
     <p className={styles.cache} role="status">
@@ -288,7 +329,7 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
   }
   if (ecran.e === "erreur") {
     return (
-      <div>
+      <div className={r.etroit}>
         <p className={styles.alerte} role="alert">
           {t(ecran.quoi)}
         </p>
@@ -306,19 +347,18 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
   }
   if (!file) return null;
 
-  const props = file.propositions;
+  const { propositions: props, signalements } = file;
   const urgents = props.filter((p) => p.urgence === 1).length;
 
   // ——— Une proposition (D2-D3) ———
-  if (ecran.e === "proposition") {
-    const i = props.findIndex((p) => p.id === ecran.id);
+  function vueProposition(id: string) {
+    const i = props.findIndex((p) => p.id === id);
     const p = props[i];
     if (!p) return null;
     const genres = [...new Set(p.changements.map((c) => tm(`elements.${c.genre}`)))];
     const fiche = adresseFiche(p.region, p.slug);
     return (
       <div>
-        {zoneAnnonce}
         <p className={styles.meta}>
           {p.urgence === 1
             ? t("positionUrgent", { n: i + 1, total: props.length })
@@ -348,11 +388,11 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
               <div className={r.avantApres}>
                 <div data-cote="avant">
                   <span>{t("avant")}</span>
-                  {texteCourt(c.avant) || t("ajoute")}
+                  {texteCourt(c.avant, langue) || t("ajoute")}
                 </div>
                 <div data-cote="apres">
                   <span>{t("apres")}</span>
-                  {texteCourt(c.apres) || t("retire")}
+                  {texteCourt(c.apres, langue) || t("retire")}
                 </div>
               </div>
             </li>
@@ -394,25 +434,44 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
               {t("voirFiche")}
             </a>
           ) : null}
-          <button type="button" className={styles.lien} onClick={() => setEcran({ e: "file" })}>
+          <button
+            type="button"
+            className={`${styles.lien} ${r.retour}`}
+            onClick={() => setEcran({ e: "file" })}
+          >
             {t("retourFile")}
           </button>
         </div>
         <div className={r.decisions}>
-          <button type="button" className={styles.contour} onClick={() => ouvrirFeuille("refused")}>
+          <button
+            type="button"
+            className={styles.contour}
+            aria-keyshortcuts={touches ? "R" : undefined}
+            onClick={() => ouvrirFeuille("refused")}
+          >
             {t("refuser")}
-          </button>
-          <button type="button" className={styles.contour} onClick={() => ouvrirFeuille("asked")}>
-            {t("demander")}
+            {lettre("R")}
           </button>
           <button
             type="button"
+            className={styles.contour}
+            aria-keyshortcuts={touches ? "D" : undefined}
+            onClick={() => ouvrirFeuille("asked")}
+          >
+            {t("demander")}
+            {lettre("D")}
+          </button>
+          <button
+            ref={boutonValider}
+            type="button"
+            aria-keyshortcuts={touches ? "V" : undefined}
             className={styles.plein}
             disabled={envoi}
             aria-busy={envoi}
             onClick={() => void decider(p, "validated")}
           >
             {envoi ? t("envoi") : t("valider")}
+            {lettre("V")}
           </button>
         </div>
         <dialog
@@ -498,8 +557,8 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
   }
 
   // ——— Un signalement ———
-  if (ecran.e === "signalement") {
-    const s = file.signalements.find((x) => x.id === ecran.id);
+  function vueSignalement(id: string) {
+    const s = signalements.find((x) => x.id === id);
     if (!s) return null;
     const fiche = adresseFiche(s.region, s.slug);
     const type = s.genre === "error" ? ts(`typesErreur.${s.type}`) : ts(`typesIllicite.${s.type}`);
@@ -585,7 +644,11 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
           </>
         ) : null}
         <div className={styles.boutons}>
-          <button type="button" className={styles.contour} onClick={() => setEcran({ e: "file" })}>
+          <button
+            type="button"
+            className={`${styles.contour} ${r.retour}`}
+            onClick={() => setEcran({ e: "file" })}
+          >
             {t("retourFile")}
           </button>
           <button type="submit" className={styles.plein} disabled={envoi} aria-busy={envoi}>
@@ -597,10 +660,10 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
   }
 
   // ——— La file (D1), ou « Tout est relu » (D4) ———
-  if (props.length === 0 && file.signalements.length === 0) {
+  if (props.length === 0 && signalements.length === 0) {
     const b = file.bilan ?? { validees: 0, demandes: 0, refusees: 0 };
     return (
-      <div>
+      <div className={r.etroit}>
         {zoneAnnonce}
         <svg
           className={r.coche}
@@ -645,92 +708,112 @@ export function Relecture({ langue }: { langue: "fr" | "en" }) {
   const premiere = props.find((p) => p.urgence === 1) ?? props[0];
 
   return (
-    <div>
+    <div ref={zone} className={r.cadre} data-ouvert={ouvert !== null || undefined}>
       {zoneAnnonce}
-      <h2 ref={titre} tabIndex={-1} className={styles.meta}>
-        {t("espace")}
-      </h2>
-      <dl className={r.cases}>
-        <div data-urgent={urgents > 0 || undefined}>
-          <dt>{t("urgent")}</dt>
-          <dd>{urgents}</dd>
+      <div className={r.cote}>
+        <div className={r.depart}>
+          <h2 ref={ouvert ? undefined : titre} tabIndex={-1} className={styles.meta}>
+            {t("espace")}
+          </h2>
+          <dl className={r.cases}>
+            <div data-urgent={urgents > 0 || undefined}>
+              <dt>{t("urgent")}</dt>
+              <dd>{urgents}</dd>
+            </div>
+            <div>
+              <dt>{t("aRelire")}</dt>
+              <dd>{props.length}</dd>
+            </div>
+            <div>
+              <dt>{t("signalements")}</dt>
+              <dd>{signalements.length}</dd>
+            </div>
+          </dl>
+          {premiere ? (
+            <button type="button" className={styles.plein} onClick={() => ouvrir(premiere)}>
+              {urgents > 0 ? t("commencer") : t("commencerFile")}
+            </button>
+          ) : null}
         </div>
-        <div>
-          <dt>{t("aRelire")}</dt>
-          <dd>{props.length}</dd>
-        </div>
-        <div>
-          <dt>{t("signalements")}</dt>
-          <dd>{file.signalements.length}</dd>
-        </div>
-      </dl>
-      {premiere ? (
-        <button type="button" className={styles.plein} onClick={() => ouvrir(premiere)}>
-          {urgents > 0 ? t("commencer") : t("commencerFile")}
-        </button>
-      ) : null}
-      {groupes.map((g) => (
-        <section key={g.u}>
-          <h3 className={styles.rubrique}>
-            {t(`groupes.${g.u}`)} <span>{g.liste.length}</span>
-          </h3>
-          <ul className={r.file}>
-            {g.liste.map((p) => (
-              <li key={p.id}>
-                <button type="button" onClick={() => ouvrir(p)}>
-                  <span className={r.ligneTitre}>
-                    <strong>{p.titre}</strong>
-                    {p.alertes.length > 0 ? (
-                      <span className={r.etiquette}>{t("alerteAuto")}</span>
-                    ) : null}
-                    {p.statut === "asked" ? (
-                      <span className={r.etiquetteCalme}>{t("attendAuteur")}</span>
-                    ) : null}
-                  </span>
-                  <span>
-                    {p.alertes[0]
-                      ? tm(`alertes.${p.alertes[0].code}`, { detail: p.alertes[0].detail })
-                      : p.motif}
-                  </span>
-                  <small>
-                    {t("ilYa", { auteur: p.auteur, date: date.format(new Date(p.cree_le)) })}
-                  </small>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      {file.signalements.length > 0 ? (
-        <section>
-          <h3 className={styles.rubrique}>
-            {t("groupeSignalements")} <span>{file.signalements.length}</span>
-          </h3>
-          <ul className={r.file}>
-            {file.signalements.map((s) => (
-              <li key={s.id}>
-                <button type="button" onClick={() => ouvrirSignalement(s)}>
-                  <span className={r.ligneTitre}>
-                    <strong>
-                      {s.titre ?? tp("page")} · {ou(s.cible)}
-                    </strong>
-                    {s.bandeau ? <span className={r.etiquette}>{t("alerteAuto")}</span> : null}
-                  </span>
-                  <span>
-                    {s.genre === "error"
-                      ? ts(`typesErreur.${s.type}`)
-                      : `${tp("illicite")} · ${ts(`typesIllicite.${s.type}`)}`}
-                    {s.juste ? ` · ${t("juste", { texte: s.juste })}` : ""}
-                  </span>
-                  <small>
-                    {s.code} · {tp(`statuts.${s.statut}`)}
-                  </small>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+        {groupes.map((g) => (
+          <section key={g.u}>
+            <h3 className={styles.rubrique}>
+              {t(`groupes.${g.u}`)} <span>{g.liste.length}</span>
+            </h3>
+            <ul className={r.file}>
+              {g.liste.map((p) => (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    aria-current={p.id === ouvert || undefined}
+                    onClick={() => ouvrir(p)}
+                  >
+                    <span className={r.ligneTitre}>
+                      <strong>{p.titre}</strong>
+                      {p.alertes.length > 0 ? (
+                        <span className={r.etiquette}>{t("alerteAuto")}</span>
+                      ) : null}
+                      {p.statut === "asked" ? (
+                        <span className={r.etiquetteCalme}>{t("attendAuteur")}</span>
+                      ) : null}
+                    </span>
+                    <span>
+                      {p.alertes[0]
+                        ? tm(`alertes.${p.alertes[0].code}`, { detail: p.alertes[0].detail })
+                        : p.motif}
+                    </span>
+                    <small>
+                      {t("ilYa", { auteur: p.auteur, date: date.format(new Date(p.cree_le)) })}
+                    </small>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        {signalements.length > 0 ? (
+          <section>
+            <h3 className={styles.rubrique}>
+              {t("groupeSignalements")} <span>{signalements.length}</span>
+            </h3>
+            <ul className={r.file}>
+              {signalements.map((s) => (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    aria-current={s.id === ouvert || undefined}
+                    onClick={() => ouvrirSignalement(s)}
+                  >
+                    <span className={r.ligneTitre}>
+                      <strong>
+                        {s.titre ?? tp("page")} · {ou(s.cible)}
+                      </strong>
+                      {s.bandeau ? <span className={r.etiquette}>{t("alerteAuto")}</span> : null}
+                    </span>
+                    <span>
+                      {s.genre === "error"
+                        ? ts(`typesErreur.${s.type}`)
+                        : `${tp("illicite")} · ${ts(`typesIllicite.${s.type}`)}`}
+                      {s.juste ? ` · ${t("juste", { texte: s.juste })}` : ""}
+                    </span>
+                    <small>
+                      {s.code} · {tp(`statuts.${s.statut}`)}
+                    </small>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {touches ? <p className={r.touches}>{t("touches")}</p> : null}
+      </div>
+      <div className={r.panneau}>
+        {ecran.e === "proposition"
+          ? vueProposition(ecran.id)
+          : ecran.e === "signalement"
+            ? vueSignalement(ecran.id)
+            : null}
+      </div>
     </div>
   );
 }

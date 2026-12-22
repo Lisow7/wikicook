@@ -106,22 +106,28 @@ test("un membre ou un visiteur ne voit pas la file", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Se connecter" })).toBeVisible();
 });
 
-test("la file : urgent d'abord, signalements à part", async ({ page }) => {
+test("la file : urgent d'abord, signalements à part", async ({ page, isMobile }) => {
   await serveur(page, {
     propositions: PROPOSITIONS,
     signalements: SIGNALEMENTS,
     bilan: { validees: 0, demandes: 0, refusees: 0 },
   });
   await page.goto(RELECTURE);
-  await expect(page.getByRole("button", { name: "Commencer par l’urgent" })).toBeVisible();
+  if (isMobile) {
+    await expect(page.getByRole("button", { name: "Commencer par l’urgent" })).toBeVisible();
+  } else {
+    // Dès 900 px : la file à gauche, sa première ligne déjà ouverte à droite (planche F12, E2).
+    await expect(page.getByText("1 sur 2 · urgent")).toBeVisible();
+    await expect(page.locator('main button[aria-current="true"]')).toContainText("Dal tadka");
+  }
   await expect(page.getByRole("heading", { name: /^Urgent\s:\ssécurité/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /^Cuisson et dosages/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /^Signalements/ })).toBeVisible();
-  await expect(page.getByText(/Allergène retiré\s:\slait/)).toBeVisible();
+  await expect(page.getByText(/Allergène retiré\s:\slait/).first()).toBeVisible();
   await sansViolation(page, "file");
 });
 
-test("valider puis refuser avec un motif : la file avance", async ({ page }) => {
+test("valider puis refuser avec un motif : la file avance", async ({ page, isMobile }) => {
   await serveur(page, { propositions: PROPOSITIONS, signalements: [], bilan: null });
   const decisions: Record<string, unknown>[] = [];
   await page.route("**/api/relecture/proposition", (r) => {
@@ -129,11 +135,11 @@ test("valider puis refuser avec un motif : la file avance", async ({ page }) => 
     return json(r, { ok: true });
   });
   await page.goto(RELECTURE);
-  await page.getByRole("button", { name: "Commencer par l’urgent" }).click();
+  if (isMobile) await page.getByRole("button", { name: "Commencer par l’urgent" }).click();
   await expect(page.getByText("1 sur 2 · urgent")).toBeVisible();
-  await expect(page.getByText("Camille", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText(/^Camille · .* modification/)).toBeVisible();
   await expect(page.getByText(/3e modification de ce compte/)).toBeVisible();
-  await expect(page.getByText("1 c_soupe huile neutre")).toBeVisible();
+  await expect(page.getByText("1 c. à soupe huile neutre")).toBeVisible();
   await sansViolation(page, "proposition");
   await page.getByRole("button", { name: "Valider" }).click();
   await expect(page.getByText("2 sur 2")).toBeHidden();
@@ -161,7 +167,7 @@ test("traiter un signalement d'allergène : statut, réponse, bandeau", async ({
   });
   await page.goto(RELECTURE);
   await page.getByRole("button", { name: /Dal tadka · ingrédient ghee tadka/ }).click();
-  await expect(page.getByText(/Juste\s:\s« Contient du lait »/)).toBeVisible();
+  await expect(page.getByText(/^Juste\s:\s« Contient du lait »/)).toBeVisible();
   await expect(page.getByLabel(/Bandeau « Allergène en vérification »/)).toBeChecked();
   await sansViolation(page, "signalement");
   await page.getByRole("radio", { name: "Refusé" }).check();
@@ -179,6 +185,69 @@ test("traiter un signalement d'allergène : statut, réponse, bandeau", async ({
     statut: "fixed",
     reponse: "Merci, la fiche indique maintenant le lait.",
   });
+});
+
+test("au clavier : J et K changent de ligne, V, D et R préparent la décision", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "clavier d'ordinateur");
+  await serveur(page, { propositions: PROPOSITIONS, signalements: SIGNALEMENTS, bilan: null });
+  let envois = 0;
+  await page.route("**/api/relecture/proposition", (r) => {
+    envois += 1;
+    return json(r, { ok: true });
+  });
+  await page.goto(RELECTURE);
+  await expect(page.getByText("1 sur 2 · urgent")).toBeVisible();
+  await page.keyboard.press("j");
+  await expect(page.getByText("2 sur 2")).toBeVisible();
+  await page.keyboard.press("j");
+  await expect(page.getByText(/Signalement n° 0412/)).toBeVisible();
+  // Dernière ligne : J ne fait rien, et V ne vise pas un signalement.
+  await page.keyboard.press("j");
+  await page.keyboard.press("v");
+  await expect(page.getByText(/Signalement n° 0412/)).toBeVisible();
+  // Dans un champ, une lettre reste une lettre.
+  const reponse = page.getByLabel("Réponse à la personne");
+  await reponse.fill("");
+  await reponse.press("k");
+  await expect(reponse).toHaveValue("k");
+  await page.getByRole("heading", { level: 2 }).focus();
+  await page.keyboard.press("k");
+  await page.keyboard.press("k");
+  await expect(page.getByText("1 sur 2 · urgent")).toBeVisible();
+
+  await page.keyboard.press("d");
+  const feuille = page.getByRole("dialog");
+  await expect(feuille.getByRole("radio", { name: "Demander une précision" })).toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(feuille).toBeHidden();
+  await page.keyboard.press("r");
+  await expect(feuille.getByRole("radio", { name: "Refuser" })).toBeChecked();
+  await page.keyboard.press("Escape");
+
+  // Une seule touche ne publie jamais : V vise le bouton, Entrée confirme.
+  await page.keyboard.press("v");
+  await expect(page.getByRole("button", { name: "Valider" })).toBeFocused();
+  expect(envois).toBe(0);
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("1 sur 1")).toBeVisible();
+  expect(envois).toBe(1);
+});
+
+test("les touches de relecture se coupent dans les réglages (WCAG 2.1.4)", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "clavier d'ordinateur");
+  await page.addInitScript(() => localStorage.setItem("wk-raccourcis", "non"));
+  await serveur(page, { propositions: PROPOSITIONS, signalements: [], bilan: null });
+  await page.goto(RELECTURE);
+  await expect(page.getByText("1 sur 2 · urgent")).toBeVisible();
+  await page.keyboard.press("j");
+  await expect(page.getByText("1 sur 2 · urgent")).toBeVisible();
+  await expect(page.locator("main kbd")).toHaveCount(0);
 });
 
 test("tout est relu, et la panne se rattrape", async ({ page }) => {
