@@ -111,6 +111,16 @@
   accent-color: var(--plein-fond);
 }
 
+.avecIcone {
+  display: inline-flex;
+  gap: var(--e-3);
+  align-items: center;
+}
+
+.avecIcone svg {
+  flex: none;
+}
+
 .valeur {
   color: var(--galet);
   font-size: 15px;

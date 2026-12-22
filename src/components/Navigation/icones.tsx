@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
+import { Dessin } from "./Dessin";
 
-/** Icônes de la navigation (planche F12) : même trait partout, toujours accompagnées d'un mot. */
+/** Icônes de la navigation et du carnet (planche F12) : même trait, toujours avec un mot. */
 const TRACES = {
   accueil: <path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" />,
   chercher: (
@@ -31,24 +32,18 @@ const TRACES = {
     </>
   ),
   chevron: <path d="m6 9 6 6 6-6" />,
+  crayon: <path d="M4 20h4L19 9l-4-4L4 16z" />,
+  reglages: (
+    <>
+      <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+      <circle cx="16" cy="7" r="2" />
+      <circle cx="10" cy="17" r="2" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type NomIcone = keyof typeof TRACES;
 
-export function Icone({ nom, taille = 22 }: { nom: NomIcone; taille?: number }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width={taille}
-      height={taille}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {TRACES[nom]}
-    </svg>
-  );
+export function Icone({ nom, taille }: { nom: NomIcone; taille?: number }) {
+  return <Dessin taille={taille}>{TRACES[nom]}</Dessin>;
 }

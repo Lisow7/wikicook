@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { captureException } from "@sentry/nextjs";
 import { EnTete } from "@/components/EnTete/EnTete";
+import { Icone } from "@/components/Navigation/icones";
 import { Carre } from "@/components/Etiquette/Carre";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
@@ -201,7 +202,7 @@ export default async function PageRecherche({
                   <div className={page.outils}>
                     {filtres && (
                       <button type="button" popoverTarget={FILTRES} className={page.filtrer}>
-                        <Reglette />
+                        <Icone nom="reglages" taille={20} />
                         {t("filtrer")}
                       </button>
                     )}
@@ -255,25 +256,6 @@ export default async function PageRecherche({
         )}
       </main>
     </>
-  );
-}
-
-function Reglette() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    >
-      <path d="M4 8h9M19 8h1M4 16h1M11 16h9" />
-      <circle cx="16" cy="8" r="2.5" />
-      <circle cx="8" cy="16" r="2.5" />
-    </svg>
   );
 }
 
