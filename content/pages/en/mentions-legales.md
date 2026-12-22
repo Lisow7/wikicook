@@ -1,7 +1,7 @@
 ---
 titre: Legal notice
 description: Who publishes WikiCook, who hosts it and how to reach us.
-maj: 2026-12-18
+maj: 2026-12-22
 ---
 
 ## Publisher
@@ -25,6 +25,8 @@ For illegal content, please use the “Report” link at the bottom of the page 
 ## Content and licence
 
 The wiki’s texts are published under the [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en) licence (CC BY-SA 4.0). Each photo has its own licence and author, shown below the photo.
+
+The site’s code is published under the GNU AGPL 3.0 licence, [on GitHub](https://github.com/Lisow7/wikicook). The WikiCook name and icon are not covered by these licences.
 
 Ingredient names in other languages come from [Wikidata](https://www.wikidata.org/) (public domain, CC0).
 
