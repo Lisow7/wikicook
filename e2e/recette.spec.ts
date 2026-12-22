@@ -56,15 +56,15 @@ test("les allergènes viennent des ingrédients ; toucher une étiquette montre 
   page,
 }) => {
   await expect(page.getByRole("group", { name: "Contient" }).getByRole("button")).toHaveText([
-    "Gluten",
-    "Lait",
+    /^Gluten/,
+    /^Lait/,
   ]);
   const traces = page.getByRole("group", { name: /Traces possibles/ });
-  await expect(traces.getByRole("button")).toHaveText(["Céleri", "Moutarde"]);
-  const gluten = page.getByRole("button", { name: "Gluten" });
+  await expect(traces.getByRole("button")).toHaveText([/^Céleri/, /^Moutarde/]);
+  const gluten = page.getByRole("button", { name: "Gluten", exact: true });
   await gluten.click();
   await expect(gluten).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText("Gluten : asa-fœtida")).toBeVisible();
+  await expect(page.locator("#explication").getByText("Gluten : asa-fœtida")).toBeVisible();
   await expect(
     page.getByRole("paragraph").filter({ hasText: "asa-fœtida → 1 gousse d’ail en plus" }),
   ).toBeVisible();

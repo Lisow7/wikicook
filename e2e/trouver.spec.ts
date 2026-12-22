@@ -78,3 +78,13 @@ for (const schema of ["light", "dark"] as const) {
     }
   });
 }
+
+test("ma table : une recette trouvée qui ne va pas porte une étiquette rouge", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("wk-table", "gluten"));
+  await page.goto("/fr/recherche?q=dal%20tadka&genre=recette");
+  const dal = page.getByRole("listitem").filter({ hasText: "Dal tadka" });
+  await expect(dal.getByText("Gluten", { exact: true })).toBeVisible();
+  await expect(dal.getByText("Lait", { exact: true })).toBeHidden();
+  await page.goto("/fr/avec-ce-que-j-ai?i=ghee&i=cumin&i=curcuma");
+  await expect(dal.getByText("Gluten", { exact: true })).toBeVisible();
+});

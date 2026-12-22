@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import {
@@ -12,12 +12,6 @@ import {
   type Taille,
   type Theme,
 } from "@/lib/appareil/apparence";
-import {
-  lirePersonnes,
-  PERSONNES_MAX,
-  PERSONNES_MIN,
-  retenirPersonnes,
-} from "@/lib/appareil/table";
 import { choisirRaccourcis, raccourcisActifs } from "@/lib/appareil/raccourcis";
 import styles from "./reglages.module.css";
 
@@ -64,32 +58,23 @@ function Segments<T extends string>({
   );
 }
 
-/** Thème et taille du texte (propres à l'appareil), langue, table. */
-export function Reglages() {
+/** Thème et taille du texte (propres à l'appareil), langue, puis `table` (la ligne « Ma table »). */
+export function Reglages({ table }: { table: ReactNode }) {
   const t = useTranslations("Reglages");
   const locale = useLocale();
   const [theme, setTheme] = useState<Theme | null>(null);
   const [taille, setTaille] = useState<Taille | null>(null);
-  const [personnes, setPersonnes] = useState<number | null>(null);
   const [raccourcis, setRaccourcis] = useState<boolean | null>(null);
 
   useEffect(() => {
     // Lus après l'affichage : la page est statique, identique pour tous.
-    void lirePersonnes().then((n) => {
+    void Promise.resolve().then(() => {
       const p = lirePreferences();
       setTheme(p.theme);
       setTaille(p.taille);
-      setPersonnes(n ?? 4);
       setRaccourcis(raccourcisActifs());
     });
   }, []);
-
-  function changerPersonnes(delta: number) {
-    if (personnes === null) return;
-    const n = Math.min(PERSONNES_MAX, Math.max(PERSONNES_MIN, personnes + delta));
-    setPersonnes(n);
-    void retenirPersonnes(n);
-  }
 
   return (
     <>
@@ -148,34 +133,8 @@ export function Reglages() {
         />
       </label>
 
-      <h2 className={styles.rubrique}>{t("maTable")}</h2>
-      <div className={styles.ligne}>
-        <span>
-          {t("personnes")}
-          <span className={styles.sous}>{t("personnesAide")}</span>
-        </span>
-        <span className={styles.compteur}>
-          <button
-            type="button"
-            aria-label={t("moins")}
-            disabled={personnes === null || personnes <= PERSONNES_MIN}
-            onClick={() => changerPersonnes(-1)}
-          >
-            −
-          </button>
-          <output aria-live="polite">{personnes ?? "…"}</output>
-          <button
-            type="button"
-            aria-label={t("plus")}
-            disabled={personnes === null || personnes >= PERSONNES_MAX}
-            onClick={() => changerPersonnes(1)}
-          >
-            +
-          </button>
-        </span>
-      </div>
-
-      <h2 className={styles.rubrique}>{t("donnees")}</h2>
+      <h2 className={styles.rubrique}>{t("moi")}</h2>
+      {table}
       <Link prefetch={false} href="/reglages/donnees" className={styles.lien}>
         <span>{t("mesDonnees")}</span>
         <span className={styles.valeur}>

@@ -1,7 +1,7 @@
 ---
 titre: Your data
 description: What WikiCook keeps, why, for how long, and how to erase it all.
-maj: 2026-12-18
+maj: 2026-12-22
 essentiel:
   - "**Without an account, nothing leaves your phone**: notebook, table and settings stay on it."
   - "**With an account**: your email address, the display name you choose and your notebook."
@@ -32,7 +32,7 @@ To send a report or a rating without an account, we open an anonymous session: a
 - Your **email address** and, if you sign in with Google or Discord, the information they send us: identifier, name, email address and profile picture (which we do not display).
 - The **display name** you choose: it is public when you contribute.
 - The date you ticked “I am 15 or over”, and the date you accepted the community rules. Never your date of birth.
-- Your **synced notebook** (favourites, collections, shopping, table, recipe in progress).
+- Your **synced notebook** (favourites, collections, shopping, number of people, recipe in progress). Your diet and allergies are not part of it: they **stay on your device**.
 - Your **contributions** (suggested changes, with their reason), your reports and your ratings.
 
 **Why**: to provide the account and sync you ask for (performance of the service). **For how long**: until the account is deleted, which is immediate. A sign-in that was started but never finished (“15 or over” box not ticked) is erased after 24 hours.

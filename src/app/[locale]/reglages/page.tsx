@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EnTetePage } from "@/components/EnTete/EnTetePage";
 import { routing } from "@/i18n/routing";
+import { LienMaTable } from "../ma-table/LienMaTable";
 import { CompteReglages } from "./CompteReglages";
 import { Reglages } from "./Reglages";
 import styles from "./reglages.module.css";
@@ -28,7 +29,7 @@ export default async function PageReglages({ params }: PageProps<"/[locale]/regl
       <EnTetePage actif="carnet" retour="/carnet" libelleRetour={tc("retour")} titre={t("titre")} />
       <main className={styles.page}>
         <CompteReglages />
-        <Reglages />
+        <Reglages table={<LienMaTable />} />
       </main>
     </>
   );

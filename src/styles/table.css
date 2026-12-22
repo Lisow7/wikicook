@@ -1,0 +1,53 @@
+/*
+ * « Ma table » (planche F16) : <html data-table="gluten vegan"> est posé sur l'appareil, avant
+ * l'affichage (src/lib/appareil/eviter.ts). Un élément `data-pas-pour="gluten lait"` sait alors, sans
+ * JavaScript ni envoi au serveur, s'il gêne cette table :
+ *   --evite          none ou block : pour un avertissement caché par défaut ;
+ *   --evite-…        couleurs de l'étiquette rouge ;
+ *   --evite-ordre    1 pour descendre en bas d'une liste.
+ * Un test vérifie que les 14 allergènes et les 2 régimes y sont tous.
+ */
+[data-pas-pour] {
+  --evite: none;
+  --evite-fond: initial;
+  --evite-texte: initial;
+  --evite-bord: initial;
+  --evite-graisse: initial;
+  --evite-ordre: 0;
+}
+
+:root[data-table~="gluten"] [data-pas-pour~="gluten"],
+:root[data-table~="crustaces"] [data-pas-pour~="crustaces"],
+:root[data-table~="oeufs"] [data-pas-pour~="oeufs"],
+:root[data-table~="poissons"] [data-pas-pour~="poissons"],
+:root[data-table~="arachides"] [data-pas-pour~="arachides"],
+:root[data-table~="soja"] [data-pas-pour~="soja"],
+:root[data-table~="lait"] [data-pas-pour~="lait"],
+:root[data-table~="fruits-a-coque"] [data-pas-pour~="fruits-a-coque"],
+:root[data-table~="celeri"] [data-pas-pour~="celeri"],
+:root[data-table~="moutarde"] [data-pas-pour~="moutarde"],
+:root[data-table~="sesame"] [data-pas-pour~="sesame"],
+:root[data-table~="sulfites"] [data-pas-pour~="sulfites"],
+:root[data-table~="lupin"] [data-pas-pour~="lupin"],
+:root[data-table~="mollusques"] [data-pas-pour~="mollusques"],
+:root[data-table~="vegetarien"] [data-pas-pour~="vegetarien"],
+:root[data-table~="vegan"] [data-pas-pour~="vegan"] {
+  --evite: block;
+  --evite-fond: var(--etat-urgent);
+  --evite-texte: var(--fond);
+  --evite-bord: var(--etat-urgent);
+  --evite-graisse: 700;
+  --evite-ordre: 1;
+}
+
+/* Les recettes qui ne vont pas à la table descendent, sans disparaître ; la touche Tab suit
+   l'ordre affiché dans les navigateurs qui le permettent. */
+[data-liste-table] {
+  display: flex;
+  flex-direction: column;
+  reading-flow: flex-visual;
+}
+
+[data-liste-table] > [data-pas-pour] {
+  order: var(--evite-ordre);
+}

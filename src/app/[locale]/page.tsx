@@ -4,12 +4,15 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { EnTete } from "@/components/EnTete/EnTete";
+import { PasPourTable } from "@/components/Etiquette/PasPourTable";
 import { Icone } from "@/components/Navigation/icones";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { REGIONS } from "@/lib/contenu/regions";
+import { bilanDe } from "@/lib/data/etiquettes";
 import { toutesLesFiches } from "@/lib/data/recettes";
+import { pasPour } from "@/lib/domain/etiquettes";
 import { alternatesTraduites } from "@/lib/referencement/adresses";
 import styles from "./page.module.css";
 
@@ -100,9 +103,9 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
                     {r[locale].nom}
                     <small>{t("fiches", { n: deLaRegion.length })}</small>
                   </Link>
-                  <ul className={styles.recettes}>
+                  <ul className={styles.recettes} data-liste-table>
                     {deLaRegion.slice(0, FICHES_PAR_REGION).map((f) => (
-                      <li key={f.slug}>
+                      <li key={f.slug} data-pas-pour={pasPour(bilanDe(f))}>
                         <Link
                           href={{
                             pathname: "/recettes/[region]/[slug]",
@@ -110,13 +113,16 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
                           }}
                           prefetch={false}
                         >
-                          {f.titre}
+                          <span>
+                            {f.titre}
+                            <PasPourTable discret bilan={bilanDe(f)} />
+                          </span>
                           <small>{t("minutes", { n: f.preparation_min + f.cuisson_min })}</small>
                         </Link>
                       </li>
                     ))}
                     {deLaRegion.length > FICHES_PAR_REGION && (
-                      <li>
+                      <li className={styles.toutVoir}>
                         <Link href={adresse} prefetch={false}>
                           {t("toutVoir")}
                           <span className={styles.lecteur}> : {r[locale].nom}</span>

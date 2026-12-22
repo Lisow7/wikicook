@@ -5,12 +5,15 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Ligne, Lignes, type Region as IdRegion } from "@/components";
 import { EnTete } from "@/components/EnTete/EnTete";
+import { PasPourTable } from "@/components/Etiquette/PasPourTable";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { estIngredient } from "@/lib/contenu/lexique";
 import { REGIONS, regionParSlug } from "@/lib/contenu/regions";
+import { bilanDe } from "@/lib/data/etiquettes";
 import { leLexique } from "@/lib/data/lexique";
 import { toutesLesFiches } from "@/lib/data/recettes";
+import { pasPour } from "@/lib/domain/etiquettes";
 import styles from "../../lexique/lexique.module.css";
 import { alternatesTraduites } from "@/lib/referencement/adresses";
 
@@ -71,7 +74,7 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
 
         <h2 className={styles.lettre}>{t("recettes", { n: fiches.length })}</h2>
         {fiches.length ? (
-          <Lignes>
+          <Lignes table>
             {fiches.map((f) => (
               <Ligne
                 key={f.slug}
@@ -86,6 +89,8 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
                   tr("minutes", { n: f.preparation_min + f.cuisson_min }),
                   tr(`statut.${f.statut}`),
                 ].join(" · ")}
+                pasPour={pasPour(bilanDe(f))}
+                etiquettes={<PasPourTable bilan={bilanDe(f)} />}
               />
             ))}
           </Lignes>

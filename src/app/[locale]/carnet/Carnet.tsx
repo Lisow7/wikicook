@@ -66,8 +66,10 @@ const Vide = ({
 /**
  * Le carnet (planche J4, A2 à B4) : favoris, collections, courses, déjà cuisiné.
  * Tout est lu et écrit sur l'appareil ; rien ne part au serveur sans compte (CA7.3).
+ * `children` : la rubrique « Moi », rendue par le serveur mais affichée avec le reste, pour
+ * qu'elle ne soit pas poussée vers le bas quand le carnet arrive (CLS).
  */
-export function Carnet() {
+export function Carnet({ children }: { children: React.ReactNode }) {
   const t = useTranslations("Carnet");
   const locale = useLocale() as Locale;
   const [carnet, setCarnet] = useState<DonneesCarnet | null>(null);
@@ -606,6 +608,7 @@ export function Carnet() {
           contenu: panneaux[id],
         }))}
       />
+      {children}
       <div className={styles.toast} role="status">
         {message && (
           <p>

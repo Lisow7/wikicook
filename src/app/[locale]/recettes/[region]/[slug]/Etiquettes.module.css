@@ -32,3 +32,87 @@
   font-size: 15px;
   line-height: 1.4;
 }
+
+/* Lu par les lecteurs d'écran quand « ma table » évite cet allergène (src/styles/table.css). */
+.lecteurEvite {
+  position: absolute;
+  display: var(--evite, none);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.explication a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  margin: -6px 0 -10px;
+  color: inherit;
+  font-size: 15px;
+}
+
+/* « Pas pour votre table » (planche F16, B3) : dans toutes les pages, caché par défaut. */
+.table {
+  display: var(--evite, none);
+  margin: 0 0 var(--e-4);
+  padding: var(--e-1) 14px var(--e-2);
+  border: 2px solid var(--etat-urgent);
+  border-radius: var(--arrondi-bouton);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.table[data-genre="traces"] {
+  padding: var(--e-2) 14px;
+  border: 1.5px dashed var(--etat-urgent);
+}
+
+.table h2 {
+  display: flex;
+  gap: var(--e-2);
+  align-items: center;
+  margin: 0;
+  font-size: 18px;
+}
+
+.table h2 svg {
+  flex: none;
+  color: var(--etat-urgent);
+}
+
+.table li {
+  display: var(--evite, none);
+}
+
+.table ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.table > div,
+.table li > div {
+  display: flex;
+  gap: 0 var(--e-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.table button,
+.table a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--safran-texte);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}

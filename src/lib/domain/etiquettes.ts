@@ -6,6 +6,8 @@ import type { ALLERGENES, Entree } from "../contenu/lexique.ts";
 import { normaliser } from "../contenu/lexique.ts";
 
 export type Allergene = (typeof ALLERGENES)[number];
+export const REGIMES = ["vegetarien", "vegan"] as const;
+export type Regime = (typeof REGIMES)[number];
 
 type EntreeLexique = Pick<Entree, "nom" | "allergenes" | "vegetarien" | "vegan" | "remplacer">;
 type Trouver = (slug: string) => EntreeLexique | undefined;
@@ -21,7 +23,9 @@ export type Bilan = {
   traces: AllergeneFiche[];
   /** Ingrédients absents du lexique : on ne sait rien d'eux, la fiche le dit. */
   inconnus: string[];
-  regime: "vegan" | "vegetarien" | null;
+  regime: Regime | null;
+  /** Ingrédients qui ne conviennent pas à chaque régime (ceux du lexique seulement). */
+  refuse: Record<Regime, string[]>;
 };
 
 /** `ordre` : la liste des 14 allergènes, dans l'ordre du règlement européen. */
@@ -46,33 +50,49 @@ export function bilanEtiquettes(
         .map(({ i }) => i.id),
     }))
     .filter((a) => a.contient.length > 0 || a.traces.length > 0);
-  const tous = (regime: "vegan" | "vegetarien") => connus.every(({ e }) => e?.[regime] === true);
+  const tous = (regime: Regime) => connus.every(({ e }) => e?.[regime] === true);
+  const refuse = (regime: Regime) =>
+    connus.filter(({ e }) => e?.[regime] === false).map(({ i }) => i.id);
   return {
     contient: parAllergene.filter((a) => a.contient.length > 0),
     traces: parAllergene.filter((a) => a.contient.length === 0),
     inconnus: connus.filter(({ e }) => !e).map(({ i }) => i.id),
     regime: tous("vegan") ? "vegan" : tous("vegetarien") ? "vegetarien" : null,
+    refuse: { vegetarien: refuse("vegetarien"), vegan: refuse("vegan") },
   };
 }
 
 /**
- * Ce qu'on peut mettre à la place d'un ingrédient quand on évite un allergène. Prudence : un
- * remplacement n'est proposé que si le lexique connaît tous ses ingrédients et n'y voit aucune
- * trace de cet allergène (« crème de soja » pour éviter le lait, oui ; pour éviter le soja, non).
+ * Ce que la fiche a contre une table, pour l'attribut `data-pas-pour` (voir `styles/table.css`) :
+ * les allergènes qu'elle contient et les régimes auxquels elle ne convient pas.
  */
-export function remplacementSans(
+export function pasPour({ contient, refuse }: Pick<Bilan, "contient" | "refuse">): string {
+  return [
+    ...contient.map((a) => a.allergene),
+    ...REGIMES.filter((regime) => refuse[regime].length > 0),
+  ].join(" ");
+}
+
+/**
+ * Ce qu'on peut mettre à la place d'un ingrédient quand on évite un allergène ou qu'on suit un
+ * régime. Prudence : un remplacement n'est proposé que si le lexique connaît tous ses ingrédients et
+ * n'y voit aucune trace de cet allergène (« crème de soja » pour éviter le lait, oui ; pour éviter
+ * le soja, non).
+ */
+export function remplacementPour(
   entree: EntreeLexique,
-  allergene: Allergene,
+  evite: Allergene | Regime,
   trouver: Trouver,
 ): Entree["remplacer"][number] | undefined {
-  const sur = (slug: string) => {
+  const convient = (slug: string) => {
     const e = trouver(slug);
     if (!e) return false;
+    if (evite === "vegan" || evite === "vegetarien") return e[evite] === true;
     const { contient = [], peut_contenir = [] } = e.allergenes ?? {};
-    return !contient.includes(allergene) && !peut_contenir.includes(allergene);
+    return !contient.includes(evite) && !peut_contenir.includes(evite);
   };
   return (
-    entree.remplacer.find((r) => r.par.length > 0 && r.par.every(sur)) ??
+    entree.remplacer.find((r) => r.par.length > 0 && r.par.every(convient)) ??
     entree.remplacer.find((r) => r.omettre)
   );
 }

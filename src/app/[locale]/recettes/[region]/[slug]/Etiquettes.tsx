@@ -5,25 +5,60 @@ import base from "@/components/Etiquette/Etiquette.module.css";
 import styles from "./Etiquettes.module.css";
 import { useFiche } from "./Vivante";
 
+type Explication = {
+  cle: string;
+  texte: ReactNode;
+  /** Ingrédients concernés, allumés dans la liste. */
+  ids: string[];
+};
+
 export type GroupeEtiquettes = {
   titre: string;
-  liste: {
-    cle: string;
-    /** L'étiquette et son explication, dessinées par le serveur. */
-    etiquette: ReactNode;
-    texte: ReactNode;
-    /** Ingrédients concernés, allumés dans la liste. */
-    ids: string[];
-  }[];
+  /** L'étiquette et son explication sont dessinées par le serveur ; `pasPour` : voir table.css. */
+  liste: (Explication & { etiquette: ReactNode; pasPour?: string })[];
 };
+
+/** Bouton de l'avertissement « Pas pour votre table » : ouvre l'explication et y descend. */
+export function QueFaire({
+  cle,
+  ids,
+  children,
+}: {
+  cle: string;
+  ids: string[];
+  children: ReactNode;
+}) {
+  const { choisir } = useFiche();
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        choisir({ cle, ids });
+        requestAnimationFrame(() =>
+          document.getElementById("explication")?.scrollIntoView({ block: "center" }),
+        );
+      }}
+    >
+      {children}
+    </button>
+  );
+}
 
 /**
  * Allergènes et points d'attention (planche F16, B1 et B2) : toucher une étiquette l'explique
  * juste en dessous et allume les ingrédients en cause ; la toucher encore referme.
  */
-export function Etiquettes({ groupes }: { groupes: GroupeEtiquettes[] }) {
+export function Etiquettes({
+  groupes,
+  regimes,
+}: {
+  groupes: GroupeEtiquettes[];
+  regimes: Explication[];
+}) {
   const { choix, choisir } = useFiche();
-  const ouverte = groupes.flatMap((g) => g.liste).find((e) => e.cle === choix?.cle);
+  const ouverte = [...groupes.flatMap((g) => g.liste), ...regimes].find(
+    (e) => e.cle === choix?.cle,
+  );
   return (
     <>
       {groupes.map((g) => (
@@ -31,7 +66,7 @@ export function Etiquettes({ groupes }: { groupes: GroupeEtiquettes[] }) {
           <p aria-hidden="true">{g.titre}</p>
           <ul className={base.liste}>
             {g.liste.map((e) => (
-              <li key={e.cle}>
+              <li key={e.cle} data-pas-pour={e.pasPour}>
                 <button
                   type="button"
                   className={base.bouton}
@@ -45,7 +80,7 @@ export function Etiquettes({ groupes }: { groupes: GroupeEtiquettes[] }) {
           </ul>
         </div>
       ))}
-      <div aria-live="polite">
+      <div aria-live="polite" id="explication">
         {ouverte && <div className={styles.explication}>{ouverte.texte}</div>}
       </div>
     </>

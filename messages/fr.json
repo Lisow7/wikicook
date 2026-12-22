@@ -191,7 +191,23 @@
       "heures": "{n} h congelé",
       "jours": "{n, plural, one {# jour congelé} other {# jours congelé}}",
       "mois": "{n} mois congelé"
-    }
+    },
+    "aEviter": "à éviter pour votre table",
+    "reglerTable": "À éviter chez vous ? Réglez « Ma table »",
+    "maTable": "Ma table",
+    "pasPour": "Pas pour votre table",
+    "aVerifier": "À vérifier sur l’étiquette",
+    "queFaire": "Que faire ?",
+    "refuse": {
+      "vegetarien": "Pas végétarien : {liste}",
+      "vegan": "Pas végan : {liste}"
+    },
+    "refuseCourt": {
+      "vegetarien": "Pas végétarien",
+      "vegan": "Pas végan"
+    },
+    "tracesTable": "{allergene}, traces possibles : {liste}",
+    "inconnusTable": "Allergènes inconnus : {liste}"
   },
   "Cuisine": {
     "titrePage": "Cuisiner : {titre}",
@@ -440,7 +456,6 @@
   "Carnet": {
     "titre": "Mon carnet",
     "description": "Vos favoris, collections, courses et recettes déjà cuisinées.",
-    "reglages": "Réglages",
     "retour": "Retour",
     "chargement": "Ouverture du carnet…",
     "surCetAppareil": "Gardé sur ce téléphone seulement.",
@@ -512,6 +527,21 @@
     "fois": "{n, plural, one {# fois} other {# fois}}",
     "erreurStockage": "Ce navigateur refuse de garder des données (navigation privée ?). Le carnet ne sera pas retenu."
   },
+  "MaTable": {
+    "titre": "Ma table",
+    "description": "Le nombre de personnes, le régime et les allergènes à éviter à votre table.",
+    "regime": "Régime",
+    "regimes": {
+      "tout": "Tout",
+      "vegetarien": "Végétarien",
+      "vegan": "Végan"
+    },
+    "eviter": "À éviter à ma table",
+    "effet": "Les recettes qui ne vont pas portent une étiquette rouge et passent en bas des listes.",
+    "resteTitre": "Reste sur cet appareil.",
+    "reste": "Votre régime et vos allergies ne sont jamais envoyés, même avec un compte. WikiCook aide à choisir, il ne remplace pas la lecture des étiquettes.",
+    "refus": "Votre navigateur refuse de garder ce choix : il vaut pour cette visite seulement."
+  },
   "Reglages": {
     "titre": "Réglages",
     "description": "Thème, taille du texte, langue, votre table et vos données.",
@@ -537,16 +567,19 @@
     "langue": "Langue",
     "langueActuelle": "Français",
     "autreLangue": "English",
-    "maTable": "Ma table",
     "personnes": "Personnes",
     "personnesAide": "Les recettes s’ouvrent pour ce nombre de personnes.",
     "moins": "Une personne de moins",
     "plus": "Une personne de plus",
-    "donnees": "Données",
     "mesDonnees": "Mes données",
     "mesDonneesAide": "exporter, effacer",
     "raccourcis": "Raccourcis clavier",
-    "raccourcisAide": "Sur ordinateur, « / » ouvre la recherche."
+    "raccourcisAide": "Sur ordinateur, « / » ouvre la recherche.",
+    "resumePersonnes": "{n} pers.",
+    "resumeEvite": "évite {liste}",
+    "resumeEviteN": "évite {n} allergènes",
+    "maTableAide": "personnes, régime, allergies",
+    "moi": "Moi"
   },
   "Donnees": {
     "titre": "Mes données",

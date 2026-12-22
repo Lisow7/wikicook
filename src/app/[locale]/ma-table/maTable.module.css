@@ -1,0 +1,84 @@
+.groupe {
+  min-width: 0;
+  margin: var(--e-5) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.groupe legend {
+  margin-bottom: var(--e-1);
+  padding: 0;
+  color: var(--galet);
+  font: 13px/1.5 var(--police-chiffres);
+}
+
+.groupe label {
+  position: relative;
+}
+
+.groupe input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.groupe label:has(input:focus-visible) {
+  outline: 3px solid var(--safran);
+  outline-offset: -1px;
+  border-radius: var(--arrondi-champ);
+}
+
+.regime > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.regime:has(input:checked) > span {
+  border-color: var(--plein-fond);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-weight: 700;
+}
+
+.effet {
+  margin: var(--e-3) 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.reste {
+  margin: var(--e-4) 0 0;
+  padding: var(--e-3) 14px;
+  border-radius: var(--arrondi-bouton);
+  background: var(--surface-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.refus {
+  margin: 0;
+  color: var(--etat-urgent);
+  font-weight: 700;
+}
+
+.refus:empty {
+  display: none;
+}
+
+/* Sans couleurs du site (contraste élevé), une coche dit ce qui est choisi. */
+@media (forced-colors: active) {
+  .groupe label:has(input:checked) > span {
+    border-width: 4px;
+  }
+}

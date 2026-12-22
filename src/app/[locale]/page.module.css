@@ -205,12 +205,17 @@
     display: block;
   }
 
+  .toutVoir {
+    order: 2;
+  }
+
   .recettes a {
     display: flex;
     gap: var(--e-2);
     align-items: center;
     justify-content: space-between;
     min-height: var(--zone-tactile);
+    padding: 5px 0;
     border-bottom: 1px solid var(--filet);
     color: var(--encre);
     font-size: 16px;

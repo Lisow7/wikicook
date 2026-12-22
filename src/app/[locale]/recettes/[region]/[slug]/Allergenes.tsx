@@ -1,31 +1,24 @@
 import { getTranslations } from "next-intl/server";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
 import { Picto } from "@/components/Etiquette/pictos";
-import { ALLERGENES } from "@/lib/contenu/lexique";
+import { Link } from "@/i18n/navigation";
 import { entreeDe, type Fiche } from "@/lib/contenu/schema";
 import { entreeParSlug } from "@/lib/data/lexique";
 import {
   attentionDe,
-  bilanEtiquettes,
   notePour,
-  remplacementSans,
+  remplacementPour,
+  REGIMES,
+  type Allergene,
   type AllergeneFiche,
   type Attention,
   type Bilan,
+  type Regime,
 } from "@/lib/domain/etiquettes";
 import { Etiquettes, type GroupeEtiquettes } from "./Etiquettes";
 import styles from "./Etiquettes.module.css";
 
 const PICTO_ATTENTION = { oeuf: "oeufs", riz: "froid", piment: "piment", cuire: "alerte" } as const;
-
-/** Allergènes et régime d'une fiche, calculés depuis ses ingrédients. */
-export function bilanDe(fiche: Fiche): Bilan {
-  return bilanEtiquettes(
-    fiche.ingredients.flatMap((g) => g.liste.map((i) => ({ id: i.id, entree: entreeDe(i) }))),
-    entreeParSlug,
-    ALLERGENES,
-  );
-}
 
 /** « Contient », « Traces possibles » et « Attention en cuisine » (planche F16, B1 et D5). */
 export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan }) {
@@ -34,29 +27,39 @@ export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan 
   const ingredients = new Map(fiche.ingredients.flatMap((g) => g.liste.map((i) => [i.id, i])));
   const noms = (ids: string[]) => [...new Set(ids.map((id) => ingredients.get(id)?.nom ?? id))];
 
-  function expliquer({ allergene, contient, traces }: AllergeneFiche) {
-    const concernes = [...contient, ...traces].flatMap((id) => {
+  const lire = (ids: string[]) =>
+    ids.flatMap((id) => {
       const i = ingredients.get(id);
       const e = i && entreeParSlug(entreeDe(i));
       return i && e ? [{ i, e }] : [];
     });
-    const notes = new Set(concernes.flatMap(({ e }) => notePour(e, allergene) ?? []));
-    // Que mettre à la place, ingrédient par ingrédient (seulement ceux qui en contiennent).
-    const solutions = new Map(
-      concernes
-        .filter(({ i }) => contient.includes(i.id))
-        .flatMap(({ i, e }) => {
-          if (i.facultatif) return [[i.nom, t("facultatif")] as const];
-          const r = remplacementSans(e, allergene, entreeParSlug);
-          if (!r) return [];
-          // Le remplaçant peut apporter un autre allergène (arachide → tahini, du sésame) : on le dit.
-          const autres = new Set(
-            r.par.flatMap((slug) => entreeParSlug(slug)?.allergenes?.contient ?? []),
-          );
-          const vers = r.texte.charAt(0).toLocaleLowerCase("fr") + r.texte.slice(1);
-          const liste = [...autres].map((a) => tl(`allergene.${a}`).toLocaleLowerCase()).join(", ");
-          return [[i.nom, liste ? `${vers} (${t("contientListe", { liste })})` : vers] as const];
-        }),
+
+  /** Que mettre à la place, ingrédient par ingrédient : « ghee → huile neutre ». */
+  function solutions(ids: string[], evite: Allergene | Regime) {
+    const lignes = new Map(
+      lire(ids).flatMap(({ i, e }) => {
+        if (i.facultatif) return [[i.nom, t("facultatif")] as const];
+        const r = remplacementPour(e, evite, entreeParSlug);
+        if (!r) return [];
+        // Le remplaçant peut apporter un autre allergène (arachide → tahini, du sésame) : on le dit.
+        const autres = new Set(
+          r.par.flatMap((slug) => entreeParSlug(slug)?.allergenes?.contient ?? []),
+        );
+        const vers = r.texte.charAt(0).toLocaleLowerCase("fr") + r.texte.slice(1);
+        const liste = [...autres].map((a) => tl(`allergene.${a}`).toLocaleLowerCase()).join(", ");
+        return [[i.nom, liste ? `${vers} (${t("contientListe", { liste })})` : vers] as const];
+      }),
+    );
+    return [...lignes].map(([de, vers]) => (
+      <p key={de}>
+        {de} → <strong>{vers}</strong>
+      </p>
+    ));
+  }
+
+  function expliquer({ allergene, contient, traces }: AllergeneFiche) {
+    const notes = new Set(
+      lire([...contient, ...traces]).flatMap(({ e }) => notePour(e, allergene) ?? []),
     );
     return (
       <>
@@ -74,11 +77,12 @@ export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan 
         {[...notes].map((n) => (
           <p key={n}>{n}</p>
         ))}
-        {[...solutions].map(([de, vers]) => (
-          <p key={de}>
-            {de} → <strong>{vers}</strong>
-          </p>
-        ))}
+        {solutions(contient, allergene)}
+        <p>
+          <Link prefetch={false} href="/ma-table">
+            {t("reglerTable")}
+          </Link>
+        </p>
       </>
     );
   }
@@ -87,10 +91,12 @@ export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan 
     titre: t(genre),
     liste: bilan[genre].map((a) => ({
       cle: a.allergene,
+      pasPour: a.allergene,
       ids: [...a.contient, ...a.traces],
       etiquette: (
         <Etiquette genre={genre} picto={<Picto nom={a.allergene} />}>
           {tl(`allergene.${a.allergene}`)}
+          <span className={styles.lecteurEvite}>, {t("aEviter")}</span>
         </Etiquette>
       ),
       texte: expliquer(a),
@@ -120,6 +126,19 @@ export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan 
     <>
       <Etiquettes
         groupes={[groupe("contient"), groupe("traces"), attention].filter((g) => g.liste.length)}
+        // Sans étiquette dans la fiche : ouvert depuis l'avertissement « Pas pour votre table ».
+        regimes={REGIMES.filter((r) => bilan.refuse[r].length > 0).map((r) => ({
+          cle: r,
+          ids: bilan.refuse[r],
+          texte: (
+            <>
+              <p>
+                <strong>{t(`refuse.${r}`, { liste: noms(bilan.refuse[r]).join(", ") })}</strong>
+              </p>
+              {solutions(bilan.refuse[r], r)}
+            </>
+          ),
+        }))}
       />
       {!bilan.contient.length && !bilan.traces.length && !bilan.inconnus.length && (
         <p className={styles.rien}>{t("aucun")}</p>

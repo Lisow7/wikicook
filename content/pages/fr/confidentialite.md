@@ -1,7 +1,7 @@
 ---
 titre: Vos données
 description: Ce que WikiCook garde, pourquoi, combien de temps, et comment tout effacer.
-maj: 2026-12-17
+maj: 2026-12-22
 essentiel:
   - "**Sans compte, rien ne quitte votre téléphone** : carnet, table et réglages restent dessus."
   - "**Avec un compte** : votre adresse e-mail, le nom affiché que vous choisissez et votre carnet."
@@ -32,7 +32,7 @@ Pour envoyer un signalement ou une note sans compte, nous ouvrons une session an
 - Votre **adresse e-mail** et, si vous passez par Google ou Discord, les informations qu’ils nous transmettent : identifiant, nom, adresse e-mail et photo de profil (que nous n’affichons pas).
 - Le **nom affiché** que vous choisissez : il est public quand vous contribuez.
 - La date à laquelle vous avez coché « J’ai 15 ans ou plus », et celle où vous avez accepté les règles de la communauté. Jamais votre date de naissance.
-- Votre **carnet synchronisé** (favoris, collections, courses, table, recette en cours).
+- Votre **carnet synchronisé** (favoris, collections, courses, nombre de personnes, recette en cours). Votre régime et vos allergies n’en font pas partie : ils **restent sur votre appareil**.
 - Vos **contributions** (modifications proposées, avec leur motif), vos signalements et vos notes.
 
 **Pourquoi** : vous fournir le compte et la synchronisation que vous demandez (exécution du service). **Combien de temps** : jusqu’à la suppression du compte, qui est immédiate. Une connexion commencée mais jamais terminée (case « 15 ans » non cochée) est effacée au bout de 24 heures.

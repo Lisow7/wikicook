@@ -3,6 +3,7 @@
  * Gardés dans localStorage (et non IndexedDB) : le petit script du <head> doit les lire
  * de façon synchrone, avant le premier affichage, pour éviter un éclair de la mauvaise couleur.
  */
+import { CLE_TABLE } from "./eviter";
 import { CLE_NOUVEAU } from "./pastille";
 import { CLE_RACCOURCIS } from "./raccourcis";
 
@@ -13,13 +14,19 @@ export type Taille = (typeof TAILLES)[number];
 
 const CLE_THEME = "wk-theme";
 const CLE_TAILLE = "wk-texte";
-export const CLES_APPAREIL = [CLE_THEME, CLE_TAILLE, CLE_NOUVEAU, CLE_RACCOURCIS] as const;
+export const CLES_APPAREIL = [
+  CLE_THEME,
+  CLE_TAILLE,
+  CLE_NOUVEAU,
+  CLE_RACCOURCIS,
+  CLE_TABLE,
+] as const;
 
 /**
- * Script lancé dans le <head>, avant l'affichage : pose `data-theme`, `data-texte` et
- * `data-carnet-nouveau` sur <html>. Sans localStorage (navigation privée stricte), rien ne change.
+ * Script lancé dans le <head>, avant l'affichage : pose `data-theme`, `data-texte`,
+ * `data-carnet-nouveau` et `data-table` sur <html>. Sans localStorage (navigation privée stricte), rien ne change.
  */
-export const SCRIPT_APPAREIL = `try{var d=document.documentElement,s=localStorage,t=s.getItem("${CLE_THEME}"),x=s.getItem("${CLE_TAILLE}");if(t==="clair"||t==="sombre")d.dataset.theme=t;if(x==="grande"||x==="tres-grande")d.dataset.texte=x;if(s.getItem("${CLE_NOUVEAU}"))d.dataset.carnetNouveau=""}catch(e){}`;
+export const SCRIPT_APPAREIL = `try{var d=document.documentElement,s=localStorage,t=s.getItem("${CLE_THEME}"),x=s.getItem("${CLE_TAILLE}"),m=s.getItem("${CLE_TABLE}");if(t==="clair"||t==="sombre")d.dataset.theme=t;if(x==="grande"||x==="tres-grande")d.dataset.texte=x;if(s.getItem("${CLE_NOUVEAU}"))d.dataset.carnetNouveau="";if(m)d.dataset.table=m}catch(e){}`;
 
 function lireCle(cle: string): string | null {
   try {
@@ -60,8 +67,9 @@ export function choisirTaille(taille: Taille): void {
   else document.documentElement.dataset.texte = taille;
 }
 
-export function lirePreferences(): { theme: Theme; taille: Taille } {
-  return { theme: lireTheme(), taille: lireTaille() };
+/** Pour « Télécharger mes données » : le fichier est fait sur l'appareil, pour la personne seule. */
+export function lirePreferences(): { theme: Theme; taille: Taille; aEviter: string | null } {
+  return { theme: lireTheme(), taille: lireTaille(), aEviter: lireCle(CLE_TABLE) };
 }
 
 export function effacerPreferences(): void {
@@ -70,4 +78,5 @@ export function effacerPreferences(): void {
   delete d.theme;
   delete d.texte;
   delete d.carnetNouveau;
+  delete d.table;
 }

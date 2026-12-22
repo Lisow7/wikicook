@@ -5,6 +5,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { captureException } from "@sentry/nextjs";
 import { EnTete } from "@/components/EnTete/EnTete";
+import { PasPourTable } from "@/components/Etiquette/PasPourTable";
 import { ChampRecherche } from "@/components/Recherche/ChampRecherche";
 import { Recents } from "@/components/Recherche/Recents";
 import styles from "@/components/Recherche/Recherche.module.css";
@@ -19,6 +20,8 @@ import {
   RechercheIndisponible,
   type Resultat,
 } from "@/lib/data/recherche";
+import { bilansParAdresse } from "@/lib/data/etiquettes";
+import { pasPour, type Bilan } from "@/lib/domain/etiquettes";
 import { lienResultat } from "@/lib/recherche/liens";
 import page from "./page.module.css";
 
@@ -67,6 +70,11 @@ export default async function PageRecherche({
       else captureException(e);
     }
   }
+
+  // Étiquettes rouges de « ma table » : dans la page de tous, montrées sur l'appareil.
+  const bilans = await bilansParAdresse([...tous, ...duGenre].filter((r) => r.genre === "recette"));
+  const bilanTrouve = (r: Resultat) =>
+    r.genre === "recette" ? bilans.get(`${r.region_id}/${r.slug}`) : undefined;
 
   const totaux = new Map<Genre, number>();
   for (const r of tous) totaux.set(r.genre, Number(r.total));
@@ -173,9 +181,9 @@ export default async function PageRecherche({
                 <p className={styles.meta} role="status">
                   {t("nbResultats", { n: liste.length })}
                 </p>
-                <ul className={styles.resultats}>
+                <ul className={styles.resultats} data-liste-table>
                   {liste.map((r) => (
-                    <LigneResultat key={r.slug} r={r} locale={locale} />
+                    <LigneResultat key={r.slug} r={r} locale={locale} bilan={bilanTrouve(r)} />
                   ))}
                 </ul>
               </>
@@ -186,11 +194,11 @@ export default async function PageRecherche({
                     {t(`genres_.${g}`, { n: totaux.get(g) ?? 0 })}
                     {(totaux.get(g) ?? 0) > 3 && <a href={lien({ genre: g })}>{t("toutVoir")}</a>}
                   </h2>
-                  <ul className={styles.resultats}>
+                  <ul className={styles.resultats} data-liste-table>
                     {tous
                       .filter((r) => r.genre === g)
                       .map((r) => (
-                        <LigneResultat key={r.slug} r={r} locale={locale} />
+                        <LigneResultat key={r.slug} r={r} locale={locale} bilan={bilanTrouve(r)} />
                       ))}
                   </ul>
                 </section>
@@ -220,7 +228,7 @@ async function Reconnu({ r, q }: { r: Resultat; q: string }) {
   return <p className={styles.meta}>{t("reconnu", { nom: r.nom_trouve, titre: r.titre })}</p>;
 }
 
-async function LigneResultat({ r, locale }: { r: Resultat; locale: Locale }) {
+async function LigneResultat({ r, locale, bilan }: { r: Resultat; locale: Locale; bilan?: Bilan }) {
   const t = await getTranslations("Recherche");
   const d = r.donnees;
   let detail = r.sous_titre;
@@ -238,7 +246,7 @@ async function LigneResultat({ r, locale }: { r: Resultat; locale: Locale }) {
           ? t("recettes", { n: Number(d.recettes) })
           : "";
   return (
-    <li>
+    <li data-pas-pour={bilan && pasPour(bilan)}>
       <Link prefetch={false} href={lienResultat(r, locale)} className={styles.resultat}>
         <span className={styles.genre} data-genre={r.genre}>
           {t(`genre.${r.genre}`)}
@@ -258,6 +266,7 @@ async function LigneResultat({ r, locale }: { r: Resultat; locale: Locale }) {
         {r.genre === "ingredient" && d.peutContenir ? (
           <span className={styles.alerte}>{t("peutContenir")}</span>
         ) : null}
+        {bilan && <PasPourTable bilan={bilan} />}
       </Link>
     </li>
   );

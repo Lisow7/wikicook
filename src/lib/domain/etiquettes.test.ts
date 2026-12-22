@@ -7,7 +7,8 @@ import {
   bilanEtiquettes,
   lireConservation,
   notePour,
-  remplacementSans,
+  pasPour,
+  remplacementPour,
 } from "./etiquettes";
 
 const { entrees } = lireLexique(join(process.cwd(), "content", "lexique"));
@@ -47,26 +48,43 @@ describe("bilanEtiquettes", () => {
   });
 });
 
-describe("remplacementSans", () => {
+describe("pasPour", () => {
+  it("donne les allergènes présents et les régimes qui ne conviennent pas, pas les traces", () => {
+    expect(pasPour(bilan("ghee", "garam-masala", "asa-foetida"))).toBe("gluten lait vegan");
+    expect(pasPour(bilan("ail", "poulet"))).toBe("vegetarien vegan");
+    expect(pasPour(bilan("ail"))).toBe("");
+  });
+
+  it("un ingrédient hors lexique n'accuse pas la recette : la fiche dit de vérifier", () => {
+    expect(pasPour(bilan("ail", "ingredient-inconnu"))).toBe("");
+  });
+});
+
+describe("remplacementPour", () => {
+  it("cherche aussi un remplacement qui convient à un régime", () => {
+    expect(remplacementPour(trouver("ghee")!, "vegan", trouver)?.texte).toBe("Huile neutre");
+    expect(remplacementPour(trouver("ghee")!, "vegetarien", trouver)?.texte).toBeDefined();
+  });
+
   it("propose un remplacement dont tous les ingrédients sont connus et sans l'allergène", () => {
-    expect(remplacementSans(trouver("asa-foetida")!, "gluten", trouver)?.texte).toBe(
+    expect(remplacementPour(trouver("asa-foetida")!, "gluten", trouver)?.texte).toBe(
       "1 gousse d’ail en plus",
     );
   });
 
   it("n'en propose pas quand il est hors lexique : la semoule contient aussi du gluten", () => {
-    expect(remplacementSans(trouver("boulgour")!, "gluten", trouver)).toBeUndefined();
+    expect(remplacementPour(trouver("boulgour")!, "gluten", trouver)).toBeUndefined();
   });
 
   it("n'en propose pas quand il contient l'allergène ou peut en contenir", () => {
     // Kecap manis → sauce soja (soja et gluten) et sucre ; crème → lait entier.
-    expect(remplacementSans(trouver("kecap-manis")!, "gluten", trouver)).toBeUndefined();
-    expect(remplacementSans(trouver("creme")!, "lait", trouver)).toBeUndefined();
-    expect(remplacementSans(trouver("beurre")!, "arachides", trouver)?.texte).toBe("Huile d’olive");
+    expect(remplacementPour(trouver("kecap-manis")!, "gluten", trouver)).toBeUndefined();
+    expect(remplacementPour(trouver("creme")!, "lait", trouver)).toBeUndefined();
+    expect(remplacementPour(trouver("beurre")!, "arachides", trouver)?.texte).toBe("Huile d’olive");
   });
 
   it("sinon, « ne rien mettre » quand la fiche s'en passe", () => {
-    expect(remplacementSans(trouver("anchois")!, "poissons", trouver)?.texte).toBe(
+    expect(remplacementPour(trouver("anchois")!, "poissons", trouver)?.texte).toBe(
       "Ne rien mettre",
     );
   });

@@ -191,7 +191,23 @@
       "heures": "{n} h frozen",
       "jours": "{n, plural, one {# day frozen} other {# days frozen}}",
       "mois": "{n, plural, one {# month frozen} other {# months frozen}}"
-    }
+    },
+    "aEviter": "to avoid at your table",
+    "reglerTable": "Avoiding this at home? Set up “My table”",
+    "maTable": "My table",
+    "pasPour": "Not for your table",
+    "aVerifier": "Check the label",
+    "queFaire": "What to do?",
+    "refuse": {
+      "vegetarien": "Not vegetarian: {liste}",
+      "vegan": "Not vegan: {liste}"
+    },
+    "refuseCourt": {
+      "vegetarien": "Not vegetarian",
+      "vegan": "Not vegan"
+    },
+    "tracesTable": "{allergene}, possible traces: {liste}",
+    "inconnusTable": "Allergens unknown: {liste}"
   },
   "Cuisine": {
     "titrePage": "Cook: {titre}",
@@ -440,7 +456,6 @@
   "Carnet": {
     "titre": "My notebook",
     "description": "Your favourites, collections, shopping list and recipes you have cooked.",
-    "reglages": "Settings",
     "retour": "Back",
     "chargement": "Opening your notebook…",
     "surCetAppareil": "Kept on this phone only.",
@@ -512,6 +527,21 @@
     "fois": "{n, plural, one {# time} other {# times}}",
     "erreurStockage": "This browser refuses to keep data (private browsing?). Your notebook will not be kept."
   },
+  "MaTable": {
+    "titre": "My table",
+    "description": "Number of people, diet and allergens to avoid at your table.",
+    "regime": "Diet",
+    "regimes": {
+      "tout": "Everything",
+      "vegetarien": "Vegetarian",
+      "vegan": "Vegan"
+    },
+    "eviter": "To avoid at my table",
+    "effet": "Recipes that do not fit get a red tag and move to the bottom of lists.",
+    "resteTitre": "Stays on this device.",
+    "reste": "Your diet and allergies are never sent, even with an account. WikiCook helps you choose; it does not replace reading labels.",
+    "refus": "Your browser refuses to keep this choice: it only applies to this visit."
+  },
   "Reglages": {
     "titre": "Settings",
     "description": "Theme, text size, language, your table and your data.",
@@ -537,16 +567,19 @@
     "langue": "Language",
     "langueActuelle": "English",
     "autreLangue": "Français",
-    "maTable": "My table",
     "personnes": "People",
     "personnesAide": "Recipes open for this number of people.",
     "moins": "One person fewer",
     "plus": "One person more",
-    "donnees": "Data",
     "mesDonnees": "My data",
     "mesDonneesAide": "export, erase",
     "raccourcis": "Keyboard shortcuts",
-    "raccourcisAide": "On a computer, “/” opens search."
+    "raccourcisAide": "On a computer, “/” opens search.",
+    "resumePersonnes": "{n} people",
+    "resumeEvite": "avoids {liste}",
+    "resumeEviteN": "avoids {n} allergens",
+    "maTableAide": "people, diet, allergies",
+    "moi": "Me"
   },
   "Donnees": {
     "titre": "My data",

@@ -12,6 +12,7 @@ import "../globals.css";
 const TEXTES_A_PART = [
   "Navigation",
   "Etiquettes",
+  "MaTable",
   "Signaler",
   "Participation",
   "Modifier",

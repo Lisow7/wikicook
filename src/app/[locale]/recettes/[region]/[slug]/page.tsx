@@ -24,9 +24,11 @@ import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { Picto } from "@/components/Etiquette/pictos";
 import type { IngredientCourses, Rayon } from "@/lib/appareil/carnet";
 import { ActionsFiche } from "./ActionsFiche";
-import { Allergenes, bilanDe } from "./Allergenes";
+import { bilanDe } from "@/lib/data/etiquettes";
+import { Allergenes } from "./Allergenes";
 import { Astuces } from "./Astuces";
 import { CorpsRecette, type LiensLexique } from "./CorpsRecette";
+import { PourMaTable } from "./PourMaTable";
 import { Reprendre } from "./Reprendre";
 import { Vivante } from "./Vivante";
 import styles from "./page.module.css";
@@ -294,6 +296,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
                     </span>
                   </p>
                 ) : null}
+                <PourMaTable fiche={fiche} bilan={bilan} />
                 <div className={styles.titreLigne}>
                   <h1 className={styles.titre}>{fiche.titre}</h1>
                   <Link prefetch={false} href="/comment-on-verifie" className={etiquette.bouton}>
