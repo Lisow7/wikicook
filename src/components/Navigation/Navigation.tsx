@@ -13,8 +13,8 @@ export type Rubrique = "accueil" | "chercher" | "regions" | "avec" | "lexique" |
 type Adresse = ComponentProps<typeof Link>["href"];
 
 /**
- * Navigation des grands écrans (planche F12, A2 à A5) : un rail à gauche de 600 à 1 199 px, une
- * barre en haut dès 1 200 px. Sous 600 px, rien : l'en-tête du téléphone reste le même.
+ * Navigation du site : un menu en bas sur téléphone (planche F16, D1), le même en rail à gauche de
+ * 600 à 1 199 px, une barre en haut dès 1 200 px (planche F12, A2 à A5).
  * Le menu « Régions » est un `popover` du navigateur : Échap et clic à côté le ferment sans
  * JavaScript. Seule la recherche de la barre en utilise, et charge ses suggestions à la demande.
  */
@@ -23,14 +23,17 @@ export async function Navigation({
   bande,
   cuisiner,
   q = "",
+  tache = false,
 }: {
   actif?: Rubrique;
   /** Couleur de la région, sinon les 8 couleurs. */
   bande?: string;
-  /** Sur une fiche, le bouton safran du rail ouvre le mode cuisine. */
+  /** Sur une fiche, le bouton safran ouvre le mode cuisine. */
   cuisiner?: Adresse;
   /** Recherche en cours, reprise dans le champ de la barre. */
   q?: string;
+  /** Formulaire (signaler, modifier) : pas de menu en bas du téléphone, une croix ferme la page. */
+  tache?: boolean;
 }) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("Navigation");
@@ -60,7 +63,7 @@ export async function Navigation({
         {t("passer")}
       </a>
 
-      <nav aria-label={t("principale")} className={styles.rail} data-rail>
+      <nav aria-label={t("principale")} className={styles.rail} data-tache={tache || undefined}>
         <Link prefetch={false} href="/" className={styles.assiette} aria-label={t("marque")}>
           <span aria-hidden="true">w</span>
         </Link>
@@ -68,7 +71,7 @@ export async function Navigation({
         {rail("chercher", "/recherche", "chercher", t("chercher"))}
         <button
           type="button"
-          className={styles.entree}
+          className={`${styles.entree} ${styles.regions}`}
           popoverTarget="menu-regions"
           data-actif={actif === "regions" || undefined}
         >

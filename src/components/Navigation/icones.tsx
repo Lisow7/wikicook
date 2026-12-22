@@ -23,6 +23,13 @@ const TRACES = {
   marmite: (
     <path d="M4 10h16M6 10v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7M2 12h2M20 12h2M9 6V4M13 6V3" />
   ),
+  retour: <path d="M15 5l-7 7 7 7" />,
+  profil: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
+    </>
+  ),
   chevron: <path d="m6 9 6 6 6-6" />,
 } satisfies Record<string, ReactNode>;
 

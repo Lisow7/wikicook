@@ -25,6 +25,8 @@
     "lexique": "Glossary",
     "carnet": "Notebook",
     "monCarnet": "My notebook",
+    "compte": "Account and settings",
+    "retour": "Back to",
     "cuisiner": "Cook",
     "fiches": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}"
   },
@@ -244,7 +246,6 @@
     "navEtapes": "Change step"
   },
   "Recherche": {
-    "ouvrir": "Search",
     "libelle": "Search a recipe, an ingredient or a word",
     "indication": "Recipe, ingredient, word…",
     "effacer": "Clear",
@@ -404,7 +405,6 @@
     "gestes": "Techniques"
   },
   "Carnet": {
-    "ouvrir": "My notebook",
     "titre": "My notebook",
     "description": "Your favourites, collections, shopping list and recipes you have cooked.",
     "reglages": "Settings",

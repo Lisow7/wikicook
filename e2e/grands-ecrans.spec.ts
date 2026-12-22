@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// Planche F12 : rail de 600 à 1 199 px, barre dès 1 200 px, en-tête du téléphone en dessous.
+// Planche F12 : rail de 600 à 1 199 px, barre dès 1 200 px ; planche F16 : menu en bas du téléphone.
 const TABLETTE = { width: 834, height: 1194 };
 const ORDINATEUR = { width: 1280, height: 800 };
 const DAL = "/fr/recettes/asie-du-sud/dal-tadka";
@@ -37,11 +37,84 @@ async function fausseRecherche(page: Page) {
   );
 }
 
-test("téléphone : l'en-tête reste, ni rail ni barre", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "sur téléphone");
-  await page.goto("/fr");
-  await expect(page.getByRole("banner").getByRole("link", { name: "Rechercher" })).toBeVisible();
-  await expect(principale(page)).toHaveCount(0);
+test.describe("téléphone", () => {
+  test.beforeEach(({ isMobile }) => test.skip(!isMobile, "sur téléphone"));
+
+  test("le menu du bas mène partout, suit la page et reste visible", async ({ page }) => {
+    await page.goto("/fr");
+    const menu = principale(page);
+    await expect(menu.getByRole("link")).toHaveCount(5);
+    await expect(menu.getByRole("button")).toHaveCount(0);
+    await expect(menu.getByRole("link", { name: "Mon carnet" })).toBeInViewport({ ratio: 1 });
+    await expect(menu.getByRole("link", { name: "Accueil" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    // Rien de la page ne reste caché sous le menu.
+    const pied = await page.getByRole("contentinfo").boundingBox();
+    const bouton = await menu.getByRole("link", { name: "Avec ce que j’ai" }).boundingBox();
+    expect(pied!.y + pied!.height).toBeLessThanOrEqual(bouton!.y);
+    await menu.getByRole("link", { name: "Lexique" }).click();
+    await expect(page).toHaveURL(/\/fr\/lexique$/);
+    await menu.getByRole("link", { name: "Chercher" }).click();
+    await expect(page).toHaveURL(/\/fr\/recherche$/);
+    await expect(page.getByRole("searchbox")).toBeFocused();
+  });
+
+  test("sur une fiche : retour à la région, et le bouton rond ouvre le mode cuisine", async ({
+    page,
+  }) => {
+    await page.goto(DAL);
+    await principale(page).getByRole("link", { name: "Cuisiner" }).click();
+    await expect(page).toHaveURL(/\/fr\/cuisiner\/asie-du-sud\/dal-tadka/);
+    await expect(principale(page)).toHaveCount(0);
+    await page.goto(DAL);
+    await page.getByRole("banner").getByRole("link", { name: "Asie du Sud" }).click();
+    await expect(page).toHaveURL(/\/fr\/recettes\/asie-du-sud$/);
+  });
+
+  test("un formulaire se ferme par sa croix, sans menu", async ({ page }) => {
+    await page.goto("/fr/signaler/asie-du-sud/dal-tadka");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(principale(page)).toHaveCount(0);
+  });
+
+  test("texte très grand sur un petit écran : le menu tient et rien ne déborde", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto("/fr");
+    await page.evaluate(() => (document.documentElement.dataset.texte = "tres-grande"));
+    const menu = principale(page);
+    // Les mots ne se touchent pas : chacun finit avant que le suivant commence.
+    const bords = await menu.locator("a > span:last-child").evaluateAll((mots) =>
+      mots
+        .map((m) => m.getBoundingClientRect())
+        .filter((r) => r.width > 0)
+        .sort((x, y) => x.left - y.left)
+        .map((r) => [r.left, r.right]),
+    );
+    expect(bords).toHaveLength(5);
+    bords.slice(1).forEach(([gauche], i) => expect(gauche).toBeGreaterThan(bords[i]![1]!));
+    const trop = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(trop).toBeLessThanOrEqual(0);
+  });
+
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`accessibilité du menu et des en-têtes (${colorScheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      for (const adresse of ["/fr", DAL, "/fr/lexique/asa-foetida", "/fr/carnet"]) {
+        await page.goto(adresse);
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .analyze();
+        expect(violations.map((v) => `${adresse} : ${v.id}`)).toEqual([]);
+      }
+    });
+  }
 });
 
 test.describe("tablette", () => {

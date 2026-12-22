@@ -76,9 +76,9 @@ async function PageCategorie({ categorie, locale }: { categorie: Categorie; loca
 
   return (
     <>
-      <EnTete actif="lexique" />
+      <EnTete actif="lexique" retour={{ href: "/lexique", nom: t("titre") }} />
       <main className={styles.page}>
-        <nav aria-label={t("filAriane")}>
+        <nav aria-label={t("filAriane")} className={styles.filAriane}>
           <ol className={styles.ariane}>
             <li>
               <Link href="/lexique">{t("titre")}</Link>
@@ -151,9 +151,15 @@ async function PageEntree({ e, locale }: { e: Entree; locale: Locale }) {
 
   return (
     <>
-      <EnTete actif="lexique" />
+      <EnTete
+        actif="lexique"
+        retour={{
+          href: { pathname: "/lexique/[slug]", params: { slug: e.categorie } },
+          nom: t(`categories.${e.categorie}`),
+        }}
+      />
       <main className={styles.page} lang={e.langue}>
-        <nav aria-label={t("filAriane")}>
+        <nav aria-label={t("filAriane")} className={styles.filAriane}>
           <ol className={styles.ariane}>
             <li>
               <Link href="/lexique">{t("titre")}</Link>

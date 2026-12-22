@@ -26,6 +26,7 @@ export default async function PageRelecture({ params }: PageProps<"/[locale]/rel
     <>
       <EnTetePage
         actif="carnet"
+        tache
         retour="/participation"
         libelleRetour={t("retour")}
         titre={t("titre")}

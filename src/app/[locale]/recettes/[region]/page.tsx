@@ -55,7 +55,11 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
 
   return (
     <>
-      <EnTete actif="regions" bande={`var(--region-${region.id})`} />
+      <EnTete
+        actif="regions"
+        bande={`var(--region-${region.id})`}
+        retour={{ href: "/", nom: tr("accueil") }}
+      />
       <main className={styles.page}>
         <p className={styles.meta}>
           {t("numero", {

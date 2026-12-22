@@ -372,7 +372,7 @@
   position: fixed;
   left: var(--e-4);
   right: var(--e-4);
-  bottom: var(--e-6);
+  bottom: calc(var(--menu-bas, 0px) + var(--e-6));
   z-index: 10;
   max-width: 560px;
   margin: 0 auto;

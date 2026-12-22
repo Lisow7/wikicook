@@ -30,6 +30,7 @@ export default async function PageBienvenue({ params }: PageProps<"/[locale]/com
     <>
       <EnTetePage
         actif="carnet"
+        tache
         retour="/carnet"
         libelleRetour={tc("retour")}
         titre={t("bienvenueTitre")}

@@ -16,13 +16,32 @@
 }
 
 .titre {
-  margin: var(--e-8) 0 var(--e-3);
+  margin: 0 0 var(--e-3);
   font-size: clamp(40px, 11vw, 64px);
 }
 
 .promesse {
   margin: 0;
   font-size: 19px;
+}
+
+.chercher {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 54px;
+  margin-top: var(--e-5);
+  padding: 0 var(--e-4);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+  background: var(--surface);
+  color: var(--galet);
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.chercher svg {
+  color: var(--encre);
 }
 
 .regions {
@@ -113,6 +132,14 @@
   font-weight: 400;
 }
 
+@media (max-width: 599.98px) {
+  .bande,
+  .promesse,
+  .raccourcis {
+    display: none;
+  }
+}
+
 /* Tablette (planche F12, A2) : deux colonnes de régions, avec leurs recettes. */
 @media (min-width: 600px) {
   .page {
@@ -120,7 +147,12 @@
     padding: 36px 40px var(--e-4);
   }
 
+  .chercher {
+    display: none;
+  }
+
   .titre {
+    margin-top: var(--e-8);
     font-size: clamp(40px, 6.4vw, 60px);
   }
 

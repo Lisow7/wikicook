@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { EnTete } from "@/components/EnTete/EnTete";
+import { Icone } from "@/components/Navigation/icones";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -21,14 +22,15 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 const FICHES_PAR_REGION = 4;
 
 /**
- * Accueil de lancement (planche J6, C1) : trois portes, les régions et leurs fiches, le pied de page.
- * Dès 600 px (planche F12, A2 et A3), chaque région montre ses recettes.
+ * Accueil : la recherche et les régions sur téléphone (planche F16, D1) ; dès 600 px, trois portes
+ * et les recettes de chaque région (planche F12, A2 et A3).
  */
 export default async function Accueil({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("Accueil");
+  const tr = await getTranslations("Recherche");
   const fiches = await toutesLesFiches();
 
   return (
@@ -45,6 +47,12 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
             <h1 className={styles.titre}>{t("titre")}</h1>
             <p className={styles.promesse}>{t("promesse")}</p>
           </div>
+          {/* Téléphone (planche F16, D1) : la recherche ici, le reste dans le menu du bas. */}
+          <Link prefetch={false} href="/recherche" className={styles.chercher}>
+            <Icone nom="chercher" />
+            <span className={styles.lecteur}>{t("chercher")}</span>
+            <span aria-hidden="true">{tr("indication")}</span>
+          </Link>
           <nav aria-label={t("raccourcis")} className={styles.raccourcis}>
             <ol>
               <li>

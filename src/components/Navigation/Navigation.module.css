@@ -1,13 +1,12 @@
 /*
- * Navigation des grands écrans (planche F12) : rail de 600 à 1 199 px, barre dès 1 200 px.
- * Sous 600 px, tout est masqué : l'en-tête du téléphone (EnTete) prend le relais.
+ * Menu en bas du téléphone (planche F16), rail de 600 à 1 199 px, barre dès 1 200 px (planche F12).
  */
-.passer,
 .rail,
 .barre {
   display: none;
 }
 
+/* Le lien « Aller au contenu » doit rester atteignable au clavier : hors écran, pas masqué. */
 .passer {
   position: fixed;
   top: var(--e-2);
@@ -17,6 +16,11 @@
   border-radius: var(--arrondi-bouton);
   background: var(--plein-fond);
   color: var(--plein-texte);
+  transform: translateY(-200%);
+}
+
+.passer:focus {
+  transform: none;
 }
 
 .entree,
@@ -40,6 +44,11 @@
 
 :global(html[data-carnet-nouveau]) .pastille {
   display: block;
+}
+
+.action[aria-current] .nom {
+  text-decoration: underline var(--safran) 2px;
+  text-underline-offset: 3px;
 }
 
 /* Menu « Régions » (popover) : ne jamais poser `display` hors de :popover-open. */
@@ -93,15 +102,99 @@
   font: 400 13px var(--police-chiffres);
 }
 
-@media (min-width: 600px) {
-  /* Le lien « Aller au contenu » doit rester atteignable au clavier : hors écran, pas masqué. */
-  .passer {
-    display: block;
-    transform: translateY(-200%);
+/* --- Menu en bas du téléphone --- */
+@media (max-width: 599.98px) {
+  /* La place du menu, bouton rond compris : le contenu, les messages et le focus s'arrêtent dessus. */
+  :global(html):has(.rail:not([data-tache])) {
+    --menu-bas: calc(100px + env(safe-area-inset-bottom, 0px));
+
+    scroll-padding-bottom: var(--menu-bas);
   }
 
-  .passer:focus {
-    transform: none;
+  :global(body):has(.rail:not([data-tache])) {
+    padding-bottom: var(--menu-bas);
+  }
+
+  .rail:not([data-tache]) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.65fr) repeat(2, minmax(0, 1fr));
+    height: calc(72px + env(safe-area-inset-bottom, 0px));
+    padding: 0 var(--e-1);
+    border-top: 1.5px solid var(--encre);
+    background: var(--surface);
+    container-type: inline-size;
+  }
+
+  /* Petit écran et texte agrandi : les mots rétrécissent un peu plutôt que de se toucher. */
+  .rail .nom {
+    font-size: clamp(9.5px, 3.7cqi, 12px);
+    white-space: nowrap;
+  }
+
+  .assiette,
+  .entree.regions {
+    display: none;
+  }
+
+  .entree {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    margin-top: -1.5px;
+    border-top: 3px solid transparent;
+    line-height: 1.2;
+  }
+
+  .entree[aria-current] {
+    border-top-color: var(--safran);
+    font-weight: 700;
+  }
+
+  .icone {
+    position: relative;
+    display: grid;
+  }
+
+  .icone .pastille {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+
+  /* Le bouton du milieu : placé par la grille, lu en dernier comme sur le rail. */
+  .action {
+    display: flex;
+    grid-row: 1;
+    grid-column: 3;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    height: 72px;
+    margin-top: -27px;
+    color: var(--encre);
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .action > span:first-child {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: var(--arrondi-pilule);
+    background: var(--safran);
+    box-shadow: 0 0 0 5px var(--surface);
+    color: var(--sur-safran);
   }
 }
 
@@ -463,6 +556,6 @@
   }
 
   :global(body):has(.rail) {
-    padding-left: 0;
+    padding: 0;
   }
 }

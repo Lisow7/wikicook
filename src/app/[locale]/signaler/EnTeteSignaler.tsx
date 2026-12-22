@@ -13,7 +13,7 @@ export function EnTeteSignaler({
 }) {
   return (
     <>
-      <Navigation />
+      <Navigation tache />
       <header className={`${styles.haut} ${styles.page}`}>
         <a href={adresse} className={styles.icone} aria-label={fermer}>
           <svg

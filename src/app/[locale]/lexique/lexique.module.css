@@ -80,6 +80,13 @@
   font-size: 13px;
 }
 
+/* Sur téléphone, le retour de l'en-tête suffit (planche F16). */
+@media (max-width: 599.98px) {
+  .filAriane {
+    display: none;
+  }
+}
+
 /* Catégorie, de A à Z (planche J3 D2) */
 .ariane {
   display: flex;

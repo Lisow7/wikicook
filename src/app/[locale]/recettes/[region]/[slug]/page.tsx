@@ -145,6 +145,10 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
   const entete = (
     <EnTete
       bande={`var(--region-${fiche.region})`}
+      retour={{
+        href: { pathname: "/recettes/[region]", params: { region: region[locale].slug } },
+        nom: region[locale].nom,
+      }}
       cuisiner={{
         pathname: "/cuisiner/[region]/[slug]",
         params: { region: region[fiche.langue].slug, slug: fiche.slug },

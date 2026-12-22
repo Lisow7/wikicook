@@ -8,16 +8,19 @@ test.beforeEach(async ({ page }) => {
   await page.goto(DAL);
 });
 
-test("la fiche s'affiche avec son en-tête et son statut honnête", async ({ page }) => {
+test("la fiche s'affiche avec son en-tête et son statut honnête", async ({ page, viewport }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dal tadka");
   await expect(page.getByText("Brouillon · pas encore relue")).toBeVisible();
   await expect(page.getByText("Aucun avis pour l’instant")).toBeVisible();
   await expect(page.locator("main")).not.toContainText(/testée/i);
-  await expect(
-    page
-      .getByRole("navigation", { name: "Fil d’Ariane" })
-      .getByRole("link", { name: "Asie du Sud" }),
-  ).toHaveAttribute("href", "/fr/recettes/asie-du-sud");
+  // Téléphone (planche F16) : le retour de l'en-tête remplace le fil d'Ariane.
+  const chemin = etroit(viewport?.width ?? 0)
+    ? page.getByRole("banner")
+    : page.getByRole("navigation", { name: "Fil d’Ariane" });
+  await expect(chemin.getByRole("link", { name: "Asie du Sud" })).toHaveAttribute(
+    "href",
+    "/fr/recettes/asie-du-sud",
+  );
 });
 
 test("les quantités suivent le nombre de personnes, dans les ingrédients et les étapes", async ({
@@ -91,7 +94,7 @@ test("aucune violation d'accessibilité, en clair et en sombre, onglets ouverts"
 
 test("les cibles tactiles font au moins 44 px de haut", async ({ page }) => {
   const hauteurs = await page
-    .locator("main button:visible, main summary, main nav a")
+    .locator("main button:visible, main summary, main nav a:visible, header a:visible")
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
   expect(Math.min(...hauteurs)).toBeGreaterThanOrEqual(44);
 });

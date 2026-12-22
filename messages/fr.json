@@ -25,6 +25,8 @@
     "lexique": "Lexique",
     "carnet": "Carnet",
     "monCarnet": "Mon carnet",
+    "compte": "Compte et réglages",
+    "retour": "Retour :",
     "cuisiner": "Cuisiner",
     "fiches": "{n, plural, =0 {aucune fiche} one {# fiche} other {# fiches}}"
   },
@@ -244,7 +246,6 @@
     "navEtapes": "Changer d’étape"
   },
   "Recherche": {
-    "ouvrir": "Rechercher",
     "libelle": "Rechercher une recette, un ingrédient ou un mot",
     "indication": "Recette, ingrédient, mot…",
     "effacer": "Effacer la saisie",
@@ -404,7 +405,6 @@
     "gestes": "Gestes et techniques"
   },
   "Carnet": {
-    "ouvrir": "Mon carnet",
     "titre": "Mon carnet",
     "description": "Vos favoris, collections, courses et recettes déjà cuisinées.",
     "reglages": "Réglages",
