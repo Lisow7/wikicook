@@ -19,7 +19,7 @@ import {
 import { etoilesPleines } from "@/lib/domain/note";
 import { adresseAbsolue, alternatesOriginale } from "@/lib/referencement/adresses";
 import { recetteJsonLd, serialiserJsonLd } from "@/lib/referencement/recette";
-import { EnTete } from "@/components";
+import { EnTete } from "@/components/EnTete/EnTete";
 import type { IngredientCourses, Rayon } from "@/lib/appareil/carnet";
 import { ActionsFiche } from "./ActionsFiche";
 import { GarderFiche } from "./GarderFiche";
@@ -142,7 +142,15 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
   const alerteAllergene = (await fichesEnAlerte()).has(`${fiche.region}/${fiche.slug}`);
   const note = (await notesPubliques()).get(`${fiche.region}/${fiche.slug}`);
 
-  const entete = <EnTete />;
+  const entete = (
+    <EnTete
+      bande={`var(--region-${fiche.region})`}
+      cuisiner={{
+        pathname: "/cuisiner/[region]/[slug]",
+        params: { region: region[fiche.langue].slug, slug: fiche.slug },
+      }}
+    />
+  );
 
   // Fiche pas encore traduite : on le dit et on renvoie vers la version d'origine (CA14.4).
   if (fiche.langue !== locale) {

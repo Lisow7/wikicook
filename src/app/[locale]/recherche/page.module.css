@@ -3,3 +3,9 @@
   margin: 0 auto;
   padding: var(--e-3) var(--e-5) var(--e-8);
 }
+
+@media (min-width: 1200px) {
+  .champ {
+    display: none;
+  }
+}

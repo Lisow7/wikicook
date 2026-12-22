@@ -9,8 +9,8 @@
   white-space: nowrap;
 }
 
-.barre form {
-  margin: 0;
+.barre kbd {
+  display: none;
 }
 
 .champ {

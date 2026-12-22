@@ -103,6 +103,14 @@
   text-decoration: none;
 }
 
+.case {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--plein-fond);
+}
+
 .valeur {
   color: var(--galet);
   font-size: 15px;

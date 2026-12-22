@@ -4,6 +4,7 @@
  * de façon synchrone, avant le premier affichage, pour éviter un éclair de la mauvaise couleur.
  */
 import { CLE_NOUVEAU } from "./pastille";
+import { CLE_RACCOURCIS } from "./raccourcis";
 
 export const THEMES = ["clair", "sombre", "auto"] as const;
 export type Theme = (typeof THEMES)[number];
@@ -12,7 +13,7 @@ export type Taille = (typeof TAILLES)[number];
 
 const CLE_THEME = "wk-theme";
 const CLE_TAILLE = "wk-texte";
-export const CLES_APPAREIL = [CLE_THEME, CLE_TAILLE, CLE_NOUVEAU] as const;
+export const CLES_APPAREIL = [CLE_THEME, CLE_TAILLE, CLE_NOUVEAU, CLE_RACCOURCIS] as const;
 
 /**
  * Script lancé dans le <head>, avant l'affichage : pose `data-theme`, `data-texte` et

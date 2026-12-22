@@ -10,6 +10,22 @@
     "avecCeQueJai": "Cuisiner avec ce que j’ai",
     "lexique": "Parcourir le lexique",
     "parRegion": "Par région",
+    "fiches": "{n, plural, =0 {aucune fiche} one {# fiche} other {# fiches}}",
+    "toutVoir": "Tout voir",
+    "minutes": "{n} min"
+  },
+  "Navigation": {
+    "principale": "Navigation principale",
+    "passer": "Aller au contenu",
+    "marque": "WikiCook, accueil",
+    "accueil": "Accueil",
+    "chercher": "Chercher",
+    "regions": "Régions",
+    "avec": "Avec ce que j’ai",
+    "lexique": "Lexique",
+    "carnet": "Carnet",
+    "monCarnet": "Mon carnet",
+    "cuisiner": "Cuisiner",
     "fiches": "{n, plural, =0 {aucune fiche} one {# fiche} other {# fiches}}"
   },
   "Introuvable": {
@@ -495,7 +511,9 @@
     "plus": "Une personne de plus",
     "donnees": "Données",
     "mesDonnees": "Mes données",
-    "mesDonneesAide": "exporter, effacer"
+    "mesDonneesAide": "exporter, effacer",
+    "raccourcis": "Raccourcis clavier",
+    "raccourcisAide": "Sur ordinateur, « / » ouvre la recherche."
   },
   "Donnees": {
     "titre": "Mes données",

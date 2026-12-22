@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { captureException } from "@sentry/nextjs";
-import { EnTete } from "@/components";
+import { EnTete } from "@/components/EnTete/EnTete";
 import { ChoixIngredients, type Choisi } from "@/components/Recherche/ChoixIngredients";
 import styles from "@/components/Recherche/Recherche.module.css";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -83,7 +83,7 @@ export default async function PageAvec({
 
   return (
     <>
-      <EnTete />
+      <EnTete actif="avec" />
       <main className={page.page}>
         <h1>{t("question")}</h1>
         <ChoixIngredients

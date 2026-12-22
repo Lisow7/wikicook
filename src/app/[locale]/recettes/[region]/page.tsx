@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { EnTete, Ligne, Lignes, type Region as IdRegion } from "@/components";
+import { Ligne, Lignes, type Region as IdRegion } from "@/components";
+import { EnTete } from "@/components/EnTete/EnTete";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { estIngredient } from "@/lib/contenu/lexique";
@@ -54,7 +55,7 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
 
   return (
     <>
-      <EnTete bande={`var(--region-${region.id})`} />
+      <EnTete actif="regions" bande={`var(--region-${region.id})`} />
       <main className={styles.page}>
         <p className={styles.meta}>
           {t("numero", {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { EnTetePage } from "@/components";
+import { EnTetePage } from "@/components/EnTete/EnTetePage";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cleSiteTurnstile } from "@/lib/contribuer/turnstile";
@@ -50,7 +50,12 @@ export default async function PageConnexion({ params }: PageProps<"/[locale]/con
   const tc = await getTranslations("Carnet");
   return (
     <>
-      <EnTetePage retour="/carnet" libelleRetour={tc("retour")} titre={t("connexionTitre")} />
+      <EnTetePage
+        actif="carnet"
+        retour="/carnet"
+        libelleRetour={tc("retour")}
+        titre={t("connexionTitre")}
+      />
       <main className={styles.page}>
         <div id="erreur" className={styles.erreur} role="alert">
           <strong>{t("erreurTitre")}</strong> {t("erreurTexte")}

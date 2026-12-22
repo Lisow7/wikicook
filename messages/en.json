@@ -10,6 +10,22 @@
     "avecCeQueJai": "Cook with what I have",
     "lexique": "Browse the glossary",
     "parRegion": "By region",
+    "fiches": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
+    "toutVoir": "See all",
+    "minutes": "{n} min"
+  },
+  "Navigation": {
+    "principale": "Main navigation",
+    "passer": "Skip to content",
+    "marque": "WikiCook, home",
+    "accueil": "Home",
+    "chercher": "Search",
+    "regions": "Regions",
+    "avec": "With what I have",
+    "lexique": "Glossary",
+    "carnet": "Notebook",
+    "monCarnet": "My notebook",
+    "cuisiner": "Cook",
     "fiches": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}"
   },
   "Introuvable": {
@@ -495,7 +511,9 @@
     "plus": "One person more",
     "donnees": "Data",
     "mesDonnees": "My data",
-    "mesDonneesAide": "export, erase"
+    "mesDonneesAide": "export, erase",
+    "raccourcis": "Keyboard shortcuts",
+    "raccourcisAide": "On a computer, “/” opens search."
   },
   "Donnees": {
     "titre": "My data",

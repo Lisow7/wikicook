@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { captureException } from "@sentry/nextjs";
-import { EnTete } from "@/components";
-import { BarreRecherche } from "@/components/Recherche/BarreRecherche";
+import { EnTete } from "@/components/EnTete/EnTete";
+import { ChampRecherche } from "@/components/Recherche/ChampRecherche";
 import { Recents } from "@/components/Recherche/Recents";
 import styles from "@/components/Recherche/Recherche.module.css";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -85,10 +85,21 @@ export default async function PageRecherche({
 
   return (
     <>
-      <EnTete />
+      <EnTete actif="chercher" q={q} />
       <main className={page.page}>
         <h1 className={styles.lecteur}>{q ? t("titreAvec", { q }) : t("titre")}</h1>
-        <BarreRecherche action={action} valeurInitiale={q} autoFocus={!q} />
+        {/* Dès 1 200 px, la recherche de la barre suffit : un seul champ à l'écran. */}
+        <div className={page.champ}>
+          <ChampRecherche
+            action={action}
+            valeurInitiale={q}
+            autoFocus={!q}
+            libelle={t("libelle")}
+            indication={t("indication")}
+            effacer={t("effacer")}
+            classes={{ zone: styles.barre, champ: styles.champ, effacer: styles.effacer }}
+          />
+        </div>
 
         {!q && <Accueil action={action} locale={locale} />}
 
@@ -228,7 +239,7 @@ async function LigneResultat({ r, locale }: { r: Resultat; locale: Locale }) {
           : "";
   return (
     <li>
-      <Link href={lienResultat(r, locale)} className={styles.resultat}>
+      <Link prefetch={false} href={lienResultat(r, locale)} className={styles.resultat}>
         <span className={styles.genre} data-genre={r.genre}>
           {t(`genre.${r.genre}`)}
           {droite && <span>{droite}</span>}
@@ -256,7 +267,7 @@ async function Accueil({ action, locale }: { action: string; locale: Locale }) {
   const t = await getTranslations("Recherche");
   return (
     <>
-      <Link href="/avec-ce-que-j-ai" className={styles.raccourci}>
+      <Link prefetch={false} href="/avec-ce-que-j-ai" className={styles.raccourci}>
         <span aria-hidden="true">
           <svg
             width="22"
@@ -282,7 +293,7 @@ async function Accueil({ action, locale }: { action: string; locale: Locale }) {
         </h2>
         <ul className={`${styles.resultats} ${styles.sansFilet}`}>
           <li>
-            <Link href="/lexique" className={styles.resultat}>
+            <Link prefetch={false} href="/lexique" className={styles.resultat}>
               <span className={styles.titre}>{t("lexique")}</span>
               <span className={styles.sousTitre}>{t("lexiqueTexte")}</span>
             </Link>
@@ -291,7 +302,10 @@ async function Accueil({ action, locale }: { action: string; locale: Locale }) {
         <ul className={styles.listePuces} aria-label={t("regions")}>
           {REGIONS.map((r) => (
             <li key={r.id}>
-              <Link href={{ pathname: "/recettes/[region]", params: { region: r[locale].slug } }}>
+              <Link
+                prefetch={false}
+                href={{ pathname: "/recettes/[region]", params: { region: r[locale].slug } }}
+              >
                 {r[locale].nom}
               </Link>
             </li>
@@ -323,7 +337,7 @@ async function AucunResultat({ q, action }: { q: string; action: string }) {
         </>
       )}
       <p>
-        <Link href="/lexique" className={styles.tout}>
+        <Link prefetch={false} href="/lexique" className={styles.tout}>
           {t("parcourirLexique")}
         </Link>
       </p>

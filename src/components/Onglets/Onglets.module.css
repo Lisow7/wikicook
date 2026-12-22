@@ -67,13 +67,26 @@
 
   .colonnes > .panneaux {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--e-8);
+    gap: var(--e-6);
     align-items: start;
   }
 
   .colonnes .panneau[hidden] {
     display: block;
+  }
+}
+
+/* Le rail prend 84 px (planche F12) : sous 720 px, deux colonnes seraient trop étroites. */
+@media (min-width: 720px) {
+  .colonnes > .panneaux {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .colonnes > .panneaux {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--e-8);
   }
 }
 

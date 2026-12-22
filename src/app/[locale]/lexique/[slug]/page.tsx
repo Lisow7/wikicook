@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { EnTete } from "@/components";
+import { EnTete } from "@/components/EnTete/EnTete";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { CATEGORIES, estIngredient, type Categorie, type Entree } from "@/lib/contenu/lexique";
@@ -76,7 +76,7 @@ async function PageCategorie({ categorie, locale }: { categorie: Categorie; loca
 
   return (
     <>
-      <EnTete />
+      <EnTete actif="lexique" />
       <main className={styles.page}>
         <nav aria-label={t("filAriane")}>
           <ol className={styles.ariane}>
@@ -151,7 +151,7 @@ async function PageEntree({ e, locale }: { e: Entree; locale: Locale }) {
 
   return (
     <>
-      <EnTete />
+      <EnTete actif="lexique" />
       <main className={styles.page} lang={e.langue}>
         <nav aria-label={t("filAriane")}>
           <ol className={styles.ariane}>

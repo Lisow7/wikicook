@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Navigation, type Rubrique } from "@/components/Navigation/Navigation";
 import { Link } from "@/i18n/navigation";
 import styles from "./EnTete.module.css";
 
@@ -22,27 +23,33 @@ const chevron = (
 
 /**
  * En-tête des pages « application » (carnet, réglages, planche J4) : retour à gauche,
- * titre de la page au centre, une action à droite.
+ * titre de la page au centre, une action à droite. Dès 600 px, la navigation des grands écrans
+ * (planche F12) s'ajoute au-dessus ou à gauche.
  */
 export function EnTetePage({
   retour,
   libelleRetour,
   titre,
   droite,
+  actif,
 }: {
   retour: Retour;
   libelleRetour: string;
   titre: string;
   droite?: ReactNode;
+  actif?: Rubrique;
 }) {
   return (
-    <header className={styles.haut}>
-      <Link prefetch={false} href={retour} className={styles.icone} aria-label={libelleRetour}>
-        {chevron}
-      </Link>
-      <h1 className={styles.titrePage}>{titre}</h1>
-      {droite ?? <span aria-hidden="true" />}
-    </header>
+    <>
+      <Navigation actif={actif} />
+      <header className={`${styles.haut} ${styles.page}`}>
+        <Link prefetch={false} href={retour} className={styles.icone} aria-label={libelleRetour}>
+          {chevron}
+        </Link>
+        <h1 className={styles.titrePage}>{titre}</h1>
+        {droite ?? <span aria-hidden="true" />}
+      </header>
+    </>
   );
 }
 

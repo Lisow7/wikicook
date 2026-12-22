@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { EnTetePage } from "@/components";
+import { EnTetePage } from "@/components/EnTete/EnTetePage";
 import { TextesDePage } from "@/i18n/TextesDePage";
 import { routing } from "@/i18n/routing";
 import { Participation } from "./Participation";
@@ -28,7 +28,7 @@ export default async function PageParticipation({ params }: PageProps<"/[locale]
   const t = await getTranslations("Participation");
   return (
     <>
-      <EnTetePage retour="/carnet" libelleRetour={t("retour")} titre={t("titre")} />
+      <EnTetePage actif="carnet" retour="/carnet" libelleRetour={t("retour")} titre={t("titre")} />
       <main className={styles.page}>
         <TextesDePage espaces={["Participation", "Signaler"]}>
           <Participation langue={locale} />

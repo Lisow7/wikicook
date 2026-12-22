@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { EnTete } from "@/components";
+import { EnTete } from "@/components/EnTete/EnTete";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { alternatesTraduites } from "@/lib/referencement/adresses";
@@ -33,7 +33,7 @@ export default async function PageLexique({ params }: PageProps<"/[locale]/lexiq
 
   return (
     <>
-      <EnTete />
+      <EnTete actif="lexique" />
       <main className={styles.page}>
         <h1 className={styles.titre}>{t("titre")}</h1>
         <p className={styles.accroche}>{t("accroche")}</p>

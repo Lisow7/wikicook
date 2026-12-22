@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
-import { EnTetePage } from "@/components";
+import { EnTetePage } from "@/components/EnTete/EnTetePage";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { routing } from "@/i18n/routing";
 import { alternatesOriginale, alternatesTraduites } from "@/lib/referencement/adresses";

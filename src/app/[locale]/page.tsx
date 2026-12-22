@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { EnTete } from "@/components";
+import { EnTete } from "@/components/EnTete/EnTete";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -16,7 +17,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return hasLocale(routing.locales, locale) ? { alternates: alternatesTraduites("/", locale) } : {};
 }
 
-/** Accueil de lancement (planche J6, C1) : trois portes, les régions et leurs fiches, le pied de page. */
+/** Au-delà, la région renvoie à sa page : la grille reste courte. */
+const FICHES_PAR_REGION = 4;
+
+/**
+ * Accueil de lancement (planche J6, C1) : trois portes, les régions et leurs fiches, le pied de page.
+ * Dès 600 px (planche F12, A2 et A3), chaque région montre ses recettes.
+ */
 export default async function Accueil({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -26,57 +33,92 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      <EnTete />
+      <EnTete actif="accueil" />
       <main className={styles.page}>
         <div className={styles.bande} aria-hidden="true">
           {REGIONS.map((r) => (
             <span key={r.id} style={{ background: `var(--region-${r.id})` }} />
           ))}
         </div>
-        <h1 className={styles.titre}>{t("titre")}</h1>
-        <p className={styles.promesse}>{t("promesse")}</p>
-        <nav aria-label={t("raccourcis")} className={styles.raccourcis}>
-          <ol>
-            <li>
-              <Link href="/recherche">
-                <span>01</span>
-                {t("chercher")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/avec-ce-que-j-ai">
-                <span>02</span>
-                {t("avecCeQueJai")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/lexique">
-                <span>03</span>
-                {t("lexique")}
-              </Link>
-            </li>
-          </ol>
-        </nav>
+        <div className={styles.ouverture}>
+          <div>
+            <h1 className={styles.titre}>{t("titre")}</h1>
+            <p className={styles.promesse}>{t("promesse")}</p>
+          </div>
+          <nav aria-label={t("raccourcis")} className={styles.raccourcis}>
+            <ol>
+              <li>
+                <Link prefetch={false} href="/recherche">
+                  <span>01</span>
+                  {t("chercher")}
+                </Link>
+              </li>
+              <li>
+                <Link prefetch={false} href="/avec-ce-que-j-ai">
+                  <span>02</span>
+                  {t("avecCeQueJai")}
+                </Link>
+              </li>
+              <li>
+                <Link prefetch={false} href="/lexique">
+                  <span>03</span>
+                  {t("lexique")}
+                </Link>
+              </li>
+            </ol>
+          </nav>
+        </div>
         <section aria-labelledby="par-region" className={styles.regions}>
           <h2 id="par-region">
             <span>{t("parRegion")}</span>
             <span>{t("fiches", { n: fiches.length })}</span>
           </h2>
           <ul>
-            {REGIONS.map((r) => (
-              <li key={r.id}>
-                <Link
-                  href={{ pathname: "/recettes/[region]", params: { region: r[locale].slug } }}
-                  prefetch={false}
+            {REGIONS.map((r) => {
+              const deLaRegion = fiches
+                .filter((f) => f.region === r.id)
+                .sort((a, b) => a.titre.localeCompare(b.titre, locale));
+              const adresse = {
+                pathname: "/recettes/[region]",
+                params: { region: r[locale].slug },
+              } as const;
+              return (
+                <li
+                  key={r.id}
+                  style={{ "--couleur-region": `var(--region-${r.id})` } as CSSProperties}
                 >
-                  <span aria-hidden="true" style={{ background: `var(--region-${r.id})` }} />
-                  {r[locale].nom}
-                  <small>
-                    {t("fiches", { n: fiches.filter((f) => f.region === r.id).length })}
-                  </small>
-                </Link>
-              </li>
-            ))}
+                  <Link href={adresse} prefetch={false} className={styles.region}>
+                    <span aria-hidden="true" />
+                    {r[locale].nom}
+                    <small>{t("fiches", { n: deLaRegion.length })}</small>
+                  </Link>
+                  <ul className={styles.recettes}>
+                    {deLaRegion.slice(0, FICHES_PAR_REGION).map((f) => (
+                      <li key={f.slug}>
+                        <Link
+                          href={{
+                            pathname: "/recettes/[region]/[slug]",
+                            params: { region: r[locale].slug, slug: f.slug },
+                          }}
+                          prefetch={false}
+                        >
+                          {f.titre}
+                          <small>{t("minutes", { n: f.preparation_min + f.cuisson_min })}</small>
+                        </Link>
+                      </li>
+                    ))}
+                    {deLaRegion.length > FICHES_PAR_REGION && (
+                      <li>
+                        <Link href={adresse} prefetch={false}>
+                          {t("toutVoir")}
+                          <span className={styles.lecteur}> : {r[locale].nom}</span>
+                        </Link>
+                      </li>
+                    )}
+                  </ul>
+                </li>
+              );
+            })}
           </ul>
         </section>
       </main>

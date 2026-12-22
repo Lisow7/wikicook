@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { EnTetePage } from "@/components";
+import { EnTetePage } from "@/components/EnTete/EnTetePage";
 import { routing } from "@/i18n/routing";
 import { ReglagesEmails } from "./ReglagesEmails";
 import styles from "../reglages.module.css";
@@ -24,7 +24,12 @@ export default async function PageEmails({ params }: PageProps<"/[locale]/reglag
   const tc = await getTranslations("Carnet");
   return (
     <>
-      <EnTetePage retour="/reglages" libelleRetour={tc("retour")} titre={t("titre")} />
+      <EnTetePage
+        actif="carnet"
+        retour="/reglages"
+        libelleRetour={tc("retour")}
+        titre={t("titre")}
+      />
       <main className={styles.page}>
         <ReglagesEmails />
         <p className={styles.aide}>{t("pied")}</p>

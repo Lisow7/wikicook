@@ -253,7 +253,19 @@ function FeuilleRemplacer({ id, mot }: { id: string; mot: LiensLexique[string] }
         className={styles.remplacerBouton}
         aria-label={t("remplacerNom", { nom: mot.nom })}
       >
-        {t("remplacerCourt")}
+        <span>{t("remplacerCourt")}</span>
+        {/* Grands écrans (planche F12) : l'icône seule, le mot reste lu à voix haute. */}
+        <svg
+          aria-hidden="true"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        >
+          <path d="M4 8h15l-4-4M20 16H5l4 4" />
+        </svg>
       </button>
       <div
         id={id}

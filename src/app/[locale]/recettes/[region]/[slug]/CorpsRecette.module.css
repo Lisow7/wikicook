@@ -227,6 +227,29 @@
   cursor: pointer;
 }
 
+.remplacerBouton svg {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .ingredient {
+    grid-template-columns: 6.5rem 1fr auto;
+    gap: var(--e-2);
+  }
+
+  .remplacerBouton {
+    min-width: var(--zone-tactile);
+  }
+
+  .remplacerBouton span {
+    display: none;
+  }
+
+  .remplacerBouton svg {
+    display: inline;
+  }
+}
+
 .feuille {
   position: fixed;
   inset: auto 0 0;

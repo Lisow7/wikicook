@@ -1,0 +1,468 @@
+/*
+ * Navigation des grands écrans (planche F12) : rail de 600 à 1 199 px, barre dès 1 200 px.
+ * Sous 600 px, tout est masqué : l'en-tête du téléphone (EnTete) prend le relais.
+ */
+.passer,
+.rail,
+.barre {
+  display: none;
+}
+
+.passer {
+  position: fixed;
+  top: var(--e-2);
+  left: var(--e-2);
+  z-index: 30;
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+}
+
+.entree,
+.lien {
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pastille {
+  display: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--arrondi-pilule);
+  background: var(--safran);
+  box-shadow: 0 0 0 2px var(--fond);
+}
+
+:global(html[data-carnet-nouveau]) .pastille {
+  display: block;
+}
+
+/* Menu « Régions » (popover) : ne jamais poser `display` hors de :popover-open. */
+.menu {
+  position: fixed;
+  inset: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: auto;
+  border: 0;
+  background: var(--surface);
+  color: var(--encre);
+}
+
+@supports not selector(:popover-open) {
+  .menu {
+    display: none;
+  }
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: flex;
+  gap: var(--e-3);
+  align-items: center;
+  min-height: 52px;
+  border-bottom: 1px solid var(--filet);
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.menu a > span {
+  width: 6px;
+  height: 24px;
+}
+
+.menu small {
+  margin-left: auto;
+  color: var(--galet);
+  font: 400 13px var(--police-chiffres);
+}
+
+@media (min-width: 600px) {
+  /* Le lien « Aller au contenu » doit rester atteignable au clavier : hors écran, pas masqué. */
+  .passer {
+    display: block;
+    transform: translateY(-200%);
+  }
+
+  .passer:focus {
+    transform: none;
+  }
+}
+
+/* --- Rail --- */
+@media (min-width: 600px) and (max-width: 1199.98px) {
+  :global(body):has(.rail) {
+    padding-left: 84px;
+  }
+
+  .rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--e-3);
+    width: 84px;
+    padding: var(--e-4) 0;
+    overflow-y: auto;
+    border-right: 1px solid var(--filet);
+    background: var(--fond);
+    scrollbar-width: none;
+  }
+
+  .assiette {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--zone-tactile);
+    height: var(--zone-tactile);
+    margin-bottom: var(--e-2);
+    padding-bottom: 4px;
+    border-radius: var(--arrondi-pilule);
+    background: var(--safran);
+    color: var(--sur-safran);
+    font: 650 27px/1 var(--police-titre);
+    text-decoration: none;
+  }
+
+  .entree {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+    width: 76px;
+    min-height: 58px;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .icone {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 34px;
+    border-radius: var(--arrondi-champ);
+  }
+
+  .icone .pastille {
+    position: absolute;
+    top: 3px;
+    right: 12px;
+  }
+
+  .entree:hover .icone {
+    background: var(--surface-2);
+  }
+
+  .entree[aria-current],
+  .entree[data-actif] {
+    font-weight: 700;
+  }
+
+  .entree[aria-current] .icone,
+  .entree[data-actif] .icone {
+    background: var(--plein-fond);
+    color: var(--plein-texte);
+  }
+
+  .action {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    width: 66px;
+    margin-top: auto;
+    color: var(--encre);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .action > span:first-child {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: var(--arrondi-principal);
+    background: var(--safran);
+    color: var(--sur-safran);
+  }
+
+  .menu:popover-open {
+    top: 0;
+    bottom: 0;
+    left: 84px;
+    width: min(340px, calc(100vw - 84px));
+    height: auto;
+    padding: var(--e-6) var(--e-5);
+    border-right: 1.5px solid var(--encre);
+    box-shadow: 18px 0 30px rgb(0 0 0 / 0.18);
+  }
+}
+
+/* Écran bas (téléphone couché, petite tablette) : les mots laissent la place aux icônes. */
+@media (min-width: 600px) and (max-width: 1199.98px) and (max-height: 620px) {
+  .rail {
+    gap: 2px;
+    padding: var(--e-2) 0;
+  }
+
+  .assiette {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 0;
+    font-size: 22px;
+  }
+
+  .entree {
+    justify-content: center;
+    min-height: var(--zone-tactile);
+  }
+
+  .entree .nom,
+  .action .nom {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .action > span:first-child {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* --- Barre --- */
+@media (min-width: 1200px) {
+  /* La barre reste en haut : les ancres et le focus du clavier s'arrêtent dessous. */
+  :global(html):has(.barre) {
+    scroll-padding-top: 84px;
+  }
+
+  .barre {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: block;
+    background: var(--fond);
+  }
+
+  .ligne {
+    display: flex;
+    gap: var(--e-5);
+    align-items: center;
+    max-width: 1360px;
+    height: 64px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .marque {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--zone-tactile);
+    margin-right: var(--e-3);
+    color: var(--encre);
+    font: 650 28px/1 var(--police-titre);
+    text-decoration: none;
+  }
+
+  .marque span {
+    color: var(--safran);
+  }
+
+  .lien {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    gap: var(--e-1);
+    align-items: center;
+    height: 64px;
+    padding: 0 var(--e-1);
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .lien:hover {
+    border-bottom-color: var(--filet);
+  }
+
+  .lien[aria-current],
+  .lien[data-actif],
+  .barre:has(~ .menu:popover-open) .lien[popovertarget] {
+    border-bottom-color: var(--safran);
+    font-weight: 700;
+  }
+
+  .barre:has(~ .menu:popover-open) .lien svg {
+    transform: rotate(180deg);
+  }
+
+  .lien .pastille {
+    position: absolute;
+    top: 14px;
+    right: -6px;
+  }
+
+  .bande {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    height: 4px;
+  }
+
+  .recherche {
+    position: relative;
+    flex: 1 1 200px;
+    max-width: 460px;
+    margin-left: auto;
+  }
+
+  .recherche form {
+    display: flex;
+    gap: var(--e-2);
+    align-items: center;
+    height: var(--zone-tactile);
+    padding: 0 var(--e-1) 0 var(--e-3);
+    border: 1.5px solid var(--encre);
+    border-radius: var(--arrondi-champ);
+    background: var(--surface);
+  }
+
+  .recherche form:focus-within {
+    outline: 3px solid var(--safran);
+    outline-offset: 2px;
+  }
+
+  .recherche input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+  }
+
+  .recherche input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .recherche input::placeholder {
+    color: var(--galet);
+  }
+
+  .recherche button {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: var(--arrondi-champ);
+    background: transparent;
+    color: var(--galet);
+    font: 20px var(--police-chiffres);
+    cursor: pointer;
+  }
+
+  .recherche kbd {
+    margin-right: var(--e-2);
+    padding: 0 7px;
+    border: 1px solid var(--filet);
+    border-radius: 5px;
+    color: var(--galet);
+    font: 13px/1.5 var(--police-chiffres);
+  }
+
+  .panneau {
+    position: absolute;
+    top: calc(100% + var(--e-2));
+    right: 0;
+    width: max(100%, 520px);
+    max-height: calc(100vh - 90px);
+    padding: var(--e-3) var(--e-5) var(--e-2);
+    overflow: auto;
+    border: 1.5px solid var(--encre);
+    border-radius: var(--arrondi-feuille);
+    background: var(--surface);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.18);
+  }
+
+  .panneau p {
+    margin: 0;
+  }
+
+  .panneau ul {
+    margin: var(--e-1) 0 0;
+    border-top: 0;
+  }
+
+  .panneau li a {
+    margin: 0 -10px;
+    padding-inline: 10px;
+  }
+
+  .panneau li a:focus-visible {
+    border-radius: var(--arrondi-champ);
+    background: var(--surface-2);
+    outline-offset: -3px;
+  }
+
+  .menu:popover-open {
+    top: 68px;
+    right: 0;
+    left: 0;
+    width: auto;
+    padding: var(--e-5) 40px var(--e-6);
+    border-bottom: 1.5px solid var(--encre);
+    box-shadow: 0 18px 30px rgb(0 0 0 / 0.18);
+  }
+
+  .menu ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 var(--e-8);
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+}
+
+@media print {
+  .passer,
+  .rail,
+  .barre {
+    display: none !important;
+  }
+
+  :global(body):has(.rail) {
+    padding-left: 0;
+  }
+}

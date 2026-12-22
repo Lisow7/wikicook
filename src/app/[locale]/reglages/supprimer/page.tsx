@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { EnTetePage } from "@/components";
+import { EnTetePage } from "@/components/EnTete/EnTetePage";
 import { routing } from "@/i18n/routing";
 import { Supprimer } from "./Supprimer";
 import styles from "../../compte/compte.module.css";
@@ -29,6 +29,7 @@ export default async function PageSupprimer({ params }: PageProps<"/[locale]/reg
   return (
     <>
       <EnTetePage
+        actif="carnet"
         retour="/reglages/donnees"
         libelleRetour={tc("retour")}
         titre={t("supprimerTitre")}

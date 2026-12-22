@@ -56,3 +56,20 @@
   font-weight: 650;
   text-align: center;
 }
+
+/* Dès 600 px : le rail ou la barre remplacent l'en-tête du téléphone (planche F12). */
+@media (min-width: 600px) {
+  .telephone {
+    display: none;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: var(--e-5) auto 0;
+    border-bottom: 0;
+  }
+
+  .page .titrePage {
+    font-size: 30px;
+  }
+}

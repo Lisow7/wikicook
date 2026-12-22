@@ -50,7 +50,8 @@ test("la fiche relie ses ingrédients au lexique et propose de les remplacer", a
   await expect(page).toHaveURL(/\/fr\/lexique\/asa-foetida$/);
 });
 
-test("la loupe de l'en-tête ouvre la recherche", async ({ page }) => {
+test("la loupe de l'en-tête ouvre la recherche", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "sur ordinateur, le champ est déjà dans la barre (grands-ecrans.spec.ts)");
   await page.goto("/fr/lexique");
   await page.getByRole("link", { name: "Rechercher" }).click();
   await expect(page).toHaveURL(/\/fr\/recherche$/);

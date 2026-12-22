@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { EnTetePage, LienReglages } from "@/components";
+import { EnTetePage, LienReglages } from "@/components/EnTete/EnTetePage";
 import { routing } from "@/i18n/routing";
 import { Carnet } from "./Carnet";
 import styles from "./carnet.module.css";
@@ -25,6 +25,7 @@ export default async function PageCarnet({ params }: PageProps<"/[locale]/carnet
   return (
     <>
       <EnTetePage
+        actif="carnet"
         retour="/"
         libelleRetour={t("retour")}
         titre={t("titre")}
