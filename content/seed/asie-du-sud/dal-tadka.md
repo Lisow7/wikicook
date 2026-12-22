@@ -49,56 +49,59 @@ temps:
   - titre: Les lentilles
     duree_min: 45
     etapes:
-      - texte: Rincer {toor-dal} à l’eau froide en les frottant entre les doigts, jusqu’à ce que l’eau soit presque claire.
+      - texte: Rincer {toor-dal} à l’eau froide, jusqu’à ce que l’eau soit presque claire.
         duree_min: 2
-      - texte: Cuire les lentilles à couvert avec {eau} et {curcuma}, jusqu’à ce qu’elles s’écrasent sans effort sous la cuillère.
+      - texte: Cuire à couvert avec {eau} et {curcuma}, jusqu’à ce que les lentilles s’écrasent à la cuillère.
         duree_min: 40
         note: en casserole · 8 min en autocuiseur
-      - texte: Écraser grossièrement au fouet, jusqu’à ce que le dal soit crémeux, avec encore quelques morceaux.
+      - texte: Écraser au fouet, jusqu’à ce que le dal soit crémeux, avec quelques morceaux.
         duree_min: 1
   - titre: Le masala
     duree_min: 15
     etapes:
-      - texte: Chauffer {ghee-masala} dans la sauteuse pendant la cuisson des lentilles, puis y faire suer {oignon} à feu moyen, jusqu’à ce que l’oignon soit translucide, sans coloration.
+      - texte: Faire suer {oignon} avec {ghee-masala} dans la sauteuse, jusqu’à ce que l’oignon soit translucide.
         duree_min: 4
-      - texte: Ajouter {gingembre}, {ail-masala} et {piment-vert}, écrasés ensemble, puis remuer jusqu’à ce que ça embaume.
+        note: feu moyen · pendant la cuisson des lentilles
+      - texte: Ajouter {gingembre}, {ail-masala} et {piment-vert}, écrasés ensemble, jusqu’à ce que ça embaume.
         duree_min: 1
-      - texte: Ajouter {tomates} et {sel}, puis couvrir, jusqu’à ce que les tomates fondent en sauce.
+      - texte: Ajouter {tomates} et {sel}, puis couvrir, jusqu’à ce que les tomates fondent.
         duree_min: 7
-      - texte: Verser les lentilles dans la sauteuse, détendre avec un peu d’eau chaude et laisser mijoter, jusqu’à ce que le dal nappe la cuillère.
+      - texte: Ajouter les lentilles et un peu d’eau chaude, puis laisser mijoter, jusqu’à ce que le dal nappe la cuillère.
         duree_min: 5
       - texte: Couper le feu, puis ajouter {garam-masala} et {coriandre}.
   - titre: Le tadka
     duree_min: 3
     etapes:
-      - texte: Chauffer {ghee-tadka} dans la petite poêle, puis y jeter {cumin}, jusqu’à ce que les graines crépitent, en quelques secondes.
+      - texte: Chauffer {ghee-tadka} dans la petite poêle, puis y jeter {cumin}, jusqu’à ce que les graines crépitent.
+        note: quelques secondes
       - texte: Ajouter {ail-tadka} et {piments-seches}, jusqu’à ce que l’ail soit blond, pas brun.
         duree_min: 1
-      - texte: Couper le feu, puis ajouter {asa-foetida}, {piment-cachemire} et {fenugrec}, jusqu’à ce que le ghee devienne rouge orangé.
-      - texte: Verser aussitôt le tadka sur le dal, jusqu’à ce que ça grésille. Servir avec du riz ou des chapatis.
+      - texte: Couper le feu, puis ajouter {asa-foetida}, {piment-cachemire} et {fenugrec}, jusqu’à ce que le ghee rougisse.
+      - texte: Verser aussitôt sur le dal, jusqu’à ce que ça grésille.
+        note: à servir avec du riz ou des chapatis
 
 conservation:
   - 3 jours au réfrigérateur, dans une boîte fermée, une fois refroidi.
   - 3 mois au congélateur, sans le tadka.
-  - Le dal épaissit en refroidissant. Pour le réchauffer, ajoutez un peu d’eau et remuez à feu doux. Un tadka frais, fait au dernier moment, lui rend tout son parfum.
+  - Pour réchauffer, un peu d’eau, un feu doux et un tadka frais.
 
 si_ca_rate:
   - probleme: Les lentilles restent dures.
-    solution: Elles sont sans doute vieilles. Prolongez la cuisson avec de l’eau chaude. La prochaine fois, faites-les tremper 30 min avant.
+    solution: Prolongez avec de l’eau chaude. La prochaine fois, trempez-les 30 min.
   - probleme: Le dal est trop épais.
-    solution: Détendez-le avec de l’eau chaude, une cuillère à la fois.
+    solution: Ajoutez de l’eau chaude, une cuillère à la fois.
   - probleme: L’ail du tadka a bruni.
-    solution: Il sera amer. Recommencez le tadka, il ne prend que 2 min.
+    solution: Il sera amer. Refaites le tadka, 2 min suffisent.
 
 remplacer:
   - de: toor dal
     vers: lentilles corail
     ratio: "1:1"
-    effet: Cuisson en 15 min, texture plus fondante. Plus facile à trouver en France.
+    effet: Cuites en 15 min, plus fondantes.
   - de: ghee
     vers: huile neutre ou huile de coco
     ratio: "1:1"
-    effet: Version végane, goût moins beurré.
+    effet: Version végane, moins beurrée.
   - de: asa-fœtida
     vers: 1 gousse d’ail en plus
     effet: Goût proche, moins soufré.
@@ -108,14 +111,14 @@ remplacer:
 
 variantes:
   - nom: Dal tadka « dhaba »
-    texte: Comme dans les restaurants de bord de route du Pendjab, le dal est fumé au charbon de bois juste avant de servir (technique du dhungar).
+    texte: Fumé au charbon de bois juste avant de servir, comme au bord des routes du Pendjab.
   - nom: Deux lentilles
-    texte: Moitié toor dal, moitié lentilles corail (masoor dal). La cuisson est plus rapide.
+    texte: Moitié toor dal, moitié lentilles corail. Plus rapide.
   - nom: Dal fry
     texte: Le tadka est mélangé au dal au lieu d’être versé dessus.
 
 conseils:
-  - L’asa-fœtida du commerce est souvent coupée à la farine de blé. Pour un plat sans gluten, choisissez un hing certifié sans gluten.
+  - L’asa-fœtida contient souvent de la farine de blé. Pour éviter le gluten, choisissez un hing certifié sans gluten.
 
 sources:
   - titre: Restaurant style dal tadka
@@ -135,6 +138,6 @@ sources:
     consulte_le: 2026-12-12
 ---
 
-Le dal est le plat de lentilles du quotidien dans le nord de l’Inde. Le « tadka » (appelé aussi chaunk ou vaghar selon les régions) est la technique qui le signe : on libère le parfum des épices dans une matière grasse brûlante, puis on verse le tout sur le plat, au dernier moment.
+Le dal est le plat de lentilles du quotidien dans le nord de l’Inde. Le « tadka » le signe : des épices saisies dans une matière grasse brûlante, versées sur le plat au dernier moment.
 
-Les sources s’accordent sur la base : toor dal, curcuma, tadka au ghee avec cumin, ail et piment. Elles divergent sur l’oignon et la tomate, cuits avec les lentilles chez l’une, en masala séparé chez les autres. Cette fiche retient le masala séparé, plus savoureux.
+Les sources s’accordent sur la base, pas sur l’oignon et la tomate, cuits avec les lentilles ou en masala à part. Cette fiche retient le masala à part, plus savoureux.
