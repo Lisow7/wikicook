@@ -1,0 +1,90 @@
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 54px;
+  padding: 0 var(--e-5);
+  border: 1.5px solid transparent;
+  border-radius: var(--arrondi-bouton);
+  font-family: var(--police-titre);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.bouton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Le seul bouton safran de l'écran, avec sa flèche dans un carré encre. */
+.principal {
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 0 var(--e-2) 0 var(--e-6);
+  border-radius: var(--arrondi-principal);
+  background: var(--safran);
+  color: var(--sur-safran);
+  font-size: 22px;
+}
+
+.fleche {
+  display: grid;
+  place-items: center;
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  border-radius: var(--arrondi-bouton);
+  background: var(--sur-safran);
+  color: var(--safran);
+  font-family: var(--police-chiffres);
+  font-size: 18px;
+}
+
+.plein {
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+}
+
+.secondaire {
+  background: transparent;
+  color: var(--encre);
+  border-color: var(--encre);
+}
+
+.discret {
+  min-height: var(--zone-tactile);
+  min-width: var(--zone-tactile);
+  padding: 0 var(--e-2);
+  background: transparent;
+  color: var(--safran-texte);
+  font-family: var(--police-chiffres);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.principal:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--safran) 88%, var(--encre));
+}
+
+.plein:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--plein-fond) 85%, var(--fond));
+}
+
+.secondaire:hover:not(:disabled),
+.discret:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.plein100 {
+  width: 100%;
+}
+
+@media (forced-colors: active) {
+  .bouton {
+    border-color: ButtonText;
+  }
+}

@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "fenugrec"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Fenugrec"
+autres_noms:
+  - texte: "methi"
+    precision: "hindi"
+  - texte: "kasuri methi"
+    precision: "feuilles séchées"
+definition: "Plante dont on utilise les graines, amères et sucrées à la fois, et les feuilles séchées (kasuri methi), au parfum de foin et d’érable."
+wikidata: "Q133205"
+regions: [asie-du-sud]
+vegetarien: true
+vegan: true
+bon_a_savoir: "Les feuilles s’écrasent entre les paumes au-dessus du plat, au dernier moment."
+remplacer:
+  - omettre: true
+    texte: "Ne rien mettre"
+    effet: "Facultatif dans la plupart des recettes : le plat perd une note, rien de plus."
+voir_aussi: []

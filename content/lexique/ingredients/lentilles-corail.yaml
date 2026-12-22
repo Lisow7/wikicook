@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "lentilles-corail"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Lentilles corail"
+autres_noms:
+  - texte: "masoor dal"
+    precision: "hindi"
+  - texte: "lentilles rouges"
+definition: "Lentilles décortiquées, orange vif, qui deviennent jaunes et se défont en purée à la cuisson, en 15 à 20 min, sans trempage."
+wikidata: "Q67445480"
+regions: [asie-du-sud]
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, à l’abri de la lumière, 1 an."
+remplacer:
+  - par: [toor-dal]
+    texte: "Toor dal"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Cuisson deux fois plus longue (40 min), goût plus rond."
+voir_aussi: [toor-dal, dal]

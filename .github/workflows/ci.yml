@@ -1,0 +1,149 @@
+name: CI
+
+# Ce dépôt est public : aucun secret n'est disponible ici, et jamais de `pull_request_target`
+# (il donnerait des droits au code d'une PR venue de l'extérieur).
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+env:
+  # Clé d'essai publique de Cloudflare Turnstile (toujours acceptée), lue par supabase/config.jsonc.
+  SUPABASE_AUTH_CAPTCHA_SECRET: "1x0000000000000000000000000000000AA"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    name: Types, lint, format, traductions, tests unitaires
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # --ignore-scripts : aucun script d'installation de dépendance ne s'exécute (attaques de la chaîne npm).
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm audit --omit=dev --audit-level=high
+
+  e2e:
+    name: Build + parcours Playwright + Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # --ignore-scripts : aucun script d'installation de dépendance ne s'exécute (attaques de la chaîne npm).
+      - run: npm ci --ignore-scripts
+      # Base locale (Postgres + API) avec le contenu importé : la recherche l'interroge (F4).
+      # Mailpit garde les e-mails de connexion : le parcours « code par e-mail » se joue en vrai.
+      - run: npx supabase start -x realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+        env:
+          SUPABASE_TELEMETRY_DISABLED: "1"
+      - run: npm run -s contenu:sql | psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -v ON_ERROR_STOP=1 -q
+      # Adresse et clé publique de la base locale (clé de développement connue, pas un secret).
+      # Clés affichées seulement si le service auth tourne ; nom « publishable » sinon « anon ».
+      - run: |
+          npx supabase status -o env | grep -E '^[A-Z_]+=' | tr -d '"' > /tmp/supabase.env
+          set -a; . /tmp/supabase.env; set +a
+          CLE="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          test -n "$API_URL" && test -n "$CLE" || { echo "Adresse ou clé de la base locale introuvable" >&2; cut -d= -f1 /tmp/supabase.env >&2; exit 1; }
+          echo "SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "SUPABASE_PUBLISHABLE_KEY=$CLE" >> "$GITHUB_ENV"
+      # Redirection vers wikicook.fr allumée pour la vérifier (e2e/domaine.spec.ts) : seul
+      # l'hôte wikicook-cnzi.vercel.app est visé, localhost n'est pas touché.
+      - run: npm run build
+        env:
+          DOMAINE_ACTIF: "oui"
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          CI: "true"
+          # Faux Discord local lancé par Playwright (e2e/faux-discord.mjs) : rien ne part sur Internet.
+          DISCORD_WEBHOOK_SIGNALEMENTS: "http://127.0.0.1:3199/api/webhooks/1/essai"
+          # Google par notre route : valeurs d'essai, Google lui-même est simulé (e2e/google.spec.ts).
+          GOOGLE_CLIENT_ID: "essai.apps.googleusercontent.com"
+          GOOGLE_CLIENT_SECRET: "essai"
+          GOOGLE_ORIGINES: "http://localhost:3100"
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rapport-playwright
+          path: playwright-report/
+          retention-days: 7
+      # Vitesse et accessibilité mesurées par Lighthouse (téléphone simulé), budgets dans lighthouserc.json.
+      - run: npx lhci autorun
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rapport-lighthouse
+          path: .lighthouseci/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  titre:
+    name: Titre de PR au format Conventional Commits
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Vérifier le titre (il devient le message du commit fusionné)
+        env:
+          TITRE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! printf '%s' "$TITRE" | grep -Eq '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+'; then
+            echo "Titre refusé : « $TITRE »"
+            echo "Format attendu : type(portée facultative): description, ex. « feat(recette): recalcul des portions »"
+            exit 1
+          fi
+
+  branche:
+    name: Règle des branches (main ne reçoit que dev)
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuser une PR vers main qui ne vient pas de dev
+        # La valeur passe par une variable d'environnement, jamais directement dans le script (injection).
+        env:
+          BRANCHE_SOURCE: ${{ github.head_ref }}
+        run: |
+          if [ "$BRANCHE_SOURCE" != "dev" ]; then
+            echo "Une PR vers main doit venir de dev (reçu : $BRANCHE_SOURCE)."
+            exit 1
+          fi
+
+  secrets:
+    name: Recherche de secrets (gitleaks)
+    runs-on: ubuntu-latest
+    # gitleaks lit la liste des commits de la PR : lecture seule, rien de plus.
+    permissions:
+      contents: read
+      pull-requests: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Dépôt public : ce qui est trouvé ne doit apparaître ni en commentaire ni dans un fichier à télécharger.
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"

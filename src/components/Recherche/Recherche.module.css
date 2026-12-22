@@ -1,0 +1,481 @@
+/* Recherche, « avec ce que j'ai » et leurs résultats (planche J3). */
+
+.lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.barre form {
+  margin: 0;
+}
+
+.champ {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 48px;
+  padding: 0 var(--e-1) 0 var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+  background: var(--surface);
+  color: var(--encre);
+}
+
+.champ:focus-within {
+  outline: 3px solid var(--safran);
+  outline-offset: 2px;
+}
+
+.champ input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  outline: none;
+}
+
+.champ input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.champ input::placeholder {
+  color: var(--galet);
+}
+
+.effacer {
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  border: 0;
+  border-radius: var(--arrondi-champ);
+  background: transparent;
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.message {
+  margin: var(--e-3) 0 0;
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.reconnu,
+.meta {
+  margin: var(--e-3) 0 0;
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.reconnu b,
+.meta b {
+  color: var(--encre);
+}
+
+.resultats {
+  margin: var(--e-2) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--encre);
+}
+
+.resultats > li {
+  border-bottom: 1px solid var(--filet);
+}
+
+.resultat {
+  display: grid;
+  gap: 2px;
+  min-height: 56px;
+  padding: var(--e-3) 0;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.resultat:hover .titre {
+  text-decoration: underline;
+}
+
+.genre {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-2);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.genre[data-genre="recette"] {
+  color: var(--genre-recette);
+}
+.genre[data-genre="ingredient"] {
+  color: var(--genre-ingredient);
+}
+.genre[data-genre="remplacement"] {
+  color: var(--genre-remplacement);
+}
+.genre[data-genre="mot"] {
+  color: var(--genre-mot);
+}
+.genre[data-genre="region"] {
+  color: var(--genre-region);
+}
+
+.genre span {
+  color: var(--galet);
+}
+
+.titre {
+  font-family: var(--police-titre);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.carre {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  vertical-align: 2px;
+  background: var(--couleur-region);
+}
+
+.sousTitre {
+  color: var(--galet);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.tout {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  color: var(--encre);
+  font-family: var(--police-chiffres);
+  font-size: 14px;
+}
+
+/* Onglets par genre : de simples liens (la page est rendue par le serveur). */
+.onglets {
+  display: flex;
+  gap: var(--e-5);
+  margin: var(--e-3) calc(-1 * var(--e-5)) 0;
+  padding: 0 var(--e-5);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--filet);
+  scrollbar-width: none;
+}
+
+.onglets a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  border-bottom: 3px solid transparent;
+  color: var(--galet);
+  font-family: var(--police-titre);
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.onglets a[aria-current="page"] {
+  border-bottom-color: var(--safran);
+  color: var(--encre);
+}
+
+.groupe {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: var(--e-6) 0 0;
+  padding-bottom: var(--e-1);
+  border-bottom: 1.5px solid var(--encre);
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.groupe a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  margin: calc(-1 * var(--e-3)) 0;
+  color: var(--encre);
+}
+
+.groupe + .resultats {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.meilleur {
+  margin-top: var(--e-3);
+  padding: var(--e-4);
+  border: 1px solid var(--filet);
+  border-radius: var(--arrondi-bouton);
+  background: var(--surface);
+}
+
+.meilleur .titre {
+  font-size: 28px;
+}
+
+.alerte {
+  color: var(--etat-a-relire);
+  font-size: 15px;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+}
+
+.listePuces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin: var(--e-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lienDiscret {
+  min-height: var(--zone-tactile);
+  margin: calc(-1 * var(--e-3)) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.listePuces a,
+.filtres a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--zone-tactile);
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--filet);
+  border-radius: var(--arrondi-champ);
+  color: var(--encre);
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.filtres a[aria-current="true"] {
+  border-color: var(--plein-fond);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+}
+
+.filtresTitre {
+  margin: var(--e-4) 0 0;
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.vide {
+  margin-top: var(--e-6);
+}
+
+.vide h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.vide p {
+  color: var(--galet);
+}
+
+.encadre {
+  margin-top: var(--e-6);
+  padding: var(--e-4);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+}
+
+.encadre h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.principal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 60px;
+  margin-top: var(--e-4);
+  padding: 0 var(--e-2) 0 var(--e-5);
+  border: 0;
+  border-radius: var(--arrondi-principal);
+  background: var(--safran);
+  color: var(--sur-safran);
+  font-family: var(--police-titre);
+  font-size: 20px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.principal span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--arrondi-bouton);
+  background: var(--sur-safran);
+  color: var(--safran);
+  font-family: var(--police-chiffres);
+}
+
+.jauge {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-1);
+}
+
+.jauge > span:first-child {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.jauge > span:first-child > span {
+  display: block;
+  height: 6px;
+  background: var(--safran);
+}
+
+.jauge > span:last-child {
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.manques {
+  margin: var(--e-1) 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.fleche {
+  color: var(--genre-remplacement);
+}
+
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+}
+
+.case {
+  display: flex;
+  gap: var(--e-3);
+  align-items: flex-start;
+  margin-top: var(--e-4);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.case input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--plein-fond);
+}
+
+.case span span {
+  color: var(--galet);
+}
+
+.parcourir {
+  margin-top: var(--e-6);
+}
+
+.raccourci {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 64px;
+  margin-top: var(--e-4);
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--arrondi-bouton);
+  background: var(--surface-2);
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.raccourci > span:first-child {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--arrondi-champ);
+  background: var(--safran);
+  color: var(--sur-safran);
+}
+
+.raccourci strong {
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.raccourci small {
+  color: var(--galet);
+  font-size: 14px;
+}
+
+.astuce {
+  margin-top: var(--e-6);
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.sansFilet {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.choix {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.etiquette {
+  display: block;
+  margin-top: var(--e-4);
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}

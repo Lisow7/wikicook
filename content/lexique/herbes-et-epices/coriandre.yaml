@@ -1,0 +1,33 @@
+# Entrée du lexique (format : content/README.md).
+slug: "coriandre"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Coriandre fraîche"
+autres_noms:
+  - texte: "cilantro"
+    precision: "Amériques"
+  - texte: "dhania"
+    precision: "Inde"
+  - texte: "persil arabe"
+    precision: "ancien nom"
+  - texte: "kuzbara"
+    precision: "monde arabe"
+definition: "Herbe à feuilles fines et parfumées. On en mange les feuilles, les tiges et parfois les racines ; ses graines séchées sont une épice."
+wikidata: "Q65523167"
+regions: [asie-du-sud]
+vegetarien: true
+vegan: true
+choisir: "Feuilles vertes, sans jaunissement, tiges fermes."
+conservation: "Tiges dans un verre d’eau, au réfrigérateur, 5 à 7 jours."
+bon_a_savoir: "Certaines personnes lui trouvent un goût de savon : c’est en partie génétique."
+remplacer:
+  - par: [persil-plat, citron-vert]
+    texte: "Persil plat et un peu de zeste de citron vert"
+    pour: "2 c. à soupe"
+    ratio: "2 c. à soupe + 1 pincée de zeste"
+    effet: "Même fraîcheur verte, sans le parfum citronné si particulier."
+  - omettre: true
+    texte: "Ne rien mettre"
+    effet: "En garniture, elle peut s’omettre sans abîmer le plat."
+voir_aussi: []

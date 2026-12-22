@@ -1,0 +1,156 @@
+import "server-only";
+import { join } from "node:path";
+import { captureException } from "@sentry/nextjs";
+import { cache } from "react";
+import { z } from "zod";
+import { lireFiches } from "@/lib/contenu/lire";
+import { regionParSlug, type Langue } from "@/lib/contenu/regions";
+import { incoherences, schemaFiche, STATUTS, type Fiche } from "@/lib/contenu/schema";
+
+/**
+ * Accès aux fiches (DECISIONS.md, 2026-12-17). Depuis le jalon 5, la base fait foi : le site lit
+ * la version courante de chaque fiche (`fiches_publiees`), revalidée avec le même schéma que les
+ * fichiers (une version invalide n'est jamais affichée). Les pages restent statiques ; une
+ * publication les fait reconstruire (étiquette `fiches`). Sans base (poste local, base pas
+ * encore migrée), les fiches d'amorçage de `content/seed/` servent, comme avant.
+ */
+const DOSSIER = join(process.cwd(), "content", "seed");
+export const ETIQUETTE_FICHES = "fiches";
+
+/** Les fiches du dépôt : sources de l'import, et repli si la base ne répond pas. */
+export const fichesDuDepot = cache((): Fiche[] => lireFiches(DOSSIER));
+
+const STATUT_DE_LA_BASE: Record<string, Fiche["statut"]> = {
+  draft: "brouillon",
+  to_review: "a_relire",
+  verified: "verifiee",
+};
+
+const ligneBase = z.object({
+  region: z.string(),
+  slug: z.string(),
+  statut: z.string(),
+  contenu: z.record(z.string(), z.unknown()),
+});
+
+/** Revalide une version lue en base ; null (et signalé à Sentry) si elle ne passe pas. */
+export function ficheDeLaBase(ligne: unknown): Fiche | null {
+  const lue = ligneBase.safeParse(ligne);
+  if (!lue.success) return null;
+  const { histoire, ...entete } = lue.data.contenu;
+  const statut = STATUT_DE_LA_BASE[lue.data.statut];
+  const fiche = schemaFiche.safeParse({ ...entete, statut: statut ?? entete.statut });
+  const paragraphes = z
+    .array(z.string().max(5000))
+    .max(50)
+    .safeParse(histoire ?? []);
+  if (
+    !fiche.success ||
+    !paragraphes.success ||
+    !(STATUTS as readonly string[]).includes(fiche.data.statut) ||
+    fiche.data.region !== lue.data.region ||
+    fiche.data.slug !== lue.data.slug ||
+    // « Vérifiée » n'est refusé qu'aux fichiers : en base, c'est le résultat d'une relecture.
+    incoherences({ ...fiche.data, statut: "brouillon" }).length > 0
+  ) {
+    return null;
+  }
+  return { ...fiche.data, histoire: paragraphes.data };
+}
+
+/** Appelle une fonction publique de la base, mise en cache jusqu'à la prochaine publication. */
+async function lireBase(fonction: string, revalidate?: number): Promise<unknown[] | null> {
+  const url = process.env.SUPABASE_URL?.trim()
+    .replace(/\/+$/, "")
+    .replace(/\/rest\/v1$/, "");
+  const cle = process.env.SUPABASE_PUBLISHABLE_KEY?.trim();
+  if (!url || !cle) return null;
+  try {
+    const r = await fetch(`${url}/rest/v1/rpc/${fonction}`, {
+      method: "POST",
+      headers: { apikey: cle, Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
+      body: "{}",
+      cache: "force-cache",
+      next: revalidate ? { tags: [ETIQUETTE_FICHES], revalidate } : { tags: [ETIQUETTE_FICHES] },
+      signal: AbortSignal.timeout(10_000),
+    });
+    // Base pas encore migrée (fonction absente) ou indisponible.
+    if (!r.ok) return null;
+    const lu = (await r.json()) as unknown;
+    return Array.isArray(lu) ? lu : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Fiches qui affichent « Allergène en vérification » (planche F4), sous la forme
+ * `région/slug`. Sans base joignable : aucune.
+ */
+export const fichesEnAlerte = cache(async (): Promise<Set<string>> => {
+  const lignes = await lireBase("fiches_en_alerte");
+  const alerte = z.object({ region: z.string(), slug: z.string() });
+  return new Set(
+    (lignes ?? []).flatMap((l) => {
+      const a = alerte.safeParse(l);
+      return a.success ? [`${a.data.region}/${a.data.slug}`] : [];
+    }),
+  );
+});
+
+/**
+ * Moyenne des étoiles par fiche (`région/slug`), seulement à partir de 3 avis (planche E3).
+ * Relue au plus toutes les heures : une note ne reconstruit pas toutes les pages.
+ */
+export const notesPubliques = cache(
+  async (): Promise<Map<string, { moyenne: number; avis: number }>> => {
+    const lignes = await lireBase("notes_publiques", 3600);
+    const note = z.object({
+      region: z.string(),
+      slug: z.string(),
+      moyenne: z.coerce.number().min(1).max(5),
+      avis: z.number().int().min(3),
+    });
+    return new Map(
+      (lignes ?? []).flatMap((l) => {
+        const n = note.safeParse(l);
+        return n.success
+          ? [[`${n.data.region}/${n.data.slug}`, { moyenne: n.data.moyenne, avis: n.data.avis }]]
+          : [];
+      }),
+    );
+  },
+);
+
+async function fichesDeLaBase(): Promise<Fiche[] | null> {
+  // Base pas encore migrée ou indisponible : on garde les fichiers.
+  const lignes = await lireBase("fiches_publiees");
+  if (!lignes) return null;
+  const fiches: Fiche[] = [];
+  for (const l of lignes) {
+    const f = ficheDeLaBase(l);
+    if (f) fiches.push(f);
+    else captureException(new Error("Version de fiche invalide en base, ignorée"));
+  }
+  return fiches;
+}
+
+/** Toutes les fiches : celles de la base, plus celles du dépôt pas encore importées. */
+export const toutesLesFiches = cache(async (): Promise<Fiche[]> => {
+  const depot = fichesDuDepot();
+  const base = await fichesDeLaBase();
+  if (!base) return depot;
+  const cle = (f: Fiche) => `${f.region}/${f.slug}`;
+  const enBase = new Set(base.map(cle));
+  return [...base, ...depot.filter((f) => !enBase.has(cle(f)))];
+});
+
+export async function ficheParAdresse(
+  langue: Langue,
+  slugRegion: string,
+  slug: string,
+): Promise<Fiche | null> {
+  const region = regionParSlug(langue, slugRegion);
+  if (!region) return null;
+  return (await toutesLesFiches()).find((f) => f.region === region.id && f.slug === slug) ?? null;
+}

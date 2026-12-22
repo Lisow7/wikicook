@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pate-de-crevettes"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pâte de crevettes"
+autres_noms:
+  - texte: "terasi"
+    precision: "indonésien"
+  - texte: "belacan"
+    precision: "malais"
+  - texte: "kapi"
+    precision: "thaï"
+definition: "Pâte de petites crevettes fermentées et séchées, très odorante. Une petite quantité grillée ou revenue donne une profondeur salée irremplaçable."
+wikidata: "Q1127705"
+regions: [asie-du-sud-est]
+allergenes:
+  contient: [crustaces]
+  peut_contenir: []
+vegetarien: false
+vegan: false
+conservation: "Bien emballée, au réfrigérateur, des mois."
+remplacer:
+  - par: []
+    omettre: true
+    texte: "Ne rien mettre"
+    effet: "Version sans crustacés ; ajoutez un peu de sauce soja."
+voir_aussi: []

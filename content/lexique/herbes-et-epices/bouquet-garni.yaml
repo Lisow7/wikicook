@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "bouquet-garni"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Bouquet garni"
+autres_noms: []
+definition: "Petit fagot d’herbes ficelées (thym, laurier, queues de persil, parfois céleri ou poireau) qui parfume un plat pendant la cuisson et se retire avant de servir."
+wikidata: "Q895177"
+regions: []
+allergenes:
+  contient: []
+  peut_contenir: [celeri]
+  note: "Peut contenir une branche de céleri."
+vegetarien: true
+vegan: true
+remplacer:
+  - par: []
+    texte: "1 branche de thym et 1 feuille de laurier"
+    pour: "1 bouquet"
+    ratio: "1 branche + 1 feuille"
+    effet: "L’essentiel du parfum."
+voir_aussi: []

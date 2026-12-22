@@ -1,0 +1,81 @@
+.lignes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--filet);
+}
+
+.ligne {
+  border-bottom: 1px solid var(--filet);
+}
+
+.lien {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 56px;
+  padding: var(--e-3) 0;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+/* Trait de 4 px à la couleur de la région, sur toute la hauteur du texte. */
+.avecRegion::before {
+  content: "";
+  align-self: stretch;
+  flex: none;
+  width: 4px;
+  background: var(--couleur-region);
+}
+
+.lien:hover .titre {
+  text-decoration: underline;
+}
+
+.textes {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.titre {
+  font-family: var(--police-titre);
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.etoiles {
+  color: var(--safran-texte);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.etoilesVides {
+  color: var(--filet);
+}
+
+.detail {
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.note {
+  margin-top: var(--e-1);
+  padding-left: var(--e-2);
+  border-left: 2px solid var(--safran);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.chevron {
+  font-size: 24px;
+  color: var(--galet);
+}
+
+@media (forced-colors: active) {
+  .avecRegion::before {
+    background: CanvasText;
+  }
+}

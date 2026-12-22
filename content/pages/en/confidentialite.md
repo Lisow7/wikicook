@@ -1,0 +1,91 @@
+---
+titre: Your data
+description: What WikiCook keeps, why, for how long, and how to erase it all.
+maj: 2026-12-18
+essentiel:
+  - "**Without an account, nothing leaves your phone**: notebook, table and settings stay on it."
+  - "**With an account**: your email address, the display name you choose and your notebook."
+  - "**No ads, no tracking, no selling.** No cookie banner: we only use what the site needs."
+  - "**Hosted in the European Union** (Ireland)."
+  - "**Export or erase everything** at any time, in [Settings › My data](/en/settings/data)."
+---
+
+## Who is responsible
+
+The site’s publisher, a private individual (see the [legal notice](/en/legal-notice)). For any question about your data: [contact@wikicook.fr](mailto:contact@wikicook.fr).
+
+## What we keep, why and for how long
+
+### Without an account
+
+Your favourites, collections, shopping lists, your table (people, diets, allergies), the recipe in progress, the theme and the text size are kept **on your device only**. We do not receive them. You erase them in [Settings › My data](/en/settings/data), or by clearing the site’s data in your browser.
+
+### Reporting or rating without an account
+
+To send a report or a rating without an account, we open an anonymous session: a randomly drawn identifier, kept in a cookie. We keep your report or rating, and a counter that limits submissions (5 reports per hour, 20 ratings per day).
+
+- **Why**: to handle the report and prevent abuse (legitimate interest).
+- **For how long**: the session is erased 30 days after it was last used. The report and rating then remain, linked to no one.
+
+### With an account
+
+- Your **email address** and, if you sign in with Google or Discord, the information they send us: identifier, name, email address and profile picture (which we do not display).
+- The **display name** you choose: it is public when you contribute.
+- The date you ticked “I am 15 or over”, and the date you accepted the community rules. Never your date of birth.
+- Your **synced notebook** (favourites, collections, shopping, table, recipe in progress).
+- Your **contributions** (suggested changes, with their reason), your reports and your ratings.
+
+**Why**: to provide the account and sync you ask for (performance of the service). **For how long**: until the account is deleted, which is immediate. A sign-in that was started but never finished (“15 or over” box not ticked) is erased after 24 hours.
+
+Your published changes stay on the wiki after the account is deleted, under an anonymised name: this is the rule of the CC BY-SA licence, which keeps the history of the texts.
+
+### Reporting illegal content
+
+Your name and email address are requested (EU Digital Services Act, article 16). Only the administrator reads them. **For how long**: one year after the decision, so we can respond if it is challenged, then they are erased.
+
+### Emails
+
+The sign-in code is sent to you by email. The “report fixed” and “reply to my changes” emails are only sent if you turned them on (consent), and each one contains a link to stop receiving them. You can also turn them off in [Settings > Emails](/en/settings/emails).
+
+### Technical errors and security
+
+When a page crashes, an error report is sent to Sentry, without IP address or identity, and kept for 30 days. The host’s technical logs are kept for a few days. Cloudflare’s anti-bot check (Turnstile) reads technical information from the browser (IP address, browser type) only to tell a human from a bot. **Why**: the security of the site (legitimate interest).
+
+### Backups
+
+An encrypted copy of the database is made every week and kept for 90 days. After an account is deleted, its data may therefore remain in a backup for up to 90 days, unused, and then disappear.
+
+## Cookies and storage on your device
+
+We use no advertising and no audience measurement. The only cookies are for signing in (the session, kept by our server only) and, for 30 minutes, to link your reports to an account you have just created. Your device’s storage keeps your notebook and settings. All of this is necessary for the service you ask for: no consent is required, hence no banner.
+
+## Who helps us
+
+These providers process data on our behalf, following our instructions:
+
+- **Vercel** (United States): hosts the site; functions run in Dublin.
+- **Supabase** (United States): database and sign-in, servers in Dublin.
+- **Resend** (United States): sends emails, from Ireland.
+- **Sentry** (United States): error reports, kept in the European Union.
+- **Cloudflare** (United States): Turnstile anti-bot check.
+- **GitHub** (United States): keeps the encrypted backups.
+- **Google** and **Discord** (United States): only if you sign in with them.
+- **Discord** also receives error reports for the reviewers, without your name, email or IP address.
+
+When data leaves the European Union, the transfer relies on the EU–US Data Privacy Framework or on the European Commission’s standard contractual clauses.
+
+## Your rights
+
+You can at any time access your data, correct it, erase it, export it, object to its processing or ask for it to be restricted. The simplest way:
+
+- **export**: [Settings › My data](/en/settings/data), JSON file;
+- **erase everything**: [Delete my account](/en/settings/delete-account), immediate;
+- for anything else: [contact@wikicook.fr](mailto:contact@wikicook.fr). We reply within one month.
+
+You can also leave instructions about what happens to your data after your death. And if you think your rights are not being respected, you can complain to the French data protection authority, the [CNIL](https://www.cnil.fr/fr/plaintes) (site in French).
+
+## Age
+
+You must be 15 or over to create an account (the age of digital consent in France). The site can be used without an account at any age.
+
+This English text is a translation; if it differs from the [French version](/fr/confidentialite), the French version prevails.

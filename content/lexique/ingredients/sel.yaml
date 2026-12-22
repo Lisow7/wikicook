@@ -1,0 +1,17 @@
+# Entrée du lexique (format : content/README.md).
+slug: "sel"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Sel"
+autres_noms:
+  - texte: "sel fin"
+  - texte: "sel de table"
+definition: "Chlorure de sodium, fin ou gros. Il relève le goût et se dose à la fin, en goûtant."
+wikidata: "Q11254"
+regions: []
+vegetarien: true
+vegan: true
+placard: true
+remplacer: []
+voir_aussi: []

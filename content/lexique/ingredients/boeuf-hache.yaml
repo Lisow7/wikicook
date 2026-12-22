@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "boeuf-hache"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Bœuf haché"
+autres_noms:
+  - texte: "viande hachée"
+definition: "Viande de bœuf hachée, plus ou moins grasse (5 à 20 %). La plus grasse reste moelleuse en mijotant."
+wikidata: "Q3408258"
+regions: []
+vegetarien: false
+vegan: false
+conservation: "Cru, 24 h au réfrigérateur au plus ; congelé, 3 mois."
+bon_a_savoir: "Le bœuf haché se cuit à cœur, sans rose, surtout pour les enfants, les femmes enceintes et les personnes fragiles."
+remplacer:
+  - par: [lentilles-brunes]
+    texte: "Lentilles brunes cuites"
+    pour: "500 g"
+    ratio: "400 g cuites"
+    effet: "Version végétarienne."
+voir_aussi: []

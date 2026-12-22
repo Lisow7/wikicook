@@ -1,0 +1,31 @@
+# Entrée du lexique (format : content/README.md).
+slug: "creme"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Crème"
+autres_noms:
+  - texte: "crème liquide"
+  - texte: "crème entière"
+  - texte: "crème fraîche"
+definition: "Matière grasse du lait, liquide ou épaisse. La crème entière (30 % de matière grasse) supporte la cuisson sans trancher."
+wikidata: "Q13228"
+regions: []
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+vegetarien: true
+vegan: false
+conservation: "Ouverte, 3 à 4 jours au réfrigérateur."
+remplacer:
+  - par: [lait]
+    texte: "Lait entier"
+    pour: "25 cl"
+    ratio: "25 cl"
+    effet: "Plus léger, moins onctueux."
+  - par: []
+    texte: "Crème d’avoine ou de soja"
+    pour: "25 cl"
+    ratio: "25 cl"
+    effet: "Version sans lait de vache, au goût un peu céréalier."
+voir_aussi: []

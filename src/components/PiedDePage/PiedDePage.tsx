@@ -1,0 +1,91 @@
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import styles from "./PiedDePage.module.css";
+
+const coeur = (
+  <svg
+    aria-hidden="true"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+  </svg>
+);
+
+/**
+ * Pied de page (planche J6, B1) : en bas de chaque page de lecture, jamais en mode cuisine.
+ * Aucun JavaScript : liens simples, non préchargés (budget de la fiche).
+ */
+export function PiedDePage() {
+  const t = useTranslations("Pied");
+  const langue = useLocale();
+  const wiki = [
+    ["/comment-on-verifie", t("verifier")],
+    ["/securite-en-cuisine", t("securite")],
+    ["/regles", t("regles")],
+    ["/a-propos", t("aPropos")],
+  ] as const;
+  const legal = [
+    ["/mentions-legales", t("mentions")],
+    ["/confidentialite", t("confidentialite")],
+    ["/conditions", t("conditions")],
+    ["/accessibilite", t("accessibilite")],
+  ] as const;
+  return (
+    <footer className={styles.pied}>
+      <div className={styles.colonnes}>
+        <nav aria-label={t("wiki")}>
+          <p className={styles.titre}>{t("wiki")}</p>
+          <ul>
+            {wiki.map(([href, nom]) => (
+              <li key={href}>
+                <Link href={href} prefetch={false}>
+                  {nom}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label={t("legal")}>
+          <p className={styles.titre}>{t("legal")}</p>
+          <ul>
+            {legal.map(([href, nom]) => (
+              <li key={href}>
+                <Link href={href} prefetch={false}>
+                  {nom}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      {/* Dons : bouton visible mais inactif tant que le site n'est pas complet (choix de Lisow). */}
+      <p className={styles.don} aria-disabled="true">
+        {coeur}
+        <span>{t("soutenir")}</span>
+        <span className={styles.bientot}>{t("bientot")}</span>
+      </p>
+      <p className={styles.petit}>{t("dons")}</p>
+      <p className={styles.contact}>
+        {t("ecrire")} <a href="mailto:contact@wikicook.fr">contact@wikicook.fr</a>
+      </p>
+      <p className={styles.petit}>
+        {t("licence")} ·{" "}
+        <Link
+          href="/"
+          locale={langue === "fr" ? "en" : "fr"}
+          prefetch={false}
+          lang={langue === "fr" ? "en" : "fr"}
+        >
+          {langue === "fr" ? "English" : "Français"}
+        </Link>
+      </p>
+    </footer>
+  );
+}

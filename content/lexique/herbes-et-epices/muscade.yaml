@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "muscade"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Noix de muscade"
+autres_noms:
+  - texte: "muscade"
+definition: "Graine d’un arbre tropical, râpée au dernier moment. Chaude et légèrement poivrée, elle parfume les gratins, purées et sauces au lait."
+wikidata: "Q83165"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Entière, des années dans un bocal ; moulue, elle perd vite son parfum."
+bon_a_savoir: "À forte dose, elle est toxique : une pincée suffit."
+remplacer:
+  - par: []
+    omettre: true
+    texte: "Ne rien mettre"
+    effet: "Le plat reste bon, un peu moins parfumé."
+voir_aussi: []

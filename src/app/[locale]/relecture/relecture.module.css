@@ -1,0 +1,288 @@
+/* Espace relecteur (planche J5 D1-D4) : bandeau à cases, file à filets, avant / après. */
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: var(--e-3) 0 var(--e-4);
+  border-top: 1.5px solid var(--encre);
+  border-bottom: 1px solid var(--filet);
+}
+
+.cases div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: var(--e-3) var(--e-3) var(--e-3) 0;
+}
+
+.cases div + div {
+  padding-left: var(--e-3);
+  border-left: 1px solid var(--filet);
+}
+
+.cases dd {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cases [data-urgent] dd {
+  color: var(--etat-urgent);
+}
+
+.cases dt {
+  margin-top: var(--e-1);
+  color: var(--galet);
+  font-size: 14px;
+}
+
+.file {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file li {
+  border-bottom: 1px solid var(--filet);
+}
+
+.file button {
+  display: grid;
+  gap: var(--e-1);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--e-3) 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 15px/1.4 var(--police-texte);
+  text-align: left;
+  cursor: pointer;
+}
+
+.file strong {
+  font-size: 17px;
+}
+
+.file small {
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.ligneTitre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.etiquette,
+.etiquetteCalme {
+  padding: 1px var(--e-2);
+  border: 1px solid var(--etat-urgent);
+  color: var(--etat-urgent);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.etiquetteCalme {
+  border-color: var(--galet);
+  color: var(--galet);
+}
+
+.changements {
+  margin: var(--e-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.changements li + li {
+  margin-top: var(--e-4);
+}
+
+.avantApres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e-2);
+  margin-top: var(--e-2);
+}
+
+.avantApres div {
+  padding: var(--e-3);
+  border: 1.5px solid var(--etat-urgent);
+  border-radius: var(--arrondi-champ);
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.avantApres [data-cote="apres"] {
+  border-color: var(--etat-verifiee);
+}
+
+.avantApres span {
+  display: block;
+  margin-bottom: var(--e-1);
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.motif {
+  margin: var(--e-4) 0 0;
+  line-height: 1.45;
+}
+
+.decisions {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: var(--e-2);
+  margin: var(--e-5) calc(-1 * var(--e-5)) 0;
+  padding: var(--e-3) var(--e-5);
+  border-top: 1px solid var(--filet);
+  background: var(--fond);
+}
+
+.decisions button {
+  margin: 0;
+}
+
+.onglets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: var(--e-4) 0 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.onglets label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-bottom: 3px solid transparent;
+  color: var(--galet);
+  cursor: pointer;
+}
+
+.onglets label[data-actif] {
+  border-bottom-color: var(--safran);
+  color: var(--encre);
+  font-weight: 700;
+}
+
+.onglets input,
+.puces input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.onglets label:has(input:focus-visible),
+.puces label:has(input:focus-visible) {
+  outline: 2px solid var(--encre);
+  outline-offset: 2px;
+}
+
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin: var(--e-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.puces label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--e-3);
+  border: 1px solid var(--filet);
+  border-radius: var(--arrondi-champ);
+  cursor: pointer;
+}
+
+.puces label[data-actif] {
+  border-color: var(--plein-fond);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-weight: 700;
+}
+
+.discret {
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.coche {
+  margin-top: var(--e-4);
+  color: var(--etat-verifiee);
+}
+
+/* « Voir la fiche » et « Retour à la file » côte à côte, bien séparés. */
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--e-2) var(--e-4);
+  margin-top: var(--e-3);
+}
+
+.lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Fiches à vérifier (planche A) : la couleur de la région en filet à gauche. */
+.file .ficheRegion {
+  padding-inline-start: var(--e-3);
+  border-inline-start: 4px solid var(--couleur-region, var(--galet));
+}
+
+/* Confirmation (planche D) */
+.faite {
+  margin: var(--e-4) 0;
+  padding: var(--e-3) var(--e-4);
+  border-inline-start: 4px solid var(--etat-verifiee);
+  background: var(--surface);
+}
+
+.faite strong {
+  font-family: var(--police-titre);
+  font-size: 18px;
+}
+
+.faite p {
+  margin: var(--e-2) 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* « Marquer comme vérifiée » tant que les 4 points ne sont pas cochés (planche B) : contour
+   pointillé, texte lisible (pas d'opacité, le contraste reste suffisant). */
+.marquer[aria-disabled="true"] {
+  border: 1px dashed var(--galet);
+  background: none;
+  color: var(--galet);
+  cursor: not-allowed;
+}

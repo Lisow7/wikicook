@@ -1,0 +1,19 @@
+# Entrée du lexique (format : content/README.md).
+slug: "aubergine"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Aubergine"
+autres_noms:
+  - texte: "bringelle"
+    precision: "La Réunion"
+definition: "Légume-fruit à peau violette et chair spongieuse. Elle boit l’huile, puis la rend en dorant."
+wikidata: "Q12533094"
+regions: [mediterranee]
+vegetarien: true
+vegan: true
+choisir: "Lourde, ferme, peau lisse et brillante."
+saison: "De juillet à septembre."
+conservation: "Quelques jours au frais, pas en dessous de 10 °C."
+remplacer: []
+voir_aussi: []

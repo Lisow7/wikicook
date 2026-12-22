@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "piment-rouge-seche"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Piment rouge séché"
+autres_noms:
+  - texte: "sabut lal mirch"
+    precision: "hindi"
+definition: "Piment mûr séché entier. Frit dans le gras, il parfume sans trop piquer s’il n’est pas cassé."
+wikidata: "Q56395871"
+regions: [asie-du-sud]
+vegetarien: true
+vegan: true
+remplacer:
+  - par: [piment-de-cayenne]
+    texte: "Une pincée de piment de Cayenne"
+    pour: "1 piment"
+    ratio: "1 pincée"
+    effet: "Le piquant, sans le goût grillé. Ajouter hors du feu."
+  - omettre: true
+    texte: "Ne rien mettre"
+    effet: "Le plat est plus doux."
+voir_aussi: []

@@ -1,0 +1,20 @@
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--e-8) var(--e-5);
+}
+
+.page section {
+  margin-top: var(--e-8);
+}
+
+.rangee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.colonne {
+  display: grid;
+  gap: var(--e-5);
+}

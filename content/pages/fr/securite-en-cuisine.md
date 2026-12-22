@@ -1,0 +1,40 @@
+---
+titre: Sécurité en cuisine
+description: Les repères de cuisson, de conservation et d’allergies utilisés sur WikiCook.
+maj: 2026-12-18
+alerte: "Ces repères ne remplacent pas un avis médical. En cas d’allergie, lisez toujours l’étiquette : un produit peut changer de recette."
+---
+
+## Cuire à cœur
+
+La température à cœur se mesure avec un thermomètre de cuisine, piqué au plus épais.
+
+- **Volaille, viande hachée, saucisses** : 74 °C, plus aucune trace de rose, le jus est clair.
+- **Porc** : 71 °C.
+- **Bœuf, agneau en pièce** : selon votre goût, la surface étant saisie.
+- **Poisson** : 63 °C, la chair est opaque et se détache.
+- **Plats réchauffés** : 74 °C, jusqu’à ce que ça fume.
+
+## Riz, pâtes et restes
+
+Le riz cuit peut porter une bactérie (_Bacillus cereus_) qui résiste à la cuisson. Pour l’éviter :
+
+- refroidir le riz en moins d’une heure, étalé dans un plat ;
+- le garder au réfrigérateur et le manger sous 24 heures ;
+- ne le réchauffer qu’une seule fois, bien chaud.
+
+Les autres restes se gardent 3 jours au réfrigérateur dans une boîte fermée, une fois refroidis.
+
+## Œufs peu cuits
+
+Œufs mollets, à la coque, mayonnaise maison, tortilla baveuse : déconseillés aux femmes enceintes, aux jeunes enfants, aux personnes âgées ou fragiles. Les fiches concernées le disent.
+
+## Les 14 allergènes
+
+Céréales contenant du gluten, crustacés, œufs, poissons, arachides, soja, lait, fruits à coque, céleri, moutarde, graines de sésame, sulfites, lupin, mollusques.
+
+Sur chaque fiche, ils sont calculés à partir des ingrédients. Quand la plupart des produits du commerce en contiennent (l’asa-fœtida, presque toujours coupée au blé, par exemple), la fiche l’indique comme allergène ; quand seuls certains en contiennent des traces, en « peut contenir ».
+
+## D’où viennent ces repères
+
+De l’Agence nationale de sécurité sanitaire (ANSES), de Santé Canada et du règlement européen sur l’information des consommateurs (INCO, annexe II pour les allergènes).

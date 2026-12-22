@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "piment-en-poudre"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Piment en poudre pour chili"
+autres_noms:
+  - texte: "chili powder"
+  - texte: "mélange chili con carne"
+definition: "Mélange de piments séchés moulus, souvent avec cumin, origan et ail. Sa force varie beaucoup selon les marques."
+regions: [ameriques]
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, à l’abri de la lumière, 6 mois."
+remplacer:
+  - par: [paprika, piment-de-cayenne]
+    texte: "Paprika fumé et piment de Cayenne"
+    pour: "2 c. à café"
+    ratio: "1,5 c. à café + 1 pincée"
+    effet: "Goût fumé proche."
+voir_aussi: []

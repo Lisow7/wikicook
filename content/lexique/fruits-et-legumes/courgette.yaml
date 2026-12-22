@@ -1,0 +1,19 @@
+# Entrée du lexique (format : content/README.md).
+slug: "courgette"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Courgette"
+autres_noms:
+  - texte: "zucchini"
+    precision: "anglais, italien"
+definition: "Petite courge cueillie jeune, à chair tendre et goût doux. Elle rend beaucoup d’eau à la cuisson."
+wikidata: "Q7533"
+regions: [mediterranee]
+vegetarien: true
+vegan: true
+choisir: "Ferme, petite à moyenne, peau brillante."
+saison: "De juin à septembre."
+conservation: "5 jours au réfrigérateur."
+remplacer: []
+voir_aussi: []

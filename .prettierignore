@@ -1,0 +1,14 @@
+.next
+node_modules
+coverage
+playwright-report
+test-results
+package-lock.json
+next-env.d.ts
+AGENTS.md
+
+# Fichier de réglages généré par la CLI Supabase, gardé tel quel
+supabase/config.jsonc
+
+# Fiches : format vérifié par scripts/verifier-contenu.mts (Prettier toucherait aux espaces insécables)
+content/seed/

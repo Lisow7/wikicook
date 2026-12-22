@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "capres"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Câpres"
+autres_noms: []
+definition: "Boutons de fleurs du câprier, confits au vinaigre ou au sel. Piquantes et salées, elles réveillent sauces et salades."
+wikidata: "Q3229775"
+regions: [mediterranee]
+vegetarien: true
+vegan: true
+conservation: "Au sel, des mois au sec ; au vinaigre, au réfrigérateur une fois ouvertes. Rincez celles au sel avant usage."
+remplacer:
+  - par: []
+    texte: "Olives vertes hachées"
+    pour: "2 c. à soupe"
+    ratio: "2 c. à soupe"
+    effet: "Salé, moins piquant."
+  - par: []
+    omettre: true
+    texte: "Ne rien mettre"
+    effet: "Sauce moins vive."
+voir_aussi: []

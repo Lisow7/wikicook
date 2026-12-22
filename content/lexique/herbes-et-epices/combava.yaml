@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "combava"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Feuille de combava"
+autres_noms:
+  - texte: "feuille de kaffir"
+  - texte: "makrut"
+    precision: "thaï"
+  - texte: "jeruk purut"
+    precision: "indonésien"
+definition: "Feuille double d’un agrume d’Asie, au parfum citronné intense. Froissée ou ciselée très fin, elle parfume currys et soupes."
+wikidata: "Q465934"
+regions: [asie-du-sud-est]
+vegetarien: true
+vegan: true
+conservation: "Se congèle très bien dans un sachet, plusieurs mois."
+remplacer:
+  - par: [citron-vert]
+    texte: "Zeste de citron vert"
+    pour: "5 feuilles"
+    ratio: "le zeste d’1 citron vert"
+    effet: "Parfum proche, moins floral."
+voir_aussi: []

@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pomme-de-terre"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Pomme de terre"
+autres_noms:
+  - texte: "patate"
+  - texte: "patata"
+    precision: "espagnol"
+definition: "Tubercule riche en amidon. Les variétés à chair ferme se tiennent à la cuisson ; les variétés farineuses font les purées."
+wikidata: "Q10998"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Ferme, sans germe ni partie verte (la partie verte est amère et à retirer)."
+saison: "Toute l’année (primeurs au printemps)."
+conservation: "Au frais, dans le noir et au sec, plusieurs semaines. Pas au réfrigérateur."
+remplacer: []
+voir_aussi: []

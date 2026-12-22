@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "lait"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Lait"
+autres_noms:
+  - texte: "lait entier"
+  - texte: "lait de vache"
+definition: "Lait de vache, entier, demi-écrémé ou écrémé. Plus il est gras, plus les sauces et gratins sont onctueux."
+wikidata: "Q8495"
+regions: []
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+vegetarien: true
+vegan: false
+conservation: "Ouvert, 3 jours au réfrigérateur."
+remplacer:
+  - par: []
+    texte: "Boisson végétale (avoine, soja)"
+    pour: "50 cl"
+    ratio: "50 cl"
+    effet: "Version sans lait de vache. L’avoine est douce, le soja plus neutre. Évitez les boissons sucrées en cuisine salée."
+voir_aussi: []

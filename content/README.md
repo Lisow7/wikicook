@@ -1,0 +1,49 @@
+# Fiches d’amorçage et lexique
+
+Les premières fiches du site (SPEC § 6.4). Une fiche = un fichier
+`seed/<région>/<adresse>.md` : un en-tête YAML, puis l’histoire du plat en paragraphes de texte simple.
+
+- **Vérifiées en CI** (`npm run check:contenu`) : format, cohérence et typographie française.
+- **Importées en base** quand elles arrivent sur `main` (`npm run -s contenu:sql`).
+  Un import ne crée une nouvelle version que si la fiche a changé.
+- **Une fiche modifiée sur le site** n’est plus pilotée par son fichier : la base fait foi, et les
+  corrections passent par « Modifier ». Les autres se corrigent ici.
+- **Licence** : [CC BY-SA 4.0](LICENSE), comme sur le site.
+
+## Ce qui n’est pas évident
+
+- **Statut** : `brouillon` ou `a_relire`. « Vérifiée » demande une relecture par une autre personne,
+  qui se fait sur le site : une fiche d’amorçage ne peut pas l’être (CA14.1).
+- **Ingrédients** : chacun a un `id`. Unités : `g`, `kg`, `ml`, `cl`, `l`, `c_cafe`, `c_soupe`,
+  `piece` (avec `pluriel`) et `pincee`.
+- **Règle de calcul** (`regle`, portions) : `cuisine` par défaut ; `entier_ou_moitie` pour les œufs,
+  oignons et gousses ; `exact` pour les levures ; `a_gouter` pour le sel, le piment et les épices fortes.
+- **Étapes** : une action, verbe à l’infinitif en tête, repère sensoriel à la fin
+  (« jusqu’à ce que… »). Les doses s’écrivent `{id}` et sont recalculées selon la table :
+  `Rincer {toor-dal} à l’eau froide` devient « Rincer **200 g de toor dal** à l’eau froide ».
+  Pas d’adjectif accordé juste après une dose (il ne suivrait pas le pluriel).
+- **« de » ou « d’ »** devant le nom est déduit de la première lettre ; `elision: true` pour un h muet.
+- **Sources** : `https` seulement, niveau A, B ou C (CA14.2) et date de consultation.
+- **Typographie** : apostrophe ’, guillemets « » avec espaces insécables, espace insécable avant
+  `: ; ! ?` et entre un nombre et son unité (`8 min`).
+- **Lien vers le lexique** : chaque ingrédient renvoie vers un mot de `lexique/`. Par défaut, son `id` ;
+  sinon le champ `lexique` (`ghee-tadka` → `lexique: ghee`). La CI refuse un ingrédient sans mot.
+- **Jamais de texte copié** : on réécrit et on cite.
+
+## Lexique
+
+Un mot = un fichier `lexique/<catégorie>/<adresse>.yaml`, affiché à `/fr/lexique/<adresse>`.
+Catégories : `ingredients`, `fruits-et-legumes`, `herbes-et-epices` (ces trois-là sont des
+ingrédients), `materiel`, `vocabulaire-et-gestes`, `techniques`, `plats`.
+
+- **Autres noms** : `autres_noms` à la main (avec une `precision` : « hindi », « Québec »).
+  Les noms et traductions de Wikidata (`wikidata: Q…`) sont copiés dans `lexique/wikidata.json`
+  par `npm run contenu:wikidata` (licence CC0), à relancer après l’ajout d’un mot.
+- **Ingrédients** : `vegetarien` et `vegan` obligatoires ; `allergenes` parmi les 14 de l’UE
+  (`contient`, `peut_contenir` pour les traces du commerce ; si la plupart des produits du commerce
+  contiennent l’allergène, il va dans `contient`, avec une `note` sur les exceptions) ; `placard: true` pour le placard de base
+  (sel, poivre, huile, sucre, farine, eau), jamais compté comme manquant.
+- **Remplacer** : du plus fidèle au moins fidèle. `par` = les mots qu’il faut avoir (sert à
+  « avec ce que j’ai » : un ingrédient remplaçable par ce qu’on a compte comme présent) ;
+  `omettre: true` pour « ne rien mettre » ; `pour` et `ratio` pour la dose ; `effet` sur le goût ou la cuisson.
+- **Statut** : `brouillon` tant que le Chef et une source ne l’ont pas relu.

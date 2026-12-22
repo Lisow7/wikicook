@@ -1,0 +1,18 @@
+name: Idée ou amélioration
+description: Proposer une fonctionnalité ou un changement
+labels: [idée]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Le besoin
+      description: Qui en a besoin, et dans quelle situation ?
+    validations:
+      required: true
+  - type: textarea
+    id: proposition
+    attributes:
+      label: La proposition
+  - type: markdown
+    attributes:
+      value: "Un écran ou un composant se dessine avant de se coder : attendez un accord sur ce ticket avant d'ouvrir une pull request."

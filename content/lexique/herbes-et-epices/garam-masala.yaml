@@ -1,0 +1,19 @@
+# Entrée du lexique (format : content/README.md).
+slug: "garam-masala"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Garam masala"
+autres_noms: []
+definition: "Mélange d’épices « chaudes » moulues : cannelle, cardamome, clou de girofle, poivre, cumin… Chaque famille a le sien. On l’ajoute en fin de cuisson."
+wikidata: "Q14624"
+regions: [asie-du-sud]
+allergenes:
+  contient: []
+  peut_contenir: [moutarde, celeri]
+  note: "Les mélanges du commerce varient : vérifiez l’étiquette."
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, 6 mois : il perd vite son parfum."
+remplacer: []
+voir_aussi: []

@@ -1,0 +1,37 @@
+.puce {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  /* 44 px au lieu des 34 px de la planche : cible tactile (décision du 2026-12-14). */
+  min-height: var(--zone-tactile);
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+  background: transparent;
+  color: var(--encre);
+  font: inherit;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.active {
+  background: var(--plein-fond);
+  border-color: var(--plein-fond);
+  color: var(--plein-texte);
+}
+
+.croix {
+  opacity: 0.7;
+}
+
+.puce:hover:not(.active) {
+  background: var(--surface-2);
+}
+
+@media (forced-colors: active) {
+  .active {
+    border-width: 3px;
+  }
+}

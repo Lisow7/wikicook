@@ -1,0 +1,29 @@
+# Entrée du lexique (format : content/README.md).
+slug: "dashi"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Dashi"
+autres_noms:
+  - texte: "bouillon japonais"
+definition: "Bouillon japonais de kombu (algue) et de katsuobushi (bonite séchée). Il donne l’umami de base de la cuisine japonaise. Existe en poudre ou en sachets."
+wikidata: "Q851746"
+regions: [asie-de-l-est]
+allergenes:
+  contient: [poissons]
+  peut_contenir: []
+vegetarien: false
+vegan: false
+conservation: "Maison, 3 jours au réfrigérateur ; en poudre, au placard."
+remplacer:
+  - par: []
+    texte: "Dashi de kombu seul"
+    pour: "12 cl"
+    ratio: "12 cl"
+    effet: "Version végétarienne, plus douce."
+  - par: [bouillon]
+    texte: "Bouillon de volaille léger"
+    pour: "12 cl"
+    ratio: "12 cl"
+    effet: "Moins iodé."
+voir_aussi: []

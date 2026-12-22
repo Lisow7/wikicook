@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "spaghetti"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Spaghettis"
+autres_noms:
+  - texte: "spaghetti"
+  - texte: "pâtes longues"
+definition: "Pâtes longues et fines de blé dur. Elles se cuisent dans beaucoup d’eau salée, jusqu’à être al dente."
+wikidata: "Q20026"
+regions: [mediterranee]
+allergenes:
+  contient: [gluten]
+  peut_contenir: [oeufs]
+vegetarien: true
+vegan: true
+conservation: "Sèches, au placard, jusqu’à la date indiquée."
+remplacer:
+  - par: []
+    texte: "Spaghettis sans gluten (riz, maïs)"
+    pour: "320 g"
+    ratio: "320 g"
+    effet: "Version sans gluten : surveillez la cuisson, elles collent vite."
+  - par: []
+    texte: "Linguine ou penne"
+    pour: "320 g"
+    ratio: "320 g"
+    effet: "Même sauce, autre forme."
+voir_aussi: []

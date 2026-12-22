@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "olive-noire"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Olive noire"
+autres_noms:
+  - texte: "olive de Gaète"
+  - texte: "olive de Nyons"
+  - texte: "kalamata"
+definition: "Olive cueillie mûre, puis saumurée ou séchée. Plus douce et plus fondante que l’olive verte."
+wikidata: "Q56475549"
+regions: [mediterranee]
+vegetarien: true
+vegan: true
+conservation: "Ouvertes, dans leur saumure, 2 semaines au réfrigérateur."
+bon_a_savoir: "Les olives « noires » bon marché sont parfois des olives vertes noircies : la liste d’ingrédients le dit (gluconate ferreux, E579)."
+remplacer:
+  - par: []
+    texte: "Olives vertes"
+    pour: "100 g"
+    ratio: "100 g"
+    effet: "Plus amères et plus fermes."
+voir_aussi: []

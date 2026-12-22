@@ -1,0 +1,16 @@
+# Entrée du lexique (format : content/README.md).
+slug: "persil-plat"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Persil plat"
+autres_noms:
+  - texte: "persil italien"
+definition: "Herbe à feuilles plates, plus parfumée que le persil frisé."
+wikidata: "Q65522500"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Tiges dans un verre d’eau, au réfrigérateur, 5 jours."
+remplacer: []
+voir_aussi: []

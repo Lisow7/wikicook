@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "sauce-soja"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Sauce soja"
+autres_noms:
+  - texte: "shoyu"
+  - texte: "jiangyou"
+    precision: "chinois"
+definition: "Sauce salée de soja et de blé fermentés. La claire sale ; la foncée colore. Elle remplace le sel dans les cuisines d’Asie de l’Est."
+wikidata: "Q229385"
+regions: []
+allergenes:
+  contient: [soja, gluten]
+  peut_contenir: []
+  note: "La plupart sont faites avec du blé. Le tamari est souvent sans gluten : vérifiez l’étiquette."
+vegetarien: true
+vegan: true
+conservation: "Ouverte, au réfrigérateur, plusieurs mois."
+remplacer:
+  - par: []
+    texte: "Tamari sans gluten"
+    pour: "2 c. à soupe"
+    ratio: "2 c. à soupe"
+    effet: "Version sans gluten, goût plus rond."
+voir_aussi: []

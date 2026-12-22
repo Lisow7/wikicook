@@ -1,0 +1,16 @@
+# Entrée du lexique (format : content/README.md).
+slug: "citron-vert"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Citron vert"
+autres_noms:
+  - texte: "lime"
+definition: "Agrume acide et très parfumé. Son zeste, râpé fin, donne le parfum sans l’acidité."
+wikidata: "Q13195"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Au frais, 2 semaines."
+remplacer: []
+voir_aussi: []

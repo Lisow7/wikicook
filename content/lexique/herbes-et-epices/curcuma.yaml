@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "curcuma"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Curcuma"
+autres_noms:
+  - texte: "haldi"
+    precision: "hindi"
+  - texte: "safran des Indes"
+    precision: "ancien nom"
+definition: "Rhizome séché et moulu, jaune orangé. Il colore fortement et donne un goût terreux, légèrement amer."
+wikidata: "Q20730193"
+regions: [asie-du-sud]
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, à l’abri de la lumière, 1 an."
+bon_a_savoir: "Il tache les plans de travail et les ustensiles en plastique."
+remplacer: []
+voir_aussi: []

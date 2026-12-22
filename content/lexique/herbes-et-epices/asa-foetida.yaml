@@ -1,0 +1,33 @@
+# Entrée du lexique (format : content/README.md).
+slug: "asa-foetida"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Asa-fœtida"
+autres_noms:
+  - texte: "hing"
+    precision: "hindi"
+  - texte: "férule persique"
+  - texte: "asafoetida"
+    precision: "anglais"
+definition: "Résine séchée d’une férule, vendue en poudre. Crue, très soufrée ; cuite dans le gras, elle rappelle l’ail et l’oignon."
+wikidata: "Q16530385"
+regions: [asie-du-sud]
+allergenes:
+  contient: [gluten]
+  peut_contenir: []
+  note: "Presque toujours coupée à la farine de blé. Pour un plat sans gluten, choisir un hing marqué sans gluten et vérifier l’étiquette."
+vegetarien: true
+vegan: true
+conservation: "Bocal bien fermé, loin des autres épices : son odeur passe à travers."
+bon_a_savoir: "Une pincée suffit. On la met toujours dans le gras chaud, jamais crue."
+remplacer:
+  - par: [ail]
+    texte: "1 gousse d’ail en plus"
+    pour: "1 pincée"
+    ratio: "1 gousse, hachée"
+    effet: "Goût proche, moins soufré. Cuire dans le gras de la même façon."
+  - omettre: true
+    texte: "Ne rien mettre"
+    effet: "Le plat reste bon, un peu moins rond."
+voir_aussi: [tadka]

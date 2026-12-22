@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "huile-neutre"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Huile neutre"
+autres_noms:
+  - texte: "huile végétale"
+definition: "Huile au goût discret qui supporte bien la chaleur : tournesol, colza ou arachide."
+wikidata: "Q4739805"
+regions: []
+allergenes:
+  contient: []
+  peut_contenir: [arachides]
+  note: "L’huile d’arachide est un allergène : regardez laquelle vous utilisez."
+vegetarien: true
+vegan: true
+placard: true
+conservation: "Bouteille fermée, à l’abri de la lumière et de la chaleur."
+remplacer: []
+voir_aussi: []

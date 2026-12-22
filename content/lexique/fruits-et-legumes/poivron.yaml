@@ -1,0 +1,17 @@
+# Entrée du lexique (format : content/README.md).
+slug: "poivron"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Poivron"
+autres_noms: []
+definition: "Légume-fruit croquant et doux, vert, jaune ou rouge. Le rouge, plus mûr, est le plus sucré."
+wikidata: "Q1548030"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Ferme, lourd, peau tendue et brillante."
+saison: "De juillet à octobre."
+conservation: "1 semaine au réfrigérateur."
+remplacer: []
+voir_aussi: []

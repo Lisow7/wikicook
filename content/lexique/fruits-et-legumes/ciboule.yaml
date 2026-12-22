@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "ciboule"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Ciboule"
+autres_noms:
+  - texte: "oignon nouveau"
+  - texte: "oignon vert"
+  - texte: "cive"
+    precision: "Antilles"
+definition: "Jeune oignon à tige verte et petit bulbe blanc. Le vert, doux, se met à la fin ; le blanc se cuit."
+wikidata: "Q27938"
+regions: [asie-de-l-est]
+vegetarien: true
+vegan: true
+conservation: "1 semaine au réfrigérateur, dans un sachet."
+remplacer:
+  - par: []
+    texte: "Ciboulette"
+    pour: "2 ciboules"
+    ratio: "2 c. à soupe ciselée"
+    effet: "Plus fine, à ajouter hors du feu."
+voir_aussi: []

@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "concentre-de-tomate"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Concentré de tomate"
+autres_noms:
+  - texte: "double concentré de tomate"
+  - texte: "purée de tomate"
+definition: "Tomates cuites et réduites en pâte épaisse. Revenu dans l’huile, il perd son acidité et donne couleur et profondeur."
+wikidata: "Q1499073"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Ouvert, 1 semaine au réfrigérateur, ou congelé en cuillerées."
+remplacer:
+  - par: [tomate]
+    texte: "Tomates concassées, réduites plus longtemps"
+    pour: "2 c. à soupe"
+    ratio: "150 g"
+    effet: "Moins concentré : comptez 10 min de réduction en plus."
+voir_aussi: []

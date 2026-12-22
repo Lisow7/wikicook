@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "thym"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Thym"
+autres_noms: []
+definition: "Petite herbe méditerranéenne au parfum puissant, frais ou séché. Il supporte les longues cuissons."
+wikidata: "Q148668"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Frais, 1 semaine au réfrigérateur ; séché, 1 an."
+remplacer:
+  - par: []
+    texte: "Origan séché"
+    pour: "1 c. à café"
+    ratio: "1 c. à café"
+    effet: "Parfum proche, un peu plus poivré."
+voir_aussi: []

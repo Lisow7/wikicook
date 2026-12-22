@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "oeuf"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Œuf"
+autres_noms:
+  - texte: "œuf de poule"
+definition: "Œuf de poule. Il lie, gonfle, colore et nourrit. Calibre moyen (M) : environ 50 g sans coquille."
+wikidata: "Q93189"
+regions: []
+allergenes:
+  contient: [oeufs]
+  peut_contenir: []
+vegetarien: true
+vegan: false
+conservation: "Au réfrigérateur, pointe en bas, jusqu’à la date indiquée."
+bon_a_savoir: "Peu cuit (jaune coulant, omelette baveuse), il est déconseillé aux femmes enceintes, jeunes enfants et personnes fragiles."
+remplacer: []
+voir_aussi: []

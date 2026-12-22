@@ -1,0 +1,16 @@
+# Entrée du lexique (format : content/README.md).
+slug: "autocuiseur"
+langue: "fr"
+categorie: "materiel"
+statut: "brouillon"
+nom: "Autocuiseur"
+autres_noms:
+  - texte: "cocotte-minute"
+    precision: "marque devenue nom commun"
+  - texte: "pressure cooker"
+    precision: "anglais"
+definition: "Casserole fermée hermétiquement, qui cuit sous pression, plus vite qu’à l’air libre : des lentilles en 8 min au lieu de 40."
+wikidata: "Q271997"
+regions: []
+bon_a_savoir: "Ne jamais le remplir au-delà des deux tiers, la moitié pour les légumineuses qui moussent."
+voir_aussi: []

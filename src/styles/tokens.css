@@ -1,0 +1,113 @@
+/*
+ * Jetons de design : seule source des couleurs, espacements et arrondis.
+ * Valeurs issues de la planche « Système de design » de la maquette.
+ * Ne jamais écrire une couleur en dur ailleurs dans le code.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Clair */
+  --fond: #efede8;
+  --surface: #f8f7f4;
+  --surface-2: #e4e2dc;
+  --filet: #d8d5ce;
+  --encre: #121417; /* 15,8:1 sur le fond */
+  --galet: #4a4d52; /* texte secondaire, 7,3:1 */
+  --safran: #e9a21b; /* aplats seulement, texte encre dessus */
+  --safran-texte: #8a5700; /* liens et repères, 5,2:1 */
+  --sur-safran: #121417;
+
+  /* Bloc plein (bouton « plein », puce active) : encre en clair, recomposé en sombre */
+  --plein-fond: #121417;
+  --plein-texte: #efede8;
+
+  /* États */
+  --etat-verifiee: #00774b;
+  --etat-a-relire: #994920;
+  --etat-urgent: #b3261e;
+  --etat-brouillon: #4a4d52;
+
+  /* Régions (même luminosité et saturation, seule la teinte change) */
+  --region-europe: #9b4251;
+  --region-mediterranee: #994920;
+  --region-moyen-orient: #626a00;
+  --region-afrique: #00774b;
+  --region-asie-du-sud: #007583;
+  --region-asie-de-l-est: #2266a4;
+  --region-asie-du-sud-est: #6953a0;
+  --region-ameriques: #8f4478;
+
+  /* Genres de résultats de recherche (texte, 4,5:1 au moins sur le fond) */
+  --genre-recette: var(--safran-texte);
+  --genre-ingredient: #00774b;
+  --genre-remplacement: #9b4251;
+  --genre-mot: #2266a4;
+  --genre-region: #007583;
+
+  /* Espacements (base 4) */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 20px;
+  --e-6: 24px;
+  --e-8: 32px;
+
+  /* Arrondis (planche WK-00-composants, qui fait foi) */
+  --arrondi-0: 0;
+  --arrondi-champ: 10px; /* champs, puces, segments */
+  --arrondi-bouton: 12px; /* boutons, cartes */
+  --arrondi-principal: 18px; /* bouton principal (1 par écran) */
+  --arrondi-feuille: 16px;
+  --arrondi-pilule: 999px;
+
+  /* Typographie : --police-titre, --police-texte et --police-chiffres sont fournies
+     par src/styles/polices.ts (next/font, auto-hébergées) sur l'élément <html>. */
+
+  --zone-tactile: 44px;
+}
+
+/* Sombre « Seiche nuit » : recomposé, pas inversé */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --fond: #131518;
+    --surface: #1c1f23;
+    --surface-2: #25292e;
+    --filet: #363a40;
+    --encre: #ece9e2;
+    --galet: #a8a59e;
+    --safran-texte: #f2b544;
+    --sur-safran: #131518;
+    --plein-fond: #ece9e2;
+    --plein-texte: #131518;
+    --etat-verifiee: #5fc29a;
+    --etat-a-relire: #eda382;
+    --etat-urgent: #ff8a80;
+    --etat-brouillon: #a8a59e;
+    --genre-ingredient: #5fc29a;
+    --genre-remplacement: #e89aa8;
+    --genre-mot: #8db8ea;
+    --genre-region: #5ec4d2;
+  }
+}
+
+:root[data-theme="sombre"] {
+  --fond: #131518;
+  --surface: #1c1f23;
+  --surface-2: #25292e;
+  --filet: #363a40;
+  --encre: #ece9e2;
+  --galet: #a8a59e;
+  --safran-texte: #f2b544;
+  --sur-safran: #131518;
+  --plein-fond: #ece9e2;
+  --plein-texte: #131518;
+  --etat-verifiee: #5fc29a;
+  --etat-a-relire: #eda382;
+  --etat-urgent: #ff8a80;
+  --etat-brouillon: #a8a59e;
+  --genre-ingredient: #5fc29a;
+  --genre-remplacement: #e89aa8;
+  --genre-mot: #8db8ea;
+  --genre-region: #5ec4d2;
+}

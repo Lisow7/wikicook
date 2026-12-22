@@ -1,0 +1,11 @@
+# Entrée du lexique (format : content/README.md).
+slug: "suer"
+langue: "fr"
+categorie: "vocabulaire-et-gestes"
+statut: "brouillon"
+nom: "Faire suer"
+autres_noms:
+  - texte: "faire fondre"
+definition: "Cuire doucement dans un peu de gras, sans coloration, jusqu’à ce que le légume devienne translucide et rende son eau."
+regions: []
+voir_aussi: [oignon]

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Erreur dans une recette
+    url: https://wikicook.fr/fr/signaler
+    about: Dose, temps, allergène, source… Le signalement arrive directement aux relecteurs, sans compte.
+  - name: Faille de sécurité
+    url: https://github.com/Lisow7/wikicook/security/advisories/new
+    about: En privé seulement, jamais dans un ticket public.

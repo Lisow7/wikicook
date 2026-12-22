@@ -1,0 +1,40 @@
+import { expect, test } from "@playwright/test";
+
+// Plan du site et liens entre langues (hreflang) : aucune adresse annoncée ne doit mener à une 404.
+test.describe("référencement", () => {
+  test("chaque adresse du plan du site répond", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    const adresses = [...xml.matchAll(/(?:<loc>|href=")https:\/\/wikicook\.fr([^<"]*)/g)].map(
+      (m) => m[1] ?? "",
+    );
+    expect(adresses.length).toBeGreaterThan(100);
+    for (const chemin of new Set(adresses)) {
+      const r = await request.get(chemin, { maxRedirects: 0 });
+      expect(r.status(), chemin).toBe(200);
+    }
+  });
+
+  test("les langues d'une page passent par les métadonnées, avec les slugs traduits", async ({
+    page,
+  }) => {
+    const r = await page.goto("/en/recipes/south-asia");
+    // L'en-tête HTTP « Link » de next-intl annonçait /en/recipes/asie-du-sud (404).
+    expect(r?.headers()["link"]).toBeUndefined();
+    await expect(page.locator('link[rel="alternate"][hreflang="fr"]')).toHaveAttribute(
+      "href",
+      "https://wikicook.fr/fr/recettes/asie-du-sud",
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://wikicook.fr/en/recipes/south-asia",
+    );
+
+    // Une fiche écrite en français : sa version anglaise renvoie vers l'original.
+    await page.goto("/en/recipes/south-asia/dal-tadka");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://wikicook.fr/fr/recettes/asie-du-sud/dal-tadka",
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(0);
+  });
+});

@@ -1,0 +1,23 @@
+# Recherche de secrets (CI). Règles par défaut de gitleaks, plus les clés de nos services.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-service-role"
+description = "Clé service_role Supabase (JWT)"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*cm9sZSI6InNlcnZpY2Vfcm9sZS[A-Za-z0-9_-]*\.[A-Za-z0-9_-]+'''
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Nouvelle clé secrète Supabase"
+regex = '''sb_secret_[A-Za-z0-9_-]{20,}'''
+
+[[rules]]
+id = "discord-webhook"
+description = "Webhook Discord"
+regex = '''https://(?:ptb\.|canary\.)?discord(?:app)?\.com/api/webhooks/\d+/[A-Za-z0-9_-]+'''
+
+[[rules]]
+id = "resend-api-key"
+description = "Clé API Resend"
+regex = '''re_[A-Za-z0-9]{8,}_[A-Za-z0-9]{16,}'''

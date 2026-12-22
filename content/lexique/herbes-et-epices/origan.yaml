@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "origan"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Origan"
+autres_noms:
+  - texte: "marjolaine sauvage"
+  - texte: "origan mexicain"
+    precision: "proche, autre plante"
+definition: "Herbe méditerranéenne au parfum chaud et poivré, surtout utilisée séchée : pizzas, sauces tomate, chili."
+wikidata: "Q134283"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Séché, en bocal, 1 an."
+remplacer:
+  - par: [thym]
+    texte: "Thym séché"
+    pour: "1 c. à café"
+    ratio: "1 c. à café"
+    effet: "Parfum proche, plus boisé."
+voir_aussi: []

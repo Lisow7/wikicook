@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "tahini"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Tahini"
+autres_noms:
+  - texte: "tahina"
+  - texte: "crème de sésame"
+  - texte: "purée de sésame"
+definition: "Pâte de graines de sésame broyées. Onctueuse et un peu amère, elle lie le houmous et les sauces du Proche-Orient."
+wikidata: "Q383389"
+regions: [moyen-orient]
+allergenes:
+  contient: [sesame]
+  peut_contenir: []
+vegetarien: true
+vegan: true
+conservation: "Au placard, pot fermé, plusieurs mois. L’huile remonte : remuez avant usage."
+remplacer:
+  - par: []
+    texte: "Purée de cajou"
+    pour: "4 c. à soupe"
+    ratio: "4 c. à soupe"
+    effet: "Plus douce et sucrée ; contient des fruits à coque."
+voir_aussi: []

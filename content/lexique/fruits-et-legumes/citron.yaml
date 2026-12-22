@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "citron"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Citron"
+autres_noms:
+  - texte: "citron jaune"
+definition: "Agrume acide. Le jus apporte la fraîcheur ; le zeste, son parfum. Un citron donne 3 à 4 cuillères à soupe de jus."
+wikidata: "Q1093742"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Lourd et souple ; non traité si vous utilisez le zeste."
+conservation: "2 semaines au réfrigérateur."
+remplacer:
+  - par: [citron-vert]
+    texte: "Citron vert"
+    pour: "1 citron"
+    ratio: "1 à 2 citrons verts"
+    effet: "Plus parfumé, un peu plus acide."
+voir_aussi: []

@@ -1,0 +1,127 @@
+/* Historique d'une fiche (planche J5 E1-E2) : liste à filets, trois mots d'état. */
+
+.versions {
+  margin: var(--e-4) 0 0;
+  padding: 0;
+  border-top: 1.5px solid var(--encre);
+  list-style: none;
+}
+
+.versions li {
+  border-bottom: 1px solid var(--filet);
+}
+
+.versions li > p {
+  margin: 0;
+  padding: var(--e-3) 0;
+}
+
+.choix {
+  display: grid;
+  gap: var(--e-1);
+  padding: var(--e-3) var(--e-2);
+  margin: 0 calc(-1 * var(--e-2));
+  border-radius: var(--arrondi-champ);
+  cursor: pointer;
+}
+
+.choix input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choix:has(input:checked) {
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--encre);
+}
+
+.choix:has(input:focus-visible) {
+  outline: 2px solid var(--encre);
+  outline-offset: 2px;
+}
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.entete strong {
+  color: var(--encre);
+  font-family: var(--police-titre);
+  font-size: 18px;
+}
+
+.texte {
+  display: block;
+  margin-top: var(--e-1);
+  line-height: 1.45;
+}
+
+.actuelle {
+  color: var(--galet);
+  font-size: 13px;
+}
+
+.etiquette {
+  padding: 1px var(--e-2);
+  border: 1px solid currentColor;
+  color: var(--galet);
+}
+
+.etiquette[data-etat="attente"] {
+  color: var(--etat-a-relire);
+}
+
+.etiquette[data-etat="verifiee"] {
+  color: var(--etat-verifiee);
+}
+
+.differences {
+  margin: var(--e-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.differences li + li {
+  margin-top: var(--e-5);
+}
+
+.differences h3 {
+  margin: 0 0 var(--e-2);
+  font-size: 20px;
+}
+
+.differences p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.differences del {
+  background: color-mix(in srgb, var(--etat-urgent) 16%, transparent);
+  text-decoration-thickness: 1.5px;
+}
+
+.differences ins {
+  background: color-mix(in srgb, var(--etat-verifiee) 18%, transparent);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.moins,
+.plus {
+  padding: var(--e-2) var(--e-3);
+  border-left: 3px solid var(--etat-urgent);
+  background: var(--surface-2);
+}
+
+.plus {
+  margin-top: var(--e-2) !important;
+  border-left-color: var(--etat-verifiee);
+}

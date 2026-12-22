@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "huile-d-olive"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Huile d’olive"
+autres_noms:
+  - texte: "huile d’olive vierge extra"
+definition: "Huile tirée du fruit de l’olivier. Vierge extra, elle a le goût du fruit ; elle supporte la cuisson à feu moyen."
+wikidata: "Q93165"
+regions: [mediterranee]
+vegetarien: true
+vegan: true
+conservation: "À l’abri de la lumière et de la chaleur, quelques mois après ouverture."
+remplacer:
+  - par: [huile-neutre]
+    texte: "Huile neutre (tournesol, colza)"
+    pour: "10 cl"
+    ratio: "10 cl"
+    effet: "Goût neutre, moins méditerranéen."
+voir_aussi: []

@@ -1,0 +1,209 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const DAL = "/fr/recettes/asie-du-sud/dal-tadka";
+const CUISINER = "/fr/cuisiner/asie-du-sud/dal-tadka";
+const MINUTE = 60_000;
+
+const titre = (page: Page) => page.getByRole("heading", { level: 1 });
+const suivante = (page: Page) =>
+  page.getByRole("button", { name: /Suivante|C’est parti|Terminer/ });
+
+async function sansViolation(page: Page, nom: string) {
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    const resultat = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(resultat.violations.map((v) => `${nom}/${colorScheme} : ${v.id}`)).toEqual([]);
+  }
+}
+
+test("la fiche ouvre le mode cuisine, qui commence par « Avant de commencer »", async ({
+  page,
+}) => {
+  await page.goto(DAL);
+  await page.getByRole("link", { name: /Cuisiner pas à pas/ }).click();
+  await expect(page).toHaveURL(CUISINER);
+  await expect(titre(page)).toHaveText("Dal tadka · 0 / 12");
+  await expect(page.getByText("Sortez le matériel")).toBeVisible();
+  await expect(page.getByText("Petite poêle")).toBeVisible();
+  await suivante(page).click();
+  await expect(titre(page)).toHaveText("Dal tadka · 1 / 12");
+  await expect(page.getByText("Rincer 200 g de toor dal")).toBeVisible();
+});
+
+test("les doses suivent le nombre de personnes choisi avant de commencer", async ({ page }) => {
+  await page.goto(CUISINER);
+  const plus = page.getByRole("button", { name: "Une personne de plus" });
+  await plus.click();
+  await plus.click();
+  await expect(page.getByRole("heading", { name: "Dal tadka pour 6" })).toBeVisible();
+  await suivante(page).click();
+  await expect(page.locator("#zone-etape strong").first()).toHaveText("300 g de toor dal");
+});
+
+test("mains sales : moitié droite = suivante, moitié gauche = précédente", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "geste tactile, sur téléphone");
+  await page.goto(CUISINER);
+  await suivante(page).click();
+  const zone = (await page.locator("#zone-etape").boundingBox())!;
+  const bas = zone.y + zone.height - 20;
+  await page.touchscreen.tap(zone.x + zone.width * 0.8, bas);
+  await expect(titre(page)).toHaveText("Dal tadka · 2 / 12");
+  await page.touchscreen.tap(zone.x + zone.width * 0.2, bas);
+  await expect(titre(page)).toHaveText("Dal tadka · 1 / 12");
+  // Toucher une case à cocher ne change pas d'étape.
+  await page.getByLabel("Toor dal").click();
+  await expect(page.getByLabel("Toor dal")).toBeChecked();
+  await expect(titre(page)).toHaveText("Dal tadka · 1 / 12");
+});
+
+test("au clavier : flèches gauche et droite", async ({ page, isMobile }) => {
+  test.skip(isMobile, "clavier, sur ordinateur");
+  await page.goto(CUISINER);
+  await expect(page.locator("[data-pret]")).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect(titre(page)).toHaveText("Dal tadka · 2 / 12");
+  await page.keyboard.press("ArrowLeft");
+  await expect(titre(page)).toHaveText("Dal tadka · 1 / 12");
+});
+
+test("deux minuteurs, chacun lié à son étape, et l'alerte quand l'un finit", async ({ page }) => {
+  await page.clock.install();
+  await page.goto(CUISINER);
+  await suivante(page).click();
+  await suivante(page).click();
+  await page.getByRole("button", { name: /Lancer 40 min/ }).click();
+  // Le minuteur lancé ne se propose plus une seconde fois.
+  await expect(page.getByRole("button", { name: /Lancer 40 min/ })).toBeHidden();
+  for (let i = 0; i < 4; i++) await suivante(page).click();
+  await page.getByRole("button", { name: /Lancer 7 min/ }).click();
+  const minuteurs = page.getByRole("region", { name: "Minuteurs" });
+  await expect(minuteurs.getByRole("button")).toHaveCount(2);
+  await expect(minuteurs).toContainText("Étape 2 · Les lentilles");
+  await expect(minuteurs).toContainText("Étape 6 · Le masala");
+
+  await suivante(page).click();
+  await page.clock.runFor(7 * MINUTE + 2000);
+  const alerte = page.getByRole("alert").filter({ hasText: "c’est l’heure" });
+  await expect(alerte).toContainText("Le masala : c’est l’heure");
+  await expect(alerte).toContainText("Vérifiez : les tomates fondent en sauce.");
+  await sansViolation(page, "alerte");
+  await alerte.getByRole("button", { name: "Arrêter" }).click();
+  await expect(alerte).toBeHidden();
+  await expect(minuteurs.getByRole("button")).toHaveCount(1);
+});
+
+test("la liste des minuteurs : pause, minuteur libre et promesse honnête", async ({ page }) => {
+  await page.clock.install();
+  await page.goto(CUISINER);
+  await suivante(page).click();
+  await suivante(page).click();
+  await page.getByRole("button", { name: /Lancer 40 min/ }).click();
+  await page.getByRole("button", { name: /Étape 2 · Les lentilles/ }).click();
+  const feuille = page.getByRole("dialog", { name: "Minuteurs" });
+  await expect(feuille).toBeVisible();
+  await expect(feuille).toContainText("Ce qui dépend du téléphone");
+  await sansViolation(page, "feuille");
+  await feuille.getByRole("button", { name: "Pause" }).click();
+  await expect(feuille.getByRole("button", { name: "Reprendre" })).toBeVisible();
+  await feuille.getByRole("button", { name: "+ Lancer" }).click();
+  await expect(page.getByRole("region", { name: "Minuteurs" }).getByRole("button")).toHaveCount(2);
+  await page.keyboard.press("Escape");
+  await expect(feuille).toBeHidden();
+});
+
+test("la recette en cours est reprise après un rechargement et depuis la fiche", async ({
+  page,
+}) => {
+  await page.goto(CUISINER);
+  for (let i = 0; i < 4; i++) await suivante(page).click();
+  await expect(titre(page)).toHaveText("Dal tadka · 4 / 12");
+  await page.reload();
+  await expect(titre(page)).toHaveText("Dal tadka · 4 / 12");
+  await page.goto(DAL);
+  await expect(page.getByText("Vous en étiez à l’étape 4")).toBeVisible();
+  await page.getByRole("link", { name: "Reprendre" }).click();
+  await expect(titre(page)).toHaveText("Dal tadka · 4 / 12");
+  await page.goto(DAL);
+  await page.getByRole("button", { name: "Abandonner cette recette" }).click();
+  await expect(page.getByText("Vous en étiez")).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole("link", { name: /Cuisiner pas à pas/ })).toBeVisible();
+  await expect(page.getByText("Vous en étiez")).toBeHidden();
+});
+
+test("la fin : restes, aucune question « testée », et la recette est oubliée", async ({ page }) => {
+  await page.goto(CUISINER);
+  for (let i = 0; i < 13; i++) await suivante(page).click();
+  await expect(titre(page)).toHaveText("Dal tadka · terminé");
+  await expect(page.getByRole("heading", { name: "C’est prêt." })).toBeVisible();
+  await expect(page.getByText("3 mois au congélateur, sans le tadka.")).toBeVisible();
+  await expect(page.locator("body")).not.toContainText(/testée/i);
+  await sansViolation(page, "fin");
+  await page.goto(DAL);
+  await expect(page.getByText("Vous en étiez")).toBeHidden();
+});
+
+test("aucune violation d'accessibilité avant de commencer et sur une étape", async ({ page }) => {
+  await page.goto(CUISINER);
+  await sansViolation(page, "avant");
+  await suivante(page).click();
+  await suivante(page).click();
+  await sansViolation(page, "étape 2");
+});
+
+test("cibles tactiles d'au moins 44 px et aucune erreur dans la console", async ({ page }) => {
+  const erreurs: string[] = [];
+  page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
+  page.on("pageerror", (e) => erreurs.push(e.message));
+  await page.goto(CUISINER);
+  await suivante(page).click();
+  await suivante(page).click();
+  const hauteurs = await page
+    .locator("button:visible, nav a:visible, header a:visible")
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+  expect(Math.min(...hauteurs)).toBeGreaterThanOrEqual(44);
+  await page.waitForLoadState("networkidle");
+  expect(erreurs).toEqual([]);
+});
+
+test("hors connexion, la recette déjà ouverte reste cuisinable", async ({ page, context }) => {
+  await page.goto(CUISINER);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  // Laisser le service worker garder la page et ses fichiers.
+  await expect
+    .poll(() => page.evaluate(async () => (await caches.keys()).length), { timeout: 10_000 })
+    .toBeGreaterThan(0);
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  await context.setOffline(true);
+  await page.reload();
+  await expect(titre(page)).toHaveText(/Dal tadka · \d+ \/ 12/);
+  await expect(page.getByText("Pas de réseau.")).toBeVisible();
+  await suivante(page).click();
+  await expect(titre(page)).toHaveText("Dal tadka · 1 / 12");
+  await context.setOffline(false);
+});
+
+test("l'application est installable : manifeste et icônes", async ({ request }) => {
+  const manifeste = await (await request.get("/manifest.webmanifest")).json();
+  expect(manifeste.display).toBe("standalone");
+  for (const icone of manifeste.icons) {
+    const r = await request.get(icone.src);
+    expect(r.status()).toBe(200);
+    expect(r.headers()["content-type"]).toBe("image/png");
+  }
+  const sw = await request.get("/sw.js");
+  expect(sw.headers()["cache-control"]).toContain("no-cache");
+});
+
+test("pas de mode cuisine pour une fiche pas encore traduite", async ({ page }) => {
+  const reponse = await page.goto("/en/cook/south-asia/dal-tadka");
+  expect(reponse?.status()).toBe(404);
+});

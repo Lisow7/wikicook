@@ -1,0 +1,21 @@
+---
+titre: About
+description: What WikiCook is, who runs it and how to help.
+maj: 2026-12-18
+---
+
+WikiCook brings together recipes from around the world, explained simply, with their sources, and what you can use instead when an ingredient is missing.
+
+The project is run by one person, in France, with no ads and no tracking. Anyone can correct a recipe; sensitive changes are reviewed.
+
+## Help
+
+- [Report a mistake](/en/report): no account needed, it takes a minute.
+- Correct a recipe: the “Edit” link at the bottom of each recipe.
+- Tell people about the site.
+
+## Support
+
+Donations will open later, once the site is complete. They will be voluntary, with nothing in return, and not tax-deductible.
+
+Recipes are written in French for now. Their English versions will come step by step.

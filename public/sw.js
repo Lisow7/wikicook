@@ -1,0 +1,130 @@
+/*
+ * Service worker de WikiCook (SPEC F11) : une recette déjà ouverte reste lisible et cuisinable
+ * hors connexion, et les minuteurs peuvent afficher une notification.
+ *
+ * Règles :
+ * - pages publiques (/fr/…, /en/…, /images/…) : le réseau d'abord, la copie gardée si pas de réseau.
+ *   Une mise à jour du site est donc vue dès qu'il y a du réseau ;
+ * - fichiers de /_next/static/ et /icones/ : leur nom change à chaque version, la copie suffit ;
+ * - jamais de copie de /api/, des requêtes autres que GET, des autres sites, ni d'une réponse
+ *   « no-store » ou privée (CA11.6 : compte, carnet et relecture ne seront jamais gardés).
+ */
+const VERSION = "1";
+const PAGES = `wikicook-pages-${VERSION}`;
+const FICHIERS = `wikicook-fichiers-${VERSION}`;
+const PAGES_MAX = 60;
+
+self.addEventListener("install", () => self.skipWaiting());
+
+self.addEventListener("activate", (evenement) => {
+  evenement.waitUntil(
+    (async () => {
+      const gardes = new Set([PAGES, FICHIERS]);
+      for (const nom of await caches.keys()) {
+        if (nom.startsWith("wikicook-") && !gardes.has(nom)) await caches.delete(nom);
+      }
+      await self.clients.claim();
+    })(),
+  );
+});
+
+function estFichier(url) {
+  return url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icones/");
+}
+
+function estPagePublique(url) {
+  return /^\/(fr|en)(\/|$)/.test(url.pathname) || url.pathname.startsWith("/images/");
+}
+
+function gardable(reponse) {
+  const cache = reponse.headers.get("Cache-Control") || "";
+  return reponse.ok && reponse.type === "basic" && !/no-store|private/.test(cache);
+}
+
+async function limiter(nomCache, max) {
+  const cache = await caches.open(nomCache);
+  const cles = await cache.keys();
+  for (const cle of cles.slice(0, Math.max(0, cles.length - max))) await cache.delete(cle);
+}
+
+async function reseauDAbord(requete) {
+  const cache = await caches.open(PAGES);
+  try {
+    const reponse = await fetch(requete);
+    if (gardable(reponse)) {
+      await cache.put(requete, reponse.clone());
+      void limiter(PAGES, PAGES_MAX);
+    }
+    return reponse;
+  } catch (erreur) {
+    const copie = await cache.match(requete);
+    if (copie) return copie;
+    throw erreur;
+  }
+}
+
+async function copieDAbord(requete) {
+  const cache = await caches.open(FICHIERS);
+  const copie = await cache.match(requete);
+  if (copie) return copie;
+  const reponse = await fetch(requete);
+  if (gardable(reponse)) await cache.put(requete, reponse.clone());
+  return reponse;
+}
+
+self.addEventListener("fetch", (evenement) => {
+  const requete = evenement.request;
+  if (requete.method !== "GET") return;
+  const url = new URL(requete.url);
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+  if (estFichier(url)) evenement.respondWith(copieDAbord(requete));
+  else if (estPagePublique(url)) evenement.respondWith(reseauDAbord(requete));
+});
+
+/** La page demande de garder des adresses déjà affichées (elle-même, la fiche, ses fichiers). */
+self.addEventListener("message", (evenement) => {
+  const donnees = evenement.data;
+  if (!donnees || donnees.type !== "garder" || !Array.isArray(donnees.urls)) return;
+  evenement.waitUntil(
+    Promise.all(
+      donnees.urls.slice(0, 200).map(async (brute) => {
+        try {
+          const url = new URL(String(brute), self.location.origin);
+          if (url.origin !== self.location.origin) return;
+          if (estFichier(url)) {
+            const cache = await caches.open(FICHIERS);
+            if (await cache.match(url)) return;
+            const reponse = await fetch(url);
+            if (gardable(reponse)) await cache.put(url, reponse);
+          } else if (estPagePublique(url)) {
+            const reponse = await fetch(url);
+            if (gardable(reponse)) await (await caches.open(PAGES)).put(url, reponse);
+          }
+        } catch {
+          // Pas de réseau ou adresse refusée : on gardera la page à la prochaine visite.
+        }
+      }),
+    ),
+  );
+});
+
+/** Toucher la notification d'un minuteur ramène sur le mode cuisine. */
+self.addEventListener("notificationclick", (evenement) => {
+  evenement.notification.close();
+  const cible = new URL(
+    (evenement.notification.data && evenement.notification.data.url) || "/",
+    self.location.origin,
+  );
+  if (cible.origin !== self.location.origin) return;
+  evenement.waitUntil(
+    (async () => {
+      const fenetres = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const fenetre of fenetres) {
+        if (new URL(fenetre.url).pathname === cible.pathname && "focus" in fenetre) {
+          return fenetre.focus();
+        }
+      }
+      return self.clients.openWindow(cible.href);
+    })(),
+  );
+});

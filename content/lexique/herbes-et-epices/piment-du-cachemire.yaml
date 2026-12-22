@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "piment-du-cachemire"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Piment du Cachemire"
+autres_noms:
+  - texte: "kashmiri mirch"
+    precision: "hindi"
+definition: "Piment en poudre rouge vif, plus colorant que piquant. Il donne au tadka sa couleur rouge orangé."
+regions: [asie-du-sud]
+vegetarien: true
+vegan: true
+remplacer:
+  - par: [paprika, piment-de-cayenne]
+    texte: "Paprika doux et une pointe de piment de Cayenne"
+    pour: "½ c. à café"
+    ratio: "½ c. à café de paprika + 1 pointe de Cayenne"
+    effet: "Couleur et chaleur proches."
+voir_aussi: []

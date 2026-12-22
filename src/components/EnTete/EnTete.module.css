@@ -1,0 +1,58 @@
+.haut {
+  display: grid;
+  grid-template-columns: var(--zone-tactile) 1fr var(--zone-tactile);
+  align-items: center;
+  min-height: 56px;
+  padding: 0 var(--e-2);
+  border-bottom: 4px solid var(--couleur-bande, var(--filet));
+}
+
+.marque {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  color: var(--encre);
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: 26px;
+  text-decoration: none;
+}
+
+.marque span {
+  color: var(--safran);
+}
+
+.icone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  border-radius: var(--arrondi-champ);
+  color: var(--encre);
+}
+
+.pastille {
+  display: none;
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--arrondi-pilule);
+  background: var(--safran);
+  box-shadow: 0 0 0 2px var(--fond);
+}
+
+:global(html[data-carnet-nouveau]) .pastille {
+  display: block;
+}
+
+.titrePage {
+  margin: 0;
+  justify-self: center;
+  font-size: 21px;
+  font-weight: 650;
+  text-align: center;
+}

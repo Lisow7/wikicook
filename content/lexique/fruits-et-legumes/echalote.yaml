@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "echalote"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Échalote"
+autres_noms:
+  - texte: "bawang merah"
+    precision: "indonésien"
+definition: "Petit bulbe au goût plus fin et plus doux que l’oignon. Crue en vinaigrette, revenue en base de sauce, frite en garniture."
+wikidata: "Q193498"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Au sec, à l’air, plusieurs semaines."
+remplacer:
+  - par: [oignon]
+    texte: "Oignon"
+    pour: "3 échalotes"
+    ratio: "1 petit oignon"
+    effet: "Goût plus fort, moins fin."
+voir_aussi: []

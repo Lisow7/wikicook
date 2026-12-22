@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "mirin"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Mirin"
+autres_noms: []
+definition: "Condiment japonais sucré à base de riz fermenté, légèrement alcoolisé. Il adoucit et fait briller sauces et bouillons."
+wikidata: "Q1045910"
+regions: [asie-de-l-est]
+vegetarien: true
+vegan: true
+conservation: "Ouvert, au réfrigérateur, plusieurs mois."
+remplacer:
+  - par: [sucre]
+    texte: "Sucre et un trait de vin blanc sec"
+    pour: "2 c. à soupe"
+    ratio: "1 c. à café de sucre"
+    effet: "Goût proche, moins rond."
+voir_aussi: []

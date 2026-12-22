@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "gruyere"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Gruyère"
+autres_noms:
+  - texte: "emmental"
+  - texte: "comté"
+    precision: "proche"
+definition: "Fromage à pâte pressée cuite, de Suisse et de France. Râpé, il fond et gratine bien."
+wikidata: "Q2376488"
+regions: []
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+  note: "Souvent fait avec de la présure animale : si vous êtes végétarien, vérifiez l’étiquette."
+vegetarien: true
+vegan: false
+conservation: "Emballé dans un papier, 2 à 3 semaines au réfrigérateur."
+remplacer:
+  - par: []
+    texte: "Comté ou beaufort râpé"
+    pour: "150 g"
+    ratio: "150 g"
+    effet: "Goût plus fruité, gratine aussi bien."
+voir_aussi: []

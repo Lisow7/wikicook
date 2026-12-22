@@ -1,0 +1,33 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pate-d-arachide"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pâte d’arachide"
+autres_noms:
+  - texte: "beurre de cacahuète"
+  - texte: "beurre d’arachide"
+  - texte: "dakatine"
+    precision: "marque, Afrique de l’Ouest"
+definition: "Arachides grillées broyées en pâte. Nature et sans sucre, elle épaissit et parfume les sauces d’Afrique de l’Ouest."
+wikidata: "Q147651"
+regions: [afrique]
+allergenes:
+  contient: [arachides]
+  peut_contenir: []
+vegetarien: true
+vegan: true
+conservation: "Au placard, pot fermé, plusieurs mois. Remuez si l’huile remonte."
+bon_a_savoir: "L’arachide peut provoquer des allergies graves, même en petite quantité."
+remplacer:
+  - par: []
+    texte: "Purée d’amande ou de cajou"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Goût plus doux ; contient des fruits à coque."
+  - par: [tahini]
+    texte: "Tahini"
+    pour: "200 g"
+    ratio: "150 g"
+    effet: "Sans arachide, plus amer ; contient du sésame."
+voir_aussi: []

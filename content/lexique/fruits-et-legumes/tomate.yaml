@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "tomate"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Tomate"
+autres_noms: []
+definition: "Fruit charnu et acide, cuisiné comme un légume. En sauce, elle apporte acidité et liant."
+wikidata: "Q20638126"
+regions: []
+vegetarien: true
+vegan: true
+saison: "De juillet à septembre."
+conservation: "À température ambiante, jamais au réfrigérateur : elle y perd son goût."
+remplacer:
+  - par: []
+    texte: "Tomates concassées en boîte"
+    pour: "2 tomates"
+    ratio: "200 g"
+    effet: "Hors saison, souvent meilleures que des tomates fraîches sans goût."
+voir_aussi: [concasser]

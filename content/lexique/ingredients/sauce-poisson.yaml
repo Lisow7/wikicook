@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "sauce-poisson"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Sauce poisson"
+autres_noms:
+  - texte: "nuoc-mâm"
+  - texte: "nam pla"
+    precision: "thaï"
+definition: "Sauce claire et très salée d’anchois fermentés. Elle sale et donne l’umami des cuisines d’Asie du Sud-Est ; son odeur forte disparaît à la cuisson."
+wikidata: "Q545985"
+regions: [asie-du-sud-est]
+allergenes:
+  contient: [poissons]
+  peut_contenir: []
+vegetarien: false
+vegan: false
+conservation: "Ouverte, au placard ou au réfrigérateur, plusieurs mois."
+remplacer:
+  - par: [sauce-soja]
+    texte: "Sauce soja claire"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à soupe"
+    effet: "Version sans poisson, goût différent ; contient du soja et souvent du blé."
+voir_aussi: []

@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "basilic-thai"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Basilic thaï"
+autres_noms:
+  - texte: "horapha"
+    precision: "thaï"
+  - texte: "basilic asiatique"
+definition: "Basilic aux tiges violettes et au parfum anisé et réglissé. Il se met à la fin, hors du feu."
+wikidata: "Q3073413"
+regions: [asie-du-sud-est]
+vegetarien: true
+vegan: true
+conservation: "En bouquet dans un verre d’eau, à température ambiante, 3 jours."
+remplacer:
+  - par: [basilic]
+    texte: "Basilic"
+    pour: "20 g"
+    ratio: "20 g"
+    effet: "Moins anisé, mais bon."
+voir_aussi: []

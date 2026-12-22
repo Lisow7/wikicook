@@ -1,0 +1,61 @@
+{
+  "name": "wikicook",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "homepage": "https://wikicook.fr",
+  "repository": "github:Lisow7/wikicook",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "db:start": "supabase db start",
+    "db:reset": "supabase db reset",
+    "db:lint": "supabase db lint --level warning --fail-on error",
+    "db:stop": "supabase stop",
+    "check:i18n": "node --experimental-strip-types scripts/verifier-traductions.mts",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:i18n && npm run check:typo && npm run check:contenu && npm run check:verrou && npm run test:coverage",
+    "check:typo": "node --experimental-strip-types scripts/verifier-typo.mts",
+    "check:contenu": "node --experimental-strip-types scripts/verifier-contenu.mts",
+    "check:verrou": "node --experimental-strip-types scripts/verifier-verrou.mts",
+    "contenu:sql": "node --experimental-strip-types scripts/contenu/importer-sql.mts",
+    "contenu:wikidata": "node --experimental-strip-types scripts/contenu/wikidata.mts"
+  },
+  "dependencies": {
+    "@sentry/nextjs": "11.27.0",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.1",
+    "next": "16.5.1",
+    "next-intl": "^4.17.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "0.17.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "prettier": "^3.10.3",
+    "supabase": "3.6.0",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

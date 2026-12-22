@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pate-de-curry-vert"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pâte de curry vert"
+autres_noms:
+  - texte: "prik kaeng khiao wan"
+    precision: "thaï"
+definition: "Pâte de piments verts frais, citronnelle, galanga, ail, échalote, combava et épices, pilés ensemble. Base du curry vert thaï."
+regions: [asie-du-sud-est]
+allergenes:
+  contient: [crustaces]
+  peut_contenir: []
+  note: "La plupart contiennent de la pâte de crevettes. Certaines, végétariennes, n’en ont pas : lisez l’étiquette."
+vegetarien: false
+vegan: false
+conservation: "Ouverte, 1 mois au réfrigérateur, couverte d’huile."
+remplacer:
+  - par: []
+    texte: "Pâte de curry vert végétarienne"
+    pour: "3 c. à soupe"
+    ratio: "3 c. à soupe"
+    effet: "Sans crevettes, un peu moins profonde."
+voir_aussi: []

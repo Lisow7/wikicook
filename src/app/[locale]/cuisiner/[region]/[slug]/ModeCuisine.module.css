@@ -1,0 +1,753 @@
+/* Mode cuisine, planche J2 (maquette WK-J2-mode-cuisine). Jetons : src/styles/tokens.css. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  /* Hauteur fixe : la barre du bas ne cache jamais ce qui a le focus (WCAG 2.4.11),
+     c'est la zone de l'étape qui défile. */
+  height: 100dvh;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--fond);
+  color: var(--encre);
+}
+
+.mono {
+  font-family: var(--police-chiffres);
+  font-size: 12px;
+}
+
+.lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Barre du haut */
+.barre {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+  min-height: 52px;
+  padding: 0 var(--e-3) 0 var(--e-2);
+}
+
+.lienBarre {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--encre);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.titreBarre {
+  margin: 0;
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.ecran {
+  font-family: var(--police-chiffres);
+  font-size: 12px;
+  color: var(--galet);
+  white-space: nowrap;
+}
+
+.ecran[data-etat="oui"] {
+  color: var(--etat-verifiee);
+}
+
+.progression {
+  flex: none;
+  height: 4px;
+  background: var(--filet);
+}
+
+.progression span {
+  display: block;
+  height: 100%;
+  background: var(--safran);
+  transition: width 0.2s ease;
+}
+
+/* Bandeaux discrets */
+.bandeau {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: var(--e-3) var(--e-5) 0;
+  padding: 10px var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.aide {
+  flex: none;
+  margin: 10px var(--e-5) 0;
+  color: var(--galet);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Minuteur qui sonne (B2) */
+.alerte {
+  flex: none;
+  margin: var(--e-3) var(--e-3) 0;
+  padding: var(--e-4);
+  border-radius: var(--arrondi-principal);
+  background: var(--safran);
+  color: var(--sur-safran);
+}
+
+.alerte p {
+  margin: 0;
+}
+
+.alerteTitre {
+  margin-top: var(--e-1) !important;
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.alerteTexte {
+  margin-top: 6px !important;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.alerteActions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+}
+
+.boutonPlein,
+.boutonContour {
+  min-height: 52px;
+  border-radius: var(--arrondi-bouton);
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.boutonPlein {
+  border: 0;
+  background: var(--sur-safran);
+  color: var(--safran);
+}
+
+.boutonContour {
+  padding: 0 var(--e-3);
+  border: 1.5px solid currentcolor;
+  background: transparent;
+  color: inherit;
+}
+
+.boutonContour:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Minuteurs en cours (B1) */
+.minuteurs {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  padding: var(--e-3) var(--e-5) 0;
+  overflow-x: auto;
+}
+
+.pastille {
+  flex: 1 0 140px;
+  min-width: 0;
+  padding: var(--e-2) 10px;
+  border: 1.5px solid var(--plein-fond);
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pastille[data-etat="pause"] {
+  background: transparent;
+  color: var(--encre);
+}
+
+.pastille[data-etat="sonne"] {
+  border-color: var(--safran);
+  background: var(--safran);
+  color: var(--sur-safran);
+}
+
+/* En sombre, pas de blocs clairs qui éblouissent (revue de la planche). */
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="clair"])) .pastille[data-etat="en_cours"] {
+    border-color: var(--filet);
+    background: var(--surface-2);
+    color: var(--encre);
+  }
+}
+
+:global(:root[data-theme="sombre"]) .pastille[data-etat="en_cours"] {
+  border-color: var(--filet);
+  background: var(--surface-2);
+  color: var(--encre);
+}
+
+.pastilleNom {
+  display: block;
+  overflow: hidden;
+  font-family: var(--police-chiffres);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pastilleLigne {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--e-2);
+}
+
+.pastilleTemps {
+  font-family: var(--police-chiffres);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Zone de l'étape : c'est elle qu'on touche à gauche ou à droite */
+.zone {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 22px var(--e-5) var(--e-4);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.surTitre {
+  margin: 0;
+  font-family: var(--police-chiffres);
+  font-size: 12px;
+  color: var(--safran-texte);
+}
+
+.grandTitre {
+  margin: var(--e-2) 0 0;
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: clamp(32px, 9vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+}
+
+.texteEtape {
+  margin: 10px 0 0;
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: clamp(24px, 7vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.texteEtape strong {
+  font-weight: 750;
+}
+
+.note {
+  margin: 10px 0 0;
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+  color: var(--galet);
+}
+
+.lecture {
+  margin: var(--e-3) 0 0;
+  font-family: var(--police-chiffres);
+  font-size: 12px;
+  color: var(--safran-texte);
+}
+
+.interrupteur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  min-height: 48px;
+  margin-top: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.interrupteur input {
+  order: 2;
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 46px;
+  height: 28px;
+  margin: 0;
+  border: 1.5px solid var(--encre);
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.interrupteur input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--encre);
+  transition: transform 0.15s ease;
+}
+
+.interrupteur input:checked {
+  background: var(--plein-fond);
+}
+
+.interrupteur input:checked::after {
+  background: var(--safran);
+  transform: translateX(18px);
+}
+
+/* Lancer un minuteur (A4) */
+.lancers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--e-2);
+  margin-top: var(--e-4);
+}
+
+.lancerPrincipal,
+.lancerAutre {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 64px;
+  padding: 0 14px;
+  border-radius: var(--arrondi-principal);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lancerPrincipal {
+  border: 0;
+  background: var(--safran);
+  color: var(--sur-safran);
+}
+
+.lancerAutre {
+  border: 1.5px solid var(--encre);
+  background: transparent;
+  color: var(--encre);
+}
+
+.lancerDuree {
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+/* Ingrédients de l'étape, cochables */
+.ingredients {
+  margin: var(--e-4) 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 1.5px solid var(--encre);
+}
+
+.ingredient {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 48px;
+  border-bottom: 1px solid var(--filet);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ingredient input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 1.5px solid var(--encre);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ingredient input:checked {
+  background: var(--plein-fond);
+}
+
+.ingredient input:checked::after {
+  content: "✓";
+  color: var(--plein-texte);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.nomIngredient {
+  flex: 1;
+}
+
+.dose {
+  font-family: var(--police-chiffres);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--safran-texte);
+}
+
+.ingredient:has(input:checked) .nomIngredient,
+.ingredient:has(input:checked) .dose {
+  color: var(--galet);
+  text-decoration: line-through;
+}
+
+/* Avant de commencer (A2) */
+.portions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  margin-top: 14px;
+}
+
+.combien {
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: 18px;
+}
+
+.compteur {
+  display: flex;
+  align-items: center;
+  gap: var(--e-1);
+}
+
+.pas {
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+  background: transparent;
+  color: var(--encre);
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.pas:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nombre {
+  min-width: 40px;
+  text-align: center;
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: 24px;
+}
+
+.rubrique {
+  margin: 18px 0 0;
+  padding-bottom: var(--e-1);
+  border-bottom: 1.5px solid var(--encre);
+  font-family: var(--police-chiffres);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--galet);
+}
+
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li {
+  padding: var(--e-2) 0;
+  border-bottom: 1px solid var(--filet);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.conseil {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.astuce {
+  margin: auto 0 0;
+  padding: 10px 0 var(--e-1);
+  border-top: 1.5px solid var(--encre);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Fin de recette (C1) */
+.installer {
+  margin-top: var(--e-4);
+  padding-top: 10px;
+  border-top: 1.5px solid var(--encre);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.installer p {
+  margin: 0 0 var(--e-2);
+}
+
+.lien,
+.lienDiscret {
+  min-height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.lien {
+  color: var(--safran-texte);
+  margin-right: var(--e-4);
+}
+
+.lienDiscret {
+  color: var(--galet);
+}
+
+/* Barre du bas */
+.nav,
+.navFin {
+  flex: none;
+  padding: 10px var(--e-5) 22px;
+  background: var(--fond);
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: 1fr 64px 1.5fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.navAvant,
+.navSuivante,
+.boutonPleinLarge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border-radius: var(--arrondi-bouton);
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: 18px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.navAvant {
+  border: 1.5px solid var(--encre);
+  background: transparent;
+  color: var(--encre);
+}
+
+.navSuivante,
+.boutonPleinLarge {
+  border: 0;
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+}
+
+.navLire {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  padding: var(--e-1) 0;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: transparent;
+  color: var(--encre);
+  font-family: var(--police-chiffres);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.navLire[aria-pressed="true"] {
+  border-color: var(--safran);
+  background: var(--safran);
+  color: var(--sur-safran);
+}
+
+/* Feuille des minuteurs (B3) */
+.feuille {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90dvh;
+  margin: auto auto 0;
+  padding: 18px var(--e-5) var(--e-6);
+  border: 0;
+  border-radius: var(--arrondi-principal) var(--arrondi-principal) 0 0;
+  background: var(--fond);
+  color: var(--encre);
+}
+
+.feuille::backdrop {
+  background: rgb(18 20 23 / 45%);
+}
+
+.feuilleHaut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.feuilleTitre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: 26px;
+}
+
+.feuilleListe {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--encre);
+}
+
+.feuilleLigne {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--e-1) 10px;
+  align-items: center;
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.feuilleActions {
+  display: flex;
+  gap: 6px;
+}
+
+.petitBouton {
+  min-height: var(--zone-tactile);
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: transparent;
+  color: var(--encre);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.libre {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+}
+
+.libreChamp {
+  flex: 1;
+  display: grid;
+  gap: var(--e-1);
+}
+
+.libreChamp input {
+  min-height: var(--zone-tactile);
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+  background: transparent;
+  color: var(--encre);
+  font: inherit;
+  font-size: 17px;
+}
+
+.promesse {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--encre);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.promesse p {
+  margin: 0 0 6px;
+}
+
+.notif {
+  display: flex;
+  gap: var(--e-3);
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  margin: var(--e-2) 0 0;
+  font-size: 15px;
+}
+
+.notif > :last-child {
+  max-width: 60%;
+  text-align: right;
+}
+
+.notif [data-etat="granted"] {
+  color: var(--etat-verifiee);
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--safran-texte);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progression span,
+  .interrupteur input::after {
+    transition: none;
+  }
+}

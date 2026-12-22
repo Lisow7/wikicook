@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "menthe"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Menthe"
+autres_noms:
+  - texte: "menthe verte"
+  - texte: "menthe douce"
+definition: "Herbe aux feuilles fraîches et sucrées. Au Proche-Orient et au Maghreb, elle parfume salades, sauces au yaourt et thé."
+wikidata: "Q47859"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "En bouquet dans un verre d’eau, ou enveloppée d’un papier humide au réfrigérateur, 3 à 4 jours."
+remplacer:
+  - par: []
+    texte: "Menthe séchée"
+    pour: "20 g de menthe fraîche"
+    ratio: "1 c. à soupe"
+    effet: "Parfum plus doux et plus foin, sans la fraîcheur."
+voir_aussi: []

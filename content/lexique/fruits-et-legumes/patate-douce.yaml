@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "patate-douce"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Patate douce"
+autres_noms: []
+definition: "Tubercule à chair orange ou blanche, sucrée et fondante. Elle cuit plus vite que la pomme de terre."
+wikidata: "Q37937"
+regions: [afrique, ameriques]
+vegetarien: true
+vegan: true
+choisir: "Ferme, sans tache ni partie molle."
+conservation: "Au frais et au sec, pas au réfrigérateur, 2 semaines."
+remplacer:
+  - par: [pomme-de-terre]
+    texte: "Pomme de terre"
+    pour: "1 patate douce"
+    ratio: "1 pomme de terre"
+    effet: "Moins sucrée, se tient plus."
+voir_aussi: []

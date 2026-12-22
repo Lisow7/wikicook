@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "farine-de-ble"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Farine de blé"
+autres_noms:
+  - texte: "farine"
+definition: "Blé moulu, de la plus blanche (T45) à la plus complète (T150)."
+wikidata: "Q2249305"
+regions: []
+allergenes:
+  contient: [gluten]
+  peut_contenir: []
+vegetarien: true
+vegan: true
+placard: true
+conservation: "Boîte fermée, au sec, quelques mois."
+remplacer: []
+voir_aussi: []

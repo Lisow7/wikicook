@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "piment-antillais"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Piment antillais"
+autres_noms:
+  - texte: "scotch bonnet"
+  - texte: "piment végétarien (variété douce)"
+  - texte: "ata rodo"
+    precision: "yoruba"
+definition: "Petit piment en forme de lanterne, très fort et fruité. Entier dans une sauce, il parfume ; ouvert, il la rend brûlante."
+wikidata: "Q466854"
+regions: [afrique, ameriques]
+vegetarien: true
+vegan: true
+conservation: "1 semaine au réfrigérateur ; se congèle entier."
+bon_a_savoir: "Portez des gants pour le couper et ne vous touchez pas les yeux."
+remplacer:
+  - par: []
+    texte: "Piment habanero"
+    pour: "1 piment"
+    ratio: "1 piment"
+    effet: "Aussi fort, goût proche."
+  - par: [piment-de-cayenne]
+    texte: "Piment de Cayenne"
+    pour: "1 piment"
+    ratio: "1 pincée"
+    effet: "Le piquant sans le parfum fruité."
+voir_aussi: []

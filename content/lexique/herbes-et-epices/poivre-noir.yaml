@@ -1,0 +1,16 @@
+# Entrée du lexique (format : content/README.md).
+slug: "poivre-noir"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Poivre noir"
+autres_noms: []
+definition: "Baies du poivrier cueillies vertes puis séchées. Moulu au dernier moment, il garde tout son parfum."
+wikidata: "Q22915010"
+regions: []
+vegetarien: true
+vegan: true
+placard: true
+conservation: "En grains, dans un moulin : plus d’un an."
+remplacer: []
+voir_aussi: []

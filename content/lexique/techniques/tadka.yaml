@@ -1,0 +1,18 @@
+# Entrée du lexique (format : content/README.md).
+slug: "tadka"
+langue: "fr"
+categorie: "techniques"
+statut: "brouillon"
+nom: "Tadka"
+autres_noms:
+  - texte: "tarka"
+  - texte: "chaunk"
+    precision: "hindi"
+  - texte: "vaghar"
+    precision: "gujarati"
+  - texte: "tempering"
+    precision: "anglais"
+definition: "Épices entières ou moulues frites quelques secondes dans un gras brûlant (ghee ou huile), puis versées sur le plat au dernier moment. Le gras emporte leur parfum."
+regions: [asie-du-sud]
+bon_a_savoir: "Tout se joue en secondes : préparer toutes les épices avant de chauffer le gras."
+voir_aussi: [ghee, cumin, asa-foetida]

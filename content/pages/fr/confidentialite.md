@@ -1,0 +1,89 @@
+---
+titre: Vos données
+description: Ce que WikiCook garde, pourquoi, combien de temps, et comment tout effacer.
+maj: 2026-12-17
+essentiel:
+  - "**Sans compte, rien ne quitte votre téléphone** : carnet, table et réglages restent dessus."
+  - "**Avec un compte** : votre adresse e-mail, le nom affiché que vous choisissez et votre carnet."
+  - "**Ni publicité, ni pistage, ni revente.** Pas de bandeau cookies : nous n’utilisons que ce qui est nécessaire au site."
+  - "**Hébergé dans l’Union européenne** (Irlande)."
+  - "**Exporter ou tout effacer** à tout moment, dans [Réglages › Mes données](/fr/reglages/donnees)."
+---
+
+## Qui est responsable
+
+L’éditeur du site, un particulier (voir les [mentions légales](/fr/mentions-legales)). Pour toute question sur vos données : [contact@wikicook.fr](mailto:contact@wikicook.fr).
+
+## Ce que nous gardons, pourquoi et combien de temps
+
+### Sans compte
+
+Vos favoris, collections, listes de courses, votre table (personnes, régimes, allergies), la recette en cours, le thème et la taille du texte sont gardés **sur votre appareil seulement**. Nous ne les recevons pas. Vous les effacez dans [Réglages › Mes données](/fr/reglages/donnees), ou en effaçant les données du site dans votre navigateur.
+
+### Signaler ou noter sans compte
+
+Pour envoyer un signalement ou une note sans compte, nous ouvrons une session anonyme : un identifiant tiré au hasard, gardé dans un cookie. Nous gardons votre signalement ou votre note, et un compteur qui limite les envois (5 signalements par heure, 20 notes par jour).
+
+- **Pourquoi** : traiter le signalement, éviter les abus (intérêt légitime).
+- **Combien de temps** : la session est effacée 30 jours après sa dernière utilisation. Le signalement et la note restent ensuite, sans lien vers personne.
+
+### Avec un compte
+
+- Votre **adresse e-mail** et, si vous passez par Google ou Discord, les informations qu’ils nous transmettent : identifiant, nom, adresse e-mail et photo de profil (que nous n’affichons pas).
+- Le **nom affiché** que vous choisissez : il est public quand vous contribuez.
+- La date à laquelle vous avez coché « J’ai 15 ans ou plus », et celle où vous avez accepté les règles de la communauté. Jamais votre date de naissance.
+- Votre **carnet synchronisé** (favoris, collections, courses, table, recette en cours).
+- Vos **contributions** (modifications proposées, avec leur motif), vos signalements et vos notes.
+
+**Pourquoi** : vous fournir le compte et la synchronisation que vous demandez (exécution du service). **Combien de temps** : jusqu’à la suppression du compte, qui est immédiate. Une connexion commencée mais jamais terminée (case « 15 ans » non cochée) est effacée au bout de 24 heures.
+
+Vos modifications publiées restent sur le wiki après la suppression du compte, sous un nom anonymisé : c’est la règle de la licence CC BY-SA, qui garde l’historique des textes.
+
+### Signaler un contenu illicite
+
+Votre nom et votre adresse e-mail sont demandés (règlement européen sur les services numériques, article 16). Seul l’administrateur les lit. **Combien de temps** : un an après la décision, pour pouvoir répondre en cas de contestation, puis ils sont effacés.
+
+### E-mails
+
+Le code de connexion vous est envoyé par e-mail. Les e-mails « signalement corrigé » et « réponse à mes modifications » ne partent que si vous les avez activés (consentement), et chacun contient un lien pour ne plus les recevoir. Vous pouvez aussi les couper dans [Réglages > E-mails](/fr/reglages/emails).
+
+### Erreurs techniques et sécurité
+
+Quand une page plante, un rapport d’erreur part chez Sentry, sans adresse IP ni identité, gardé 30 jours. Les journaux techniques de l’hébergeur sont gardés quelques jours. L’anti-robot de Cloudflare (Turnstile) lit des informations techniques du navigateur (adresse IP, type de navigateur) seulement pour distinguer un humain d’un robot. **Pourquoi** : la sécurité du site (intérêt légitime).
+
+### Sauvegardes
+
+Une copie chiffrée de la base est faite chaque semaine et gardée 90 jours. Après la suppression d’un compte, ses données peuvent donc rester dans une sauvegarde jusqu’à 90 jours, sans être utilisées, puis disparaissent.
+
+## Cookies et stockage sur l’appareil
+
+Nous n’utilisons ni publicité ni mesure d’audience. Les seuls cookies servent à la connexion (session, gardée par notre serveur seulement) et, pendant 30 minutes, à rattacher vos signalements à un compte que vous venez de créer. Le stockage de l’appareil garde votre carnet et vos réglages. Tout cela est nécessaire au service que vous demandez : aucun consentement n’est requis, d’où l’absence de bandeau.
+
+## Qui nous aide
+
+Ces prestataires traitent des données pour nous, selon nos instructions :
+
+- **Vercel** (États-Unis) : héberge le site ; fonctions exécutées à Dublin.
+- **Supabase** (États-Unis) : base de données et connexion, serveurs à Dublin.
+- **Resend** (États-Unis) : envoie les e-mails, depuis l’Irlande.
+- **Sentry** (États-Unis) : rapports d’erreurs, gardés dans l’Union européenne.
+- **Cloudflare** (États-Unis) : anti-robot Turnstile.
+- **GitHub** (États-Unis) : garde les sauvegardes chiffrées.
+- **Google** et **Discord** (États-Unis) : seulement si vous vous connectez avec eux.
+- **Discord** reçoit aussi les signalements d’erreur pour les relecteurs, sans votre nom, votre e-mail ni votre adresse IP.
+
+Quand des données quittent l’Union européenne, le transfert s’appuie sur le cadre de protection des données UE–États-Unis ou sur les clauses contractuelles types de la Commission européenne.
+
+## Vos droits
+
+Vous pouvez à tout moment accéder à vos données, les corriger, les effacer, les exporter, vous opposer à un traitement ou en demander la limitation. Le plus simple :
+
+- **exporter** : [Réglages › Mes données](/fr/reglages/donnees), fichier JSON ;
+- **tout effacer** : [Supprimer mon compte](/fr/reglages/supprimer), immédiat ;
+- pour le reste : [contact@wikicook.fr](mailto:contact@wikicook.fr). Nous répondons sous un mois.
+
+Vous pouvez aussi laisser des directives sur le sort de vos données après votre décès. Et si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la [CNIL](https://www.cnil.fr/fr/plaintes).
+
+## Âge
+
+Il faut avoir 15 ans ou plus pour créer un compte (âge du consentement numérique en France). Le site reste utilisable sans compte à tout âge.

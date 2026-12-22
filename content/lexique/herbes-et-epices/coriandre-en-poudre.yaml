@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "coriandre-en-poudre"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Coriandre en poudre"
+autres_noms:
+  - texte: "graines de coriandre moulues"
+  - texte: "dhania"
+    precision: "hindi"
+definition: "Graines de coriandre moulues, au goût citronné et chaud, très différent des feuilles. Elle épaissit et parfume les currys."
+wikidata: "Q20856764"
+regions: [asie-du-sud]
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, à l’abri de la lumière, 6 mois."
+remplacer:
+  - par: [cumin]
+    texte: "Cumin en poudre"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à café"
+    effet: "Plus fort et plus terreux : réduisez la dose."
+voir_aussi: []

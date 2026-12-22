@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pois-chiche"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pois chiche"
+autres_noms:
+  - texte: "hummus"
+    precision: "arabe"
+  - texte: "garbanzo"
+definition: "Légumineuse ronde et ferme, au goût de noisette. Sec, il trempe une nuit puis cuit environ 1 h ; en boîte, il est prêt à l’emploi."
+wikidata: "Q21156930"
+regions: [moyen-orient, mediterranee, asie-du-sud]
+vegetarien: true
+vegan: true
+conservation: "Secs, 1 an au sec ; cuits, 4 jours au réfrigérateur dans leur eau."
+remplacer:
+  - par: []
+    texte: "Haricots blancs cuits"
+    pour: "400 g"
+    ratio: "400 g"
+    effet: "Plus fondants, goût plus neutre."
+voir_aussi: []

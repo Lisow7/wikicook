@@ -1,0 +1,314 @@
+.corps {
+  margin-top: var(--e-6);
+}
+
+/* Nombre de personnes (maquette 26) */
+.portions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+
+.combien {
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: 19px;
+}
+
+.compteur {
+  display: flex;
+  align-items: center;
+  gap: var(--e-1);
+}
+
+.pas {
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-0);
+  background: transparent;
+  color: var(--encre);
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.pas:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.pas:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.nombre {
+  min-width: var(--zone-tactile);
+  text-align: center;
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: 24px;
+}
+
+.lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.infoPortions {
+  margin-bottom: var(--e-3);
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.infoPortions p {
+  margin: var(--e-2) 0 0;
+}
+
+.avertissement {
+  padding-left: var(--e-3);
+  border-left: 3px solid var(--safran);
+  color: var(--encre);
+}
+
+/* Titres de colonne : lus par les lecteurs d'écran (ordre des titres),
+   visibles seulement quand les onglets disparaissent (dès 600 px). */
+.titreColonne {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  font-size: 22px;
+}
+
+@media (min-width: 600px) {
+  .titreColonne {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 var(--e-2);
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+.groupe,
+.temps {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--e-5) 0 0;
+  padding-bottom: var(--e-1);
+  border-bottom: 1.5px solid var(--encre);
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.ingredients,
+.etapes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ingredient {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  align-items: start;
+  gap: var(--e-3);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--filet);
+  font-size: 16px;
+}
+
+.quantite {
+  font-family: var(--police-chiffres);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.detail {
+  color: var(--galet);
+}
+
+.mention,
+.note {
+  display: block;
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.note {
+  margin-top: var(--e-1);
+}
+
+.conseil {
+  margin: var(--e-4) 0 0;
+  padding-top: var(--e-3);
+  border-top: 1px solid var(--filet);
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.conseil strong {
+  color: var(--encre);
+}
+
+.etape {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: var(--e-2);
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--filet);
+  font-size: 16px;
+  line-height: 1.45;
+  scroll-margin-top: var(--e-4);
+}
+
+.etape strong {
+  font-weight: 650;
+}
+
+.numero {
+  color: var(--safran-texte);
+  font-family: var(--police-titre);
+  font-weight: 650;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.duree {
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media print {
+  .portions,
+  .infoPortions button {
+    display: none;
+  }
+}
+
+/* Nom d'ingrédient : lien vers le lexique (CA5.4), discret pour ne pas charger la liste. */
+.lienMot {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--filet);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.lienMot:hover {
+  text-decoration-color: var(--safran);
+}
+
+.remplacerBouton {
+  min-height: var(--zone-tactile);
+  margin: -10px 0;
+  padding: 0 var(--e-1);
+  border: 0;
+  background: none;
+  color: var(--genre-remplacement);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.feuille {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 40rem;
+  max-height: 85vh;
+  margin: 0 auto;
+  padding: var(--e-4) var(--e-5) var(--e-6);
+  overflow-y: auto;
+  border: 0;
+  border-top: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-feuille) var(--arrondi-feuille) 0 0;
+  background: var(--fond);
+  color: var(--encre);
+}
+
+.feuille::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+.feuilleSurTitre {
+  margin: 0;
+  color: var(--genre-remplacement);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.feuilleTitre {
+  margin: 2px 0 0;
+  padding-bottom: var(--e-2);
+  border-bottom: 1.5px solid var(--encre);
+  font-size: 28px;
+}
+
+.feuilleOptions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feuilleOptions li {
+  display: grid;
+  gap: 2px;
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--filet);
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.feuilleOptions strong {
+  color: var(--encre);
+  font-family: var(--police-titre);
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.feuilleDose {
+  color: var(--safran-texte);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.feuilleNote {
+  margin: var(--e-3) 0 0;
+  color: var(--galet);
+  font-size: 14px;
+}
+
+.feuilleNote a {
+  color: var(--encre);
+}
+
+.feuilleFermer {
+  width: 100%;
+  min-height: 52px;
+  margin-top: var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: transparent;
+  color: var(--encre);
+  font-family: var(--police-titre);
+  font-size: 18px;
+  font-weight: 650;
+  cursor: pointer;
+}

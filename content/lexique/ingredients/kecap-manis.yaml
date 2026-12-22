@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "kecap-manis"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Kecap manis"
+autres_noms:
+  - texte: "sauce soja sucrée"
+  - texte: "ketjap manis"
+definition: "Sauce soja indonésienne épaisse et sucrée au sucre de palme. Elle donne au nasi goreng sa couleur brune et son goût caramélisé."
+wikidata: "Q2354397"
+regions: [asie-du-sud-est]
+allergenes:
+  contient: [soja, gluten]
+  peut_contenir: []
+  note: "Presque toujours faite avec du blé. Il en existe sans gluten : vérifiez l’étiquette."
+vegetarien: true
+vegan: true
+conservation: "Ouverte, au placard ou au réfrigérateur, plusieurs mois."
+remplacer:
+  - par: [sauce-soja, sucre]
+    texte: "Sauce soja et sucre roux"
+    pour: "3 c. à soupe"
+    ratio: "2 c. à soupe + 1 c. à soupe de sucre"
+    effet: "Proche, moins sirupeux."
+voir_aussi: []

@@ -1,0 +1,17 @@
+# Entrée du lexique (format : content/README.md).
+slug: "oignon"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Oignon"
+autres_noms: []
+definition: "Bulbe à peau dorée, rouge ou blanche. Cru, il pique ; cuit doucement, il devient sucré."
+wikidata: "Q3406628"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Ferme et lourd, peau sèche et brillante, sans germe."
+saison: "Toute l’année (récolte en été)."
+conservation: "Au sec, à l’air libre, plusieurs semaines."
+remplacer: []
+voir_aussi: [ciseler, suer]

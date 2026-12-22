@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "boulgour"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Boulgour"
+autres_noms:
+  - texte: "burghul"
+  - texte: "bulgur"
+definition: "Blé dur précuit, séché puis concassé. Le fin se réhydrate sans cuisson (taboulé) ; le gros se cuit comme du riz."
+wikidata: "Q250432"
+regions: [moyen-orient]
+allergenes:
+  contient: [gluten]
+  peut_contenir: []
+vegetarien: true
+vegan: true
+conservation: "Dans un bocal fermé, au sec, plusieurs mois."
+remplacer:
+  - par: []
+    texte: "Quinoa cuit"
+    pour: "60 g"
+    ratio: "120 g cuit"
+    effet: "Version sans gluten, texture plus ronde."
+  - par: []
+    texte: "Semoule de blé fine"
+    pour: "60 g"
+    ratio: "60 g"
+    effet: "Plus douce, moins de goût de céréale."
+voir_aussi: []

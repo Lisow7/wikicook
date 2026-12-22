@@ -1,0 +1,18 @@
+# Entrée du lexique (format : content/README.md).
+slug: "cumin"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Cumin"
+autres_noms:
+  - texte: "jeera"
+    precision: "hindi"
+  - texte: "cumin blanc"
+definition: "Graines allongées au goût chaud et terreux. Entières, on les fait crépiter dans le gras ; moulues, on les ajoute en cours de cuisson."
+wikidata: "Q132624"
+regions: [asie-du-sud]
+vegetarien: true
+vegan: true
+conservation: "En graines, bocal fermé, 1 an ; moulu, 6 mois."
+remplacer: []
+voir_aussi: [tadka]

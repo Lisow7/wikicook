@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "sambal-oelek"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Sambal oelek"
+autres_noms:
+  - texte: "sambal ulek"
+  - texte: "pâte de piment"
+definition: "Pâte de piments rouges frais pilés avec du sel et un peu de vinaigre. Elle pique franchement, sans autre parfum."
+wikidata: "Q1772919"
+regions: [asie-du-sud-est]
+vegetarien: true
+vegan: true
+conservation: "Ouverte, au réfrigérateur, plusieurs mois."
+remplacer:
+  - par: []
+    texte: "Piment rouge frais haché"
+    pour: "2 c. à café"
+    ratio: "1 piment"
+    effet: "Le même piquant, sans vinaigre."
+  - par: [piment-de-cayenne]
+    texte: "Piment de Cayenne"
+    pour: "2 c. à café"
+    ratio: "1 pincée"
+    effet: "Piquant sec, moins de goût."
+voir_aussi: []

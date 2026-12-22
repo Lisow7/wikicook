@@ -1,0 +1,32 @@
+# Entrée du lexique (format : content/README.md).
+slug: "ghee"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Ghee"
+autres_noms:
+  - texte: "ghi"
+  - texte: "beurre clarifié"
+    precision: "proche, non cuit"
+definition: "Beurre clarifié cuit jusqu’à ce que ses protéines de lait dorent, puis filtré. Il supporte une chaleur plus forte que le beurre et sent la noisette."
+wikidata: "Q323225"
+regions: [asie-du-sud]
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+  note: "Très pauvre en lactose, mais il reste un produit laitier."
+vegetarien: true
+vegan: false
+conservation: "Pot fermé, à température ambiante, 3 mois ; au réfrigérateur, 1 an."
+remplacer:
+  - par: [huile-neutre]
+    texte: "Huile neutre"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à soupe"
+    effet: "Version végane et sans lait. Goût moins beurré : le tadka reste parfumé grâce aux épices."
+  - par: []
+    texte: "Huile de coco"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à soupe"
+    effet: "Version végane. Elle ajoute un léger goût de coco, bienvenu dans les dals du Sud."
+voir_aussi: [tadka]

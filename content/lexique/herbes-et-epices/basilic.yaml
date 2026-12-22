@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "basilic"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Basilic"
+autres_noms: []
+definition: "Herbe aux feuilles tendres et au parfum anisé et poivré. Il noircit et perd son goût à la cuisson : ajoutez-le à la fin."
+wikidata: "Q38859"
+regions: [mediterranee]
+vegetarien: true
+vegan: true
+conservation: "En bouquet dans un verre d’eau, à température ambiante."
+remplacer:
+  - par: [persil-plat]
+    texte: "Persil plat"
+    pour: "6 feuilles"
+    ratio: "1 c. à soupe ciselé"
+    effet: "Frais, sans la note anisée."
+voir_aussi: []

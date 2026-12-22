@@ -1,0 +1,57 @@
+@import "../styles/tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  font-weight: 680;
+  line-height: 1.1;
+}
+
+a {
+  color: var(--safran-texte);
+}
+
+:focus-visible {
+  outline: 3px solid var(--safran);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Taille du texte (CA8.2) : posée avant l'affichage par le script du <head>. Tout le site
+   est écrit en px : on agrandit donc la page entière, comme le zoom du navigateur. */
+html[data-texte="grande"] {
+  zoom: 1.125;
+}
+
+html[data-texte="tres-grande"] {
+  zoom: 1.25;
+}

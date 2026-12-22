@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "poulet"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Poulet"
+autres_noms:
+  - texte: "volaille"
+definition: "Viande de volaille. La cuisse reste moelleuse en mijotant ; le blanc, plus maigre, sèche s’il cuit trop."
+wikidata: "Q864693"
+regions: []
+vegetarien: false
+vegan: false
+conservation: "Cru, 2 jours au réfrigérateur dans la partie la plus froide."
+bon_a_savoir: "Le poulet se mange toujours cuit à cœur : la chair est blanche, le jus clair. Lavez la planche et le couteau après l’avoir découpé."
+remplacer:
+  - par: []
+    texte: "Pois chiches ou tofu ferme"
+    pour: "300 g"
+    ratio: "300 g"
+    effet: "Version végétarienne ; cuisson plus courte."
+voir_aussi: []

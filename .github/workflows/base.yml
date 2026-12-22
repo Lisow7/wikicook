@@ -1,0 +1,79 @@
+name: Base de données
+
+# Sur une PR : les migrations sont appliquées à une base jetable, puis vérifiées. Aucun secret.
+# La base en ligne est sauvegardée et mise à jour depuis un dépôt privé séparé, à partir de main.
+
+on:
+  pull_request:
+    branches: [dev, main]
+    paths:
+      - "supabase/**"
+      - "content/**"
+      - "src/lib/contenu/**"
+      - "scripts/contenu/**"
+      - "scripts/base/**"
+      - ".github/workflows/base.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: base-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SUPABASE_TELEMETRY_DISABLED: "1"
+  # Clé d'essai publique de Cloudflare Turnstile (toujours acceptée), lue par supabase/config.jsonc.
+  SUPABASE_AUTH_CAPTCHA_SECRET: "1x0000000000000000000000000000000AA"
+
+jobs:
+  verifier:
+    name: Migrations sur une base jetable
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # Démarre Postgres (Docker) et applique toutes les migrations depuis zéro.
+      - run: npx supabase db start
+      - run: npx supabase db lint --level warning --fail-on error
+      # Contrôles de sécurité Supabase (tables sans RLS, fonctions exposées, etc.).
+      - run: npx supabase db advisors --type security --fail-on error
+      # Règles d'accès (RLS) vérifiées par pgTAP : supabase/tests/.
+      - run: npx supabase test db
+      # Import des fiches d'amorçage, deux fois : le second passage ne doit rien changer.
+      - name: Importer les fiches (et vérifier qu'un nouvel import ne crée rien)
+        env:
+          URL_LOCALE: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: |
+          npm run -s contenu:sql | psql "$URL_LOCALE" -v ON_ERROR_STOP=1 -q
+          npm run -s contenu:sql | psql "$URL_LOCALE" -v ON_ERROR_STOP=1 -q
+          versions=$(psql "$URL_LOCALE" -tAc "select count(*) from public.recipe_versions")
+          fiches=$(psql "$URL_LOCALE" -tAc "select count(*) from public.recipes where current_version_id is not null")
+          echo "Fiches : $fiches, versions : $versions"
+          [ "$versions" = "$fiches" ] && [ "$fiches" -ge 1 ]
+          mots=$(psql "$URL_LOCALE" -tAc "select count(*) from public.glossary_entries")
+          echo "Lexique : $mots entrées"
+          [ "$mots" -ge 1 ]
+      # CA4.6 : moins de 300 ms (95e centile) sur 1 000 fiches générées, puis tout est annulé.
+      - name: Mesurer la vitesse de la recherche
+        env:
+          URL_LOCALE: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: psql "$URL_LOCALE" -v ON_ERROR_STOP=1 -q -f supabase/perf/mesurer-recherche.sql
+      # Le script de restauration des sauvegardes est testé sur une copie de cette base jetable.
+      - name: Tester la restauration
+        run: |
+          mkdir -p "$RUNNER_TEMP/copie"
+          npx supabase db dump --role-only -f "$RUNNER_TEMP/copie/roles.sql"
+          npx supabase db dump -f "$RUNNER_TEMP/copie/schema.sql"
+          npx supabase db dump --data-only --use-copy -f "$RUNNER_TEMP/copie/data.sql"
+          npx supabase stop --no-backup
+          scripts/base/restaurer.sh "$RUNNER_TEMP/copie"
+      - if: always()
+        run: npx supabase stop --no-backup

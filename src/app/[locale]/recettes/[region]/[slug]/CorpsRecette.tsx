@@ -1,0 +1,297 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Bouton, Onglets } from "@/components";
+import { Link } from "@/i18n/navigation";
+import {
+  lirePersonnes,
+  PERSONNES_MAX,
+  PERSONNES_MIN,
+  retenirPersonnes,
+} from "@/lib/appareil/table";
+import { annoncerPersonnes } from "@/lib/appareil/personnesAffichees";
+import { doseAffichee, segmenterEtape, type LangueFiche } from "@/lib/domain/doses";
+import { avertirTemps } from "@/lib/domain/portions";
+import type { Fiche } from "@/lib/contenu/schema";
+import styles from "./CorpsRecette.module.css";
+
+/** Ce dont la partie interactive a besoin : rien de plus ne part vers le navigateur. */
+export type DonneesCorps = Pick<Fiche, "portions" | "ingredients" | "temps" | "conseils"> & {
+  langue: LangueFiche;
+};
+
+/** L'entrée du lexique de chaque ingrédient (par `id`) et ses remplacements (CA5.4, CA6.2). */
+export type LiensLexique = Record<
+  string,
+  {
+    slug: string;
+    nom: string;
+    pour?: string;
+    options: { texte: string; dose?: string; effet: string }[];
+  }
+>;
+
+/**
+ * Ingrédients et étapes (CA1.2 à CA1.4) avec le nombre de personnes (CA2.2).
+ * Le calcul part toujours des quantités d'origine ; la table est lue sur l'appareil après l'affichage,
+ * pour que la page reste statique et identique pour tous.
+ */
+export function CorpsRecette({ fiche, lexique }: { fiche: DonneesCorps; lexique: LiensLexique }) {
+  const t = useTranslations("Recette");
+  const [personnes, setPersonnes] = useState(fiche.portions);
+  const [table, setTable] = useState<number | null>(null);
+  const [retenue, setRetenue] = useState(false);
+
+  useEffect(() => {
+    let actif = true;
+    void lirePersonnes().then((p) => {
+      if (actif && p !== null) {
+        setTable(p);
+        setPersonnes(p);
+      }
+    });
+    return () => {
+      actif = false;
+    };
+  }, []);
+
+  useEffect(() => annoncerPersonnes(personnes), [personnes]);
+
+  const facteur = personnes / fiche.portions;
+  const parId = useMemo(
+    () => new Map(fiche.ingredients.flatMap((g) => g.liste.map((i) => [i.id, i] as const))),
+    [fiche.ingredients],
+  );
+
+  function changer(delta: number) {
+    setRetenue(false);
+    setPersonnes((p) => Math.min(PERSONNES_MAX, Math.max(PERSONNES_MIN, p + delta)));
+  }
+
+  async function retenir() {
+    if (await retenirPersonnes(personnes)) {
+      setTable(personnes);
+      setRetenue(true);
+    }
+  }
+
+  // Numéro de la première étape de chaque temps : la numérotation continue d'un temps à l'autre.
+  const debuts = fiche.temps.map((_, i) =>
+    fiche.temps.slice(0, i).reduce((n, tps) => n + tps.etapes.length, 1),
+  );
+
+  const ingredients = (
+    <>
+      <h2 className={styles.titreColonne}>{t("ingredients")}</h2>
+      {fiche.ingredients.map((g) => (
+        <section key={g.groupe} aria-labelledby={`groupe-${g.liste[0]?.id}`}>
+          <h3 id={`groupe-${g.liste[0]?.id}`} className={styles.groupe}>
+            {g.groupe}
+          </h3>
+          <ul className={styles.ingredients}>
+            {g.liste.map((i) => {
+              const d = doseAffichee(i, facteur, fiche.langue);
+              return (
+                <li key={i.id} className={styles.ingredient}>
+                  <span className={styles.quantite}>{d.quantite}</span>
+                  <span>
+                    {lexique[i.id] ? (
+                      <Link
+                        href={{
+                          pathname: "/lexique/[slug]",
+                          params: { slug: lexique[i.id]?.slug ?? "" },
+                        }}
+                        className={styles.lienMot}
+                      >
+                        {d.nom}
+                      </Link>
+                    ) : (
+                      d.nom
+                    )}
+                    {i.detail && <span className={styles.detail}> · {i.detail}</span>}
+                    {(d.aGouter || i.facultatif) && (
+                      <span className={styles.mention}>
+                        {[d.aGouter && t("aGouter"), i.facultatif && t("facultatif")]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </span>
+                    )}
+                  </span>
+                  {lexique[i.id]?.options.length ? (
+                    <FeuilleRemplacer id={`remplacer-${i.id}`} mot={lexique[i.id]!} />
+                  ) : (
+                    <span />
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+      {fiche.conseils.map((c) => (
+        <p key={c} className={styles.conseil}>
+          <strong>{t("bonASavoir")}</strong> {c}
+        </p>
+      ))}
+    </>
+  );
+
+  const etapes = (
+    <>
+      <h2 className={styles.titreColonne}>{t("etapes")}</h2>
+      {fiche.temps.map((tps, ti) => {
+        const debut = debuts[ti] ?? 1;
+        return (
+          <section key={tps.titre} aria-labelledby={`temps-${ti + 1}`}>
+            <h3 id={`temps-${ti + 1}`} className={styles.temps}>
+              <span>{t("temps", { n: ti + 1, titre: tps.titre })}</span>
+              <span className={styles.duree}>{t("minutes", { n: tps.duree_min })}</span>
+            </h3>
+            <ol className={styles.etapes} start={debut}>
+              {tps.etapes.map((e, ei) => {
+                const numero = debut + ei;
+                const segments = segmenterEtape(e.texte, parId, facteur, fiche.langue);
+                const aGouter = segments.flatMap((s) =>
+                  s.type === "dose" && s.aGouter ? [parId.get(s.id)?.nom ?? s.id] : [],
+                );
+                return (
+                  <li key={numero} id={`etape-${numero}`} className={styles.etape}>
+                    <span className={styles.numero} aria-hidden="true">
+                      {numero}
+                    </span>
+                    <span>
+                      {segments.map((s, k) =>
+                        s.type === "dose" ? <strong key={k}>{s.valeur}</strong> : s.valeur,
+                      )}
+                      {e.note && <span className={styles.note}>{e.note}</span>}
+                      {aGouter.length > 0 && (
+                        <span className={styles.note}>
+                          {t("aGouterListe", { liste: aGouter.join(", ") })}
+                        </span>
+                      )}
+                    </span>
+                    <span className={styles.duree}>
+                      {e.duree_min !== undefined && t("minutes", { n: e.duree_min })}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        );
+      })}
+    </>
+  );
+
+  return (
+    <div className={styles.corps}>
+      <div className={styles.portions}>
+        <span className={styles.combien} id="combien">
+          {t("combien")}
+        </span>
+        <div className={styles.compteur} role="group" aria-labelledby="combien">
+          <button
+            type="button"
+            className={styles.pas}
+            onClick={() => changer(-1)}
+            disabled={personnes <= PERSONNES_MIN}
+            aria-label={t("moins")}
+          >
+            −
+          </button>
+          <output className={styles.nombre} aria-live="polite">
+            <span aria-hidden="true">{personnes}</span>
+            <span className={styles.lecteur}>{t("pourPersonnes", { n: personnes })}</span>
+          </output>
+          <button
+            type="button"
+            className={styles.pas}
+            onClick={() => changer(1)}
+            disabled={personnes >= PERSONNES_MAX}
+            aria-label={t("plus")}
+          >
+            +
+          </button>
+        </div>
+      </div>
+      <div className={styles.infoPortions} aria-live="polite">
+        {table === personnes && personnes !== fiche.portions && !retenue && (
+          <p>{t("adapteTable")}</p>
+        )}
+        {retenue && <p>{t("tableRetenue")}</p>}
+        {personnes !== (table ?? fiche.portions) && (
+          <Bouton variante="discret" onClick={() => void retenir()}>
+            {t("retenirTable", { n: personnes })}
+          </Bouton>
+        )}
+        {avertirTemps(facteur) && <p className={styles.avertissement}>{t("avertissementTemps")}</p>}
+      </div>
+      <Onglets
+        libelle={t("recette")}
+        colonnes
+        onglets={[
+          { id: "ingredients", titre: t("ingredients"), contenu: ingredients },
+          { id: "etapes", titre: t("etapes"), contenu: etapes },
+        ]}
+      />
+    </div>
+  );
+}
+
+/**
+ * « Remplacer », depuis la fiche (planche J3, C3) : une feuille en bas de l'écran, ouverte par le
+ * navigateur lui-même (attribut `popover`) : aucun code de plus, Échap et le clic dehors la ferment.
+ */
+function FeuilleRemplacer({ id, mot }: { id: string; mot: LiensLexique[string] }) {
+  const t = useTranslations("Recette");
+  return (
+    <>
+      <button
+        type="button"
+        popoverTarget={id}
+        className={styles.remplacerBouton}
+        aria-label={t("remplacerNom", { nom: mot.nom })}
+      >
+        {t("remplacerCourt")}
+      </button>
+      <div
+        id={id}
+        popover="auto"
+        role="dialog"
+        aria-labelledby={`${id}-titre`}
+        className={styles.feuille}
+      >
+        <p className={styles.feuilleSurTitre}>
+          {mot.pour ? t("remplacerPour", { dose: mot.pour }) : t("remplacerCourt")}
+        </p>
+        <h4 id={`${id}-titre`} className={styles.feuilleTitre}>
+          {mot.nom}
+        </h4>
+        <ul className={styles.feuilleOptions}>
+          {mot.options.map((o) => (
+            <li key={o.texte}>
+              <strong>{o.texte}</strong>
+              {o.dose && <span className={styles.feuilleDose}>{o.dose}</span>}
+              <span>{o.effet}</span>
+            </li>
+          ))}
+        </ul>
+        <p className={styles.feuilleNote}>
+          {t("dosesInchangees")}{" "}
+          <Link href={{ pathname: "/lexique/[slug]", params: { slug: mot.slug } }}>
+            {t("ficheMot", { nom: mot.nom })}
+          </Link>
+        </p>
+        <button
+          type="button"
+          popoverTarget={id}
+          popoverTargetAction="hide"
+          className={styles.feuilleFermer}
+        >
+          {t("fermer")}
+        </button>
+      </div>
+    </>
+  );
+}

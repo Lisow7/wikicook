@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "ail"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Ail"
+autres_noms:
+  - texte: "lahsun"
+    precision: "hindi"
+definition: "Bulbe formé de gousses. Haché, il brûle vite et devient amer : on le cuit à feu moyen, jusqu’à ce qu’il soit blond."
+wikidata: "Q21546392"
+regions: []
+vegetarien: true
+vegan: true
+saison: "Ail nouveau au printemps, ail sec toute l’année."
+conservation: "Au sec, à l’air libre, plusieurs mois."
+remplacer:
+  - par: []
+    texte: "Ail en poudre"
+    pour: "1 gousse"
+    ratio: "¼ c. à café"
+    effet: "Moins vif, il ne brûle pas de la même façon : l’ajouter en fin de cuisson."
+voir_aussi: []

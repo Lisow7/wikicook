@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "haricots-rouges"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Haricots rouges"
+autres_noms:
+  - texte: "frijoles"
+    precision: "espagnol"
+  - texte: "rajma"
+    precision: "hindi"
+definition: "Haricots secs à peau rouge foncé et chair farineuse. Ils tiennent bien dans les plats mijotés."
+wikidata: "Q18175531"
+regions: [ameriques]
+vegetarien: true
+vegan: true
+conservation: "Secs, 1 an au sec ; cuits, 4 jours au réfrigérateur."
+bon_a_savoir: "Secs, ils doivent tremper puis bouillir au moins 10 min : crus ou mal cuits, ils sont toxiques. Ceux en boîte sont déjà cuits."
+remplacer:
+  - par: []
+    texte: "Haricots noirs ou pinto cuits"
+    pour: "500 g"
+    ratio: "500 g"
+    effet: "Goût proche."
+voir_aussi: []

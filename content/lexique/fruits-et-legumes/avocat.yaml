@@ -1,0 +1,18 @@
+# Entrée du lexique (format : content/README.md).
+slug: "avocat"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Avocat"
+autres_noms:
+  - texte: "aguacate"
+    precision: "espagnol"
+definition: "Fruit à chair verte et beurrée, qui noircit à l’air. On le mange cru, mûr à point."
+wikidata: "Q961769"
+regions: [ameriques]
+vegetarien: true
+vegan: true
+choisir: "Il cède légèrement sous le pouce près de la queue. Dur, il mûrit en 2 à 3 jours à température ambiante."
+conservation: "Mûr, 2 jours au réfrigérateur. Entamé, gardez le noyau et couvrez au contact."
+remplacer: []
+voir_aussi: []

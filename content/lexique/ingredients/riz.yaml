@@ -1,0 +1,19 @@
+# Entrée du lexique (format : content/README.md).
+slug: "riz"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Riz"
+autres_noms:
+  - texte: "riz long"
+  - texte: "riz basmati"
+  - texte: "riz thaï"
+definition: "Céréale en grains. Le long (basmati, thaï) reste détaché ; le rond colle et sert aux risottos, sushis et desserts."
+wikidata: "Q5090"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Cru, au sec plusieurs mois. Cuit, refroidi vite et gardé 1 jour au réfrigérateur."
+bon_a_savoir: "Le riz cuit laissé tiède plusieurs heures peut rendre malade (bactérie Bacillus cereus). Refroidissez-le vite et réchauffez-le bien chaud."
+remplacer: []
+voir_aussi: []

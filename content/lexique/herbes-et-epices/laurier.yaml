@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "laurier"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Laurier"
+autres_noms:
+  - texte: "laurier-sauce"
+  - texte: "feuille de laurier"
+definition: "Feuilles sèches et parfumées d’un arbuste méditerranéen. Elles parfument bouillons et ragoûts, et se retirent avant de servir."
+wikidata: "Q26006"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Sèches, dans un bocal, 1 an."
+bon_a_savoir: "Le laurier-rose, ornemental, est toxique : n’utilisez que le laurier-sauce."
+remplacer:
+  - par: []
+    omettre: true
+    texte: "Ne rien mettre"
+    effet: "Le plat reste bon, un peu moins parfumé."
+voir_aussi: []

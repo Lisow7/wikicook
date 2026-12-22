@@ -1,0 +1,2 @@
+-- Données de départ pour la base locale uniquement (jamais en production).
+-- Rien pour l'instant.

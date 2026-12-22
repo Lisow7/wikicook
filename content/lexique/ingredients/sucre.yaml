@@ -1,0 +1,16 @@
+# Entrée du lexique (format : content/README.md).
+slug: "sucre"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Sucre"
+autres_noms:
+  - texte: "sucre en poudre"
+definition: "Sucre blanc de betterave ou de canne."
+wikidata: "Q11002"
+regions: []
+vegetarien: true
+vegan: true
+placard: true
+remplacer: []
+voir_aussi: []

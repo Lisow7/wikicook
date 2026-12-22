@@ -1,0 +1,31 @@
+# Entrée du lexique (format : content/README.md).
+slug: "bouillon"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Bouillon"
+autres_noms:
+  - texte: "fond"
+  - texte: "bouillon cube"
+definition: "Eau dans laquelle ont cuit viande, os ou légumes. Maison ou en cube, il donne du fond aux soupes, sauces et riz."
+wikidata: "Q275068"
+regions: []
+allergenes:
+  contient: []
+  peut_contenir: [celeri, gluten]
+  note: "Les bouillons cubes contiennent souvent céleri ou gluten : lisez l’étiquette."
+vegetarien: false
+vegan: false
+conservation: "Maison, 3 jours au réfrigérateur ou 3 mois au congélateur."
+remplacer:
+  - par: []
+    texte: "Bouillon de légumes"
+    pour: "1 l"
+    ratio: "1 l"
+    effet: "Version végétarienne, plus légère en goût."
+  - par: [eau]
+    texte: "Eau et un peu plus de sel"
+    pour: "1 l"
+    ratio: "1 l"
+    effet: "Plat moins profond : renforcez les aromates."
+voir_aussi: []

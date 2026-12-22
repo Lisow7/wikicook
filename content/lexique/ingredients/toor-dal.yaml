@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "toor-dal"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Toor dal"
+autres_noms:
+  - texte: "toovar dal"
+  - texte: "arhar dal"
+    precision: "hindi"
+  - texte: "tuvar dal"
+  - texte: "pois d’Angole cassés"
+definition: "Pois d’Angole décortiqués et cassés en deux. Ils cuisent en 40 min environ et donnent un dal crémeux, au goût doux de noisette."
+wikidata: "Q632559"
+regions: [asie-du-sud]
+vegetarien: true
+vegan: true
+choisir: "Grains jaunes, secs et entiers. Les versions « huilées » se rincent plus longtemps."
+conservation: "Bocal fermé, à l’abri de la lumière, 1 an. Les vieux grains cuisent mal."
+remplacer:
+  - par: [lentilles-corail]
+    texte: "Lentilles corail"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Cuisson en 15 à 20 min au lieu de 40, texture plus fondante. Plus faciles à trouver en France."
+voir_aussi: [lentilles-corail, dal]

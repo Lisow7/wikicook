@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "lentilles-brunes"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Lentilles brunes"
+autres_noms:
+  - texte: "lentilles vertes"
+  - texte: "lentilles blondes"
+definition: "Lentilles entières qui gardent leur forme à la cuisson. Les vertes et les brunes se cuisent en 20 à 30 min, sans trempage."
+wikidata: "Q131226"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Au sec, dans un bocal, 1 an ; plus elles vieillissent, plus elles cuisent lentement."
+remplacer:
+  - par: []
+    texte: "Lentilles noires (béluga)"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Tiennent encore mieux à la cuisson."
+  - par: [lentilles-corail]
+    texte: "Lentilles corail"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Cuisent en 10 min mais s’écrasent : plat en purée."
+voir_aussi: []

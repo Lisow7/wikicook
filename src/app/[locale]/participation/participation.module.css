@@ -1,0 +1,114 @@
+/* « Ma participation » (planche J5 B2) : une liste à filets, statut en étiquette. */
+
+.resume {
+  margin: var(--e-4) 0 0;
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.chargement,
+.vide {
+  margin: var(--e-5) 0 0;
+  color: var(--galet);
+  line-height: 1.45;
+}
+
+.liste {
+  margin: var(--e-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li {
+  padding: var(--e-4) 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  margin: 0;
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.statut {
+  padding: 2px var(--e-2);
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  color: var(--encre);
+}
+
+.statut[data-statut="fixed"] {
+  color: var(--etat-verifiee);
+}
+
+.statut[data-statut="refused"] {
+  color: var(--etat-urgent);
+}
+
+.statut[data-statut="in_progress"] {
+  color: var(--etat-a-relire);
+}
+
+.titre {
+  margin: var(--e-2) 0 0;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.type {
+  margin: var(--e-1) 0 0;
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.reponse {
+  margin: var(--e-3) 0 0;
+  padding: var(--e-3);
+  border-left: 3px solid var(--etat-verifiee);
+  background: var(--surface-2);
+  line-height: 1.45;
+}
+
+.reponse[data-statut="refused"] {
+  border-left-color: var(--etat-urgent);
+}
+
+.qui {
+  display: block;
+  color: var(--galet);
+  font-size: 13px;
+}
+
+.alerte {
+  margin: var(--e-4) 0 0;
+  padding: var(--e-3);
+  border: 1.5px solid var(--etat-urgent);
+  border-radius: var(--arrondi-bouton);
+}
+
+.contour {
+  width: 100%;
+  min-height: 52px;
+  margin-top: var(--e-4);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: transparent;
+  color: var(--encre);
+  font: 700 17px var(--police-texte);
+  cursor: pointer;
+}
+
+.lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  margin-top: var(--e-4);
+  color: var(--encre);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}

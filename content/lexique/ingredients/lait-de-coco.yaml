@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "lait-de-coco"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Lait de coco"
+autres_noms:
+  - texte: "santan"
+    precision: "indonésien, malais"
+  - texte: "kati"
+    precision: "thaï"
+definition: "Chair de noix de coco râpée et pressée avec de l’eau. Épais et parfumé, il fait la base des currys d’Asie du Sud-Est."
+wikidata: "Q841779"
+regions: [asie-du-sud-est, asie-du-sud]
+vegetarien: true
+vegan: true
+conservation: "Ouvert, 3 jours au réfrigérateur dans un récipient fermé ; se congèle."
+bon_a_savoir: "La noix de coco n’est pas classée parmi les fruits à coque allergènes de l’UE, mais certaines personnes allergiques y réagissent."
+remplacer:
+  - par: [creme]
+    texte: "Crème liquide"
+    pour: "40 cl"
+    ratio: "30 cl + 10 cl d’eau"
+    effet: "Sans le goût de coco, plus lourd."
+voir_aussi: []

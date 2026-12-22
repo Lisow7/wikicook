@@ -1,0 +1,17 @@
+# Entrée du lexique (format : content/README.md).
+slug: "carotte"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Carotte"
+autres_noms: []
+definition: "Racine orange, croquante crue et sucrée cuite. Elle tient bien dans les ragoûts."
+wikidata: "Q81"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Ferme, lisse, sans fente."
+saison: "Toute l’année (primeurs au printemps)."
+conservation: "2 semaines au réfrigérateur, sans les fanes."
+remplacer: []
+voir_aussi: []

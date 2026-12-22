@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "piment-vert"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Piment vert"
+autres_noms:
+  - texte: "hari mirch"
+    precision: "hindi"
+definition: "Piment frais cueilli avant maturité. Sa force varie beaucoup : goûter un petit morceau avant de doser."
+wikidata: "Q16641308"
+regions: []
+vegetarien: true
+vegan: true
+bon_a_savoir: "Les graines et les membranes blanches portent l’essentiel du piquant : les retirer pour adoucir."
+remplacer:
+  - par: [piment-de-cayenne]
+    texte: "Une pincée de piment de Cayenne"
+    pour: "1 piment"
+    ratio: "1 pincée"
+    effet: "Le piquant sans la fraîcheur. Ajouter avec les épices."
+  - omettre: true
+    texte: "Ne rien mettre"
+    effet: "Le plat est plus doux, sans autre changement."
+voir_aussi: []

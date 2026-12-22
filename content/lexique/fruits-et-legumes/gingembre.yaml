@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "gingembre"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Gingembre frais"
+autres_noms:
+  - texte: "adrak"
+    precision: "hindi"
+definition: "Rhizome à la chair jaune pâle, piquant et citronné. On le râpe ou on l’écrase, souvent avec l’ail."
+wikidata: "Q35625"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Peau fine et tendue, chair juteuse quand on casse un morceau."
+conservation: "Au réfrigérateur, 3 semaines ; au congélateur, il se râpe sans décongeler."
+remplacer:
+  - par: []
+    texte: "Gingembre en poudre"
+    pour: "10 g (2 cm)"
+    ratio: "¼ c. à café"
+    effet: "Goût plus chaud, moins frais. L’ajouter avec les épices."
+voir_aussi: []

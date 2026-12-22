@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "curry"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Curry en poudre"
+autres_noms:
+  - texte: "poudre de curry"
+  - texte: "cari"
+definition: "Mélange d’épices moulues (curcuma, coriandre, cumin, fenugrec, piment…). Il colore et parfume ; les mélanges varient selon les marques et les pays."
+wikidata: "Q1144935"
+regions: []
+allergenes:
+  contient: []
+  peut_contenir: [moutarde, celeri]
+  note: "Certains mélanges contiennent de la moutarde ou du céleri : lisez l’étiquette."
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, à l’abri de la lumière, 6 mois."
+remplacer:
+  - par: [curcuma, cumin]
+    texte: "Curcuma et cumin"
+    pour: "2 c. à café"
+    ratio: "1 c. à café de chaque"
+    effet: "Couleur et chaleur proches, moins complexe."
+voir_aussi: []

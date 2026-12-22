@@ -1,0 +1,364 @@
+/* Signaler (planche J5 A2-A4, B1, B4) : filets et typographie, pas de cartes encadrées. */
+
+.page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--e-4) var(--e-5) var(--e-8);
+}
+
+.ecran {
+  display: block;
+}
+
+.ecran h2:focus {
+  outline: none;
+}
+
+.ecran h2:focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 4px;
+}
+
+.question {
+  margin: var(--e-2) 0 0;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.titreForm {
+  margin: var(--e-2) 0 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.sousTitre {
+  margin: var(--e-2) 0 0;
+  color: var(--galet);
+  line-height: 1.45;
+}
+
+.sousTitre strong {
+  color: var(--encre);
+}
+
+.choix {
+  margin: var(--e-5) 0 0;
+  padding: 0;
+  border-top: 1.5px solid var(--encre);
+  list-style: none;
+}
+
+.choix li {
+  border-bottom: 1px solid var(--filet);
+}
+
+.option {
+  display: grid;
+  gap: var(--e-1);
+  width: 100%;
+  padding: var(--e-4) 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.optionTitre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  font-family: var(--police-titre);
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.optionTexte {
+  color: var(--galet);
+  line-height: 1.45;
+}
+
+.repere {
+  margin-top: var(--e-1);
+  color: var(--safran-texte);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.lienLigne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  min-height: 64px;
+  color: var(--encre);
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.lienLigne small {
+  display: block;
+  color: var(--galet);
+  font-size: 14px;
+}
+
+.info {
+  margin: var(--e-4) 0 0;
+  padding: var(--e-3);
+  border-radius: var(--arrondi-champ);
+  background: var(--surface-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.champ {
+  display: block;
+  margin-top: var(--e-5);
+}
+
+.etiquette {
+  display: block;
+  margin-bottom: var(--e-2);
+  padding: 0;
+  font-weight: 700;
+}
+
+.facultatif {
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+  background: var(--surface);
+  color: var(--encre);
+  font: 16px/1.4 var(--police-texte);
+}
+
+.champ textarea {
+  resize: vertical;
+}
+
+.champ input[aria-invalid="true"],
+.champ select[aria-invalid="true"],
+.champ textarea[aria-invalid="true"] {
+  border-color: var(--etat-urgent);
+  border-width: 2px;
+}
+
+.champ small {
+  display: block;
+  margin-top: var(--e-1);
+  color: var(--galet);
+  font-size: 14px;
+}
+
+.groupe {
+  margin: var(--e-5) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.deux {
+  display: grid;
+  gap: 0 var(--e-3);
+}
+
+@media (min-width: 420px) {
+  .deux {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.case {
+  display: flex;
+  gap: var(--e-3);
+  align-items: flex-start;
+  margin-top: var(--e-5);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.case input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--plein-fond);
+}
+
+.messageErreur {
+  margin: var(--e-2) 0 0;
+  color: var(--etat-urgent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.aide {
+  margin: var(--e-3) 0 0;
+  color: var(--galet);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.pied {
+  margin-top: var(--e-6);
+  padding-top: var(--e-3);
+  border-top: 1px solid var(--filet);
+}
+
+.turnstile:empty {
+  display: none;
+}
+
+.turnstile {
+  margin-top: var(--e-3);
+}
+
+.miel {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.plein,
+.contour {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin-top: var(--e-4);
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  font: 700 17px var(--police-texte);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.plein {
+  border-color: var(--plein-fond);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+}
+
+.plein:disabled {
+  opacity: 0.6;
+}
+
+.contour {
+  background: transparent;
+  color: var(--encre);
+}
+
+.lienTexte {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.coche {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-top: var(--e-4);
+  border-radius: 50%;
+  background: var(--etat-verifiee);
+  color: var(--fond);
+}
+
+.rubrique {
+  margin: var(--e-6) 0 0;
+  padding-bottom: var(--e-1);
+  border-bottom: 1.5px solid var(--encre);
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.code {
+  margin: var(--e-3) 0 0;
+  font-family: var(--police-chiffres);
+  font-size: 30px;
+  letter-spacing: 0.08em;
+}
+
+.suivi {
+  margin: var(--e-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suivi li {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 44px;
+  border-bottom: 1px solid var(--filet);
+}
+
+.suivi li::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--encre);
+  border-radius: 50%;
+}
+
+.suivi li[data-fait]::before {
+  background: var(--encre);
+}
+
+.suivi time {
+  margin-left: auto;
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 13px;
+}
+
+.actions {
+  display: grid;
+  justify-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-5);
+}
+
+.alerte {
+  margin: var(--e-4) 0 0;
+  padding: var(--e-3);
+  border: 1.5px solid var(--etat-urgent);
+  border-radius: var(--arrondi-bouton);
+  line-height: 1.45;
+}

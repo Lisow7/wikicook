@@ -1,0 +1,152 @@
+/* Étoiles de fin de recette (planche J5 E3) : contour encre, remplissage safran (3:1 et plus). */
+
+.noter {
+  margin-top: var(--e-5);
+  padding-top: var(--e-3);
+  border-top: 1.5px solid var(--encre);
+}
+
+.etoiles,
+.motifs {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.titre {
+  margin: 0;
+  padding: 0;
+  font-family: var(--police-titre);
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.rang {
+  display: flex;
+  gap: var(--e-1);
+  margin-top: var(--e-3);
+}
+
+.rang label {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--arrondi-champ);
+  cursor: pointer;
+}
+
+.rang input,
+.puces input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rang label:has(input:focus-visible),
+.puces label:has(input:focus-visible) {
+  outline: 3px solid var(--safran);
+  outline-offset: 2px;
+}
+
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.aide {
+  margin: var(--e-2) 0 0;
+  color: var(--galet);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.aide a {
+  color: var(--encre);
+  font-weight: 700;
+}
+
+.motifs legend {
+  margin-top: var(--e-4);
+  font-weight: 700;
+}
+
+.motifs small {
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: var(--e-2);
+}
+
+.puces label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--e-3);
+  border: 1px solid var(--filet);
+  border-radius: var(--arrondi-champ);
+  cursor: pointer;
+}
+
+.puces label[data-actif] {
+  border-color: var(--plein-fond);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-weight: 700;
+}
+
+.erreur {
+  margin: var(--e-3) 0 0;
+  color: var(--etat-urgent);
+  font-weight: 700;
+}
+
+.turnstile:empty {
+  display: none;
+}
+
+.turnstile {
+  margin-top: var(--e-3);
+}
+
+.envoyer {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: var(--e-4);
+  border: 0;
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font: 700 17px var(--police-texte);
+  cursor: pointer;
+}
+
+.envoyer:disabled {
+  opacity: 0.6;
+}
+
+.plusTard {
+  display: block;
+  min-height: var(--zone-tactile);
+  margin: var(--e-1) auto 0;
+  padding: 0 var(--e-3);
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

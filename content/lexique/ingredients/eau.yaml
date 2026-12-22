@@ -1,0 +1,14 @@
+# Entrée du lexique (format : content/README.md).
+slug: "eau"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Eau"
+autres_noms: []
+definition: "L’eau du robinet convient à presque toutes les recettes."
+regions: []
+vegetarien: true
+vegan: true
+placard: true
+remplacer: []
+voir_aussi: []

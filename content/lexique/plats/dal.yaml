@@ -1,0 +1,14 @@
+# Entrée du lexique (format : content/README.md).
+slug: "dal"
+langue: "fr"
+categorie: "plats"
+statut: "brouillon"
+nom: "Dal"
+autres_noms:
+  - texte: "dhal"
+  - texte: "daal"
+  - texte: "paruppu"
+    precision: "tamoul"
+definition: "Le mot désigne à la fois les légumineuses décortiquées et cassées (lentilles, pois, haricots) et le plat qu’on en fait, épais comme une soupe ou une purée."
+regions: [asie-du-sud]
+voir_aussi: [toor-dal, lentilles-corail, tadka]

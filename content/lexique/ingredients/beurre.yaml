@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "beurre"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Beurre"
+autres_noms:
+  - texte: "beurre doux"
+  - texte: "beurre demi-sel"
+definition: "Matière grasse tirée de la crème. Doux ou demi-sel. Il brûle vers 130 °C : à feu vif, ajoutez un peu d’huile."
+wikidata: "Q34172"
+regions: []
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+vegetarien: true
+vegan: false
+conservation: "Au réfrigérateur, emballé : il prend vite les odeurs."
+remplacer:
+  - par: [huile-neutre]
+    texte: "Huile neutre"
+    pour: "30 g"
+    ratio: "2 c. à soupe"
+    effet: "Goût moins riche ; supporte mieux le feu vif."
+  - par: [huile-d-olive]
+    texte: "Huile d’olive"
+    pour: "30 g"
+    ratio: "2 c. à soupe"
+    effet: "Goût fruité, très bien dans les plats du Sud."
+voir_aussi: []
