@@ -207,7 +207,8 @@
       "vegan": "Pas végan"
     },
     "tracesTable": "{allergene}, traces possibles : {liste}",
-    "inconnusTable": "Allergènes inconnus : {liste}"
+    "inconnusTable": "Allergènes inconnus : {liste}",
+    "tracesDe": "Traces : {allergene}"
   },
   "Cuisine": {
     "titrePage": "Cuisiner : {titre}",
@@ -311,19 +312,18 @@
     },
     "voirTout": "Voir tous les résultats",
     "titre": "Rechercher",
-    "titreAvec": "Recherche : {q}",
     "tropCourt": "Tapez au moins 2 lettres.",
     "erreurTitre": "La recherche ne répond pas",
     "erreurTexte": "Réessayez dans un instant. Le lexique et les régions restent consultables.",
     "reessayer": "Réessayer",
-    "genres": "Types de résultats",
-    "tout": "Tout ({n})",
+    "genres": "Chercher dans",
+    "tout": "Tout",
     "genres_": {
-      "recette": "Recettes ({n})",
-      "ingredient": "Ingrédients ({n})",
-      "mot": "Mots ({n})",
-      "remplacement": "Remplacer ({n})",
-      "region": "Régions ({n})"
+      "recette": "Recettes",
+      "ingredient": "Ingrédients",
+      "mot": "Mots",
+      "remplacement": "Remplacer",
+      "region": "Régions"
     },
     "filtreTemps": "Temps total",
     "tempsMax": "{n} min ou moins",
@@ -333,15 +333,9 @@
     "corrige": "{titre}, le plus proche de « {q} »",
     "minutes": "{n} min",
     "aussi": "aussi : {noms}",
-    "statut": {
-      "brouillon": "Brouillon",
-      "a_relire": "À relire",
-      "verifiee": "Vérifiée"
-    },
     "options": "{n, plural, one {# solution} other {# solutions}}",
     "recettes": "{n, plural, =0 {aucune recette pour l’instant} one {# recette} other {# recettes}}",
     "remplacerTitre": "Remplacer {nom}",
-    "peutContenir": "vérifiez l’étiquette",
     "avecTitre": "Avec ce que j’ai",
     "avecTexte": "Dites ce qu’il y a dans votre cuisine, on trouve la recette.",
     "recents": "Recherches récentes",
@@ -355,7 +349,19 @@
     "aucunTexte": "Vérifiez l’orthographe ou essayez un mot plus court.",
     "elargir": "Chercher un seul mot :",
     "chercherMot": "{mot}",
-    "parcourirLexique": "Parcourir le lexique"
+    "parcourirLexique": "Parcourir le lexique",
+    "titres": {
+      "tout": "Résultats pour « {q} »",
+      "recette": "Recettes avec « {q} »",
+      "ingredient": "Ingrédients pour « {q} »",
+      "mot": "Mots pour « {q} »",
+      "remplacement": "Remplacer « {q} »",
+      "region": "Régions pour « {q} »"
+    },
+    "filtrer": "Filtrer",
+    "fermer": "Fermer",
+    "retirerFiltre": "Retirer le filtre",
+    "ouRegion": "Ou partir d’une région"
   },
   "Avec": {
     "titre": "Avec ce que j’ai",
@@ -375,11 +381,6 @@
     "nbRecettes": "{n, plural, =0 {Aucune recette} one {# recette} other {# recettes}}",
     "aucune": "Aucune recette n’utilise ces ingrédients pour l’instant. Retirez-en un ou essayez un autre nom.",
     "minutes": "{n} min",
-    "statut": {
-      "draft": "Brouillon",
-      "to_review": "À relire",
-      "verified": "Vérifiée"
-    },
     "sur": "{n} sur {total} · {pct} %",
     "remplaces": "Remplacés :",
     "manque": "Il manque :",
@@ -405,14 +406,8 @@
     "categorieVide": "Aucun mot dans cette catégorie pour l’instant.",
     "lettres": "Aller à la lettre",
     "enFrancais": "Ce mot n’est pas encore traduit : il s’affiche en français.",
-    "aussi": "Aussi appelé",
-    "remplacer": "Le remplacer",
-    "pour": "pour {dose}",
-    "allergenes": "Allergènes",
-    "contient": "Contient : {liste}.",
-    "peutContenir": "Peut contenir : {liste}. Vérifiez l’étiquette.",
-    "aucunAllergene": "Aucun des 14 allergènes majeurs",
-    "aucunAllergeneTexte": "Selon la liste européenne. En cas d’allergie sévère, vérifiez toujours l’étiquette.",
+    "aussi": "Aussi appelé :",
+    "remplacer": "Remplacer",
     "allergene": {
       "gluten": "Gluten",
       "crustaces": "Crustacés",
@@ -436,34 +431,50 @@
     "bonASavoir": "Bon à savoir",
     "dansLesRecettes": "Dans les recettes",
     "voirAussi": "Voir aussi",
-    "autresLangues": "Dans d’autres langues",
+    "ailleurs": "Ailleurs dans le monde",
     "sources": "Sources",
     "statut": {
       "brouillon": "Brouillon",
       "a_relire": "À relire"
     },
     "nomsWikidata": "Noms dans d’autres langues copiés de Wikidata le {date}",
-    "allergenesMain": "allergènes complétés à la main",
-    "sansSource": "sans source pour l’instant"
+    "sansSource": "sans source pour l’instant",
+    "remplacerDose": "Remplacer {dose}",
+    "enBref": "En bref",
+    "sansAllergene": "Aucun des 14 allergènes majeurs. Vérifiez toujours l’étiquette.",
+    "mots": "{n, plural, one {# mot} other {# mots}}",
+    "lieux": {
+      "hors-frigo": "Hors du frigo",
+      "frais": "Au frais",
+      "congele": "Se congèle",
+      "placard": "Au placard",
+      "sec": "Au sec",
+      "bocal": "Bocal fermé",
+      "ferme": "Bien fermé",
+      "eau": "Dans un verre d’eau"
+    },
+    "partager": "Partager",
+    "lienCopie": "Lien copié.",
+    "partageImpossible": "Copiez l’adresse de la page pour la partager."
   },
   "Region": {
-    "numero": "Région {n} sur {total}",
     "recettes": "{n, plural, =0 {Recettes} one {# recette} other {# recettes}}",
     "aucune": "Pas encore de recette pour cette région.",
-    "ingredients": "Ingrédients clés",
-    "gestes": "Gestes et techniques"
+    "ingredients": "On y cuisine avec",
+    "gestes": "Gestes",
+    "suite": "{n, plural, one {autre} other {autres}}"
   },
   "Carnet": {
     "titre": "Mon carnet",
     "description": "Vos favoris, collections, courses et recettes déjà cuisinées.",
     "retour": "Retour",
     "chargement": "Ouverture du carnet…",
-    "surCetAppareil": "Gardé sur ce téléphone seulement.",
+    "surCetAppareil": "Gardé sur cet appareil seulement.",
     "onglets": "Mon carnet",
     "favoris": "Favoris",
     "collections": "Collections",
     "courses": "Courses",
-    "cuisine": "Cuisiné",
+    "cuisine": "Déjà cuisinés",
     "garder": "Garder",
     "gardeeBouton": "Gardée",
     "auxCourses": "Aux courses",
@@ -520,12 +531,12 @@
     "partageImpossible": "Impossible de partager depuis ce navigateur.",
     "titrePartage": "Courses",
     "viderCoches": "Retirer les articles cochés",
-    "cuisineAide": "Ajouté tout seul quand vous finissez une recette en mode cuisine.",
     "cuisineVideTitre": "Rien de cuisiné pour l’instant",
     "cuisineVideTexte": "Finissez une recette en mode cuisine : elle s’inscrit ici, avec la date.",
     "cuisineLigne": "{date} · pour {n}",
     "fois": "{n, plural, one {# fois} other {# fois}}",
-    "erreurStockage": "Ce navigateur refuse de garder des données (navigation privée ?). Le carnet ne sera pas retenu."
+    "erreurStockage": "Ce navigateur refuse de garder des données (navigation privée ?). Le carnet ne sera pas retenu.",
+    "imprimer": "Imprimer"
   },
   "MaTable": {
     "titre": "Ma table",

@@ -1,0 +1,130 @@
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--e-3) var(--e-5) var(--e-8);
+}
+
+.cote,
+.ariane {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .page {
+    max-width: 48rem;
+    padding: var(--e-2) 40px var(--e-8);
+  }
+
+  .ariane {
+    display: block;
+  }
+
+  .ariane ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--galet);
+    font: 13px var(--police-chiffres);
+  }
+
+  .ariane li {
+    display: flex;
+    align-items: center;
+    min-height: var(--zone-tactile);
+  }
+
+  .ariane li + li::before {
+    content: "›" / "";
+    padding: 0 var(--e-2);
+  }
+
+  .ariane a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--zone-tactile);
+    color: var(--galet);
+  }
+
+  .ariane [aria-current] {
+    color: var(--encre);
+  }
+}
+
+@media (min-width: 1200px) {
+  .cadre {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 56px;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: var(--e-5) 40px var(--e-8);
+  }
+
+  .page {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+  }
+
+  .cote {
+    display: block;
+    padding-top: var(--e-3);
+  }
+
+  .cote p {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--encre);
+    color: var(--galet);
+    font: 13px var(--police-chiffres);
+  }
+
+  .cote ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cote li a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 46px;
+    border-bottom: 1px solid var(--filet);
+    color: var(--encre);
+    font-size: 16px;
+    text-decoration: none;
+  }
+
+  .cote li a::before {
+    width: 4px;
+    height: 22px;
+    content: "";
+  }
+
+  .cote li a[aria-current] {
+    font-weight: 700;
+  }
+
+  .cote li a[aria-current]::before {
+    background: var(--safran);
+  }
+
+  .cote li a:hover {
+    text-decoration: underline;
+  }
+
+  .cote small {
+    margin-left: auto;
+    color: var(--galet);
+    font: 400 13px var(--police-chiffres);
+  }
+}
+
+@media (forced-colors: active) {
+  .cote li a[aria-current]::before {
+    background: Highlight;
+  }
+}

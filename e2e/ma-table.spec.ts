@@ -64,10 +64,14 @@ test("dans une liste, une recette qui ne va pas descend et porte une étiquette 
   );
   expect(ordre).toEqual([...ordre].sort());
   expect(new Set(ordre).size).toBe(2);
-  await expect(
-    page.getByRole("listitem").filter({ hasText: "Crêpes" }).getByText("Gluten"),
-  ).toBeVisible();
-  await expect(page.getByText("Pas pour votre table").first()).toBeAttached();
+  // L'étiquette rouge dit aussi pourquoi aux lecteurs d'écran.
+  const gluten = page
+    .locator("[data-liste-table] > li")
+    .filter({ hasText: "Crêpes" })
+    .locator('li[data-pas-pour="gluten"]');
+  await expect(gluten).toBeVisible();
+  await expect(gluten).toContainText("Contient : Gluten, à éviter pour votre table");
+  await expect(gluten.getByText("à éviter pour votre table")).toHaveCSS("display", "block");
 });
 
 test("le résumé et l'effacement passent par les réglages", async ({ page }) => {

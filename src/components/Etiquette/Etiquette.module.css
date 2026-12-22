@@ -76,7 +76,7 @@
   background: var(--evite-fond, var(--surface-2));
 }
 
-.bouton[aria-pressed="true"] .etiquette {
+.bouton:is([aria-pressed="true"], [aria-current="page"], [aria-current="true"]) .etiquette {
   border-color: var(--plein-fond);
   border-style: solid;
   background: var(--plein-fond);
@@ -155,8 +155,46 @@
   white-space: nowrap;
 }
 
+/* Seulement si « ma table » l'évite : à l'œil, puis pour les lecteurs d'écran. */
+.siEvite {
+  display: var(--evite, none);
+}
+
+.lecteurEvite {
+  position: absolute;
+  display: var(--evite, none);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Le carré de couleur d'une région, à la place du dessin. */
+.region {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  background: var(--couleur-region);
+}
+
 @media (forced-colors: active) {
-  .bouton[aria-pressed="true"] .etiquette {
+  .bouton:is([aria-pressed="true"], [aria-current="page"], [aria-current="true"]) .etiquette {
     border-width: 3px;
   }
+}
+
+.tableEvite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: var(--zone-tactile);
+}
+
+.limite {
+  display: var(--evite, none);
+  padding: var(--e-5) 0 var(--e-1);
+  color: var(--galet);
+  font: 14px/1.5 var(--police-chiffres);
 }

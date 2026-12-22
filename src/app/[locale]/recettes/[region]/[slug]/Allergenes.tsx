@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
+import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { Picto } from "@/components/Etiquette/pictos";
 import { Link } from "@/i18n/navigation";
 import { entreeDe, type Fiche } from "@/lib/contenu/schema";
@@ -96,7 +97,7 @@ export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan 
       etiquette: (
         <Etiquette genre={genre} picto={<Picto nom={a.allergene} />}>
           {tl(`allergene.${a.allergene}`)}
-          <span className={styles.lecteurEvite}>, {t("aEviter")}</span>
+          <span className={etiquette.lecteurEvite}>, {t("aEviter")}</span>
         </Etiquette>
       ),
       texte: expliquer(a),

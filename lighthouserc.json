@@ -10,6 +10,7 @@
         "http://localhost:3200/fr/cuisiner/asie-du-sud/dal-tadka",
         "http://localhost:3200/fr/recherche",
         "http://localhost:3200/fr/lexique/asa-foetida",
+        "http://localhost:3200/fr/recettes/asie-du-sud",
         "http://localhost:3200/fr/carnet",
         "http://localhost:3200/fr/connexion"
       ],

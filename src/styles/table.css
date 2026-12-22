@@ -4,7 +4,8 @@
  * JavaScript ni envoi au serveur, s'il gêne cette table :
  *   --evite          none ou block : pour un avertissement caché par défaut ;
  *   --evite-…        couleurs de l'étiquette rouge ;
- *   --evite-ordre    1 pour descendre en bas d'une liste.
+ *   --evite-ordre    1 pour descendre en bas d'une liste ;
+ *   --convient       none, à l'inverse : ce qui s'efface devant l'étiquette rouge.
  * Un test vérifie que les 14 allergènes et les 2 régimes y sont tous.
  */
 [data-pas-pour] {
@@ -14,6 +15,7 @@
   --evite-bord: initial;
   --evite-graisse: initial;
   --evite-ordre: 0;
+  --convient: initial;
 }
 
 :root[data-table~="gluten"] [data-pas-pour~="gluten"],
@@ -38,6 +40,7 @@
   --evite-bord: var(--etat-urgent);
   --evite-graisse: 700;
   --evite-ordre: 1;
+  --convient: none;
 }
 
 /* Les recettes qui ne vont pas à la table descendent, sans disparaître ; la touche Tab suit

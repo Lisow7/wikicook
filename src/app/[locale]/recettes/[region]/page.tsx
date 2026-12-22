@@ -3,22 +3,28 @@ import { notFound } from "next/navigation";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Ligne, Lignes, type Region as IdRegion } from "@/components";
 import { EnTete } from "@/components/EnTete/EnTete";
-import { PasPourTable } from "@/components/Etiquette/PasPourTable";
+import { Etiquette } from "@/components/Etiquette/Etiquette";
+import etiquette from "@/components/Etiquette/Etiquette.module.css";
+import { EtiquettesBilan } from "@/components/Etiquette/EtiquettesBilan";
+import { Picto } from "@/components/Etiquette/pictos";
+import { LimiteTable } from "@/components/Etiquette/TableEvite";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
-import { estIngredient } from "@/lib/contenu/lexique";
+import { estIngredient, type Entree } from "@/lib/contenu/lexique";
 import { REGIONS, regionParSlug } from "@/lib/contenu/regions";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { leLexique } from "@/lib/data/lexique";
 import { toutesLesFiches } from "@/lib/data/recettes";
 import { pasPour } from "@/lib/domain/etiquettes";
-import styles from "../../lexique/lexique.module.css";
 import { alternatesTraduites } from "@/lib/referencement/adresses";
+import styles from "./page.module.css";
 
 // Pages entièrement statiques : une adresse inconnue donne la page 404.
 export const dynamicParams = false;
+
+/** Ingrédients montrés d'office ; les autres sont derrière « + 5 ». */
+const REPLI = 9;
 
 type Params = { locale: string; region: string };
 
@@ -41,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-/** Page d'une région (CA5.5) : ses fiches, ses ingrédients et ses gestes. */
+/** Page d'une région (CA5.5, planche F16, C3) : ses fiches, ses ingrédients et ses gestes. */
 export default async function PageRegion({ params }: { params: Promise<Params> }) {
   const { locale, region: slug } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -55,6 +61,8 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
   const mots = leLexique().entrees.filter((e) => e.regions.includes(region.id));
   const ingredients = mots.filter((e) => estIngredient(e.categorie));
   const gestes = mots.filter((e) => !estIngredient(e.categorie));
+  // « + 5 » plutôt que « + 1 » : on ne replie que si cela raccourcit vraiment la page.
+  const visibles = ingredients.length > REPLI + 2 ? REPLI : ingredients.length;
 
   return (
     <>
@@ -64,70 +72,92 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
         retour={{ href: "/", nom: tr("accueil") }}
       />
       <main className={styles.page}>
-        <p className={styles.meta}>
-          {t("numero", {
-            n: REGIONS.findIndex((r) => r.id === region.id) + 1,
-            total: REGIONS.length,
-          })}
-        </p>
-        <h1 className={styles.titre}>{region[locale].nom}</h1>
-
-        <h2 className={styles.lettre}>{t("recettes", { n: fiches.length })}</h2>
-        {fiches.length ? (
-          <Lignes table>
-            {fiches.map((f) => (
-              <Ligne
-                key={f.slug}
-                href={{
-                  pathname: "/recettes/[region]/[slug]",
-                  params: { region: slug, slug: f.slug },
-                }}
-                titre={f.titre}
-                region={region.id as IdRegion}
-                detail={[
-                  f.origine.join(", "),
-                  tr("minutes", { n: f.preparation_min + f.cuisson_min }),
-                  tr(`statut.${f.statut}`),
-                ].join(" · ")}
-                pasPour={pasPour(bilanDe(f))}
-                etiquettes={<PasPourTable bilan={bilanDe(f)} />}
-              />
-            ))}
-          </Lignes>
-        ) : (
-          <p className={styles.accroche}>{t("aucune")}</p>
-        )}
-
-        {ingredients.length > 0 && (
-          <>
-            <h2 className={styles.lettre}>{t("ingredients")}</h2>
-            <ul className={styles.liens}>
-              {ingredients.map((e) => (
-                <li key={e.slug}>
-                  <Link href={{ pathname: "/lexique/[slug]", params: { slug: e.slug } }}>
-                    {e.nom}
-                  </Link>
-                </li>
-              ))}
+        <h1>{region[locale].nom}</h1>
+        <div className={styles.colonnes}>
+          {fiches.length ? (
+            <ul className={styles.recettes} data-liste-table>
+              <LimiteTable bilans={fiches.map(bilanDe)} />
+              {fiches.map((f) => {
+                const bilan = bilanDe(f);
+                return (
+                  <li key={f.slug} data-pas-pour={pasPour(bilan)}>
+                    <h2>
+                      <Link
+                        prefetch={false}
+                        href={{
+                          pathname: "/recettes/[region]/[slug]",
+                          params: { region: slug, slug: f.slug },
+                        }}
+                      >
+                        {f.titre}
+                      </Link>
+                    </h2>
+                    <p>{f.accroche}</p>
+                    <ul className={etiquette.liste}>
+                      <li>
+                        <Etiquette genre="pratique" picto={<Picto nom="horloge" />}>
+                          {tr("minutes", { n: f.preparation_min + f.cuisson_min })}
+                        </Etiquette>
+                      </li>
+                      <EtiquettesBilan bilan={bilan} />
+                    </ul>
+                  </li>
+                );
+              })}
             </ul>
-          </>
-        )}
-        {gestes.length > 0 && (
-          <>
-            <h2 className={styles.lettre}>{t("gestes")}</h2>
-            <ul className={styles.liens}>
-              {gestes.map((e) => (
-                <li key={e.slug}>
-                  <Link href={{ pathname: "/lexique/[slug]", params: { slug: e.slug } }}>
-                    {e.nom}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+          ) : (
+            <p className={styles.vide}>{t("aucune")}</p>
+          )}
+          <div>
+            {ingredients.length > 0 && (
+              <section aria-labelledby="titre-ingredients" className={styles.mots}>
+                <h2 id="titre-ingredients">{t("ingredients")}</h2>
+                <Mots entrees={ingredients.slice(0, visibles)} />
+                {visibles < ingredients.length && (
+                  <details>
+                    <summary className={etiquette.bouton}>
+                      <Etiquette genre="pratique">
+                        + {ingredients.length - visibles}
+                        <span className={etiquette.lecteur}>
+                          {" "}
+                          {t("suite", { n: ingredients.length - visibles })}
+                        </span>
+                      </Etiquette>
+                    </summary>
+                    <Mots entrees={ingredients.slice(visibles)} />
+                  </details>
+                )}
+              </section>
+            )}
+            {gestes.length > 0 && (
+              <section aria-labelledby="titre-gestes" className={styles.mots}>
+                <h2 id="titre-gestes">{t("gestes")}</h2>
+                <Mots entrees={gestes} />
+              </section>
+            )}
+          </div>
+        </div>
       </main>
       <PiedDePage />
     </>
+  );
+}
+
+/** Des mots du lexique, en étiquettes. */
+function Mots({ entrees }: { entrees: Entree[] }) {
+  return (
+    <ul className={etiquette.liste}>
+      {entrees.map((e) => (
+        <li key={e.slug}>
+          <Link
+            prefetch={false}
+            className={etiquette.bouton}
+            href={{ pathname: "/lexique/[slug]", params: { slug: e.slug } }}
+          >
+            <Etiquette genre="pratique">{e.nom}</Etiquette>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

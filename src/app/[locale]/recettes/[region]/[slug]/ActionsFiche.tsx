@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { partagerPage } from "@/lib/appareil/partager";
 import { signalerNouveau } from "@/lib/appareil/pastille";
 import {
   ecouter,
@@ -111,21 +112,9 @@ export function ActionsFiche({
   const fermerPlus = () => document.getElementById(PLUS)?.hidePopover();
 
   async function partager() {
-    const url = window.location.href;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: titre, url });
-        return;
-      } catch (e) {
-        // Partage annulé par la personne : rien à signaler.
-        if ((e as Error).name === "AbortError") return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setMessage({ texte: tr("lienCopie") });
-    } catch {
-      setMessage({ texte: tr("partageImpossible") });
+    const resultat = await partagerPage(titre);
+    if (resultat) {
+      setMessage({ texte: tr(resultat === "copie" ? "lienCopie" : "partageImpossible") });
     }
   }
 

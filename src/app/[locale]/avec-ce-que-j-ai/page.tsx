@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { captureException } from "@sentry/nextjs";
 import { EnTete } from "@/components/EnTete/EnTete";
+import { Carre } from "@/components/Etiquette/Carre";
 import { PasPourTable } from "@/components/Etiquette/PasPourTable";
+import { Signes } from "@/components/Etiquette/Signes";
+import { LimiteTable } from "@/components/Etiquette/TableEvite";
 import { ChoixIngredients, type Choisi } from "@/components/Recherche/ChoixIngredients";
 import styles from "@/components/Recherche/Recherche.module.css";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -115,6 +117,9 @@ export default async function PageAvec({
               <p className={styles.message}>{t("aucune")}</p>
             ) : (
               <ul className={`${styles.resultats} ${styles.sansFilet}`} data-liste-table>
+                <LimiteTable
+                  bilans={resultats.map((r) => bilans.get(`${r.region_id}/${r.slug}`))}
+                />
                 {resultats.map((r) => {
                   const region = regionParId(r.region_id);
                   const bilan = bilans.get(`${r.region_id}/${r.slug}`);
@@ -124,30 +129,20 @@ export default async function PageAvec({
                   return (
                     <li key={r.slug} data-pas-pour={bilan && pasPour(bilan)}>
                       <Link
+                        prefetch={false}
                         href={{
                           pathname: "/recettes/[region]/[slug]",
                           params: { region: region?.[locale].slug ?? "", slug: r.slug },
                         }}
                         className={styles.resultat}
                       >
-                        <span className={styles.titre}>
-                          <span
-                            className={styles.carre}
-                            aria-hidden="true"
-                            style={
-                              {
-                                "--couleur-region": `var(--region-${r.region_id})`,
-                              } as CSSProperties
-                            }
-                          />
-                          {r.titre}
+                        <span className={styles.ligne}>
+                          <Carre region={r.region_id} />
+                          <span className={styles.titre}>{r.titre}</span>
+                          {bilan && <Signes bilan={bilan} dessous />}
                         </span>
                         <span className={styles.sousTitre}>
-                          {[
-                            region?.[locale].nom,
-                            t("minutes", { n: r.minutes }),
-                            t(`statut.${r.statut}`),
-                          ]
+                          {[region?.[locale].nom, t("minutes", { n: r.minutes })]
                             .filter(Boolean)
                             .join(" · ")}
                         </span>

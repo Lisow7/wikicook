@@ -57,7 +57,7 @@ test("carnet sans compte : rien n'est envoyé, lien pour se connecter", async ({
     return r.fulfill({ status: 401, json: {} });
   });
   await page.goto("/fr/carnet");
-  await expect(page.getByText("Gardé sur ce téléphone seulement.")).toBeVisible();
+  await expect(page.getByText("Gardé sur cet appareil seulement.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Se connecter" })).toBeVisible();
   expect(envois).toBe(0);
 });
@@ -81,7 +81,7 @@ test("carnet connecté : première synchronisation et résumé de la fusion", as
   await expect(page.getByText("Tout est réuni, rien n’est perdu.")).toBeVisible();
   await expect(page.getByText(/1 favori, 1 collection, 0 recette aux courses/)).toBeVisible();
   await expect(page.getByText("Synchronisé avec votre compte.")).toBeVisible();
-  await expect(page.getByRole("link", { name: /Dal tadka/ }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "1 Favoris" })).toBeVisible();
   await expect(page).toHaveURL(/\/fr\/carnet$/);
   await sansViolation(page, "carnet-connecte");
 });

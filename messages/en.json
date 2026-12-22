@@ -207,7 +207,8 @@
       "vegan": "Not vegan"
     },
     "tracesTable": "{allergene}, possible traces: {liste}",
-    "inconnusTable": "Allergens unknown: {liste}"
+    "inconnusTable": "Allergens unknown: {liste}",
+    "tracesDe": "Traces: {allergene}"
   },
   "Cuisine": {
     "titrePage": "Cook: {titre}",
@@ -311,19 +312,18 @@
     },
     "voirTout": "See all results",
     "titre": "Search",
-    "titreAvec": "Search: {q}",
     "tropCourt": "Type at least 2 letters.",
     "erreurTitre": "Search is not responding",
     "erreurTexte": "Try again in a moment. The glossary and regions are still available.",
     "reessayer": "Try again",
-    "genres": "Result types",
-    "tout": "All ({n})",
+    "genres": "Search in",
+    "tout": "All",
     "genres_": {
-      "recette": "Recipes ({n})",
-      "ingredient": "Ingredients ({n})",
-      "mot": "Words ({n})",
-      "remplacement": "Swaps ({n})",
-      "region": "Regions ({n})"
+      "recette": "Recipes",
+      "ingredient": "Ingredients",
+      "mot": "Words",
+      "remplacement": "Swaps",
+      "region": "Regions"
     },
     "filtreTemps": "Total time",
     "tempsMax": "{n} min or less",
@@ -333,15 +333,9 @@
     "corrige": "{titre}, closest to “{q}”",
     "minutes": "{n} min",
     "aussi": "also: {noms}",
-    "statut": {
-      "brouillon": "Draft",
-      "a_relire": "To review",
-      "verifiee": "Verified"
-    },
     "options": "{n, plural, one {# option} other {# options}}",
     "recettes": "{n, plural, =0 {no recipes yet} one {# recipe} other {# recipes}}",
     "remplacerTitre": "Swap {nom}",
-    "peutContenir": "check the label",
     "avecTitre": "With what I have",
     "avecTexte": "Tell us what’s in your kitchen, we find the recipe.",
     "recents": "Recent searches",
@@ -355,7 +349,19 @@
     "aucunTexte": "Check the spelling or try a shorter word.",
     "elargir": "Search a single word:",
     "chercherMot": "{mot}",
-    "parcourirLexique": "Browse the glossary"
+    "parcourirLexique": "Browse the glossary",
+    "titres": {
+      "tout": "Results for “{q}”",
+      "recette": "Recipes with “{q}”",
+      "ingredient": "Ingredients for “{q}”",
+      "mot": "Words for “{q}”",
+      "remplacement": "Swaps for “{q}”",
+      "region": "Regions for “{q}”"
+    },
+    "filtrer": "Filter",
+    "fermer": "Close",
+    "retirerFiltre": "Remove filter",
+    "ouRegion": "Or start from a region"
   },
   "Avec": {
     "titre": "With what I have",
@@ -375,11 +381,6 @@
     "nbRecettes": "{n, plural, =0 {No recipes} one {# recipe} other {# recipes}}",
     "aucune": "No recipe uses these ingredients yet. Remove one or try another name.",
     "minutes": "{n} min",
-    "statut": {
-      "draft": "Draft",
-      "to_review": "To review",
-      "verified": "Verified"
-    },
     "sur": "{n} of {total} · {pct}%",
     "remplaces": "Swapped:",
     "manque": "Missing:",
@@ -405,14 +406,8 @@
     "categorieVide": "No words in this category yet.",
     "lettres": "Jump to letter",
     "enFrancais": "This word is not translated yet: it is shown in French.",
-    "aussi": "Also called",
-    "remplacer": "Swap it",
-    "pour": "for {dose}",
-    "allergenes": "Allergens",
-    "contient": "Contains: {liste}.",
-    "peutContenir": "May contain: {liste}. Check the label.",
-    "aucunAllergene": "None of the 14 major allergens",
-    "aucunAllergeneTexte": "According to the EU list. With a severe allergy, always check the label.",
+    "aussi": "Also called:",
+    "remplacer": "Swap",
     "allergene": {
       "gluten": "Gluten",
       "crustaces": "Crustaceans",
@@ -436,34 +431,50 @@
     "bonASavoir": "Good to know",
     "dansLesRecettes": "In recipes",
     "voirAussi": "See also",
-    "autresLangues": "In other languages",
+    "ailleurs": "Around the world",
     "sources": "Sources",
     "statut": {
       "brouillon": "Draft",
       "a_relire": "To review"
     },
     "nomsWikidata": "Names in other languages copied from Wikidata on {date}",
-    "allergenesMain": "allergens added by hand",
-    "sansSource": "no source yet"
+    "sansSource": "no source yet",
+    "remplacerDose": "Swap {dose}",
+    "enBref": "At a glance",
+    "sansAllergene": "None of the 14 major allergens. Always check the label.",
+    "mots": "{n, plural, one {# word} other {# words}}",
+    "lieux": {
+      "hors-frigo": "Not in the fridge",
+      "frais": "Keep chilled",
+      "congele": "Freezes well",
+      "placard": "In the cupboard",
+      "sec": "Keep dry",
+      "bocal": "Airtight jar",
+      "ferme": "Tightly closed",
+      "eau": "In a glass of water"
+    },
+    "partager": "Share",
+    "lienCopie": "Link copied.",
+    "partageImpossible": "Copy the page address to share it."
   },
   "Region": {
-    "numero": "Region {n} of {total}",
     "recettes": "{n, plural, =0 {Recipes} one {# recipe} other {# recipes}}",
     "aucune": "No recipes for this region yet.",
-    "ingredients": "Key ingredients",
-    "gestes": "Techniques"
+    "ingredients": "Cooked with",
+    "gestes": "Techniques",
+    "suite": "more"
   },
   "Carnet": {
     "titre": "My notebook",
     "description": "Your favourites, collections, shopping list and recipes you have cooked.",
     "retour": "Back",
     "chargement": "Opening your notebook…",
-    "surCetAppareil": "Kept on this phone only.",
+    "surCetAppareil": "Kept on this device only.",
     "onglets": "My notebook",
     "favoris": "Favourites",
     "collections": "Collections",
     "courses": "Shopping",
-    "cuisine": "Cooked",
+    "cuisine": "Already cooked",
     "garder": "Save",
     "gardeeBouton": "Saved",
     "auxCourses": "To shopping list",
@@ -520,12 +531,12 @@
     "partageImpossible": "Sharing is not possible from this browser.",
     "titrePartage": "Shopping",
     "viderCoches": "Remove ticked items",
-    "cuisineAide": "Added automatically when you finish a recipe in cooking mode.",
     "cuisineVideTitre": "Nothing cooked yet",
     "cuisineVideTexte": "Finish a recipe in cooking mode: it is listed here, with the date.",
     "cuisineLigne": "{date} · for {n}",
     "fois": "{n, plural, one {# time} other {# times}}",
-    "erreurStockage": "This browser refuses to keep data (private browsing?). Your notebook will not be kept."
+    "erreurStockage": "This browser refuses to keep data (private browsing?). Your notebook will not be kept.",
+    "imprimer": "Print"
   },
   "MaTable": {
     "titre": "My table",
