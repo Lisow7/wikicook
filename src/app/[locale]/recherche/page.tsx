@@ -73,7 +73,7 @@ export default async function PageRecherche({
   if (q.length >= 2) {
     try {
       [tous, duGenre] = await Promise.all([
-        rechercher(q, null, 3),
+        rechercher(q, null, 4),
         genre ? rechercher(q, genre, 50) : Promise.resolve([]),
       ]);
     } catch (e) {

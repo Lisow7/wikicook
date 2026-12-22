@@ -461,7 +461,7 @@
     "recettes": "{n, plural, =0 {Recipes} one {# recipe} other {# recipes}}",
     "aucune": "No recipes for this region yet.",
     "ingredients": "Cooked with",
-    "gestes": "Techniques",
+    "gestes": "Words to know",
     "suite": "more"
   },
   "Carnet": {
@@ -585,7 +585,7 @@
     "mesDonnees": "My data",
     "mesDonneesAide": "export, erase",
     "raccourcis": "Keyboard shortcuts",
-    "raccourcisAide": "On a computer, “/” opens search.",
+    "raccourcisAide": "On a computer, “/” opens search. When reviewing: J and K move between lines, V, D and R to decide.",
     "resumePersonnes": "{n} people",
     "resumeEvite": "avoids {liste}",
     "resumeEviteN": "avoids {n} allergens",
@@ -1104,6 +1104,7 @@
     "conflit": "The recipe changed since this proposal: it can’t be approved as is.",
     "refusAuto": "You can’t approve your own edit.",
     "suivante": "Next",
+    "touches": "J and K: next, previous",
     "retourFile": "Back to the queue",
     "signalement": "Report no. {numero}",
     "code": "code {code}",
@@ -1151,6 +1152,7 @@
       "aide": "Nothing in the recipe changes: a checked copy becomes the current version, recorded in the history.",
       "corriger": "Fix it first",
       "passer": "Skip",
+      "touches": "J and K: next, previous",
       "retourListe": "Back to the list",
       "faite": "Recipe checked",
       "faiteTexte": "Version {numero} is live with the “checked” status. It shows in the history: “Recipe reviewed: sources cross-checked, allergens verified”.",

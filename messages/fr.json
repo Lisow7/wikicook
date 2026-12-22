@@ -461,7 +461,7 @@
     "recettes": "{n, plural, =0 {Recettes} one {# recette} other {# recettes}}",
     "aucune": "Pas encore de recette pour cette région.",
     "ingredients": "On y cuisine avec",
-    "gestes": "Gestes",
+    "gestes": "Mots à connaître",
     "suite": "{n, plural, one {autre} other {autres}}"
   },
   "Carnet": {
@@ -585,7 +585,7 @@
     "mesDonnees": "Mes données",
     "mesDonneesAide": "exporter, effacer",
     "raccourcis": "Raccourcis clavier",
-    "raccourcisAide": "Sur ordinateur, « / » ouvre la recherche.",
+    "raccourcisAide": "Sur ordinateur, « / » ouvre la recherche. En relecture : J et K changent de ligne, V, D et R servent à décider.",
     "resumePersonnes": "{n} pers.",
     "resumeEvite": "évite {liste}",
     "resumeEviteN": "évite {n} allergènes",
@@ -1104,6 +1104,7 @@
     "conflit": "La fiche a changé depuis cette proposition : impossible de la valider telle quelle.",
     "refusAuto": "Vous ne pouvez pas valider votre propre modification.",
     "suivante": "Suivante",
+    "touches": "J et K : suivante, précédente",
     "retourFile": "Retour à la file",
     "signalement": "Signalement n° {numero}",
     "code": "code {code}",
@@ -1151,6 +1152,7 @@
       "aide": "Rien n’est modifié dans la fiche : une copie vérifiée devient la version courante, notée dans l’historique.",
       "corriger": "Corriger d’abord",
       "passer": "Passer",
+      "touches": "J et K : suivante, précédente",
       "retourListe": "Retour à la liste",
       "faite": "Fiche vérifiée",
       "faiteTexte": "La version {numero} est en ligne avec le statut « vérifiée ». Elle apparaît dans l’historique : « Fiche relue : sources croisées, allergènes vérifiés ».",

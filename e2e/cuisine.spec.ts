@@ -99,6 +99,46 @@ test("deux minuteurs, chacun lié à son étape, et l'alerte quand l'un finit", 
   await expect(minuteurs.getByRole("button")).toHaveCount(1);
 });
 
+test("écran couché : ingrédients puis minuteurs à droite, moitié droite = suivante", async ({
+  page,
+  isMobile,
+}) => {
+  await page.setViewportSize({ width: 1194, height: 834 });
+  await page.goto(CUISINER);
+  await page.locator("[data-pret]").waitFor();
+  await suivante(page).click();
+  await suivante(page).click();
+  await page.getByRole("button", { name: "Lancer 40 min" }).click();
+  const texte = (await page.getByText(/^Cuire les lentilles/).boundingBox())!;
+  const ingredients = page.getByRole("group", { name: "Ingrédients de l’étape" });
+  const minuteurs = page.getByRole("region", { name: "Minuteurs" });
+  const [i, m] = [(await ingredients.boundingBox())!, (await minuteurs.boundingBox())!];
+  expect(texte.x + texte.width).toBeLessThan(i.x);
+  expect(m.x).toBeCloseTo(i.x, 0);
+  expect(i.y + i.height).toBeLessThanOrEqual(m.y);
+  await sansViolation(page, "étape couchée");
+  if (!isMobile) return;
+  await page.touchscreen.tap(1100, 640);
+  await expect(titre(page)).toHaveText("Dal tadka · 3 / 12");
+  await page.touchscreen.tap(100, 640);
+  await expect(titre(page)).toHaveText("Dal tadka · 2 / 12");
+});
+
+test("un minuteur ne cache pas le début de l'étape", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(CUISINER);
+  await page.locator("[data-pret]").waitFor();
+  await suivante(page).click();
+  await suivante(page).click();
+  await page.getByRole("button", { name: "Lancer 40 min" }).click();
+  const minuteur = (await page
+    .getByRole("region", { name: "Minuteurs" })
+    .getByRole("button")
+    .boundingBox())!;
+  const haut = (await page.getByText(/^Étape 2 · Les lentilles · 40/).boundingBox())!;
+  expect(minuteur.y + minuteur.height).toBeLessThanOrEqual(haut.y);
+});
+
 test("la liste des minuteurs : pause, minuteur libre et promesse honnête", async ({ page }) => {
   await page.clock.install();
   await page.goto(CUISINER);

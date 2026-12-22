@@ -7,11 +7,13 @@ import { regionParId } from "@/lib/contenu/regions";
 import { envoyer } from "@/lib/compte/client";
 import styles from "../modifier/[region]/[slug]/editeur.module.css";
 import r from "./relecture.module.css";
+import { grandEcran, useTouches } from "./useTouches";
 
 /**
  * Fiches à vérifier (planche « Fiches à vérifier », A-D) : la liste des fiches pas encore relues en
  * entier, puis une fiche à la fois avec 4 points à cocher avant « Marquer comme vérifiée ».
  * Rien n'est modifié dans la fiche ; « Annuler » restaure la version d'avant.
+ * Dès 900 px, la liste reste à gauche (planche F12, E2).
  */
 
 export interface FicheAVerifier {
@@ -45,12 +47,17 @@ export function FichesAVerifier({
   recharger: () => void;
 }) {
   const t = useTranslations("Relecture.fiches");
-  const [ecran, setEcran] = useState<Ecran>({ e: "liste" });
+  // Monté après la lecture de la liste, donc toujours dans le navigateur.
+  const [ecran, setEcran] = useState<Ecran>(() =>
+    fiches[0] && grandEcran() ? { e: "fiche", version: fiches[0].version } : { e: "liste" },
+  );
   const [coches, setCoches] = useState<boolean[]>([false, false, false, false]);
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState("");
   const [annonce, setAnnonce] = useState("");
   const titre = useRef<HTMLHeadingElement>(null);
+  const zone = useRef<HTMLDivElement>(null);
+  const boutonMarquer = useRef<HTMLButtonElement>(null);
   const date = new Intl.DateTimeFormat(langue, { dateStyle: "medium" });
 
   useEffect(() => {
@@ -118,6 +125,21 @@ export function FichesAVerifier({
     setErreur(t("indisponible"));
   }
 
+  const ouverte = ecran.e === "fiche" ? ecran.version : null;
+
+  /** Fiche suivante ou précédente de la liste (touches J et K). */
+  function changerDeLigne(pas: 1 | -1) {
+    const ici = fiches.findIndex((f) => f.version === ouverte);
+    const f = fiches[ici < 0 ? 0 : ici + pas];
+    if (f) ouvrir(f);
+  }
+
+  const touches = useTouches(zone, {
+    j: () => changerDeLigne(1),
+    k: () => changerDeLigne(-1),
+    v: ouverte !== null && (() => boutonMarquer.current?.focus()),
+  });
+
   const zoneAnnonce = (
     <p className={styles.cache} role="status">
       {annonce}
@@ -130,11 +152,9 @@ export function FichesAVerifier({
   ) : null;
 
   // ——— D : confirmation ———
-  if (ecran.e === "faite") {
-    const { fiche: f, suivante } = ecran;
+  function vueFaite({ fiche: f, suivante }: Extract<Ecran, { e: "faite" }>) {
     return (
       <div>
-        {zoneAnnonce}
         <h2 ref={titre} tabIndex={-1} className={styles.grandTitre}>
           {f.titre}
         </h2>
@@ -160,7 +180,11 @@ export function FichesAVerifier({
           >
             {t("annuler", { numero: f.numero })}
           </button>
-          <button type="button" className={styles.contour} onClick={() => setEcran({ e: "liste" })}>
+          <button
+            type="button"
+            className={`${styles.contour} ${r.retour}`}
+            onClick={() => setEcran({ e: "liste" })}
+          >
             {t("retourListe")}
           </button>
         </div>
@@ -169,8 +193,8 @@ export function FichesAVerifier({
   }
 
   // ——— B-C : une fiche ———
-  if (ecran.e === "fiche") {
-    const i = fiches.findIndex((x) => x.version === ecran.version);
+  function vueFiche(version: string) {
+    const i = fiches.findIndex((x) => x.version === version);
     const f = fiches[i];
     if (!f) {
       return (
@@ -187,7 +211,6 @@ export function FichesAVerifier({
     const pret = coches.every(Boolean) && !f.a_moi;
     return (
       <div>
-        {zoneAnnonce}
         <p className={styles.meta}>{t("position", { n: i + 1, total: fiches.length })}</p>
         <h2 ref={titre} tabIndex={-1} className={styles.grandTitre}>
           {f.titre}
@@ -215,14 +238,17 @@ export function FichesAVerifier({
           </label>
         ))}
         <button
+          ref={boutonMarquer}
           type="button"
           className={`${styles.plein} ${r.marquer}`}
+          aria-keyshortcuts={touches ? "V" : undefined}
           aria-disabled={!pret || envoi}
           aria-describedby="verifier-aide"
           aria-busy={envoi}
           onClick={() => void verifier(f)}
         >
           {envoi ? t("envoi") : t("marquer")}
+          {touches ? <kbd aria-hidden="true">V</kbd> : null}
         </button>
         <p id="verifier-aide" className={styles.aide}>
           {pret ? t("aide") : t("aideCases")}
@@ -250,41 +276,52 @@ export function FichesAVerifier({
   }
 
   // ——— A : la liste ———
-  if (fiches.length === 0) {
+  if (fiches.length === 0 && ecran.e === "liste") {
     return (
-      <div>
+      <div className={r.etroit}>
         {zoneAnnonce}
         <p className={styles.info}>{t("vide")}</p>
       </div>
     );
   }
   return (
-    <div>
+    <div ref={zone} className={r.cadre} data-ouvert={ecran.e !== "liste" || undefined}>
       {zoneAnnonce}
-      <p className={styles.sous}>{t("intro")}</p>
-      <ul className={r.file}>
-        {fiches.map((f) => (
-          <li key={f.version}>
-            <button
-              type="button"
-              onClick={() => ouvrir(f)}
-              className={r.ficheRegion}
-              style={{ "--couleur-region": `var(--region-${f.region})` } as React.CSSProperties}
-            >
-              <span className={r.ligneTitre}>
-                <strong>{f.titre}</strong>
-                <span className={r.etiquetteCalme}>{t("brouillon")}</span>
-              </span>
-              <small>
-                {t("depuis", {
-                  region: nomRegion(f.region),
-                  date: date.format(new Date(f.depuis)),
-                })}
-              </small>
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div className={r.cote}>
+        <p className={styles.sous}>{t("intro")}</p>
+        <ul className={r.file}>
+          {fiches.map((f) => (
+            <li key={f.version}>
+              <button
+                type="button"
+                aria-current={f.version === ouverte || undefined}
+                onClick={() => ouvrir(f)}
+                className={r.ficheRegion}
+                style={{ "--couleur-region": `var(--region-${f.region})` } as React.CSSProperties}
+              >
+                <span className={r.ligneTitre}>
+                  <strong>{f.titre}</strong>
+                  <span className={r.etiquetteCalme}>{t("brouillon")}</span>
+                </span>
+                <small>
+                  {t("depuis", {
+                    region: nomRegion(f.region),
+                    date: date.format(new Date(f.depuis)),
+                  })}
+                </small>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {touches ? <p className={r.touches}>{t("touches")}</p> : null}
+      </div>
+      <div className={r.panneau}>
+        {ecran.e === "faite"
+          ? vueFaite(ecran)
+          : ecran.e === "fiche"
+            ? vueFiche(ecran.version)
+            : null}
+      </div>
     </div>
   );
 }

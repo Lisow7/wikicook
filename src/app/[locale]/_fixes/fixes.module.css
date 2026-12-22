@@ -109,3 +109,76 @@
   text-decoration-color: var(--safran-texte);
   text-underline-offset: 3px;
 }
+
+/* Trois parties ou moins : sur téléphone, un sommaire serait plus long que le chemin à faire. */
+.sommaire[data-court] {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .page {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 40rem);
+    column-gap: 40px;
+    align-items: start;
+    max-width: 1360px;
+    padding: var(--e-3) 40px 0;
+  }
+
+  .page > * {
+    grid-column: 2;
+  }
+
+  .page > .sommaire {
+    display: block;
+    grid-row: 1 / span 9;
+    grid-column: 1;
+    position: sticky;
+    top: var(--e-5);
+    margin-top: 0;
+    scroll-target-group: auto;
+  }
+
+  .sommaire a {
+    padding: var(--e-2) 0;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .sommaire a:hover {
+    text-decoration: underline;
+  }
+
+  .texte {
+    font-size: 17px;
+  }
+
+  .texte h2 {
+    padding-bottom: 0;
+    border-bottom: 0;
+    font-size: 26px;
+  }
+}
+
+/* La partie qu'on lit, là où le navigateur sait la suivre sans script. */
+@supports selector(:target-current) {
+  .sommaire a:target-current {
+    font-weight: 700;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page {
+    column-gap: 56px;
+  }
+
+  .page > .sommaire {
+    top: 88px;
+  }
+}
+
+@media print {
+  .page > .sommaire {
+    display: none;
+  }
+}

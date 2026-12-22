@@ -16,6 +16,7 @@ export function EnTetePage({
   titre,
   actif,
   tache,
+  colonne,
 }: {
   retour: Retour;
   libelleRetour: string;
@@ -23,11 +24,16 @@ export function EnTetePage({
   actif?: Rubrique;
   /** Formulaire ou relecture : pas de menu en bas du téléphone. */
   tache?: boolean;
+  /**
+   * Page avec une colonne à gauche dès 900 px : le titre va au-dessus du texte (« sommaire »)
+   * ou au-dessus de la liste (« file »).
+   */
+  colonne?: "sommaire" | "file";
 }) {
   return (
     <>
       <Navigation actif={actif} tache={tache} />
-      <header className={`${styles.haut} ${styles.page}`}>
+      <header className={`${styles.haut} ${styles.page}`} data-colonne={colonne}>
         <Link prefetch={false} href={retour} className={styles.icone} aria-label={libelleRetour}>
           <Icone nom="retour" />
         </Link>

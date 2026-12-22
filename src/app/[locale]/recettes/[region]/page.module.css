@@ -80,6 +80,11 @@
   clip-path: inset(50%);
 }
 
+/* Ouverte, la suite prend toute la largeur. */
+.suite:has(details[open]) {
+  width: 100%;
+}
+
 @media (min-width: 600px) {
   .page {
     max-width: 48rem;

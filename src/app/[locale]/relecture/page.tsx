@@ -7,6 +7,7 @@ import { TextesDePage } from "@/i18n/TextesDePage";
 import { routing } from "@/i18n/routing";
 import { EspaceRelecture } from "./EspaceRelecture";
 import styles from "../modifier/[region]/[slug]/editeur.module.css";
+import r from "./relecture.module.css";
 
 export async function generateMetadata({
   params,
@@ -30,8 +31,9 @@ export default async function PageRelecture({ params }: PageProps<"/[locale]/rel
         retour="/participation"
         libelleRetour={t("retour")}
         titre={t("titre")}
+        colonne="file"
       />
-      <main className={styles.page}>
+      <main className={`${styles.page} ${r.large}`}>
         <TextesDePage espaces={["Relecture", "Modifier", "Participation", "Signaler"]}>
           <EspaceRelecture langue={locale} />
         </TextesDePage>
