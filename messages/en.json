@@ -312,19 +312,18 @@
     },
     "voirTout": "See all results",
     "titre": "Search",
-    "titreAvec": "Search: {q}",
     "tropCourt": "Type at least 2 letters.",
     "erreurTitre": "Search is not responding",
     "erreurTexte": "Try again in a moment. The glossary and regions are still available.",
     "reessayer": "Try again",
-    "genres": "Result types",
-    "tout": "All ({n})",
+    "genres": "Search in",
+    "tout": "All",
     "genres_": {
-      "recette": "Recipes ({n})",
-      "ingredient": "Ingredients ({n})",
-      "mot": "Words ({n})",
-      "remplacement": "Swaps ({n})",
-      "region": "Regions ({n})"
+      "recette": "Recipes",
+      "ingredient": "Ingredients",
+      "mot": "Words",
+      "remplacement": "Swaps",
+      "region": "Regions"
     },
     "filtreTemps": "Total time",
     "tempsMax": "{n} min or less",
@@ -334,15 +333,9 @@
     "corrige": "{titre}, closest to “{q}”",
     "minutes": "{n} min",
     "aussi": "also: {noms}",
-    "statut": {
-      "brouillon": "Draft",
-      "a_relire": "To review",
-      "verifiee": "Verified"
-    },
     "options": "{n, plural, one {# option} other {# options}}",
     "recettes": "{n, plural, =0 {no recipes yet} one {# recipe} other {# recipes}}",
     "remplacerTitre": "Swap {nom}",
-    "peutContenir": "check the label",
     "avecTitre": "With what I have",
     "avecTexte": "Tell us what’s in your kitchen, we find the recipe.",
     "recents": "Recent searches",
@@ -356,7 +349,19 @@
     "aucunTexte": "Check the spelling or try a shorter word.",
     "elargir": "Search a single word:",
     "chercherMot": "{mot}",
-    "parcourirLexique": "Browse the glossary"
+    "parcourirLexique": "Browse the glossary",
+    "titres": {
+      "tout": "Results for “{q}”",
+      "recette": "Recipes with “{q}”",
+      "ingredient": "Ingredients for “{q}”",
+      "mot": "Words for “{q}”",
+      "remplacement": "Swaps for “{q}”",
+      "region": "Regions for “{q}”"
+    },
+    "filtrer": "Filter",
+    "fermer": "Close",
+    "retirerFiltre": "Remove filter",
+    "ouRegion": "Or start from a region"
   },
   "Avec": {
     "titre": "With what I have",
@@ -376,11 +381,6 @@
     "nbRecettes": "{n, plural, =0 {No recipes} one {# recipe} other {# recipes}}",
     "aucune": "No recipe uses these ingredients yet. Remove one or try another name.",
     "minutes": "{n} min",
-    "statut": {
-      "draft": "Draft",
-      "to_review": "To review",
-      "verified": "Verified"
-    },
     "sur": "{n} of {total} · {pct}%",
     "remplaces": "Swapped:",
     "manque": "Missing:",

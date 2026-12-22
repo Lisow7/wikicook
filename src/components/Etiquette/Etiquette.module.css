@@ -76,7 +76,7 @@
   background: var(--evite-fond, var(--surface-2));
 }
 
-.bouton[aria-pressed="true"] .etiquette {
+.bouton:is([aria-pressed="true"], [aria-current="page"], [aria-current="true"]) .etiquette {
   border-color: var(--plein-fond);
   border-style: solid;
   background: var(--plein-fond);
@@ -179,7 +179,22 @@
 }
 
 @media (forced-colors: active) {
-  .bouton[aria-pressed="true"] .etiquette {
+  .bouton:is([aria-pressed="true"], [aria-current="page"], [aria-current="true"]) .etiquette {
     border-width: 3px;
   }
+}
+
+.tableEvite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: var(--zone-tactile);
+}
+
+.limite {
+  display: var(--evite, none);
+  padding: var(--e-5) 0 var(--e-1);
+  color: var(--galet);
+  font: 14px/1.5 var(--police-chiffres);
 }

@@ -1,6 +1,7 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { EnTete } from "@/components/EnTete/EnTete";
+import { Carre } from "@/components/Etiquette/Carre";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { EtiquettesBilan } from "@/components/Etiquette/EtiquettesBilan";
@@ -198,19 +199,7 @@ export async function PageMot({ e, locale }: { e: Entree; locale: Locale }) {
                           },
                         }}
                       >
-                        <Etiquette
-                          genre="pratique"
-                          picto={
-                            <span
-                              className={etiquette.region}
-                              style={
-                                {
-                                  "--couleur-region": `var(--region-${f.region})`,
-                                } as CSSProperties
-                              }
-                            />
-                          }
-                        >
+                        <Etiquette genre="pratique" picto={<Carre region={f.region} />}>
                           {f.titre}
                         </Etiquette>
                       </Link>

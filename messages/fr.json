@@ -312,19 +312,18 @@
     },
     "voirTout": "Voir tous les résultats",
     "titre": "Rechercher",
-    "titreAvec": "Recherche : {q}",
     "tropCourt": "Tapez au moins 2 lettres.",
     "erreurTitre": "La recherche ne répond pas",
     "erreurTexte": "Réessayez dans un instant. Le lexique et les régions restent consultables.",
     "reessayer": "Réessayer",
-    "genres": "Types de résultats",
-    "tout": "Tout ({n})",
+    "genres": "Chercher dans",
+    "tout": "Tout",
     "genres_": {
-      "recette": "Recettes ({n})",
-      "ingredient": "Ingrédients ({n})",
-      "mot": "Mots ({n})",
-      "remplacement": "Remplacer ({n})",
-      "region": "Régions ({n})"
+      "recette": "Recettes",
+      "ingredient": "Ingrédients",
+      "mot": "Mots",
+      "remplacement": "Remplacer",
+      "region": "Régions"
     },
     "filtreTemps": "Temps total",
     "tempsMax": "{n} min ou moins",
@@ -334,15 +333,9 @@
     "corrige": "{titre}, le plus proche de « {q} »",
     "minutes": "{n} min",
     "aussi": "aussi : {noms}",
-    "statut": {
-      "brouillon": "Brouillon",
-      "a_relire": "À relire",
-      "verifiee": "Vérifiée"
-    },
     "options": "{n, plural, one {# solution} other {# solutions}}",
     "recettes": "{n, plural, =0 {aucune recette pour l’instant} one {# recette} other {# recettes}}",
     "remplacerTitre": "Remplacer {nom}",
-    "peutContenir": "vérifiez l’étiquette",
     "avecTitre": "Avec ce que j’ai",
     "avecTexte": "Dites ce qu’il y a dans votre cuisine, on trouve la recette.",
     "recents": "Recherches récentes",
@@ -356,7 +349,19 @@
     "aucunTexte": "Vérifiez l’orthographe ou essayez un mot plus court.",
     "elargir": "Chercher un seul mot :",
     "chercherMot": "{mot}",
-    "parcourirLexique": "Parcourir le lexique"
+    "parcourirLexique": "Parcourir le lexique",
+    "titres": {
+      "tout": "Résultats pour « {q} »",
+      "recette": "Recettes avec « {q} »",
+      "ingredient": "Ingrédients pour « {q} »",
+      "mot": "Mots pour « {q} »",
+      "remplacement": "Remplacer « {q} »",
+      "region": "Régions pour « {q} »"
+    },
+    "filtrer": "Filtrer",
+    "fermer": "Fermer",
+    "retirerFiltre": "Retirer le filtre",
+    "ouRegion": "Ou partir d’une région"
   },
   "Avec": {
     "titre": "Avec ce que j’ai",
@@ -376,11 +381,6 @@
     "nbRecettes": "{n, plural, =0 {Aucune recette} one {# recette} other {# recettes}}",
     "aucune": "Aucune recette n’utilise ces ingrédients pour l’instant. Retirez-en un ou essayez un autre nom.",
     "minutes": "{n} min",
-    "statut": {
-      "draft": "Brouillon",
-      "to_review": "À relire",
-      "verified": "Vérifiée"
-    },
     "sur": "{n} sur {total} · {pct} %",
     "remplaces": "Remplacés :",
     "manque": "Il manque :",

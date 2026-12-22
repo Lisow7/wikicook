@@ -8,6 +8,7 @@ import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { EtiquettesBilan } from "@/components/Etiquette/EtiquettesBilan";
 import { Picto } from "@/components/Etiquette/pictos";
+import { LimiteTable } from "@/components/Etiquette/TableEvite";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { estIngredient, type Entree } from "@/lib/contenu/lexique";
@@ -75,6 +76,7 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
         <div className={styles.colonnes}>
           {fiches.length ? (
             <ul className={styles.recettes} data-liste-table>
+              <LimiteTable bilans={fiches.map(bilanDe)} />
               {fiches.map((f) => {
                 const bilan = bilanDe(f);
                 return (

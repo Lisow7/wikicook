@@ -1,13 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { EnTete } from "@/components/EnTete/EnTete";
-import etiquette from "@/components/Etiquette/Etiquette.module.css";
-import { Picto } from "@/components/Etiquette/pictos";
+import { Signes } from "@/components/Etiquette/Signes";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import type { Categorie, Entree } from "@/lib/contenu/lexique";
+import type { Categorie } from "@/lib/contenu/lexique";
 import { bilanEntree } from "@/lib/data/etiquettes";
 import { entreesDe } from "@/lib/data/lexique";
-import { REGIMES } from "@/lib/domain/etiquettes";
 import { nomsDuMot } from "@/lib/domain/mot";
 import styles from "../lexique.module.css";
 import { Cadre } from "./Cadre";
@@ -74,7 +72,7 @@ export async function PageCategorie({
                   href={{ pathname: "/lexique/[slug]", params: { slug: e.slug } }}
                 >
                   <strong lang={e.langue}>{e.nom}</strong> {autre && <small>{autre}</small>}{" "}
-                  <Signes e={e} />
+                  <Signes bilan={bilanEntree(e)} />
                 </Link>
               </li>
             );
@@ -83,46 +81,5 @@ export async function PageCategorie({
         {locale !== "fr" && <p className={styles.meta}>{t("enFrancais")}</p>}
       </Cadre>
     </>
-  );
-}
-
-/**
- * Les allergènes d'un mot, au bout de sa ligne : le dessin seul, gris pour des traces possibles. Le
- * nom s'écrit en rouge quand « ma table » l'évite.
- */
-async function Signes({ e }: { e: Entree }) {
-  const t = await getTranslations("Etiquettes");
-  const tl = await getTranslations("Lexique");
-  const { contient, traces, refuse } = bilanEntree(e);
-  const signes = [
-    ...contient.map((a) => ({ ...a, genre: "contient" })),
-    ...traces.map((a) => ({ ...a, genre: "traces" })),
-  ];
-  const regimes = REGIMES.filter((r) => refuse[r].length > 0);
-  if (!signes.length && !regimes.length) return null;
-  return (
-    <span className={liste.signes}>
-      {signes.map(({ allergene, genre }) => {
-        const nom = tl(`allergene.${allergene}`);
-        const lu =
-          genre === "traces"
-            ? t("tracesDe", { allergene: nom.toLocaleLowerCase() })
-            : t("contientListe", { liste: nom.toLocaleLowerCase() });
-        return (
-          <span key={allergene} data-pas-pour={allergene} data-genre={genre} title={lu}>
-            <Picto nom={allergene} taille={22} />
-            <span className={etiquette.lecteur}>{lu}</span>
-            <span aria-hidden="true" className={etiquette.siEvite}>
-              {genre === "traces" ? lu : nom}
-            </span>
-          </span>
-        );
-      })}
-      {regimes.map((r) => (
-        <span key={r} data-pas-pour={r}>
-          <span className={etiquette.siEvite}>{t(`refuseCourt.${r}`)}</span>
-        </span>
-      ))}
-    </span>
   );
 }
