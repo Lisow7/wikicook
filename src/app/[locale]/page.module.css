@@ -44,13 +44,107 @@
   color: var(--encre);
 }
 
-.regions {
-  margin-top: var(--e-8);
+/* Les étiquettes de l'accueil : 36 px à l'œil, 44 px au doigt, toute la surface coche la case. */
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e-2);
+  min-width: 0;
+  margin: var(--e-2) 0 0;
+  padding: 0;
+  border: 0;
 }
 
+.choix label {
+  position: relative;
+}
+
+.choix input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choix input + span[data-genre] {
+  border: 1.5px solid var(--encre);
+}
+
+.choix input:checked + span[data-genre] {
+  border-color: var(--plein-fond);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-weight: 700;
+}
+
+/* Aucune recette ne répondrait à ce choix de plus : grisé, on n'arrive jamais sur une liste vide. */
+.choix input:disabled + span[data-genre] {
+  border-color: var(--filet);
+  background: transparent;
+  color: var(--galet);
+}
+
+.choix label:has(input:disabled) {
+  cursor: default;
+}
+
+.choix input:focus-visible + span[data-genre] {
+  outline: 3px solid var(--safran);
+  outline-offset: 2px;
+}
+
+.choix small {
+  color: var(--galet);
+  font: 400 13px var(--police-chiffres);
+}
+
+.choix input:checked + span small {
+  color: inherit;
+}
+
+.trouvees {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: 46px;
+  margin-top: var(--e-2);
+  border-bottom: 1.5px solid var(--encre);
+}
+
+.trouvees h2 {
+  margin: 0;
+  font: 650 20px var(--police-titre);
+}
+
+.trouvees button {
+  min-height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 400 15px var(--police-texte);
+  text-decoration: underline;
+  text-decoration-color: var(--safran-texte);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.regions {
+  margin-top: var(--e-2);
+}
+
+/* Même hauteur que « 7 recettes » : la liste ne bouge pas quand on touche une étiquette. */
 .regions h2 {
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
+  box-sizing: border-box;
+  min-height: 46px;
   margin: 0;
   padding-bottom: var(--e-1);
   border-bottom: 1.5px solid var(--encre);
@@ -81,7 +175,8 @@
   background: var(--couleur-region);
 }
 
-.recettes {
+.recettes,
+.origine {
   display: none;
 }
 
@@ -166,8 +261,15 @@
     content: "→" / "";
   }
 
+  .choix,
+  .trouvees,
+  .regions {
+    margin-top: var(--e-6);
+  }
+
   .regions h2 {
     align-items: baseline;
+    min-height: 0;
     padding-bottom: 0;
     border-bottom: 0;
     color: var(--encre);
@@ -272,5 +374,95 @@
 
   .regions > ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Une étiquette choisie, à toutes les largeurs : les régions laissent la place aux recettes qui
+ * répondent à tous les choix, les plus rapides d'abord ; celles que « ma table » évite descendent.
+ */
+.page:has(.choix input:checked) .trouvees {
+  display: flex;
+}
+
+.page:has(.choix input:checked) .regions {
+  margin-top: 0;
+}
+
+.page:has(.choix input:checked) :is(.regions h2, .region, .toutVoir) {
+  display: none;
+}
+
+.page:has(.choix input:checked) .regions > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--e-8);
+  margin-top: 0;
+  reading-flow: grid-order;
+}
+
+.page:has(.choix input:checked) :is(.regions > ul > li, .recettes) {
+  display: contents;
+}
+
+.page:has(.choix input:checked) .recettes > li {
+  order: calc(var(--evite-ordre) * 1000 + var(--minutes));
+}
+
+.page:not(:has(.choix input:checked)) .recettes > [data-suite],
+.page:has(.choix [value="rapide"]:checked) .recettes > li:not([data-choix~="rapide"]),
+.page:has(.choix [value="vegetarien"]:checked) .recettes > li:not([data-choix~="vegetarien"]),
+.page:has(.choix [value="vegan"]:checked) .recettes > li:not([data-choix~="vegan"]),
+.page:has(.choix [value="prix"]:checked) .recettes > li:not([data-choix~="prix"]) {
+  display: none;
+}
+
+.page:has(.choix input:checked) .recettes a {
+  display: flex;
+  gap: var(--e-3);
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 56px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--filet);
+  color: var(--encre);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.page:has(.choix input:checked) .recettes a::before {
+  flex: none;
+  align-self: stretch;
+  width: 6px;
+  margin: 3px 0;
+  background: var(--couleur-region);
+  content: "";
+}
+
+.page:has(.choix input:checked) .origine {
+  display: block;
+  color: var(--galet);
+  font: 400 14px/1.3 var(--police-texte);
+}
+
+@media (min-width: 600px) {
+  .page:has(.choix input:checked) .regions > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .page:has(.choix input:checked) .regions > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Sans couleurs du site (contraste élevé), un trait épais dit ce qui est choisi. */
+@media (forced-colors: active) {
+  .choix input:checked + span[data-genre] {
+    border-width: 4px;
   }
 }
