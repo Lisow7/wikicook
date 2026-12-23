@@ -12,7 +12,17 @@
     "parRegion": "Par région",
     "fiches": "{n, plural, =0 {aucune fiche} one {# fiche} other {# fiches}}",
     "toutVoir": "Tout voir",
-    "minutes": "{n} min"
+    "minutes": "{n} min",
+    "recettes": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}",
+    "lesRecettes": "Les recettes",
+    "choisir": "Choisir une recette",
+    "choix": {
+      "rapide": "30 min max",
+      "vegetarien": "Végétarien",
+      "vegan": "Végan",
+      "prix": "Petit prix"
+    },
+    "voirRegions": "Voir les régions"
   },
   "Navigation": {
     "principale": "Navigation principale",

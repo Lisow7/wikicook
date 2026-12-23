@@ -12,7 +12,17 @@
     "parRegion": "By region",
     "fiches": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
     "toutVoir": "See all",
-    "minutes": "{n} min"
+    "minutes": "{n} min",
+    "recettes": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
+    "lesRecettes": "Recipes",
+    "choisir": "Pick a recipe",
+    "choix": {
+      "rapide": "30 min or less",
+      "vegetarien": "Vegetarian",
+      "vegan": "Vegan",
+      "prix": "Budget"
+    },
+    "voirRegions": "See the regions"
   },
   "Navigation": {
     "principale": "Main navigation",

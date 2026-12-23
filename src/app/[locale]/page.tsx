@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { EnTete } from "@/components/EnTete/EnTete";
 import { PasPourTable } from "@/components/Etiquette/PasPourTable";
+import { Picto } from "@/components/Etiquette/pictos";
 import { Icone } from "@/components/Navigation/icones";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { Link } from "@/i18n/navigation";
@@ -12,8 +13,10 @@ import { routing } from "@/i18n/routing";
 import { REGIONS } from "@/lib/contenu/regions";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { toutesLesFiches } from "@/lib/data/recettes";
+import { choixDe, compterParChoix } from "@/lib/domain/choix";
 import { pasPour } from "@/lib/domain/etiquettes";
 import { alternatesTraduites } from "@/lib/referencement/adresses";
+import { ChoixAccueil } from "./ChoixAccueil";
 import styles from "./page.module.css";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -21,12 +24,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return hasLocale(routing.locales, locale) ? { alternates: alternatesTraduites("/", locale) } : {};
 }
 
-/** Au-delà, la région renvoie à sa page : la grille reste courte. */
+/** Au-delà, la région renvoie à sa page ; les suivantes n'apparaissent qu'avec une étiquette. */
 const FICHES_PAR_REGION = 4;
 
 /**
  * Accueil : la recherche et les régions sur téléphone (planche F16, D1) ; dès 600 px, trois portes
- * et les recettes de chaque région (planche F12, A2 et A3).
+ * et les recettes de chaque région (planche F12, A2 et A3). À toutes les largeurs, les étiquettes
+ * remplacent les régions par les recettes qui leur vont (`ChoixAccueil`).
  */
 export default async function Accueil({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -34,7 +38,16 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
   const t = await getTranslations("Accueil");
   const tr = await getTranslations("Recherche");
-  const fiches = await toutesLesFiches();
+  const fiches = (await toutesLesFiches()).map((f) => {
+    const bilan = bilanDe(f);
+    const minutes = f.preparation_min + f.cuisson_min;
+    return {
+      ...f,
+      bilan,
+      minutes,
+      choix: choixDe({ minutes, prix: f.prix, regime: bilan.regime }),
+    };
+  });
 
   return (
     <>
@@ -79,8 +92,17 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
             </ol>
           </nav>
         </div>
-        <section aria-labelledby="par-region" className={styles.regions}>
-          <h2 id="par-region">
+        <ChoixAccueil
+          comptes={compterParChoix(fiches.map((f) => f.choix))}
+          pictos={{
+            rapide: <Picto nom="horloge" />,
+            vegetarien: <Picto nom="feuille" />,
+            vegan: <Picto nom="feuille" />,
+            prix: <b aria-hidden="true">€</b>,
+          }}
+        />
+        <section aria-label={t("lesRecettes")} className={styles.regions}>
+          <h2>
             <span>{t("parRegion")}</span>
             <span>{t("fiches", { n: fiches.length })}</span>
           </h2>
@@ -104,8 +126,14 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
                     <small>{t("fiches", { n: deLaRegion.length })}</small>
                   </Link>
                   <ul className={styles.recettes} data-liste-table>
-                    {deLaRegion.slice(0, FICHES_PAR_REGION).map((f) => (
-                      <li key={f.slug} data-pas-pour={pasPour(bilanDe(f))}>
+                    {deLaRegion.map((f, i) => (
+                      <li
+                        key={f.slug}
+                        data-pas-pour={pasPour(f.bilan)}
+                        data-choix={f.choix.join(" ")}
+                        data-suite={i >= FICHES_PAR_REGION || undefined}
+                        style={{ "--minutes": f.minutes } as CSSProperties}
+                      >
                         <Link
                           href={{
                             pathname: "/recettes/[region]/[slug]",
@@ -115,9 +143,10 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
                         >
                           <span>
                             {f.titre}
-                            <PasPourTable discret bilan={bilanDe(f)} />
+                            <span className={styles.origine}>{r[locale].nom}</span>
+                            <PasPourTable discret bilan={f.bilan} />
                           </span>
-                          <small>{t("minutes", { n: f.preparation_min + f.cuisson_min })}</small>
+                          <small>{t("minutes", { n: f.minutes })}</small>
                         </Link>
                       </li>
                     ))}
