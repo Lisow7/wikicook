@@ -98,9 +98,10 @@ test("impression : étapes, astuces et sources, sans les boutons", async ({ page
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
   await page.emulateMedia({ media: "print" });
   await expect(page.getByText(/Rincer/)).toBeVisible();
+  await expect(page.getByText(/^jusqu’à ce que l’eau soit presque claire$/)).toBeVisible();
   await expect(page.getByText("Les lentilles restent dures.")).toBeVisible();
   await expect(page.getByText("Punjabi dal tadka")).toBeVisible();
-  await expect(page.getByText(/chaunk ou vaghar/)).toBeVisible();
+  await expect(page.getByText(/des épices saisies dans une matière grasse/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Garder" })).toBeHidden();
 });
 

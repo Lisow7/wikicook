@@ -22,6 +22,10 @@ Les premières fiches du site (SPEC § 6.4). Une fiche = un fichier
   (« jusqu’à ce que… »). Les doses s’écrivent `{id}` et sont recalculées selon la table :
   `Rincer {toor-dal} à l’eau froide` devient « Rincer **200 g de toor dal** à l’eau froide ».
   Pas d’adjectif accordé juste après une dose (il ne suivrait pas le pluriel).
+  Le repère termine la phrase : il s’affiche sur sa propre ligne. Un geste court qui vient après
+  (« puis égoutter ») va dans `note`. Viser 20 mots, une seule phrase.
+- **Conservation** : commencer par la durée (« 3 jours au réfrigérateur, sans le pain. ») : elle
+  devient une étiquette.
 - **« de » ou « d’ »** devant le nom est déduit de la première lettre ; `elision: true` pour un h muet.
 - **Sources** : `https` seulement, niveau A, B ou C (CA14.2) et date de consultation.
 - **Typographie** : apostrophe ’, guillemets « » avec espaces insécables, espace insécable avant

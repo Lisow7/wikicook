@@ -36,24 +36,24 @@ temps:
   - titre: Le guacamole
     duree_min: 15
     etapes:
-      - texte: Écraser au mortier {oignon}, {piment-vert}, la moitié de {coriandre} et {sel}, jusqu’à obtenir une pâte grossière et parfumée.
+      - texte: Écraser au mortier {oignon}, {piment-vert}, {sel} et la moitié de {coriandre}, jusqu’à obtenir une pâte grossière.
         duree_min: 4
-      - texte: Couper {avocat} en deux, retirer le noyau et prélever la chair à la cuillère, en gros morceaux.
+      - texte: Couper {avocat} en deux, ôter le noyau et prélever la chair à la cuillère.
         duree_min: 3
-      - texte: Ajouter l’avocat et {citron-vert} dans le mortier, puis écraser, jusqu’à la texture voulue, en gardant quelques morceaux.
+      - texte: Ajouter l’avocat et {citron-vert}, puis écraser, jusqu’à la texture voulue, avec quelques morceaux.
         duree_min: 3
-      - texte: Ajouter le reste de coriandre et {tomate}, puis mélanger délicatement à la fourchette. Goûter et ajuster le sel et le citron.
+      - texte: Mêler le reste de coriandre et {tomate} à la fourchette, puis ajuster le sel et le citron.
         duree_min: 1
-      - texte: Servir tout de suite, avec des chips de maïs (totopos).
+      - texte: Servir aussitôt, avec des chips de maïs (totopos).
 
 conservation:
-  - Il se mange dans l’heure. Pour le garder un peu, posez un film alimentaire au contact de la surface et mettez-le au réfrigérateur, quelques heures au plus.
+  - À manger dans l’heure. Sinon, quelques heures au réfrigérateur, un film posé au contact.
 
 si_ca_rate:
   - probleme: Le guacamole noircit.
-    solution: L’avocat s’oxyde à l’air. Grattez la surface brune, ajoutez du citron vert et couvrez au contact.
+    solution: Grattez la surface brune, ajoutez du citron vert et couvrez au contact.
   - probleme: Il est fade.
-    solution: Salez et ajoutez du citron vert, petit à petit, en goûtant.
+    solution: Ajoutez du sel et du citron vert, petit à petit.
   - probleme: Les avocats sont durs.
     solution: Ils ne sont pas mûrs. Laissez-les 2 à 3 jours à température ambiante, dans un sac en papier avec une pomme.
 
@@ -69,13 +69,13 @@ remplacer:
 
 variantes:
   - nom: Sans tomate
-    texte: Beaucoup de cuisiniers mexicains la laissent de côté ; elle rend le guacamole plus aqueux.
+    texte: "Fréquent au Mexique : la tomate rend le guacamole plus aqueux."
   - nom: Plus doux
-    texte: Épépinez le piment pour un guacamole moins piquant.
+    texte: Épépinez le piment avant de le hacher.
 
 conseils:
-  - Un mortier donne la meilleure texture. Un mixeur la rend trop lisse.
-  - Un avocat est mûr quand il cède légèrement sous le pouce, près de la queue.
+  - Le mortier donne la meilleure texture ; le mixeur la rend trop lisse.
+  - Un avocat mûr cède un peu sous le pouce, près de la queue.
 
 sources:
   - titre: Our most popular guacamole recipe ever
@@ -90,6 +90,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-Le guacamole est une préparation mexicaine à base d’avocat écrasé. La méthode traditionnelle broie d’abord l’oignon, le piment, la coriandre et le sel au molcajete, le mortier de pierre volcanique, avant d’y écraser l’avocat.
+Au Mexique, on broie d’abord l’oignon, le piment, la coriandre et le sel au molcajete, le mortier de pierre volcanique, avant d’y écraser l’avocat.
 
-Les sources s’accordent sur l’avocat, l’oignon blanc, le piment serrano, la coriandre, le citron vert et le sel. Elles divergent sur la tomate ; cette fiche la propose en facultatif, ajoutée à la fin.
+Les sources s’accordent sur tous les ingrédients, sauf la tomate ; cette fiche la propose en facultatif, à la fin.

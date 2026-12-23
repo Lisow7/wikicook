@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { lireFiches } from "@/lib/contenu/lire";
 import { ALLERGENES } from "@/lib/contenu/lexique";
 import { lireLexique } from "@/lib/contenu/lireLexique";
 import {
@@ -143,4 +144,11 @@ describe("attentionDe", () => {
     ["Un mortier donne la meilleure texture.", null],
     ["Pour un plat sans piment fort, retirez les graines.", null],
   ])("« %s » → %s", (conseil, attendu) => expect(attentionDe(conseil)).toBe(attendu));
+
+  it("reconnaît chaque conseil des fiches qui protège une personne fragile", () => {
+    const conseils = lireFiches(join(process.cwd(), "content", "seed")).flatMap((f) => f.conseils);
+    const fragiles = conseils.filter((c) => /enceinte|fragile/.test(c));
+    expect(fragiles.length).toBeGreaterThan(3);
+    for (const c of fragiles) expect(attentionDe(c), c).toBe("oeuf");
+  });
 });

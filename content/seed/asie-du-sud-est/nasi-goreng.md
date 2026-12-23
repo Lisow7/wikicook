@@ -42,28 +42,29 @@ temps:
     etapes:
       - texte: Égrainer {riz} avec les doigts, jusqu’à ce qu’il n’y ait plus de paquets.
         duree_min: 2
-      - texte: Chauffer {huile-neutre} dans le wok à feu vif, puis y faire revenir {echalote}, {ail}, {sambal-oelek} et {pate-de-crevettes}, jusqu’à ce que ça embaume.
+      - texte: Faire revenir au wok, à feu vif, {echalote}, {ail}, {sambal-oelek} et {pate-de-crevettes} dans {huile-neutre}, jusqu’à ce que ça embaume.
         duree_min: 1
       - texte: Ajouter {poulet} et sauter, jusqu’à ce que la viande soit blanche à cœur.
         duree_min: 3
-      - texte: Ajouter le riz et {kecap-manis}, puis sauter sans arrêt, jusqu’à ce que le riz soit brûlant, brun brillant et légèrement caramélisé.
+      - texte: Ajouter le riz et {kecap-manis}, puis sauter sans arrêt, jusqu’à ce que le riz soit brûlant, brillant et un peu caramélisé.
         duree_min: 3
       - texte: Goûter et ajouter {sel} si besoin.
   - titre: Les œufs
     duree_min: 4
     etapes:
-      - texte: Cuire {oeuf} au plat dans une poêle huilée, jusqu’à ce que les blancs soient pris et dorés sur les bords.
+      - texte: Cuire {oeuf} au plat dans une poêle huilée, jusqu’à ce que les blancs soient pris et dorés au bord.
         duree_min: 3
       - texte: Servir le riz coiffé d’un œuf et parsemé de {ciboule}.
 
 conservation:
-  - Mangez-le tout de suite. Les restes se refroidissent vite et se gardent 1 jour au réfrigérateur ; réchauffez-les jusqu’à ce qu’ils fument.
+  - À manger tout de suite.
+  - 1 jour au réfrigérateur pour les restes, refroidis vite. Réchauffez-les jusqu’à ce qu’ils fument.
 
 si_ca_rate:
   - probleme: Le riz est collant.
-    solution: Il était trop frais. Utilisez du riz de la veille, ou étalez du riz chaud au réfrigérateur au moins 30 min.
+    solution: Il était trop frais. Prenez du riz de la veille, ou étalez du riz chaud au réfrigérateur au moins 30 min.
   - probleme: Le riz brûle au lieu de caraméliser.
-    solution: Le kecap manis sucré brûle vite. Baissez un peu le feu et remuez sans arrêt.
+    solution: "Baissez un peu le feu et remuez sans arrêt : le kecap manis brûle vite."
 
 remplacer:
   - de: kecap manis
@@ -73,7 +74,7 @@ remplacer:
   - de: poulet
     vers: crevettes décortiquées
     ratio: "1:1"
-    effet: Version classique de la mer, 2 min de cuisson suffisent.
+    effet: Version de la mer, 2 min de cuisson suffisent.
   - de: sambal oelek
     vers: piment frais haché
     ratio: "2 c. à café pour 1 piment"
@@ -86,7 +87,7 @@ variantes:
     texte: Concombre, tomate, échalotes frites, citron vert et krupuk (chips de crevettes).
 
 conseils:
-  - Les jaunes d’œuf coulants sont déconseillés aux femmes enceintes, jeunes enfants et personnes fragiles. Cuisez-les retournés pour eux.
+  - Les jaunes d’œuf coulants sont déconseillés aux femmes enceintes, aux jeunes enfants et aux personnes fragiles. Pour eux, retournez les œufs et cuisez-les jusqu’à ce que les jaunes soient pris.
   - Le riz cuit laissé tiède plusieurs heures peut rendre malade. Refroidissez-le vite et gardez-le au réfrigérateur jusqu’au lendemain.
 
 sources:
@@ -102,6 +103,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-Le nasi goreng (« riz frit » en indonésien) est l’un des plats les plus connus d’Indonésie. Il se prépare avec du riz cuit la veille, bien froid.
+Le nasi goreng (« riz frit » en indonésien) est l’un des plats les plus connus d’Indonésie. Il se prépare avec du riz de la veille, bien froid.
 
-Les sources s’accordent sur l’essentiel : riz froid, échalote, ail, piment, pâte de crevettes et kecap manis, la sauce soja sucrée qui lui donne sa couleur et son goût. Elles divergent sur la garniture, poulet ou crevettes, œuf au plat ou omelette en lanières ; cette fiche retient le poulet et l’œuf au plat.
+Les sources s’accordent sur le riz froid, l’échalote, l’ail, le piment, la pâte de crevettes et le kecap manis, qui donne la couleur. Elles divergent sur la garniture ; cette fiche retient le poulet et l’œuf au plat.

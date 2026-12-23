@@ -36,60 +36,63 @@ temps:
   - titre: La pâte
     duree_min: 70
     etapes:
-      - texte: Mélanger {farine-de-ble}, {sucre} et {sel} dans le saladier, puis creuser un puits au centre.
+      - texte: Mélanger {farine-de-ble}, {sucre} et {sel}, puis creuser un puits au centre.
         duree_min: 1
-      - texte: Casser {oeuf} dans le puits et ajouter un tiers de {lait}, puis fouetter du centre vers les bords, jusqu’à obtenir une pâte épaisse et lisse.
+      - texte: Casser {oeuf} dans le puits avec un tiers de {lait}, puis fouetter du centre vers les bords, jusqu’à obtenir une pâte épaisse et lisse.
         duree_min: 3
-      - texte: Verser le reste du lait petit à petit en fouettant, puis ajouter {beurre-pate}, jusqu’à ce que la pâte nappe la cuillère comme une crème liquide.
+      - texte: Verser le reste du lait peu à peu en fouettant, puis {beurre-pate}, jusqu’à ce que la pâte nappe la cuillère.
         duree_min: 3
-      - texte: Couvrir et laisser reposer au réfrigérateur, jusqu’à ce que les bulles soient remontées et que la pâte ait un peu épaissi.
+      - texte: Couvrir et laisser reposer au réfrigérateur, jusqu’à ce que la pâte épaississe un peu.
         duree_min: 60
-        note: 30 min suffisent si vous êtes pressé
+        note: 30 min si vous êtes pressé
   - titre: La cuisson
     duree_min: 30
     etapes:
-      - texte: Chauffer la poêle à feu moyen-vif, puis la graisser avec un papier absorbant imbibé de {beurre-poele}, jusqu’à ce qu’une goutte de pâte grésille aussitôt.
+      - texte: Chauffer la poêle à feu moyen-vif et la graisser avec {beurre-poele}, jusqu’à ce qu’une goutte de pâte grésille.
         duree_min: 2
-      - texte: Verser une petite louche de pâte en tournant la poêle pour couvrir le fond, jusqu’à ce que les bords se décollent et dorent.
+        note: avec un papier absorbant
+      - texte: Verser une petite louche de pâte en tournant la poêle, jusqu’à ce que les bords se décollent et dorent.
         duree_min: 1
-      - texte: Retourner la crêpe à la spatule et cuire l’autre face, jusqu’à ce qu’elle soit tachetée de doré.
+      - texte: Retourner la crêpe, jusqu’à ce que l’autre face soit tachetée de doré.
         note: environ 30 secondes
-      - texte: Empiler les crêpes sur une assiette, en regraissant la poêle toutes les deux ou trois crêpes, jusqu’à la fin de la pâte.
+      - texte: Cuire le reste de la pâte en empilant les crêpes.
         duree_min: 25
+        note: regraisser toutes les deux ou trois crêpes
 
 conservation:
-  - La pâte se garde 24 h au réfrigérateur, couverte. Fouettez-la avant de l’utiliser.
-  - Les crêpes cuites se gardent 2 jours au réfrigérateur, filmées, et 2 mois au congélateur, séparées par du papier cuisson.
-  - Pour les réchauffer, passez-les quelques secondes dans une poêle chaude.
+  - 24 h au réfrigérateur pour la pâte, couverte. Fouettez-la avant usage.
+  - 2 jours au réfrigérateur pour les crêpes, filmées.
+  - 2 mois au congélateur pour les crêpes, séparées par du papier cuisson.
+  - Pour réchauffer, quelques secondes dans une poêle chaude.
 
 si_ca_rate:
   - probleme: La pâte a des grumeaux.
-    solution: Filtrez-la à travers une passoire fine, ou donnez quelques coups de mixeur plongeant.
+    solution: Filtrez-la, ou donnez un coup de mixeur plongeant.
   - probleme: La première crêpe est ratée.
-    solution: C’est normal, elle sert à régler la chaleur et le beurre de la poêle.
+    solution: "C’est normal : elle règle la chaleur et le beurre de la poêle."
   - probleme: Les crêpes sont épaisses et cassantes.
-    solution: La pâte est trop épaisse. Ajoutez du lait, un peu à la fois, jusqu’à ce qu’elle coule comme une crème liquide.
+    solution: Ajoutez du lait, un peu à la fois, jusqu’à ce que la pâte coule comme une crème liquide.
 
 remplacer:
   - de: lait entier
     vers: moitié lait, moitié eau
     ratio: "1:1"
-    effet: Crêpes plus fines et plus légères.
+    effet: Plus fines et plus légères.
   - de: beurre fondu
     vers: huile neutre
     ratio: "1:1"
-    effet: Goût moins beurré, pâte un peu plus souple.
+    effet: Moins beurrées, un peu plus souples.
 
 variantes:
   - nom: Parfumées
-    texte: Ajoutez à la pâte reposée un peu de vanille, de rhum, de cannelle ou d’eau de fleur d’oranger.
+    texte: Un peu de vanille, de rhum, de cannelle ou d’eau de fleur d’oranger dans la pâte reposée.
   - nom: Garnitures
-    texte: Sucre, confiture, miel, chocolat fondu ou caramel au beurre salé, comme en Bretagne.
+    texte: Sucre, confiture, miel, chocolat fondu ou caramel au beurre salé.
   - nom: Galettes de sarrasin
-    texte: La version salée bretonne se fait avec de la farine de sarrasin, de l’eau et du sel. C’est une autre recette.
+    texte: La version salée bretonne, à la farine de sarrasin, à l’eau et au sel. C’est une autre recette.
 
 conseils:
-  - Une poêle antiadhésive bien chaude est la clé. Si la pâte ne grésille pas en touchant la poêle, attendez encore.
+  - Si la pâte ne grésille pas en touchant la poêle, attendez encore.
 
 sources:
   - titre: Recette de la pâte à crêpes bretonne
@@ -104,6 +107,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-La crêpe de froment sucrée est typique du sud de la Bretagne ; la crêpe de sarrasin, salée, l’a précédée sur les tables bretonnes. Une légende raconte qu’une bouillie renversée sur une pierre brûlante aurait donné la première crêpe. Elle est aujourd’hui associée à la Chandeleur, le 2 février.
+La crêpe de froment sucrée est typique du sud de la Bretagne ; celle de sarrasin, salée, l’a précédée. Une légende la fait naître d’une bouillie renversée sur une pierre brûlante. On l’associe aujourd’hui à la Chandeleur, le 2 février.
 
-Les sources s’accordent sur la méthode : un puits, les œufs, le lait ajouté peu à peu pour éviter les grumeaux, puis un repos. Elles varient sur le nombre d’œufs et la place du beurre ; cette fiche retient un dosage du quotidien, avec du beurre fondu dans la pâte pour des crêpes souples.
+Les sources s’accordent sur la méthode, pas sur le nombre d’œufs ni sur la place du beurre. Cette fiche met du beurre fondu dans la pâte, pour des crêpes souples.

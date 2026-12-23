@@ -291,10 +291,17 @@
   font-weight: 750;
 }
 
+/* Le repère à guetter : un cran sous l'action, lisible d'aussi loin. */
+.repere {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: clamp(21px, 6vw, 26px);
+}
+
 .note {
   margin: 10px 0 0;
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 16px;
   color: var(--galet);
 }
 
@@ -809,8 +816,11 @@
     line-height: 1.12;
   }
 
+  .repere {
+    font-size: 0.85em;
+  }
+
   .etape .surTitre,
-  .etape .note,
   .etape .lecture {
     font-size: 15px;
   }

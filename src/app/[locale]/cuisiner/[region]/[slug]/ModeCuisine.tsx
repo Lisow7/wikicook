@@ -27,6 +27,7 @@ import {
   lireReglagesCuisine,
   oublierRecetteEnCours,
 } from "@/lib/appareil/cuisine";
+import { Guet } from "@/components/Guet/Guet";
 import { modifier, poser, valeur } from "@/lib/appareil/carnet";
 import { useEcranAllume, useEnLigne } from "@/lib/appareil/ecran";
 import { preparerHorsConnexion } from "@/lib/appareil/horsConnexion";
@@ -40,7 +41,13 @@ import {
   repere,
   type EtapeCuisine,
 } from "@/lib/domain/cuisine";
-import { doseAffichee, etapeEnTexte, segmenterEtape, type LangueFiche } from "@/lib/domain/doses";
+import {
+  couperGuet,
+  doseAffichee,
+  etapeEnTexte,
+  segmenterEtape,
+  type LangueFiche,
+} from "@/lib/domain/doses";
 import {
   ajouter,
   arreterSonnerie as arreterMinuteur,
@@ -390,6 +397,9 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
   const progression = fin ? 100 : Math.round((Math.min(ecran, total) / total) * 100);
   const enCours = minuteurs.filter((m) => etat(m, maintenant) !== "fini");
 
+  const morceaux = etape ? segments(etape) : [];
+  const guet = couperGuet(morceaux); // à retirer du texte avant l'affichage
+
   return (
     <div className={styles.page} data-pret={pret || undefined}>
       <header className={styles.barre}>
@@ -554,13 +564,18 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
                 {etape.duree_min !== undefined && ` · ${t("minutes", { n: etape.duree_min })}`}
               </p>
               <p className={styles.texteEtape}>
-                {segments(etape).map((s, k) =>
+                {morceaux.map((s, k) =>
                   s.type === "dose" ? <strong key={k}>{s.valeur}</strong> : s.valeur,
                 )}
               </p>
+              {guet && (
+                <p className={`${styles.texteEtape} ${styles.repere}`}>
+                  <Guet>{guet}</Guet>
+                </p>
+              )}
               {etape.note && <p className={styles.note}>{etape.note}</p>}
               {(() => {
-                const aGouter = segments(etape).flatMap((s) =>
+                const aGouter = morceaux.flatMap((s) =>
                   s.type === "dose" && s.aGouter ? [parId.get(s.id)?.nom ?? s.id] : [],
                 );
                 return aGouter.length > 0 ? (

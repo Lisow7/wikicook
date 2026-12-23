@@ -1,0 +1,14 @@
+/* Une ligne à part, repérable du coin de l'œil. Tout est en em : elle suit la taille de l'étape. */
+.guet {
+  display: flex;
+  gap: 0.4em;
+  margin-top: 0.15em;
+  color: var(--safran-texte);
+}
+
+.guet svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.18em;
+}

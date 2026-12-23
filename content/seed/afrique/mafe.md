@@ -43,55 +43,58 @@ temps:
   - titre: La sauce
     duree_min: 20
     etapes:
-      - texte: Chauffer {huile-neutre} dans la cocotte, puis y dorer {poulet} sur toutes les faces, jusqu’à ce que la peau soit bien colorée.
+      - texte: Dorer {poulet} de tous côtés dans la cocotte avec {huile-neutre}, jusqu’à ce que la peau soit bien colorée.
         duree_min: 8
-      - texte: Ajouter {oignon} et {piment-antillais}, sans couper le piment, jusqu’à ce que l’oignon soit doré.
+      - texte: Ajouter {oignon} et {piment-antillais}, jusqu’à ce que l’oignon soit doré.
         duree_min: 5
-      - texte: Ajouter {ail} et {concentre-de-tomate}, puis remuer, jusqu’à ce que le concentré fonce un peu.
+        note: sans couper le piment
+      - texte: Ajouter {ail} et {concentre-de-tomate} en remuant, jusqu’à ce que le concentré fonce un peu.
         duree_min: 3
-      - texte: Délayer {pate-d-arachide} dans un peu de {eau} chaude, puis verser dans la cocotte avec le reste de l’eau, {laurier}, {sel} et {poivre-noir}, jusqu’à ce que la sauce frémisse.
+      - texte: Délayer {pate-d-arachide} avec {eau}, puis verser dans la cocotte avec {laurier}, {sel} et {poivre-noir}, jusqu’à ce que la sauce frémisse.
         duree_min: 4
+        note: délayer d’abord dans un peu d’eau chaude
   - titre: Le mijotage
     duree_min: 45
     etapes:
       - texte: Laisser mijoter à feu doux en remuant souvent, jusqu’à ce que la sauce commence à épaissir.
         duree_min: 15
         note: la pâte d’arachide attache vite au fond
-      - texte: Ajouter {carotte}, puis 10 min plus tard {patate-douce} et {pomme-de-terre}, jusqu’à ce que tous les légumes soient tendres sous la pointe d’un couteau.
+      - texte: Ajouter {carotte}, puis 10 min plus tard {patate-douce} et {pomme-de-terre}, jusqu’à ce que les légumes soient tendres sous le couteau.
         duree_min: 30
-      - texte: Retirer le piment et le laurier, puis goûter, jusqu’à ce que la sauce nappe la cuillère et qu’un peu d’huile rouge perle en surface. Servir sur {riz}.
+      - texte: Retirer le piment et le laurier, goûter, puis servir sur {riz}.
+        note: la sauce nappe la cuillère, un peu d’huile rouge perle en surface
 
 conservation:
-  - 3 jours au réfrigérateur ; il est souvent meilleur réchauffé.
-  - 3 mois au congélateur, sans les pommes de terre qui deviennent granuleuses.
-  - La sauce épaissit en refroidissant. Détendez-la avec un peu d’eau en la réchauffant.
+  - 3 jours au réfrigérateur, souvent meilleur réchauffé.
+  - 3 mois au congélateur, sans les pommes de terre, qui deviennent granuleuses.
+  - "Pour réchauffer, ajoutez un peu d’eau : la sauce épaissit en refroidissant."
 
 si_ca_rate:
   - probleme: La sauce a attaché au fond.
-    solution: Ne grattez pas. Transvasez le dessus dans une autre casserole et continuez la cuisson à feu plus doux, en remuant souvent.
+    solution: Ne grattez pas. Transvasez le dessus dans une autre casserole, puis continuez à feu plus doux en remuant.
   - probleme: La sauce est trop épaisse.
     solution: Ajoutez de l’eau chaude, un peu à la fois.
   - probleme: Le plat est trop piquant.
-    solution: Retirez le piment plus tôt la prochaine fois. Servez avec plus de riz ; un peu de pâte d’arachide en plus adoucit aussi.
+    solution: Servez avec plus de riz, ou ajoutez de la pâte d’arachide. La prochaine fois, retirez le piment plus tôt.
 
 remplacer:
   - de: poulet
     vers: bœuf en morceaux
     ratio: "1:1"
-    effet: Version classique au Sénégal. Comptez 1 h de mijotage de plus avant d’ajouter les légumes.
+    effet: Version classique au Sénégal, avec 1 h de mijotage en plus avant les légumes.
   - de: poulet
     vers: pois chiches cuits et patate douce en plus
-    effet: Version végane, à mijoter 30 min seulement.
+    effet: Version végane, 30 min de mijotage suffisent.
 
 variantes:
   - nom: Au nététou
-    texte: Au Sénégal et au Mali, on ajoute souvent du nététou (graines de néré fermentées) pilé avec l’oignon et l’ail, pour un goût plus profond.
+    texte: Des graines de néré fermentées, pilées avec l’oignon et l’ail, comme souvent au Sénégal et au Mali. Goût plus profond.
   - nom: Autres légumes
     texte: Chou, navet, aubergine ou potiron selon la saison.
 
 conseils:
   - L’arachide est un allergène majeur, qui peut provoquer des réactions graves. Prévenez vos invités.
-  - Un piment antillais (scotch bonnet) entier parfume sans trop piquer. S’il éclate, le plat devient très fort.
+  - Un piment antillais entier parfume sans trop piquer. S’il éclate, le plat devient très fort.
 
 sources:
   - titre: Recette du mafé
@@ -106,6 +109,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-Le mafé est un ragoût à la sauce d’arachide originaire du Mali, associé aux peuples mandingue et bambara, et devenu un plat du quotidien dans toute l’Afrique de l’Ouest, au Sénégal en particulier.
+Originaire du Mali, associé aux peuples mandingue et bambara, le mafé est devenu un plat du quotidien dans toute l’Afrique de l’Ouest, au Sénégal en particulier.
 
-Les sources s’accordent sur la base : viande dorée, oignon, ail, concentré de tomate, pâte d’arachide délayée, piment, légumes, riz blanc. Elles divergent sur la viande, bœuf ou poulet ; cette fiche retient le poulet, plus rapide, et propose le bœuf en remplacement.
+Les sources s’accordent sur la base : viande dorée, concentré de tomate, pâte d’arachide, piment, légumes et riz blanc. Elles divergent sur la viande ; cette fiche retient le poulet, plus rapide que le bœuf.

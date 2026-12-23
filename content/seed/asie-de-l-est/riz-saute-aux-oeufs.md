@@ -36,22 +36,23 @@ temps:
     etapes:
       - texte: Égrainer {riz} avec les doigts, jusqu’à ce qu’il n’y ait plus de paquets.
         duree_min: 2
-      - texte: Chauffer {huile-neutre} dans le wok à feu vif, puis y verser {oeuf}, jusqu’à ce que le dessous prenne. Brouiller grossièrement, en les laissant encore un peu baveux.
+      - texte: Chauffer {huile-neutre} dans le wok à feu vif, puis y brouiller {oeuf}, jusqu’à ce que les œufs soient presque pris, encore baveux.
         duree_min: 1
-      - texte: Ajouter le riz sur les œufs, puis remuer et écraser à la spatule, jusqu’à ce que les grains soient séparés et enrobés d’œuf.
+      - texte: Ajouter le riz, puis remuer et écraser à la spatule, jusqu’à ce que les grains soient séparés et enrobés d’œuf.
         duree_min: 3
-      - texte: Ajouter {sel}, {ciboule} et {sauce-soja}, puis sauter encore, jusqu’à ce que le riz soit brûlant et légèrement doré par endroits.
+      - texte: Ajouter {sel}, {ciboule} et {sauce-soja}, puis sauter encore, jusqu’à ce que le riz soit brûlant et doré par endroits.
         duree_min: 3
       - texte: Goûter, rectifier le sel et servir aussitôt.
 
 conservation:
-  - Mangez-le tout de suite. Les restes se refroidissent vite et se gardent 1 jour au réfrigérateur ; réchauffez-les jusqu’à ce qu’ils fument.
+  - À manger tout de suite.
+  - 1 jour au réfrigérateur pour les restes, refroidis vite. Réchauffez-les jusqu’à ce qu’ils fument.
 
 si_ca_rate:
   - probleme: Le riz colle en bloc.
-    solution: Il était trop frais ou trop humide. Étalez-le sur une plaque et mettez-le au réfrigérateur 30 min avant de recommencer.
+    solution: Il était trop frais ou trop humide. Étalez-le sur une plaque, 30 min au réfrigérateur, puis recommencez.
   - probleme: Le riz attache au wok.
-    solution: Le wok n’était pas assez chaud ou pas assez huilé. Ajoutez un filet d’huile sur les bords.
+    solution: Chauffez plus fort et ajoutez un filet d’huile sur les bords.
 
 remplacer:
   - de: ciboule
@@ -63,11 +64,11 @@ variantes:
   - nom: Aux légumes
     texte: Carottes, petits pois, brocoli en dés, revenus avant le riz.
   - nom: À l’huile de sésame
-    texte: Une cuillère à café d’huile de sésame grillé, hors du feu, pour finir.
+    texte: Une cuillère à café d’huile de sésame grillé, hors du feu.
 
 conseils:
-  - Le riz cuit laissé à température ambiante peut rendre malade. Refroidissez-le vite après cuisson et gardez-le au réfrigérateur jusqu’au lendemain.
-  - Si vous n’avez pas de riz de la veille, étalez du riz chaud sur une plaque et mettez-le au réfrigérateur au moins 30 min.
+  - Le riz cuit laissé à température ambiante peut rendre malade. Refroidissez-le vite et gardez-le au réfrigérateur jusqu’au lendemain.
+  - Sans riz de la veille, étalez du riz chaud sur une plaque, au moins 30 min au réfrigérateur.
 
 sources:
   - titre: Riz frit facile aux œufs
@@ -82,6 +83,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-Le riz sauté aux œufs est un plat du quotidien en Chine, né pour accommoder le riz de la veille. Simple en apparence, il demande un riz froid et sec, et un wok très chaud.
+Un plat du quotidien en Chine, né pour accommoder le riz de la veille. Il demande un riz froid et sec, et un wok très chaud.
 
-Les sources s’accordent sur la méthode : riz cuit et refroidi, œufs battus, huile, sel, ciboule. Elles divergent sur l’ordre, œufs cuits avant le riz ou versés dans un puits au milieu, et sur les légumes ; cette fiche retient les œufs d’abord et la version simple, avec les légumes en variante.
+Les sources s’accordent sur la méthode, pas sur l’ordre, œufs avant le riz ou versés au milieu, ni sur les légumes. Cette fiche retient les œufs d’abord ; les légumes sont en variante.

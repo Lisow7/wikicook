@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Bouton, Onglets } from "@/components";
+import { Guet } from "@/components/Guet/Guet";
 import { Link } from "@/i18n/navigation";
 import {
   lirePersonnes,
@@ -10,7 +11,7 @@ import {
   PERSONNES_MIN,
   retenirPersonnes,
 } from "@/lib/appareil/table";
-import { doseAffichee, segmenterEtape, type LangueFiche } from "@/lib/domain/doses";
+import { couperGuet, doseAffichee, segmenterEtape, type LangueFiche } from "@/lib/domain/doses";
 import { avertirTemps } from "@/lib/domain/portions";
 import type { Fiche } from "@/lib/contenu/schema";
 import styles from "./CorpsRecette.module.css";
@@ -205,6 +206,7 @@ export function CorpsRecette({
               {tps.etapes.map((e, ei) => {
                 const numero = debut + ei;
                 const segments = segmenterEtape(e.texte, parId, facteur, fiche.langue);
+                const guet = couperGuet(segments);
                 const aGouter = segments.flatMap((s) =>
                   s.type === "dose" && s.aGouter ? [parId.get(s.id)?.nom ?? s.id] : [],
                 );
@@ -217,6 +219,7 @@ export function CorpsRecette({
                       {segments.map((s, k) =>
                         s.type === "dose" ? <strong key={k}>{s.valeur}</strong> : s.valeur,
                       )}
+                      {guet && <Guet>{guet}</Guet>}
                       {e.note && <span className={styles.note}>{e.note}</span>}
                       {aGouter.length > 0 && (
                         <span className={styles.note}>

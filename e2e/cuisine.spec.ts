@@ -31,6 +31,8 @@ test("la fiche ouvre le mode cuisine, qui commence par « Avant de commencer »"
   await suivante(page).click();
   await expect(titre(page)).toHaveText("Dal tadka · 1 / 12");
   await expect(page.getByText("Rincer 200 g de toor dal")).toBeVisible();
+  // Le repère à guetter est sur sa propre ligne, sans répéter la phrase.
+  await expect(page.getByText(/^jusqu’à ce que l’eau soit presque claire$/)).toBeVisible();
 });
 
 test("les doses suivent le nombre de personnes choisi avant de commencer", async ({ page }) => {
@@ -92,7 +94,7 @@ test("deux minuteurs, chacun lié à son étape, et l'alerte quand l'un finit", 
   await page.clock.runFor(7 * MINUTE + 2000);
   const alerte = page.getByRole("alert").filter({ hasText: "c’est l’heure" });
   await expect(alerte).toContainText("Le masala : c’est l’heure");
-  await expect(alerte).toContainText("Vérifiez : les tomates fondent en sauce.");
+  await expect(alerte).toContainText("Vérifiez : les tomates fondent.");
   await sansViolation(page, "alerte");
   await alerte.getByRole("button", { name: "Arrêter" }).click();
   await expect(alerte).toBeHidden();
@@ -109,7 +111,7 @@ test("écran couché : ingrédients puis minuteurs à droite, moitié droite = s
   await suivante(page).click();
   await suivante(page).click();
   await page.getByRole("button", { name: "Lancer 40 min" }).click();
-  const texte = (await page.getByText(/^Cuire les lentilles/).boundingBox())!;
+  const texte = (await page.getByText(/^Cuire à couvert avec/).boundingBox())!;
   const ingredients = page.getByRole("group", { name: "Ingrédients de l’étape" });
   const minuteurs = page.getByRole("region", { name: "Minuteurs" });
   const [i, m] = [(await ingredients.boundingBox())!, (await minuteurs.boundingBox())!];
