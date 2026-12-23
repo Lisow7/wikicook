@@ -87,7 +87,7 @@ test("accueil de lancement : plus de « en construction », les régions avec le
 }) => {
   await page.goto("/fr");
   await expect(page.getByText("Le site est en construction.")).toHaveCount(0);
-  const regions = page.getByRole("region", { name: /Par région/ });
+  const regions = page.getByRole("region", { name: "Les recettes" });
   // Téléphone : les 8 régions. Dès 600 px (planche F12) : leurs recettes en plus.
   await expect(regions.getByRole("link")).toHaveCount(isMobile ? 8 : 28);
   await expect(regions.getByRole("link", { name: /^Dal tadka/ })).toHaveCount(isMobile ? 0 : 1);
