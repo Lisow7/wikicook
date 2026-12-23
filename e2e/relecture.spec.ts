@@ -103,7 +103,7 @@ test("un membre ou un visiteur ne voit pas la file", async ({ page }) => {
   await page.unroute("**/api/relecture");
   await page.route("**/api/relecture", (r) => json(r, { erreur: "connexion" }, 401));
   await page.reload();
-  await expect(page.getByRole("link", { name: "Se connecter" })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "Se connecter" })).toBeVisible();
 });
 
 test("la file : urgent d'abord, signalements à part", async ({ page, isMobile }) => {
