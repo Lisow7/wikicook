@@ -37,48 +37,49 @@ temps:
   - titre: Le taboulé
     duree_min: 30
     etapes:
-      - texte: Rincer {boulgour} dans la passoire fine, puis le laisser gonfler au frais sans eau, jusqu’à ce qu’il soit tendre sous la dent.
+      - texte: Rincer {boulgour}, puis le laisser gonfler au frais sans eau, jusqu’à ce que les grains soient tendres sous la dent.
         duree_min: 15
         note: le boulgour fin ne se cuit pas
-      - texte: Laver et sécher soigneusement {persil-plat} et {menthe}, jusqu’à ce que les feuilles soient bien sèches.
+      - texte: Laver et sécher {persil-plat} et {menthe}, jusqu’à ce que les feuilles soient bien sèches.
         duree_min: 5
-        note: mouillées, elles noircissent et rendent le taboulé aqueux
-      - texte: Effeuiller les herbes et les hacher très finement au couteau, jusqu’à obtenir de fines lanières, sans les écraser.
+        note: mouillées, elles noircissent
+      - texte: Effeuiller les herbes et les hacher très finement au couteau, jusqu’à obtenir de fines lanières.
         duree_min: 8
+        note: sans les écraser
       - texte: Couper {tomate} en petits dés et ciseler {oignon} très finement.
         duree_min: 4
-      - texte: Mélanger dans le saladier les herbes, les tomates, l’oignon et le boulgour avec {citron}, {huile-d-olive} et {poivre-noir}, jusqu’à ce que tout soit bien enrobé.
+      - texte: Mélanger herbes, tomates, oignon et boulgour avec {citron}, {huile-d-olive} et {poivre-noir}, jusqu’à ce que tout soit bien enrobé.
         duree_min: 1
       - texte: Saler avec {sel} juste avant de servir, puis goûter, jusqu’à ce que le citron domine sans piquer.
 
 conservation:
-  - Il se mange le jour même. Le lendemain, les herbes ont foncé et la tomate a rendu son eau.
-  - Préparez les herbes à l’avance si besoin, mais assaisonnez au dernier moment.
+  - "À manger le jour même : le lendemain, les herbes foncent et la tomate rend son eau."
+  - Herbes prêtes à l’avance si besoin, assaisonnement au dernier moment.
 
 si_ca_rate:
   - probleme: Le taboulé baigne dans le jus.
-    solution: Le sel a été ajouté trop tôt, ou les tomates étaient trop juteuses. Égouttez et salez à la dernière minute.
+    solution: Égouttez-le. La prochaine fois, salez à la dernière minute.
   - probleme: Les herbes sont noires et écrasées.
-    solution: Elles étaient mouillées ou le couteau ne coupait pas assez. Séchez-les bien et utilisez une lame bien aiguisée.
+    solution: La prochaine fois, séchez-les bien et prenez une lame bien aiguisée.
 
 remplacer:
   - de: boulgour fin
     vers: semoule de blé fine
     ratio: "1:1"
-    effet: Texture plus douce, moins de goût de céréale.
+    effet: Plus doux, moins de goût de céréale.
   - de: boulgour
     vers: quinoa cuit et refroidi
     ratio: "60 g de boulgour pour 120 g de quinoa cuit"
-    effet: Version sans gluten.
+    effet: Remplace le blé. En cas d’allergie au gluten, vérifiez l’étiquette du quinoa.
 
 variantes:
   - nom: Feuilles pour servir
-    texte: Au Liban, on le sert avec des feuilles de laitue romaine, de vigne ou de chou tendre, qui servent de cuillères.
+    texte: Avec des feuilles de laitue romaine, de vigne ou de chou tendre, qui servent de cuillères.
   - nom: Menthe séchée
-    texte: Une cuillère de menthe séchée renforce le parfum quand la menthe fraîche manque de goût.
+    texte: Une cuillère en plus, quand la menthe fraîche manque de goût.
 
 conseils:
-  - "Le taboulé libanais est vert, pas jaune : c’est une salade de persil avec un peu de boulgour, et non une salade de semoule."
+  - "Le taboulé libanais est vert, pas jaune : une salade de persil avec un peu de boulgour."
 
 sources:
   - titre: Recette du taboulé
@@ -93,6 +94,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-Le taboulé était d’abord une simple salade de boulgour au citron, à l’huile d’olive et aux herbes du jardin. Le persil et la menthe ont pris de plus en plus de place, et la tomate est arrivée plus tard. C’est aujourd’hui la salade libanaise par excellence, servie en mezzé ; le Liban lui consacre une journée nationale, le premier samedi de juillet.
+D’abord simple salade de boulgour au citron et aux herbes, le taboulé a reçu de plus en plus de persil et de menthe, puis la tomate. C’est la salade libanaise par excellence ; le Liban lui consacre une journée, le premier samedi de juillet.
 
-Les sources s’accordent sur l’essentiel : beaucoup de persil, de la menthe, de la tomate, de l’oignon, peu de boulgour fin trempé, du citron et de l’huile d’olive. Elles divergent sur le trempage du boulgour, dans l’eau ou simplement rincé ; cette fiche retient le rinçage, qui garde la salade sèche.
+Les sources s’accordent sur beaucoup de persil et peu de boulgour. Elles divergent sur le trempage du boulgour ; cette fiche le rince seulement, pour une salade plus sèche.

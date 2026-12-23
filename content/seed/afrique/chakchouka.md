@@ -42,31 +42,32 @@ temps:
   - titre: La compotée
     duree_min: 30
     etapes:
-      - texte: Chauffer {huile-d-olive} dans la poêle, puis y faire suer {oignon}, jusqu’à ce qu’il soit translucide.
+      - texte: Faire suer {oignon} avec {huile-d-olive} dans la poêle, jusqu’à ce que l’oignon soit translucide.
         duree_min: 4
-      - texte: Ajouter {poivron} et cuire à feu vif en remuant souvent, jusqu’à ce qu’ils ramollissent et dorent par endroits.
+      - texte: Ajouter {poivron} et cuire à feu vif en remuant, jusqu’à ce que les poivrons soient tendres et dorés par endroits.
         duree_min: 10
       - texte: Ajouter {ail}, {cumin}, {paprika} et {piment-de-cayenne}, jusqu’à ce que ça embaume.
         duree_min: 1
-      - texte: Verser {tomate}, saler avec {sel} et poivrer avec {poivre-noir}, puis laisser mijoter, jusqu’à ce que la sauce soit épaisse et les poivrons fondants.
+      - texte: Ajouter {tomate}, {sel} et {poivre-noir}, puis laisser mijoter, jusqu’à ce que la sauce soit épaisse et les poivrons fondants.
         duree_min: 15
   - titre: Les œufs
     duree_min: 8
     etapes:
-      - texte: Creuser des petits puits dans la sauce et y casser {oeuf}, un par puits.
+      - texte: Creuser des puits dans la sauce et y casser {oeuf}, un par puits.
         duree_min: 1
       - texte: Couvrir et cuire à feu doux, jusqu’à ce que les blancs soient pris et les jaunes encore coulants.
         duree_min: 6
         note: 2 à 3 min de plus pour des jaunes cuits
-      - texte: Parsemer de {coriandre} et servir aussitôt dans la poêle, avec du pain.
+      - texte: Parsemer de {coriandre} et servir aussitôt, avec du pain.
 
 conservation:
-  - La compotée sans les œufs se garde 3 jours au réfrigérateur et 3 mois au congélateur.
-  - Une fois les œufs cuits, mangez-la tout de suite.
+  - 3 jours au réfrigérateur pour la compotée sans les œufs.
+  - 3 mois au congélateur, toujours sans les œufs.
+  - Avec les œufs, à manger tout de suite.
 
 si_ca_rate:
   - probleme: Les blancs ne prennent pas alors que les jaunes cuisent.
-    solution: Couvrez bien la poêle, ou piquez délicatement les blancs avec une fourchette pour les étaler.
+    solution: Couvrez bien la poêle, ou étalez les blancs à la fourchette.
   - probleme: La sauce est trop liquide.
     solution: Laissez-la réduire à découvert avant d’ajouter les œufs.
 
@@ -74,18 +75,18 @@ remplacer:
   - de: tomates concassées en boîte
     vers: tomates fraîches pelées
     ratio: "1:1"
-    effet: En été, plus de goût. Comptez 5 min de cuisson en plus.
+    effet: Plus de goût en été, 5 min de cuisson en plus.
   - de: œufs
     vers: rien
-    effet: Une compotée de légumes végane, qui se sert en accompagnement.
+    effet: Une compotée végane, en accompagnement.
 
 variantes:
   - nom: Poivrons grillés
-    texte: Faites griller les poivrons au four avant de les peler et de les couper. Plus long, mais plus fondant et fumé.
+    texte: Grillés au four, puis pelés et coupés. Plus long, plus fondant et fumé.
   - nom: Garnie
-    texte: Avec de la merguez, du poulet ou de l’aubergine, selon les familles et les pays.
+    texte: Avec de la merguez, du poulet ou de l’aubergine.
   - nom: Au ras el hanout
-    texte: Une demi-cuillère de ras el hanout avec le cumin donne une saveur plus chaude.
+    texte: Une demi-cuillère avec le cumin, pour une saveur plus chaude.
 
 conseils:
   - Des jaunes coulants sont déconseillés aux femmes enceintes, aux jeunes enfants et aux personnes fragiles. Pour elles, cuisez jusqu’à ce que les jaunes soient pris.
@@ -103,6 +104,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-La chakchouka (ou tchoutchouka, selon les pays) est née au Maghreb : le Maroc, l’Algérie et la Tunisie la revendiquent. C’est une compotée parfumée de poivrons et de tomates, proche d’une ratatouille, que l’on mange souvent avec des œufs pochés directement dans la sauce.
+La chakchouka (ou tchoutchouka) est née au Maghreb : le Maroc, l’Algérie et la Tunisie la revendiquent. C’est une compotée de poivrons et de tomates, proche d’une ratatouille, souvent servie avec des œufs pochés dans la sauce.
 
-Les sources s’accordent sur les poivrons, la tomate, l’ail, le cumin et le paprika. Elles divergent sur les poivrons, grillés au four ou cuits à la poêle, et sur les œufs, au cœur de l’une et absents de l’autre ; cette fiche retient la poêle, plus rapide, et les œufs pochés.
+Les sources s’accordent sur les poivrons, la tomate, l’ail, le cumin et le paprika, pas sur la cuisson des poivrons ni sur les œufs. Cette fiche retient la poêle, plus rapide que le four, et les œufs pochés.

@@ -40,56 +40,60 @@ temps:
   - titre: Les légumes, un par un
     duree_min: 35
     etapes:
-      - texte: Chauffer une partie de {huile-d-olive} dans la poêle, puis y faire dorer {aubergine} à feu vif, jusqu’à ce que les dés soient dorés sur toutes les faces. Égoutter dans la passoire.
+      - texte: Dorer {aubergine} à feu vif avec une partie de {huile-d-olive}, jusqu’à ce que les dés soient dorés de tous côtés.
         duree_min: 8
-      - texte: Faire de même avec {courgette}, jusqu’à ce qu’elles soient dorées mais encore fermes. Égoutter.
+        note: puis égoutter dans la passoire
+      - texte: Dorer {courgette} de la même façon, jusqu’à ce que les dés soient dorés, mais encore fermes.
         duree_min: 7
-      - texte: Faire de même avec {poivron}, jusqu’à ce que la peau commence à cloquer. Égoutter.
+        note: puis égoutter
+      - texte: Dorer {poivron} de la même façon, jusqu’à ce que la peau commence à cloquer.
         duree_min: 8
-      - texte: Faire suer {oignon} dans le reste d’huile, jusqu’à ce qu’ils soient tendres et blonds.
+        note: puis égoutter
+      - texte: Faire suer {oignon} dans le reste d’huile, jusqu’à ce que les oignons soient tendres et blonds.
         duree_min: 6
   - titre: Le mijotage
     duree_min: 50
     etapes:
-      - texte: Peler {tomate} après 30 secondes dans l’eau bouillante, puis les épépiner et les concasser.
+      - texte: Plonger {tomate} 30 secondes dans l’eau bouillante, puis peler, épépiner et concasser.
         duree_min: 5
-      - texte: Réunir tous les légumes égouttés dans la cocotte avec les tomates, {ail}, {bouquet-garni}, {sel} et {poivre-noir}, jusqu’à ce que tout soit bien mélangé.
+      - texte: Réunir tous les légumes dans la cocotte, puis mélanger avec {ail}, {bouquet-garni}, {sel} et {poivre-noir}.
         duree_min: 2
-      - texte: Couvrir et laisser mijoter à feu très doux ou au four à 150 °C, jusqu’à ce que les légumes soient fondants mais gardent leur forme.
+      - texte: Mijoter à couvert et à feu très doux, jusqu’à ce que les légumes soient fondants, mais gardent leur forme.
         duree_min: 45
-      - texte: Retirer le bouquet garni, puis ciseler {basilic} et les ajouter au moment de servir.
+        note: ou au four à 150 °C
+      - texte: Retirer le bouquet garni, puis ciseler {basilic} au moment de servir.
 
 conservation:
-  - 3 jours au réfrigérateur ; elle est souvent meilleure le lendemain.
+  - 3 jours au réfrigérateur, souvent meilleure le lendemain.
   - 3 mois au congélateur, en portions.
   - Se mange chaude, tiède ou froide.
 
 si_ca_rate:
   - probleme: La ratatouille baigne dans l’eau.
-    solution: Faites réduire à découvert quelques minutes. La prochaine fois, dorez les légumes à feu vif et en petites quantités pour qu’ils ne cuisent pas à l’étouffée.
+    solution: Faites réduire à découvert. La prochaine fois, dorez à feu vif, en petites quantités.
   - probleme: Les légumes sont en purée.
-    solution: Le mijotage était trop long ou trop fort. Servez-la en tartinade sur du pain grillé, et raccourcissez la cuisson la prochaine fois.
+    solution: Servez-la en tartinade, et raccourcissez le mijotage la prochaine fois.
   - probleme: Les aubergines boivent toute l’huile.
-    solution: C’est normal au début. Gardez le feu vif, elles la rendent en dorant.
+    solution: C’est normal. Gardez le feu vif, elles la rendent en dorant.
 
 remplacer:
   - de: tomates fraîches
     vers: tomates pelées en boîte
     ratio: "1:1"
-    effet: Hors saison, un bon dépannage, au goût un peu plus acide.
+    effet: Un bon dépannage hors saison, un peu plus acide.
   - de: poivrons rouges et jaunes
     vers: poivrons verts
     ratio: "1:1"
-    effet: Goût plus végétal et un peu amer.
+    effet: Plus végétal et un peu amer.
 
 variantes:
   - nom: Tout ensemble
-    texte: Beaucoup de recettes cuisent les légumes ensemble dans la même cocotte, l’un après l’autre. C’est plus rapide, mais les saveurs se distinguent moins.
+    texte: Les légumes l’un après l’autre dans la même cocotte. Plus rapide, saveurs moins distinctes.
   - nom: Au four
-    texte: Le mijotage peut se faire au four, sous un papier cuisson et un couvercle, comme le recommande la recette de la Ville de Nice.
+    texte: Mijotage au four, sous papier cuisson et couvercle, comme la Ville de Nice.
 
 conseils:
-  - Dorer les légumes séparément demande de la patience, mais c’est ce qui donne à chacun son goût.
+  - Dorer les légumes un par un prend du temps, mais c’est ce qui donne à chacun son goût.
 
 sources:
   - titre: La ratatouille niçoise
@@ -104,6 +108,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-La ratatouille est un plat de Nice et de la Provence, préparé quand les légumes du soleil sont à leur meilleur, de juillet à octobre.
+Un plat de Nice et de la Provence, à son meilleur de juillet à octobre, quand les légumes du soleil sont mûrs.
 
-Les sources s’accordent sur les légumes : aubergines, courgettes, poivrons, oignons, tomates, ail, huile d’olive, herbes. Elles divergent sur la méthode : la Ville de Nice dore chaque légume à part avant de les réunir, d’autres recettes les cuisent ensemble dans la même cocotte. Cette fiche retient la cuisson séparée, plus longue mais plus savoureuse.
+Les sources s’accordent sur les légumes, pas sur la méthode : dorés à part, comme la Ville de Nice, ou cuits ensemble. Cette fiche les dore à part, plus long mais plus savoureux.

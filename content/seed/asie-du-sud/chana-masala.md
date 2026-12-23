@@ -46,53 +46,56 @@ temps:
   - titre: Le masala
     duree_min: 25
     etapes:
-      - texte: Chauffer {huile-neutre} dans la sauteuse, puis y faire revenir {oignon} avec une pincée de sel, jusqu’à ce que les bords soient bien dorés.
+      - texte: Faire revenir {oignon} dans la sauteuse avec {huile-neutre} et une pincée de sel, jusqu’à ce que les bords soient bien dorés.
         duree_min: 8
       - texte: Mixer {tomate} avec un peu d’eau, jusqu’à obtenir une purée lisse.
         duree_min: 1
       - texte: Ajouter à l’oignon {gingembre}, {ail} et {piment-vert}, jusqu’à ce que l’odeur crue disparaisse.
         duree_min: 1
-      - texte: Ajouter {curcuma}, {coriandre-en-poudre}, {piment-du-cachemire} et {garam-masala}, remuer quelques secondes, puis verser la purée de tomates, jusqu’à ce que l’huile se sépare de la sauce sur les bords.
+      - texte: Ajouter {curcuma}, {coriandre-en-poudre}, {piment-du-cachemire} et {garam-masala}, remuer quelques secondes, puis verser la purée de tomates, jusqu’à ce que l’huile se sépare sur les bords.
         duree_min: 15
   - titre: Les pois chiches
     duree_min: 12
     etapes:
-      - texte: Griller {cumin} à sec dans la petite poêle, jusqu’à ce qu’il embaume, puis l’écraser et l’ajouter au masala.
+      - texte: Griller {cumin} à sec dans la petite poêle, jusqu’à ce que ça embaume.
         duree_min: 2
-      - texte: Ajouter {pois-chiche}, {eau} et {sel}, puis laisser mijoter, jusqu’à ce que la sauce enrobe les pois chiches. Écraser quelques pois chiches à la cuillère pour épaissir.
+        note: puis l’écraser et l’ajouter au masala
+      - texte: Ajouter {pois-chiche}, {eau} et {sel}, puis laisser mijoter, jusqu’à ce que la sauce enrobe les pois chiches.
         duree_min: 8
-      - texte: Couper le feu, puis ajouter {citron} et {coriandre}, jusqu’à ce que la sauce soit vive et acidulée. Servir avec du riz, des chapatis ou des bhaturas.
+        note: en écraser quelques-uns pour épaissir
+      - texte: Couper le feu, puis ajouter {citron} et {coriandre}, jusqu’à ce que la sauce soit vive et acidulée.
+        note: à servir avec du riz, des chapatis ou des bhaturas
 
 conservation:
-  - 4 jours au réfrigérateur ; il est meilleur le lendemain.
+  - 4 jours au réfrigérateur, meilleur le lendemain.
   - 3 mois au congélateur.
 
 si_ca_rate:
   - probleme: La sauce a un goût cru d’épices.
-    solution: Le masala n’a pas assez cuit. Prolongez à feu doux jusqu’à ce que l’huile se sépare.
+    solution: Prolongez à feu doux jusqu’à ce que l’huile se sépare.
   - probleme: C’est trop épais.
     solution: Ajoutez de l’eau chaude petit à petit.
   - probleme: C’est fade.
-    solution: "Salez, puis ajoutez du citron : l’acidité est la signature du plat."
+    solution: "Ajoutez du sel, puis du citron : l’acidité est la signature du plat."
 
 remplacer:
   - de: citron
     vers: amchur (poudre de mangue verte)
     ratio: "½ citron pour 1 c. à café"
-    effet: L’acidité traditionnelle du Pendjab, ajoutée pendant la cuisson.
+    effet: L’acidité traditionnelle du Pendjab, à ajouter pendant la cuisson.
   - de: pois chiches en boîte
     vers: pois chiches secs
     ratio: "200 g secs pour 480 g cuits"
-    effet: Plus de goût. Trempez-les une nuit, puis cuisez-les environ 1 h ou 15 min en autocuiseur.
+    effet: Plus de goût. Une nuit de trempage, puis environ 1 h de cuisson, ou 15 min en autocuiseur.
 
 variantes:
   - nom: Amritsari
-    texte: À Amritsar, on le termine avec une noix de beurre, des allumettes de gingembre et de l’oignon cru.
+    texte: Fini avec une noix de beurre, du gingembre en allumettes et de l’oignon cru.
   - nom: Chole bhature
-    texte: Servi avec des bhaturas, pains frits et gonflés, il devient le chole bhature.
+    texte: Servi avec des bhaturas, des pains frits et gonflés.
 
 conseils:
-  - Pour un plat sans piment fort, retirez les graines des piments verts ou n’en mettez qu’un.
+  - Pour un plat plus doux, épépinez les piments verts ou n’en mettez qu’un.
 
 sources:
   - titre: Amritsari chana masala
@@ -109,4 +112,4 @@ sources:
 
 Le chana masala, ou chole, est un plat de pois chiches du nord de l’Inde, emblématique du Pendjab.
 
-Les sources s’accordent sur la base : oignon doré, gingembre, ail, tomate, curcuma, garam masala, piment et une touche acide. Elles divergent sur cette acidité, poudre de grenade, tamarin, amchur ou citron ; cette fiche retient le citron, facile à trouver.
+Les sources s’accordent sur l’oignon doré, le gingembre, l’ail, la tomate, les épices et une touche acide. Elles divergent sur cette acidité : grenade, tamarin, amchur ou citron. Cette fiche retient le citron, facile à trouver.

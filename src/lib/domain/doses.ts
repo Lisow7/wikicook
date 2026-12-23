@@ -133,6 +133,18 @@ export function segmenterEtape(
   return segments;
 }
 
+/**
+ * Sépare l'action de ce qu'il faut guetter : « Rincer… » puis « jusqu’à ce que l’eau soit claire ».
+ * Retire le repère du dernier morceau et le renvoie ; `null` quand la phrase continue après lui.
+ */
+export function couperGuet(segments: Segment[]): string | null {
+  const fin = segments.at(-1);
+  const m = fin?.type === "texte" && fin.valeur.match(/^(.*?),? ((?:jusqu’à|until) [^.]+)\.$/);
+  if (!fin || !m || !m[2] || /, puis | then /.test(m[2])) return null;
+  segments[segments.length - 1] = { type: "texte", valeur: `${m[1]}.` };
+  return m[2];
+}
+
 /** Le texte d'une étape, doses comprises, sans mise en forme (données structurées, impression). */
 export function etapeEnTexte(segments: readonly Segment[]): string {
   return segments.map((s) => s.valeur).join("");

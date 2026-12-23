@@ -58,7 +58,13 @@ export function recetteJsonLd(fiche: Fiche, adresse: string, images: string[], s
         numero += 1;
         return {
           "@type": "HowToStep",
-          text: etapeEnTexte(segmenterEtape(e.texte, parId, 1, fiche.langue)),
+          // La note peut porter un geste (« puis égoutter ») : elle suit l'étape.
+          text: [
+            etapeEnTexte(segmenterEtape(e.texte, parId, 1, fiche.langue)),
+            e.note && `(${e.note})`,
+          ]
+            .filter(Boolean)
+            .join(" "),
           url: `${adresse}#etape-${numero}`,
         };
       }),

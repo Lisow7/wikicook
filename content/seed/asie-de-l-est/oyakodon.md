@@ -43,30 +43,31 @@ temps:
     etapes:
       - texte: Mélanger {dashi}, {sauce-soja}, {mirin} et {sucre}, jusqu’à ce que le sucre soit dissous.
         duree_min: 1
-      - texte: Étaler {oignon} dans la poêle, verser le bouillon et porter à frémissement, jusqu’à ce que l’oignon commence à ramollir.
+      - texte: Étaler {oignon} dans la poêle et porter à frémissement avec le bouillon, jusqu’à ce que l’oignon commence à ramollir.
         duree_min: 2
-      - texte: Ajouter {poulet} et cuire à feu moyen-doux en retournant à mi-cuisson, jusqu’à ce que la chair soit blanche à cœur.
+      - texte: Ajouter {poulet} et cuire à feu moyen-doux, jusqu’à ce que la chair soit blanche à cœur.
         duree_min: 5
+        note: retourner à mi-cuisson
   - titre: L’œuf
     duree_min: 3
     etapes:
-      - texte: Battre à peine {oeuf} à la fourchette, juste pour casser les jaunes, sans les mélanger tout à fait.
+      - texte: Battre à peine {oeuf} à la fourchette, juste pour casser les jaunes.
         duree_min: 1
       - texte: Verser les deux tiers de l’œuf en cercle sur le poulet, puis couvrir, jusqu’à ce que les blancs commencent à prendre.
         duree_min: 1
-      - texte: Verser le reste de l’œuf et parsemer de {ciboule}, puis couvrir, jusqu’à ce que l’œuf soit pris mais encore crémeux.
+      - texte: Ajouter le reste de l’œuf et {ciboule}, puis couvrir, jusqu’à ce que l’œuf soit pris mais encore crémeux.
         duree_min: 1
-      - texte: Faire glisser la garniture et son bouillon sur {riz} réparti dans les bols, puis servir aussitôt.
+      - texte: Faire glisser le tout sur {riz} réparti dans les bols, puis servir aussitôt.
 
 conservation:
-  - Il se mange tout de suite ; l’œuf ne supporte pas d’être réchauffé.
-  - Le poulet mijoté dans son bouillon, sans l’œuf, se garde 2 jours au réfrigérateur.
+  - "À manger tout de suite : l’œuf ne supporte pas d’être réchauffé."
+  - 2 jours au réfrigérateur pour le poulet dans son bouillon, sans l’œuf.
 
 si_ca_rate:
   - probleme: L’œuf est dur et caoutchouteux.
-    solution: Il a trop cuit. Coupez le feu dès que les blancs sont presque pris ; la chaleur du riz finit la cuisson.
+    solution: "Coupez le feu dès que les blancs sont presque pris : la chaleur du riz finit la cuisson."
   - probleme: Le bol est trop sec.
-    solution: Versez bien tout le bouillon sur le riz. Doublez la quantité de bouillon la prochaine fois.
+    solution: Versez tout le bouillon sur le riz, et doublez-le la prochaine fois.
 
 remplacer:
   - de: dashi
@@ -80,10 +81,10 @@ remplacer:
 
 variantes:
   - nom: Au saké
-    texte: Une cuillère de saké sur le poulet, 5 min avant la cuisson, l’attendrit et parfume le plat.
+    texte: Une cuillère de saké sur le poulet, 5 min avant la cuisson. Plus tendre, plus parfumé.
 
 conseils:
-  - Au Japon, l’œuf reste crémeux. Le poulet doit, lui, être cuit à cœur. Pour une femme enceinte, un jeune enfant ou une personne fragile, cuisez l’œuf jusqu’à ce qu’il soit entièrement pris.
+  - L’œuf reste crémeux, mais le poulet doit être cuit à cœur. Pour une femme enceinte, un jeune enfant ou une personne fragile, cuisez l’œuf jusqu’à ce qu’il soit entièrement pris.
 
 sources:
   - titre: Oyakodon
@@ -98,6 +99,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-L’oyakodon est un donburi, un bol de riz garni, classique de la cuisine familiale japonaise. Son nom joue sur « parent et enfant » : le poulet et l’œuf réunis dans le même bol. On le prépare traditionnellement une portion à la fois, dans une petite poêle dédiée.
+L’oyakodon est un donburi, un bol de riz garni, classique de la cuisine familiale japonaise. Son nom joue sur « parent et enfant » : le poulet et l’œuf dans le même bol.
 
-Les sources s’accordent sur le bouillon dashi, sauce soja, mirin et sucre, l’oignon, la cuisse de poulet et l’œuf à peine pris. Elles divergent sur l’œuf, versé en une fois ou en deux ; cette fiche retient les deux temps, qui donnent un œuf plus moelleux.
+Les sources s’accordent sur le dashi, la sauce soja, le mirin, le sucre, l’oignon et la cuisse de poulet. Elles divergent sur l’œuf, versé en une fois ou en deux ; cette fiche retient les deux temps, pour un œuf plus moelleux.

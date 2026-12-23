@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  couperGuet,
   doseAffichee,
   doseDansPhrase,
   etapeEnTexte,
@@ -130,6 +131,52 @@ describe("segmenterEtape", () => {
     expect(etapeEnTexte(segmenterEtape("Ajouter {inconnu}", ingredients, 1, "fr"))).toBe(
       "Ajouter {inconnu}",
     );
+  });
+});
+
+describe("couperGuet", () => {
+  const sel = new Map<string, IngredientDose>([
+    ["sel", ing({ nom: "sel", quantite: 1, unite: "c_cafe" })],
+  ]);
+  const couper = (texte: string, langue: "fr" | "en" = "fr") => {
+    const segments = segmenterEtape(texte, sel, 1, langue);
+    const guet = couperGuet(segments);
+    return [etapeEnTexte(segments), guet];
+  };
+
+  it("met le repère à part et referme la phrase de l'action", () => {
+    expect(couper("Mijoter, puis couvrir, jusqu’à ce que la sauce épaississe.")).toEqual([
+      "Mijoter, puis couvrir.",
+      "jusqu’à ce que la sauce épaississe",
+    ]);
+    expect(couper("Mixer, jusqu’à obtenir une purée lisse.")[1]).toBe(
+      "jusqu’à obtenir une purée lisse",
+    );
+    expect(couper("Simmer, until the sauce thickens.", "en")).toEqual([
+      "Simmer.",
+      "until the sauce thickens",
+    ]);
+  });
+
+  it("marche juste après une dose", () => {
+    expect(couper("Ajouter {sel}, jusqu’à ce que ça embaume.")).toEqual([
+      "Ajouter 1\u00a0c. à café de sel.",
+      "jusqu’à ce que ça embaume",
+    ]);
+  });
+
+  it("laisse la phrase entière quand un geste suit le repère, ou sans repère", () => {
+    for (const texte of [
+      "Rincer, jusqu’à ce que l’eau soit claire, puis égoutter.",
+      "Rincer, jusqu’à ce que l’eau soit claire. Égoutter.",
+      "Couper le feu.",
+      "Saler avec {sel}",
+    ]) {
+      const [reste, guet] = couper(texte);
+      expect(guet).toBeNull();
+      expect(reste).toBe(texte.replace("{sel}", "1\u00a0c. à café de sel"));
+    }
+    expect(couperGuet([])).toBeNull();
   });
 });
 

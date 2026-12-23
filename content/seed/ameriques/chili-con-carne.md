@@ -37,38 +37,39 @@ temps:
   - titre: La base
     duree_min: 15
     etapes:
-      - texte: Chauffer {huile-neutre} dans la cocotte, puis y faire suer {oignon} et {poivron}, jusqu’à ce qu’ils soient tendres.
+      - texte: Faire suer {oignon} et {poivron} dans la cocotte avec {huile-neutre}, jusqu’à ce que les légumes soient tendres.
         duree_min: 6
-      - texte: Ajouter {ail} et {boeuf-hache}, puis émietter la viande à la cuillère, jusqu’à ce qu’elle soit dorée, sans rose.
+      - texte: Ajouter {ail} et {boeuf-hache}, puis émietter à la cuillère, jusqu’à ce que la viande soit dorée, sans rose.
         duree_min: 6
-      - texte: Ajouter {piment-en-poudre}, {cumin}, {origan} et {concentre-de-tomate}, puis remuer, jusqu’à ce que les épices embaument.
+      - texte: Ajouter {piment-en-poudre}, {cumin}, {origan} et {concentre-de-tomate} en remuant, jusqu’à ce que ça embaume.
         duree_min: 2
   - titre: Le mijotage
     duree_min: 45
     etapes:
-      - texte: Verser {tomate}, {eau} et {sel}, puis couvrir et laisser mijoter à feu doux, jusqu’à ce que la sauce épaississe.
+      - texte: Ajouter {tomate}, {eau} et {sel}, puis mijoter à couvert et à feu doux, jusqu’à ce que la sauce épaississe.
         duree_min: 30
       - texte: Ajouter {haricots-rouges} et mijoter à découvert, jusqu’à ce que le chili soit épais et nappant.
         duree_min: 15
-      - texte: Goûter et ajuster le sel et le piment. Servir avec du riz, des tortillas ou du pain de maïs.
+      - texte: Goûter, puis ajuster le sel et le piment.
+        note: à servir avec du riz, des tortillas ou du pain de maïs
 
 conservation:
-  - 4 jours au réfrigérateur ; il est meilleur réchauffé le lendemain.
+  - 4 jours au réfrigérateur, meilleur le lendemain.
   - 3 mois au congélateur.
 
 si_ca_rate:
   - probleme: C’est trop piquant.
-    solution: Ajoutez une boîte de tomates ou de haricots, et servez avec de la crème aigre ou du fromage râpé.
+    solution: Ajoutez des tomates ou des haricots, et servez avec de la crème aigre ou du fromage râpé.
   - probleme: C’est trop liquide.
-    solution: Laissez réduire à découvert, ou écrasez quelques haricots pour épaissir.
+    solution: Laissez réduire à découvert, ou écrasez quelques haricots.
   - probleme: C’est un peu acide.
-    solution: Une pincée de sucre, ou un carré de chocolat noir, arrondit la tomate.
+    solution: Ajoutez une pincée de sucre ou un carré de chocolat noir.
 
 remplacer:
   - de: bœuf haché
     vers: lentilles brunes cuites
     ratio: "500 g pour 400 g cuites"
-    effet: Version végétarienne (sin carne), à mijoter moins longtemps.
+    effet: Version végétarienne (sin carne), plus courte à mijoter.
   - de: piment en poudre pour chili
     vers: paprika fumé et piment de Cayenne
     ratio: "2 c. à café pour 1,5 de paprika et 1 pincée de Cayenne"
@@ -76,7 +77,7 @@ remplacer:
 
 variantes:
   - nom: Texan, sans haricots
-    texte: Au Texas, le chili se fait souvent sans haricots, avec du bœuf en morceaux mijoté 3 h et un mélange de piments séchés (ancho, chipotle).
+    texte: Du bœuf en morceaux, mijoté 3 h avec des piments séchés (ancho, chipotle). Fréquent au Texas.
   - nom: Haricots secs
     texte: 250 g de haricots secs, trempés 12 h puis cuits environ 1 h avant de les ajouter.
 
@@ -96,6 +97,6 @@ sources:
     consulte_le: 2026-12-17
 ---
 
-Le chili con carne (« piment avec viande ») est un ragoût de bœuf épicé né dans le sud des États-Unis, au Texas, aux influences mexicaines.
+Le chili con carne (« piment avec viande ») est né au Texas, dans le sud des États-Unis, avec des influences mexicaines.
 
-Les sources s’accordent sur la viande de bœuf, l’oignon, l’ail, le cumin, l’origan et le piment. Elles divergent sur les haricots et la forme de la viande : le chili texan se fait sans haricots, avec du bœuf en morceaux ; la version la plus répandue en France, avec du bœuf haché et des haricots rouges. Cette fiche retient cette dernière, plus rapide, et propose la texane en variante.
+Les sources s’accordent sur le bœuf, l’oignon, l’ail, le cumin, l’origan et le piment, pas sur les haricots. Cette fiche retient le bœuf haché et les haricots rouges, la version la plus répandue en France et la plus rapide ; la texane est en variante.
