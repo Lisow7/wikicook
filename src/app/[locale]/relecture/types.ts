@@ -2,6 +2,14 @@ import type { Changement } from "@/lib/domain/edition";
 
 /** Ce que renvoie GET /api/relecture (boîte « À faire »). */
 
+/** La personne conteste un premier refus. */
+export interface Contestation {
+  texte: string;
+  conteste_le: string;
+  premier_motif: string | null;
+  decide_le: string;
+}
+
 export interface Proposition {
   id: string;
   region: string;
@@ -17,6 +25,7 @@ export interface Proposition {
   a_jour: boolean;
   a_moi: boolean;
   changements: Changement[];
+  contestation?: Contestation;
 }
 
 export interface Signalement {
@@ -37,6 +46,7 @@ export interface Signalement {
   bandeau: boolean;
   statut: "received" | "in_progress";
   cree_le: string;
+  contestation?: Contestation;
 }
 
 export interface FicheAVerifier {

@@ -249,7 +249,7 @@ test("refuser : un geste pour le motif ; une autre décision envoie la première
   await page.goto(RELECTURE);
   await page.getByRole("button", { name: "Refuser" }).first().click();
   const feuille = page.getByRole("dialog", { name: "Refuser, parce que…" });
-  await expect(feuille.getByText("Camille reçoit ce message.")).toBeVisible();
+  await expect(feuille.getByText("Camille reçoit ce message et peut contester.")).toBeVisible();
   await sansViolation(page, "refuser");
   await feuille.getByLabel("Ajouter une phrase (facultatif)").fill("Le ghee contient du lait.");
   await feuille.getByRole("button", { name: /Risque pour la santé/ }).click();
@@ -328,6 +328,42 @@ test("sa propre proposition, une fiche qui a changé, une réponse attendue", as
   await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
   await expect.poll(() => envois.length).toBe(2);
   expect(envois[1]!.corps).toEqual({ id: PROPOSITIONS[0]!.id, decision: "withdrawn" });
+});
+
+test("un refus contesté revient, avec le premier motif et la réponse", async ({ page }) => {
+  const contestation = {
+    texte: "J’ai ajouté la source que vous demandiez.",
+    conteste_le: "2026-12-16T09:00:00Z",
+    premier_motif: "Pas de source. Pouvez-vous citer une source ?",
+    decide_le: "2026-12-14T09:00:00Z",
+  };
+  const { envois } = await serveur(page, {
+    propositions: [{ ...PROPOSITIONS[1], contestation }],
+  });
+  await page.goto(RELECTURE);
+  await expect(
+    page.getByRole("heading", { name: dit("Sam conteste votre refus sur « Dal tadka ».") }),
+  ).toBeVisible();
+  await expect(page.getByText(/refusé le 14 déc\.\s: pas de source/).first()).toBeVisible();
+  await expect(page.getByText(/J’ai ajouté la source/)).toBeVisible();
+  await sansViolation(page, "contestation");
+  await page.getByRole("button", { name: "Maintenir le refus" }).click();
+  const feuille = page.getByRole("dialog", { name: /Maintenir le refus, parce que/ });
+  await expect(feuille.getByText(/seconde décision est définitive/)).toBeVisible();
+  await feuille.getByRole("button", { name: /^Erreur/ }).click();
+  await dixSecondes(page);
+  await expect
+    .poll(() => envois)
+    .toEqual([
+      {
+        route: "relecture/proposition",
+        corps: {
+          id: PROPOSITIONS[1]?.id,
+          decision: "refused",
+          motif: "Erreur. Ce changement introduit une erreur dans la recette.",
+        },
+      },
+    ]);
 });
 
 test("un signalement : corriger la fiche, puis dire que c'est fait", async ({ page, context }) => {

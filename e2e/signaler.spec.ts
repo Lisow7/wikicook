@@ -151,6 +151,8 @@ test("échecs : trop d'envois, anti-robot, serveur en panne ; le texte reste gar
   await expect(page.getByLabel("Ce qui serait juste")).toHaveValue("25 g de ghee");
 });
 
+const REFUSE = "77777777-7777-4777-8777-777777777777";
+
 test("« Ma participation » : liste, statuts, réponse du relecteur, vide et panne", async ({
   page,
 }) => {
@@ -185,6 +187,7 @@ test("« Ma participation » : liste, statuts, réponse du relecteur, vide et pa
             reponse: "La fiche cite déjà deux sources qui disent 40 min.",
             cree_le: "2026-11-28T10:00:00Z",
             maj_le: "2026-11-29T10:00:00Z",
+            recours: { id: REFUSE, texte: null, contestable: true },
           },
         ],
       },
@@ -197,6 +200,33 @@ test("« Ma participation » : liste, statuts, réponse du relecteur, vide et pa
   await expect(page.getByText("Refusé", { exact: true })).toBeVisible();
   await expect(page.getByText("Merci, c’était une faute de frappe.")).toBeVisible();
   await sansViolation(page, "participation");
+
+  // Contester le refus : dire pourquoi, une panne garde le texte, puis la confirmation.
+  let statut = 503;
+  let envoye: unknown = null;
+  await page.route("**/api/participation/contester", (r) => {
+    envoye = r.request().postDataJSON();
+    return r.fulfill({ status: statut, json: {} });
+  });
+  const champ = page.getByLabel("Contester");
+  await expect(champ).toHaveCount(1);
+  await page.getByRole("button", { name: "Envoyer" }).click();
+  await expect(page.getByText("Dites pourquoi, en quelques mots.")).toBeVisible();
+  await champ.fill("Mon livre dit 50 min.");
+  await page.getByRole("button", { name: "Envoyer" }).click();
+  await expect(page.getByText(/Votre texte est gardé ici/)).toBeVisible();
+  await expect(champ).toHaveValue("Mon livre dit 50 min.");
+  await sansViolation(page, "contester");
+  statut = 200;
+  await page.getByRole("button", { name: "Envoyer" }).click();
+  await expect(page.getByText(/Un relecteur va relire votre demande/)).toBeFocused();
+  await expect(page.getByText("Mon livre dit 50 min.")).toBeVisible();
+  await expect(champ).toHaveCount(0);
+  expect(envoye).toEqual({
+    genre: "signalement",
+    id: REFUSE,
+    texte: "Mon livre dit 50 min.",
+  });
 
   await page.getByRole("tab", { name: "Contributions" }).click();
   await expect(page.getByText(/Vous n’avez encore rien modifié/)).toBeVisible();
@@ -244,8 +274,8 @@ test("de bout en bout : session anonyme, signalement en base, fil Discord, « Ma
   page,
 }) => {
   test.skip(
-    !process.env.DISCORD_WEBHOOK_SIGNALEMENTS,
-    "Base locale et faux Discord seulement en CI (DISCORD_WEBHOOK_SIGNALEMENTS)",
+    !process.env.DISCORD_WEBHOOK_SIGNALEMENTS || !process.env.CRON_SECRET,
+    "Base locale et faux Discord seulement en CI (DISCORD_WEBHOOK_SIGNALEMENTS, CRON_SECRET)",
   );
   await fauxTurnstile(page);
   await page.goto(`${FICHE}?genre=error&cible=temps`);
@@ -273,11 +303,26 @@ test("de bout en bout : session anonyme, signalement en base, fil Discord, « Ma
     page.getByRole("heading", { name: /Dal tadka · temps et portions/ }).first(),
   ).toBeVisible();
 
+  // Pas urgent : rien ne part tout de suite, le résumé du jour le compte. Il demande sa clé.
   // Un deuxième signalement garde la même session anonyme (même code de suivi).
   await page.goto(`${FICHE}?genre=error&cible=sources`);
   await page.getByRole("button", { name: "Source", exact: true }).click();
   await page.getByRole("button", { name: "Envoyer" }).click();
   await expect(page.getByText(code)).toBeVisible();
+
+  const messages = async () =>
+    (await (await page.request.get("http://127.0.0.1:3199/messages")).json()) as {
+      thread_name?: string;
+      content?: string;
+    }[];
+  expect((await messages()).filter((m) => m.thread_name?.includes("Sources"))).toEqual([]);
+  expect((await page.request.get("/api/taches/resume")).status()).toBe(401);
+  const resume = await page.request.get("/api/taches/resume", {
+    headers: { authorization: `Bearer ${process.env.CRON_SECRET ?? ""}` },
+  });
+  expect(await resume.json()).toEqual({ envoye: true });
+  const titres = (await messages()).map((m) => m.thread_name ?? "");
+  expect(titres.some((x) => /^\[Résumé\] \d+ personnes? attend/.test(x))).toBe(true);
 
   // Un allergène signalé : la fiche affiche tout de suite le bandeau d'avertissement (F4).
   await expect

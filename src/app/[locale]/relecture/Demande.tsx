@@ -7,7 +7,7 @@ import styles from "../modifier/[region]/[slug]/editeur.module.css";
 import r from "./a-faire.module.css";
 import { Changements, DeuxTextes, useLibelle } from "./Difference";
 import { Raisons, type Raison } from "./Raisons";
-import type { Proposition, Signalement } from "./types";
+import type { Contestation, Proposition, Signalement } from "./types";
 import type { Decision } from "./useDecisions";
 
 /**
@@ -18,6 +18,9 @@ import type { Decision } from "./useDecisions";
 export type Ligne =
   | { genre: "proposition"; id: string; p: Proposition }
   | { genre: "signalement"; id: string; s: Signalement };
+
+export const contestationDe = (l: Ligne): Contestation | undefined =>
+  l.genre === "signalement" ? l.s.contestation : l.p.contestation;
 
 const REFUS = ["erreur", "source", "sante", "copie", "spam"] as const;
 const CLASSER = ["juste", "deja", "flou", "spam"] as const;
@@ -31,9 +34,14 @@ export function usePhrase() {
     if (l.genre === "signalement") {
       const { s } = l;
       const quoi = t(`${s.genre === "illegal" ? "illicites" : "erreurs"}.${s.type}`);
+      if (s.contestation)
+        return s.titre
+          ? t("contesteSignalement", { quoi, titre: s.titre })
+          : t("contestePage", { quoi });
       return s.titre ? t("signale", { quoi, titre: s.titre }) : t("signalePage", { quoi });
     }
     const { p } = l;
+    if (p.contestation) return t("conteste", { auteur: p.auteur, titre: p.titre });
     const [c] = p.changements;
     const quoi =
       !c || p.changements.length > 1
@@ -63,17 +71,29 @@ export function useReperes(maintenant: Date) {
     const connus = ["entete", "temps", "sources", "photo", "page", "autre"];
     return connus.includes(genre) ? tp(`cibles.${genre}`) : cible;
   };
-  const reperes = (l: Ligne): string =>
-    (l.genre === "signalement"
-      ? [age(l.s.cree_le), ou(l.s.cible), l.s.statut === "in_progress" ? t("priseEnCharge") : ""]
-      : [
-          age(l.p.cree_le),
-          l.p.changements.length === 1 && l.p.changements[0] ? libelle(l.p.changements[0]) : "",
-          l.p.categories.includes("nouveau_compte") ? t("nouveauCompte") : "",
-        ]
+  const refuse = (c: Contestation): string => {
+    const quand = format.dateTime(new Date(c.decide_le), { day: "numeric", month: "short" });
+    // Le motif choisi d'un geste commence par sa raison : « Pas de source. Pouvez-vous… »
+    const motif = c.premier_motif?.split(/[.!?…](?:\s|$)/)[0]?.slice(0, 80);
+    return motif
+      ? t("refuseLe", { quand, motif: motif.charAt(0).toLowerCase() + motif.slice(1) })
+      : t("refuseLeSeul", { quand });
+  };
+  const reperes = (l: Ligne): string => {
+    const contestation = contestationDe(l);
+    if (contestation) return [age(contestation.conteste_le), refuse(contestation)].join(" · ");
+    return (
+      l.genre === "signalement"
+        ? [age(l.s.cree_le), ou(l.s.cible), l.s.statut === "in_progress" ? t("priseEnCharge") : ""]
+        : [
+            age(l.p.cree_le),
+            l.p.changements.length === 1 && l.p.changements[0] ? libelle(l.p.changements[0]) : "",
+            l.p.categories.includes("nouveau_compte") ? t("nouveauCompte") : "",
+          ]
     )
       .filter(Boolean)
       .join(" · ");
+  };
   return { age, reperes };
 }
 
@@ -112,6 +132,13 @@ export function Demande({
   ) : null;
 
   const meta = <p className={r.meta}>{reperes(ligne)}</p>;
+  const contestation = contestationDe(ligne);
+  const reponseDeLaPersonne = contestation ? (
+    <p className={r.motif}>
+      <small>{t("saContestation")}</small>
+      {t("citation", { texte: contestation.texte })}
+    </p>
+  ) : null;
 
   if (ligne.genre === "signalement") {
     const { s } = ligne;
@@ -153,6 +180,7 @@ export function Demande({
             <small>{t("nomEmailAide")}</small>
           </p>
         ) : null}
+        {reponseDeLaPersonne}
         {s.bandeau ? <p className={r.motif}>{t("bandeau")}</p> : null}
         <div className={r.boutons}>
           <button
@@ -162,7 +190,7 @@ export function Demande({
             aria-keyshortcuts={raccourci("R")}
             onClick={() => setFeuille("classer")}
           >
-            {t("classer")}
+            {contestation ? t("maintenir") : t("classer")}
             {lettre("R")}
           </button>
           {aCorriger ? (
@@ -203,8 +231,8 @@ export function Demande({
         </div>
         {feuille === "classer" ? (
           <Raisons
-            titre={t("classerParce")}
-            aide={t("aidePersonne")}
+            titre={contestation ? t("maintenirParce") : t("classerParce")}
+            aide={contestation ? t("aideFin") : t("aideClasser")}
             raisons={
               illicite ? raisons("classements", CLASSER_ILLICITE) : raisons("classements", CLASSER)
             }
@@ -258,6 +286,7 @@ export function Demande({
         </p>
       ))}
       <p className={r.motif}>{t("citation", { texte: p.motif })}</p>
+      {reponseDeLaPersonne}
       {p.a_moi ? <p className={r.motif}>{t("aMoi")}</p> : null}
       {p.a_jour ? null : <p className={r.alerte}>{t("pasAJour")}</p>}
       <div className={r.boutons}>
@@ -268,7 +297,7 @@ export function Demande({
           aria-keyshortcuts={raccourci("R")}
           onClick={() => (p.a_moi ? envoi("withdrawn", t("retiree")) : setFeuille("refuser"))}
         >
-          {p.a_moi ? t("retirer") : t("refuser")}
+          {p.a_moi ? t("retirer") : contestation ? t("maintenir") : t("refuser")}
           {lettre("R")}
         </button>
         {p.a_jour ? (
@@ -307,8 +336,8 @@ export function Demande({
       </div>
       {feuille === "refuser" ? (
         <Raisons
-          titre={t("refuserParce")}
-          aide={t("aideAuteur", { auteur: p.auteur })}
+          titre={contestation ? t("maintenirParce") : t("refuserParce")}
+          aide={contestation ? t("aideFin") : t("aideAuteur", { auteur: p.auteur })}
           raisons={REFUS.map((cle) => ({
             cle,
             titre: t(`refus.${cle}`),

@@ -860,7 +860,16 @@
     },
     "reprendre": "Reprendre dans l’éditeur",
     "motifContribution": "Votre motif",
-    "merci": "Merci, votre modification est en ligne."
+    "merci": "Merci, votre modification est en ligne.",
+    "contester": "Contester",
+    "contesterExemple": "Dites pourquoi, ou ajoutez une source",
+    "contesterEnvoyer": "Envoyer",
+    "contesterVide": "Dites pourquoi, en quelques mots.",
+    "contesterEnvoye": "C’est envoyé. Un relecteur va relire votre demande.",
+    "contesterFini": "Cette décision ne peut plus être contestée.",
+    "contesterTrop": "Vous avez déjà contesté 5 fois aujourd’hui. Réessayez demain.",
+    "contesterPanne": "Pas envoyé : le serveur ne répond pas. Votre texte est gardé ici.",
+    "votreContestation": "Votre contestation"
   },
   "Modifier": {
     "titre": "Modifier",
@@ -1140,7 +1149,7 @@
     "refuser": "Refuser",
     "refusee": "Refusé : {raison}.",
     "refuserParce": "Refuser, parce que…",
-    "aideAuteur": "{auteur} reçoit ce message.",
+    "aideAuteur": "{auteur} reçoit ce message et peut contester.",
     "refus": {
       "erreur": "Erreur",
       "source": "Pas de source",
@@ -1231,7 +1240,17 @@
       "faite": "{titre} est vérifiée.",
       "corriger": "Corriger",
       "restaurer": "Restaurer une ancienne version"
-    }
+    },
+    "conteste": "{auteur} conteste votre refus sur « {titre} ».",
+    "contesteSignalement": "On conteste votre refus : {quoi} dans « {titre} ».",
+    "contestePage": "On conteste votre refus : {quoi} sur une page du site.",
+    "refuseLe": "refusé le {quand} : {motif}",
+    "refuseLeSeul": "refusé le {quand}",
+    "saContestation": "Sa réponse à votre refus",
+    "maintenir": "Maintenir le refus",
+    "maintenirParce": "Maintenir le refus, parce que…",
+    "aideFin": "La personne lit ce message. Cette seconde décision est définitive.",
+    "aideClasser": "La personne lit ce message dans « Ma participation » et peut contester."
   },
   "Decider": {
     "annuler": "Annuler",

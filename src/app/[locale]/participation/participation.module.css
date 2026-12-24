@@ -112,3 +112,56 @@
   font-weight: 700;
   text-underline-offset: 3px;
 }
+
+.contester {
+  margin: var(--e-4) 0 0;
+}
+
+.contester label {
+  display: block;
+  margin-bottom: var(--e-2);
+  font-weight: 700;
+}
+
+.contester textarea {
+  width: 100%;
+  min-height: 72px;
+  padding: var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+  background: var(--surface);
+  color: var(--encre);
+  font: 16px/1.4 var(--police-texte);
+  resize: vertical;
+}
+
+.contester textarea::placeholder {
+  color: var(--galet);
+  opacity: 1;
+}
+
+.contester textarea[aria-invalid="true"] {
+  border: 2px solid var(--etat-urgent);
+}
+
+.contester .contour {
+  min-height: 48px;
+  margin-top: var(--e-2);
+}
+
+.erreur {
+  margin: var(--e-2) 0 0;
+  color: var(--etat-urgent);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.envoyee {
+  margin: var(--e-3) 0 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.reponse[data-statut="contestee"] {
+  border-left-color: var(--galet);
+}

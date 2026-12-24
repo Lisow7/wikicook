@@ -10,7 +10,7 @@ import { difference, motsRemplaces } from "@/lib/domain/differences";
 import styles from "../modifier/[region]/[slug]/editeur.module.css";
 import r from "./a-faire.module.css";
 import { Annonce } from "./Annonce";
-import { Demande, usePhrase, useReperes, type Ligne } from "./Demande";
+import { contestationDe, Demande, usePhrase, useReperes, type Ligne } from "./Demande";
 import { useNommer } from "./Difference";
 import { restauration, Restaurer } from "./Restaurer";
 import type { Boite, Directe, FicheARestaurer, Signalement } from "./types";
@@ -42,12 +42,18 @@ const PREMIERES = 3;
 
 function groupeDe(l: Ligne): Groupe {
   if (l.genre === "signalement")
-    return l.s.genre === "illegal" ? "illicite" : l.s.bandeau ? "sante" : "attend";
+    return l.s.genre === "illegal"
+      ? "illicite"
+      : l.s.bandeau || l.s.type === "allergene"
+        ? "sante"
+        : "attend";
   if (l.p.statut === "asked") return "auteur";
   return l.p.urgence === 1 || l.p.alertes.length > 0 ? "sante" : "attend";
 }
 
-const creeLe = (l: Ligne) => (l.genre === "signalement" ? l.s.cree_le : l.p.cree_le);
+/** Depuis quand la personne attend. */
+const creeLe = (l: Ligne) =>
+  contestationDe(l)?.conteste_le ?? (l.genre === "signalement" ? l.s.cree_le : l.p.cree_le);
 
 function adresses(langue: "fr" | "en", region: string | null, slug: string | null) {
   const reg = region ? regionParId(region) : undefined;
