@@ -394,7 +394,9 @@ test("un contenu illicite se règle avec une réponse motivée", async ({ page }
 });
 
 test("vérifier une fiche : 4 points, puis « Vérifiée »", async ({ page, isMobile }) => {
-  const { envois } = await serveur(page, { fiches: [FICHES[0], { ...FICHES[1], a_moi: true }] });
+  const aMoi = { ...FICHES[1], a_moi: true };
+  const boite = { fiches: [FICHES[0], aMoi] };
+  const { envois } = await serveur(page, boite);
   await page.goto(RELECTURE);
   await expect(page.getByText("Personne n’attend.").first()).toBeVisible();
   if (isMobile) await page.getByRole("button", { name: "Vérifier Dal tadka" }).click();
@@ -409,6 +411,8 @@ test("vérifier une fiche : 4 points, puis « Vérifiée »", async ({ page, isM
   await sansViolation(page, "vérifier");
   await marquer.click();
   await expect(page.getByRole("status")).toHaveText("Dal tadka est vérifiée.");
+  // Après l'envoi, la page relit la boîte : la fiche vérifiée n'y est plus.
+  boite.fiches = [aMoi];
   await page.mouse.move(0, 0);
   await dixSecondes(page);
   await expect
