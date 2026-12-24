@@ -1048,7 +1048,9 @@
       "cuisson_min": "cuisson",
       "niveau": "niveau",
       "prix": "prix"
-    }
+    },
+    "envoyerEssai": "Envoyer l’essai",
+    "essaiSuite": "Envoyer l’essai…"
   },
   "Relecture": {
     "titre": "À faire",
@@ -1250,7 +1252,17 @@
     "maintenir": "Maintenir le refus",
     "maintenirParce": "Maintenir le refus, parce que…",
     "aideFin": "La personne lit ce message. Cette seconde décision est définitive.",
-    "aideClasser": "La personne lit ce message dans « Ma participation » et peut contester."
+    "aideClasser": "La personne lit ce message dans « Ma participation » et peut contester.",
+    "entrainer": "S’entraîner dans le bac à sable",
+    "toutFaitEssai": "C’était un essai : personne n’a rien reçu.",
+    "essai": {
+      "acceptee": "Accepté. {auteur} recevrait un merci.",
+      "accepteeAMoi": "Accepté. Ce serait en ligne pour tous.",
+      "aideAuteur": "{auteur} recevrait ce message et pourrait contester.",
+      "aideClasser": "La personne lirait ce message et pourrait contester.",
+      "corrige": "Corrigé. La personne recevrait un merci.",
+      "demandee": "Question posée, pour de faux."
+    }
   },
   "Decider": {
     "annuler": "Annuler",
@@ -1417,5 +1429,13 @@
     "reglages": "Choisir mes e-mails dans les réglages",
     "invalide": "Ce lien ne marche pas ou plus. Vous pouvez choisir vos e-mails dans les réglages, une fois connecté.",
     "erreur": "Le serveur ne répond pas. Réessayez dans un moment depuis le lien de l’e-mail."
+  },
+  "BacASable": {
+    "titre": "Bac à sable",
+    "bande": "Essai : rien n’est envoyé",
+    "recommencer": "Recommencer",
+    "modifier": "Modifier la fiche d’essai",
+    "quitter": "Quitter le bac à sable",
+    "retour": "‹ Retour au bac à sable"
   }
 }

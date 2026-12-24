@@ -1,0 +1,56 @@
+name: Copie des fiches
+
+# Chaque lundi : copie publique des fiches en ligne dans la branche `copie-fiches`, un fichier par
+# fiche, sans pseudo ni compte. Aucun secret : tout vient de l'adresse publique /api/fiches/copie.
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: copie-fiches
+
+jobs:
+  copier:
+    name: Copier les fiches en ligne
+    # Pas dans les copies du dépôt faites par d'autres.
+    if: github.repository == 'Lisow7/wikicook'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # pour la branche `copie-fiches` ; `dev` et `main` restent protégées
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Lire les fiches et enregistrer ce qui a changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCHE: copie-fiches
+        run: |
+          copie="$RUNNER_TEMP/copie"
+          depot="https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git init -q -b "$BRANCHE" "$copie"
+          # La première fois, la branche n'existe pas encore.
+          if git ls-remote --exit-code "$depot" "refs/heads/$BRANCHE" > /dev/null; then
+            git -C "$copie" fetch -q --depth 1 "$depot" "$BRANCHE"
+            git -C "$copie" reset -q --hard FETCH_HEAD
+          fi
+          node --experimental-strip-types scripts/contenu/copie.mts "$copie"
+          git -C "$copie" add -A
+          if git -C "$copie" diff --cached --quiet; then
+            echo "Rien n'a changé."
+            exit 0
+          fi
+          git -C "$copie" -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "content: fiches en ligne au $(date -u +%F)"
+          git -C "$copie" push -q "$depot" "$BRANCHE"

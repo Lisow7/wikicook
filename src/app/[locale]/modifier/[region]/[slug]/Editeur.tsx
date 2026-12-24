@@ -31,6 +31,12 @@ interface Props {
   langue: "fr" | "en";
   fiche: { id: string; titre: string; adresse: string; signaler: string };
   lexique: readonly EntreeLexique[];
+  /** Bac à sable des relecteurs : ni compte, ni base, ni brouillon ; l'envoi reste dans la page. */
+  essai?: {
+    depart: FicheJson;
+    contenu: FicheJson;
+    envoyer: (contenu: FicheJson, motif: string) => void;
+  };
 }
 
 interface Compte {
@@ -108,12 +114,16 @@ function texteCourt(v: Json | undefined): string {
   return JSON.stringify(v);
 }
 
-export function Editeur({ langue, fiche, lexique }: Props) {
+export function Editeur({ langue, fiche, lexique, essai }: Props) {
   const t = useTranslations("Modifier");
-  const [ecran, setEcran] = useState<Ecran>({ e: "chargement" });
+  const [ecran, setEcran] = useState<Ecran>({ e: essai ? "edition" : "chargement" });
   const [compte, setCompte] = useState<Compte | null>(null);
-  const [edition, setEdition] = useState<Edition | null>(null);
-  const [contenu, setContenu] = useState<FicheJson | null>(null);
+  const [edition, setEdition] = useState<Edition | null>(
+    essai ? { recette: "", base: "", contenu: essai.depart, versions: 1 } : null,
+  );
+  const [contenu, setContenu] = useState<FicheJson | null>(
+    essai ? structuredClone(essai.contenu) : null,
+  );
   const [motif, setMotif] = useState("");
   const [retrouve, setRetrouve] = useState<Brouillon | null>(null);
   const [accepte, setAccepte] = useState(false);
@@ -172,10 +182,11 @@ export function Editeur({ langue, fiche, lexique }: Props) {
     }
   }, [fiche.id]);
 
+  const lire = !essai;
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture au chargement
-    void charger();
-  }, [charger]);
+    if (lire) void charger();
+  }, [charger, lire]);
 
   // Le brouillon est gardé sur l'appareil à chaque changement (F3).
   useEffect(() => {
@@ -282,6 +293,7 @@ export function Editeur({ langue, fiche, lexique }: Props) {
     setErreurEnvoi("");
     setApercu(null);
     setEcran({ e: "envoi" });
+    if (essai) return;
     try {
       const r = await fetch("/api/fiches/apercu", {
         method: "POST",
@@ -316,6 +328,7 @@ export function Editeur({ langue, fiche, lexique }: Props) {
       document.getElementById("motif")?.focus();
       return;
     }
+    if (essai) return essai.envoyer(contenu, motif.trim());
     if (!navigator.onLine) return setErreurEnvoi("horsLigne");
     setEnvoi(true);
     setErreurEnvoi("");
@@ -671,7 +684,7 @@ export function Editeur({ langue, fiche, lexique }: Props) {
           </ul>
         ) : null}
         <div className={styles.pied}>
-          <p className={styles.aide}>{t("signature")}</p>
+          {essai ? null : <p className={styles.aide}>{t("signature")}</p>}
           <div className={styles.boutons}>
             <button
               type="button"
@@ -685,7 +698,7 @@ export function Editeur({ langue, fiche, lexique }: Props) {
                 ? t("envoi")
                 : erreurEnvoi === "horsLigne" || erreurEnvoi === "indisponible"
                   ? t("reessayerEnvoi")
-                  : t("publier")}
+                  : t(essai ? "envoyerEssai" : "publier")}
             </button>
           </div>
         </div>
@@ -1123,7 +1136,7 @@ export function Editeur({ langue, fiche, lexique }: Props) {
       <div className={styles.barre}>
         <p className={styles.aide}>
           {t("nbModifications", { nombre: liste.length })}
-          {liste.length > 0 ? ` · ${t("brouillonGarde")}` : ""}
+          {liste.length > 0 && !essai ? ` · ${t("brouillonGarde")}` : ""}
         </p>
         <button
           type="button"
@@ -1131,7 +1144,7 @@ export function Editeur({ langue, fiche, lexique }: Props) {
           disabled={liste.length === 0}
           onClick={() => void allerEnvoi()}
         >
-          {t("publierSuite")}
+          {t(essai ? "essaiSuite" : "publierSuite")}
         </button>
       </div>
       <FeuilleIngredient

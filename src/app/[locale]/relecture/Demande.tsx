@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { envoyer } from "@/lib/compte/client";
 import styles from "../modifier/[region]/[slug]/editeur.module.css";
 import r from "./a-faire.module.css";
 import { Changements, DeuxTextes, useLibelle } from "./Difference";
 import { Raisons, type Raison } from "./Raisons";
 import type { Contestation, Proposition, Signalement } from "./types";
 import type { Decision } from "./useDecisions";
+import { useEnvoi } from "./useEnvoi";
 
 /**
  * Une demande de la boîte « À faire » : une phrase, la différence, deux boutons. Les boutons portent
@@ -121,6 +121,7 @@ export function Demande({
 }: Props) {
   const t = useTranslations("Relecture");
   const { reperes } = useReperes(maintenant);
+  const { essai, envoyer } = useEnvoi();
   const [feuille, setFeuille] = useState<Feuille>(null);
   const lettre = (l: string) => (touches ? <kbd aria-hidden="true">{l}</kbd> : null);
   const raccourci = (l: string) => (touches ? l : undefined);
@@ -157,7 +158,9 @@ export function Demande({
         texte: t(`${groupe}Textes.${cle}`),
       }));
     const corrige = () =>
-      illicite ? setFeuille("traiter") : traiter("fixed", t("corrigeReponse"), t("corrige"));
+      illicite
+        ? setFeuille("traiter")
+        : traiter("fixed", t("corrigeReponse"), t(essai ? "essai.corrige" : "corrige"));
     // D'abord l'éditeur ; au retour, le même bouton dit que c'est fait.
     const aCorriger = liens.editeur && s.statut === "received";
     return (
@@ -232,7 +235,7 @@ export function Demande({
         {feuille === "classer" ? (
           <Raisons
             titre={contestation ? t("maintenirParce") : t("classerParce")}
-            aide={contestation ? t("aideFin") : t("aideClasser")}
+            aide={contestation ? t("aideFin") : t(essai ? "essai.aideClasser" : "aideClasser")}
             raisons={
               illicite ? raisons("classements", CLASSER_ILLICITE) : raisons("classements", CLASSER)
             }
@@ -307,7 +310,12 @@ export function Demande({
             data-action="oui"
             aria-keyshortcuts={raccourci("A")}
             onClick={() =>
-              envoi("validated", p.a_moi ? t("accepteeAMoi") : t("acceptee", { auteur: p.auteur }))
+              envoi(
+                "validated",
+                p.a_moi
+                  ? t(essai ? "essai.accepteeAMoi" : "accepteeAMoi")
+                  : t(essai ? "essai.acceptee" : "acceptee", { auteur: p.auteur }),
+              )
             }
           >
             {t("accepter")}
@@ -319,7 +327,9 @@ export function Demande({
             className={r.plein}
             data-action="oui"
             aria-keyshortcuts={raccourci("A")}
-            onClick={() => envoi("asked", t("demandee"), t("reprendreMessage"))}
+            onClick={() =>
+              envoi("asked", t(essai ? "essai.demandee" : "demandee"), t("reprendreMessage"))
+            }
           >
             {t("reprendre", { auteur: p.auteur })}
             {lettre("A")}
@@ -337,7 +347,11 @@ export function Demande({
       {feuille === "refuser" ? (
         <Raisons
           titre={contestation ? t("maintenirParce") : t("refuserParce")}
-          aide={contestation ? t("aideFin") : t("aideAuteur", { auteur: p.auteur })}
+          aide={
+            contestation
+              ? t("aideFin")
+              : t(essai ? "essai.aideAuteur" : "aideAuteur", { auteur: p.auteur })
+          }
           raisons={REFUS.map((cle) => ({
             cle,
             titre: t(`refus.${cle}`),
@@ -357,7 +371,7 @@ export function Demande({
           fermer={() => setFeuille(null)}
           choisir={(m) => {
             setFeuille(null);
-            envoi("asked", t("demandee"), m);
+            envoi("asked", t(essai ? "essai.demandee" : "demandee"), m);
           }}
         />
       ) : null}

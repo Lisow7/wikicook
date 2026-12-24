@@ -4,7 +4,7 @@ import { Icone } from "@/components/Navigation/icones";
 import { Link } from "@/i18n/navigation";
 import styles from "./EnTete.module.css";
 
-type Retour = "/" | "/carnet" | "/reglages" | "/reglages/donnees" | "/participation";
+type Retour = "/" | "/carnet" | "/reglages" | "/reglages/donnees" | "/participation" | "/relecture";
 
 /**
  * En-tête des pages « application » (carnet, réglages, planche J4) : retour à gauche,
