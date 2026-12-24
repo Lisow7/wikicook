@@ -108,8 +108,11 @@ export type Ingredient = z.infer<typeof ingredient>;
 export type Etape = z.infer<typeof etape>;
 export type Source = z.infer<typeof source>;
 
-/** Une fiche complète : l'en-tête YAML validé, plus l'histoire (paragraphes du corps). */
-export type Fiche = FicheEnTete & { histoire: string[] };
+/**
+ * Une fiche complète : l'en-tête YAML validé, plus l'histoire (paragraphes du corps). `verifieeLe` :
+ * depuis quand la version en ligne est vérifiée, connu seulement de la base.
+ */
+export type Fiche = FicheEnTete & { histoire: string[]; verifieeLe?: string };
 
 /**
  * Règles qui croisent plusieurs champs (le schéma seul ne les voit pas).

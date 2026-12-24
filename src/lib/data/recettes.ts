@@ -31,6 +31,8 @@ const ligneBase = z.object({
   slug: z.string(),
   statut: z.string(),
   contenu: z.record(z.string(), z.unknown()),
+  // Absente tant que la base n'a pas la migration « deux états ».
+  verifiee_le: z.string().nullish(),
 });
 
 /** Revalide une version lue en base ; null (et signalé à Sentry) si elle ne passe pas. */
@@ -55,7 +57,8 @@ export function ficheDeLaBase(ligne: unknown): Fiche | null {
   ) {
     return null;
   }
-  return { ...fiche.data, histoire: paragraphes.data };
+  const { verifiee_le: le } = lue.data;
+  return { ...fiche.data, histoire: paragraphes.data, ...(le ? { verifieeLe: le } : {}) };
 }
 
 /** Appelle une fonction publique de la base, mise en cache jusqu'à la prochaine publication. */

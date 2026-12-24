@@ -8,9 +8,13 @@ test.beforeEach(async ({ page }) => {
   await page.goto(DAL);
 });
 
-test("la fiche s'affiche avec son en-tête et son statut honnête", async ({ page, viewport }) => {
+test("la fiche s'affiche avec son en-tête, sans marque tant qu'elle n'est pas vérifiée", async ({
+  page,
+  viewport,
+}) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dal tadka");
-  await expect(page.getByRole("link", { name: /Brouillon : pas encore relue/ })).toBeVisible();
+  await expect(page.locator("main")).not.toContainText(/brouillon|à relire/i);
+  await expect(page.locator("main summary", { hasText: "Vérifiée" })).toHaveCount(0);
   await expect(page.getByRole("list", { name: "En bref" })).toContainText("Végétarien");
   await expect(page.locator("main")).not.toContainText(/testée/i);
   // Téléphone (planche F16) : le retour de l'en-tête remplace le fil d'Ariane.

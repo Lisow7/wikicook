@@ -48,6 +48,7 @@
 
 /* Premier écran (planche F16, B1) : temps, régime, allergènes, puis les ingrédients. */
 .titreLigne {
+  position: relative;
   display: flex;
   gap: 10px;
   align-items: flex-start;

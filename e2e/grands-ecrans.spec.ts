@@ -214,7 +214,7 @@ test.describe("ordinateur", () => {
   test("page fixe : le sommaire à gauche reste à l'écran et mène aux parties", async ({ page }) => {
     await page.goto("/fr/comment-on-verifie");
     const sommaire = page.getByRole("navigation", { name: "Sommaire" });
-    const texte = page.getByRole("heading", { name: "Les trois statuts" });
+    const texte = page.getByRole("heading", { name: "Les deux états" });
     const [s, x] = [(await sommaire.boundingBox())!, (await texte.boundingBox())!];
     expect(s.x + s.width).toBeLessThan(x.x);
     await sommaire.getByRole("link", { name: "Tout est visible" }).click();

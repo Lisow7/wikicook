@@ -21,9 +21,15 @@ describe("fiche lue en base", () => {
     expect(f?.histoire).toEqual(dal.histoire);
     expect(f?.statut).toBe("a_relire");
     // Une fiche relue en base reste affichée « vérifiée ».
-    expect(
-      ficheDeLaBase(ligne(JSON.parse(JSON.stringify(dal)), { statut: "verified" }))?.statut,
-    ).toBe("verifiee");
+    const verifiee = ficheDeLaBase(
+      ligne(JSON.parse(JSON.stringify(dal)), {
+        statut: "verified",
+        verifiee_le: "2027-01-05T09:00:00+00:00",
+      }),
+    );
+    expect(verifiee?.statut).toBe("verifiee");
+    expect(verifiee?.verifieeLe).toBe("2027-01-05T09:00:00+00:00");
+    expect(f).not.toHaveProperty("verifieeLe");
   });
 
   it("refuse une version invalide, incohérente ou qui ne correspond pas à son adresse", () => {

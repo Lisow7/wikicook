@@ -116,7 +116,7 @@ select is((select alerts -> 0 ->> 'code' from res), 'allergene_retire', 'et lèv
 select is((select urgency from public.proposals where id = (select proposal_id from res)), 1::smallint, 'en tête de file (sécurité)');
 select is((select content #>> '{ingredients,0,liste,1,nom}' from public.recipe_versions where id = pg_temp.courante()), 'ghee', 'la fiche publique garde le ghee');
 reset role;
-select is((select status from public.recipes where slug = 'dal-essai'), 'to_review', 'la fiche passe « à relire »');
+select is((select status from public.recipes where slug = 'dal-essai'), 'draft', 'une proposition en attente ne change pas l’état de la fiche');
 select ok(not public.fiche_importee(pg_temp.fiche()), 'modifiée dans le site, la fiche n’est plus écrasée par l’import');
 select is((select count(*)::int from public.search_entries where kind = 'recette' and slug = 'dal-essai' and terms like '%huile%'), 0, 'l’index de recherche suit la version publiée');
 set local role authenticated;
@@ -153,7 +153,7 @@ select is((select count(*)::int from public.reports where kind = 'error'), 5, 'u
 select throws_ok($$select public.decider_proposition((select proposal_id from res), 'refused', '')$$, '22023', null, 'refuser exige un motif');
 select lives_ok($$select public.decider_proposition((select proposal_id from res), 'validated')$$, 'un relecteur valide');
 select is((select content #>> '{ingredients,0,liste,1,nom}' from public.recipe_versions where id = pg_temp.courante()), 'huile neutre', 'la fiche publique change après validation');
-select ok((select verified from public.recipe_versions where id = pg_temp.courante()), 'la nouvelle version est vérifiée');
+select ok((select not verified from public.recipe_versions where id = pg_temp.courante()), 'accepter une modification ne vérifie pas toute la fiche');
 select throws_ok($$select public.decider_proposition((select id from public.proposals where status = 'pending'), 'validated')$$, '40001', null, 'une proposition partie d’une ancienne version demande un choix');
 
 -- Une proposition du relecteur lui-même : il ne peut pas la valider (un admin existe).

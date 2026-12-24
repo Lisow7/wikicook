@@ -1,18 +1,22 @@
 ---
 titre: How we check
-description: What “verified”, “awaiting review” and “draft” mean on a recipe.
-maj: 2026-12-18
+description: What “verified” means on a recipe, and what waits for a reviewer.
+maj: 2026-12-24
 ---
 
-Each recipe shows its status at the top of the page. Here is what it means.
+A recipe is online, or online and verified. Here is what that means.
 
-## The three statuses
+## The two states
 
-**Verified**: at least two serious sources that agree, one of them level A or B, and a review by someone other than the author.
+**Online**: the recipe is written from sources, listed at the bottom of the page, but nobody has reviewed all of it yet. It carries no label. It may well be right; it simply has not been verified yet.
 
-**Awaiting review**: a sensitive change (allergen, cooking, temperature, amount) is waiting for a reviewer. Meanwhile, you see the last reviewed version.
+**Verified**: at least two serious sources that agree, one of them level A or B, and a review of the whole recipe. The reviewer checks the sources, the amounts and times, the cooking and the allergens. The “Verified” label, next to the title, gives the date.
 
-**Draft**: the recipe is written, but not yet sourced well enough or not yet reviewed. It may well be right; it simply has not been verified yet.
+## When a recipe changes
+
+A sensitive change (allergen, cooking, temperature, amount) waits for a reviewer. Meanwhile, the recipe online does not change.
+
+Once that change is accepted, the recipe is no longer “verified”: it has to be reviewed in full again. Going back to an older version has the same effect. Fixing a typo changes nothing.
 
 ## Source levels
 

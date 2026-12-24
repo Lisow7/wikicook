@@ -1,0 +1,50 @@
+/* L'explication passe par-dessus la suite, sur la largeur du parent (`position: relative`) : la page
+   ne bouge pas. */
+.verifiee {
+  flex: none;
+}
+
+.verifiee summary {
+  list-style: none;
+}
+
+.verifiee summary::-webkit-details-marker {
+  display: none;
+}
+
+.verifiee[open] summary > span[data-genre],
+.verifiee summary:hover > span[data-genre] {
+  background: var(--surface);
+}
+
+.verifiee > div {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + var(--e-1));
+  right: 0;
+  left: 0;
+  max-width: 32rem;
+  padding: var(--e-3) 14px;
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.verifiee p {
+  margin: 0;
+}
+
+.verifiee p + p {
+  margin-top: 6px;
+}
+
+.verifiee a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  margin-bottom: -10px;
+  color: inherit;
+  font-size: 15px;
+}

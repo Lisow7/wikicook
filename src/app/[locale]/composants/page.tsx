@@ -6,6 +6,7 @@ import { Bouton, Champ, Ligne, Lignes, Onglets } from "@/components";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { Picto } from "@/components/Etiquette/pictos";
+import { Verifiee } from "@/components/Etiquette/Verifiee";
 import { ALLERGENES } from "@/lib/contenu/lexique";
 import { PucesDemo } from "./PucesDemo";
 import styles from "./page.module.css";
@@ -85,6 +86,9 @@ export default function Composants({ params }: PageProps<"/[locale]/composants">
             </Etiquette>
           </li>
         </ul>
+        <div style={{ position: "relative" }}>
+          <Verifiee le="2027-01-05T09:00:00Z" />
+        </div>
       </section>
 
       <section aria-labelledby="t-champs">

@@ -89,20 +89,17 @@
     "etoiles4": "4 stars out of 5",
     "noteDal": "Double the tadka next time."
   },
+  "Verifiee": {
+    "titre": "Verified",
+    "relueLe": "Fully reviewed on {date}",
+    "relue": "Fully reviewed",
+    "texte": "Sources cross-checked; amounts, cooking and allergens checked. “Verified” does not mean “tested”.",
+    "comment": "How we check"
+  },
   "Recette": {
     "filAriane": "Breadcrumb",
     "accueil": "Home",
     "recettes": "Recipes",
-    "statut": {
-      "brouillon": "Draft",
-      "a_relire": "Under review",
-      "verifiee": "Verified"
-    },
-    "statutAide": {
-      "brouillon": "not reviewed yet",
-      "a_relire": "a change is awaiting review",
-      "verifiee": "cross-checked and reviewed"
-    },
     "prix": "Price",
     "minutes": "{n} min",
     "niveaux": {
@@ -887,7 +884,7 @@
     "regle2Titre": "Always a reason.",
     "regle2Texte": "One sentence: what changes and why.",
     "regle3Titre": "Safety is reviewed.",
-    "regle3Texte": "Allergens, cooking, doses of salt, alcohol or chilli, and sensitive recipes wait for a reviewer before being “verified”.",
+    "regle3Texte": "Allergens, cooking, doses of salt, alcohol or chilli, and sensitive recipes wait for a reviewer before being published.",
     "licence": "Your texts are published under the CC BY-SA 4.0 licence: anyone may reuse them, crediting you.",
     "accepter": "I accept the community rules and the CC BY-SA 4.0 licence.",
     "accepterRequis": "Tick the box to start.",
@@ -1020,7 +1017,7 @@
       "nouveau_compte": "an account less than 7 days old"
     },
     "alertes": {
-      "allergene_retire": "Allergen removed: {detail}. This change will be reviewed before being “verified”.",
+      "allergene_retire": "Allergen removed: {detail}. This change will be reviewed before being published.",
       "ingredient_non_relie": "Ingredient not linked to the glossary: {detail}. Its allergens are unknown.",
       "cuisson_baisse": "Cooking reduced by more than 25%: {detail}.",
       "temperature_baisse": "Temperature reduced by more than 25%: {detail}."
