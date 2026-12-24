@@ -7,6 +7,7 @@ import { estIngredient, normaliser, type Entree } from "./lexique.ts";
 import { nomsDeRecherche, type CopieWikidata } from "./lireLexique.ts";
 import { REGIONS } from "./regions.ts";
 import { entreeDe, type Fiche } from "./schema.ts";
+import { traduireEntree, type Textes } from "./traduction.ts";
 
 export const GENRES = ["recette", "ingredient", "mot", "remplacement", "region"] as const;
 export type Genre = (typeof GENRES)[number];
@@ -79,7 +80,13 @@ export function ingredientsSansEntree(fiches: Fiche[], entrees: Entree[]): strin
   );
 }
 
-export function documents(fiches: Fiche[], entrees: Entree[], copie: CopieWikidata): Document[] {
+/** `traductions` : les textes anglais, pour trouver un mot du lexique par son nom anglais. */
+export function documents(
+  fiches: Fiche[],
+  entrees: Entree[],
+  copie: CopieWikidata,
+  traductions: ReadonlyMap<string, Textes> = new Map(),
+): Document[] {
   const parSlug = new Map(entrees.map((e) => [e.slug, e]));
   const docs: Document[] = [];
 
@@ -114,7 +121,9 @@ export function documents(fiches: Fiche[], entrees: Entree[], copie: CopieWikida
 
   for (const e of entrees) {
     const ingredient = estIngredient(e.categorie);
+    const en = traduireEntree(e, traductions.get(`lexique/${e.slug}`) ?? new Map());
     const noms = nomsDeRecherche(e, copie);
+    if (en) noms.push(en.nom, ...en.autres_noms.map((n) => n.texte));
     docs.push(
       doc({
         genre: ingredient ? "ingredient" : "mot",

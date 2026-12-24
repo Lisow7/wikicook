@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aEviter, ditSans, garderProches, lettresDEcart } from "./recherche.ts";
+import { aEviter, ditSans, garderProches, lettresDEcart, tousLesMots } from "./recherche.ts";
 
 const r = (nom_trouve: string, score: number) => ({ nom_trouve, score });
 const noms = (liste: { nom_trouve: string }[]) => liste.map((x) => x.nom_trouve);
@@ -63,5 +63,15 @@ describe("ditSans", () => {
     expect(ditSans("Sans arachide, plus amer ; contient du sésame.", "arachides")).toBe(true);
     expect(ditSans("Farine de riz", "gluten")).toBe(false);
     expect(ditSans("sans rien", "vegan")).toBe(false);
+  });
+});
+
+describe("tousLesMots", () => {
+  it("veut le début de chaque mot tapé", () => {
+    const riz = ["Egg fried rice", "leftovers", "China"];
+    expect(tousLesMots("Fried ri", riz)).toBe(true);
+    expect(tousLesMots("china egg", riz)).toBe(true);
+    expect(tousLesMots("fried chicken", riz)).toBe(false);
+    expect(tousLesMots(" ", riz)).toBe(false);
   });
 });

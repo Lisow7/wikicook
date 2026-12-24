@@ -25,7 +25,7 @@ export default async function PageEssai({ params }: PageProps<"/[locale]/relectu
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("BacASable");
-  const lexique = leLexique()
+  const lexique = leLexique("fr")
     .entrees.filter((e) => estIngredient(e.categorie))
     .map((e) => ({ slug: e.slug, nom: e.nom }));
   return (

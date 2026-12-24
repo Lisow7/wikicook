@@ -3,10 +3,14 @@ import { routing } from "@/i18n/routing";
 import { CATEGORIES } from "@/lib/contenu/lexique";
 import { pageFixe } from "@/lib/contenu/lirePagesFixes";
 import { PAGES_FIXES } from "@/lib/contenu/pagesFixes";
-import { regionParId, REGIONS } from "@/lib/contenu/regions";
+import { regionParId, REGIONS, type Langue } from "@/lib/contenu/regions";
 import { leLexique } from "@/lib/data/lexique";
 import { toutesLesFiches } from "@/lib/data/recettes";
-import { ligneOriginale, lignesTraduites } from "@/lib/referencement/adresses";
+import { ligneOriginale, lignesTraduites, type HrefPage } from "@/lib/referencement/adresses";
+
+/** Fiche ou mot, lu dans sa version anglaise : encore en français, il n'a que son adresse. */
+const lignesDe = (href: HrefPage, langue: Langue) =>
+  langue === "en" ? lignesTraduites(href) : [ligneOriginale(href, langue)];
 
 /**
  * Plan du site pour les moteurs : seulement les pages publiques et indexables.
@@ -15,32 +19,30 @@ import { ligneOriginale, lignesTraduites } from "@/lib/referencement/adresses";
  * Les pages privées (compte, carnet, réglages, relecture, modifier…) n'y sont jamais.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const fiches = await toutesLesFiches();
+  const anglaises = await toutesLesFiches("en");
   return [
     ...lignesTraduites("/"),
     ...lignesTraduites("/avec-ce-que-j-ai"),
     ...REGIONS.flatMap((r) =>
       lignesTraduites((l) => ({ pathname: "/recettes/[region]", params: { region: r[l].slug } })),
     ),
-    ...fiches.flatMap((f) => {
+    ...anglaises.flatMap((f) => {
       const region = regionParId(f.region);
       if (!region) return [];
-      return [
-        ligneOriginale(
-          (l) => ({
-            pathname: "/recettes/[region]/[slug]",
-            params: { region: region[l].slug, slug: f.slug },
-          }),
-          f.langue,
-        ),
-      ];
+      return lignesDe(
+        (l) => ({
+          pathname: "/recettes/[region]/[slug]",
+          params: { region: region[l].slug, slug: f.slug },
+        }),
+        f.langue,
+      );
     }),
     ...lignesTraduites("/lexique"),
     ...CATEGORIES.flatMap((c) =>
       lignesTraduites({ pathname: "/lexique/[slug]", params: { slug: c } }),
     ),
-    ...leLexique().entrees.map((e) =>
-      ligneOriginale({ pathname: "/lexique/[slug]", params: { slug: e.slug } }, e.langue),
+    ...leLexique("en").entrees.flatMap((e) =>
+      lignesDe({ pathname: "/lexique/[slug]", params: { slug: e.slug } }, e.langue),
     ),
     ...PAGES_FIXES.flatMap((id) =>
       routing.locales.every((l) => pageFixe(id, l).traduite)

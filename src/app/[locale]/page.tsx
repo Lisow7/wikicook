@@ -38,7 +38,7 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
   const t = await getTranslations("Accueil");
   const tr = await getTranslations("Recherche");
-  const fiches = (await toutesLesFiches()).map((f) => {
+  const fiches = (await toutesLesFiches(locale)).map((f) => {
     const bilan = bilanDe(f);
     const minutes = f.preparation_min + f.cuisson_min;
     return {

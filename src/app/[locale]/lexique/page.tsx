@@ -40,10 +40,10 @@ export default async function PageLexique({ params }: PageProps<"/[locale]/lexiq
         <div className={styles.tete}>
           <h1 className={styles.titre}>{t("titre")}</h1>
           <p className={styles.accroche}>{t("accroche")}</p>
-          <p className={styles.meta}>{t("compte", { n: leLexique().entrees.length })}</p>
+          <p className={styles.meta}>{t("compte", { n: leLexique(locale).entrees.length })}</p>
         </div>
         {CATEGORIES.map((c) => {
-          const entrees = entreesDe(c);
+          const entrees = entreesDe(c, locale);
           return (
             <section key={c} className={styles.categorie} aria-labelledby={`categorie-${c}`}>
               <h2 id={`categorie-${c}`}>

@@ -48,6 +48,7 @@
   font-family: var(--police-chiffres);
   font-size: 13px;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -64,6 +65,22 @@
   font-size: 12px;
   color: var(--galet);
   white-space: nowrap;
+}
+
+/* Petit téléphone, ou texte agrandi : la phrase passe à la ligne, la barre ne déborde jamais. */
+@media (width < 480px) {
+  .titreBarre {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ecran {
+    max-width: 13ch;
+    line-height: 1.25;
+    text-align: right;
+    white-space: normal;
+  }
 }
 
 .ecran[data-etat="oui"] {

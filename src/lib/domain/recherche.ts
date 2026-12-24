@@ -51,6 +51,13 @@ export function garderProches<R extends { score: number; nom_trouve: string | nu
   );
 }
 
+/** Chaque mot tapé commence un mot de ces textes : « fried ri » pour « Egg fried rice ». */
+export function tousLesMots(saisie: string, textes: readonly string[]): boolean {
+  const mots = textes.flatMap((t) => normaliser(t).split(" "));
+  const tapes = normaliser(saisie).split(" ").filter(Boolean);
+  return tapes.length > 0 && tapes.every((m) => mots.some((x) => x.startsWith(m)));
+}
+
 /** « sans gluten », « allergique aux noix », « dairy-free » : la personne évite quelque chose. */
 const EVITE =
   /^(sans|pas de|no|without|allergi\w*|intoleran\w*)\b|\b(free|allerg(y|ies|ic)|intoleran\w*)$/;

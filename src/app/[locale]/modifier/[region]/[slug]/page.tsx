@@ -8,7 +8,7 @@ import { TextesDePage } from "@/i18n/TextesDePage";
 import { estIngredient } from "@/lib/contenu/lexique";
 import { regionParId } from "@/lib/contenu/regions";
 import { leLexique } from "@/lib/data/lexique";
-import { ficheParAdresse, toutesLesFiches } from "@/lib/data/recettes";
+import { originaleParAdresse, fichesOriginales } from "@/lib/data/recettes";
 import { EnTeteSignaler } from "../../../signaler/EnTeteSignaler";
 import { Editeur } from "./Editeur";
 import styles from "./editeur.module.css";
@@ -23,7 +23,7 @@ type Params = { locale: string; region: string; slug: string };
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   const langue = params.locale as Locale;
-  return (await toutesLesFiches()).flatMap((f) => {
+  return (await fichesOriginales()).flatMap((f) => {
     const region = regionParId(f.region);
     return region ? [{ region: region[langue].slug, slug: f.slug }] : [];
   });
@@ -31,7 +31,7 @@ export async function generateStaticParams({ params }: { params: { locale: strin
 
 async function trouver(params: Params) {
   if (!hasLocale(routing.locales, params.locale)) notFound();
-  const fiche = await ficheParAdresse(params.locale, params.region, params.slug);
+  const fiche = await originaleParAdresse(params.locale, params.region, params.slug);
   if (!fiche) notFound();
   return { locale: params.locale, fiche };
 }
@@ -58,7 +58,7 @@ export default async function PageModifier({ params }: { params: Promise<Params>
     href: { pathname: "/signaler/[region]/[slug]", params: chemins },
   });
   // Seuls les ingrédients du lexique servent à relier (leurs allergènes en dépendent).
-  const lexique = leLexique()
+  const lexique = leLexique("fr")
     .entrees.filter((e) => estIngredient(e.categorie))
     .map((e) => ({ slug: e.slug, nom: e.nom }));
   return (

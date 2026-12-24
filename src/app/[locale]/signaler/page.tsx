@@ -34,7 +34,7 @@ export default async function PageSignaler({ params }: PageProps<"/[locale]/sign
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("Signaler");
-  const recettes = (await toutesLesFiches())
+  const recettes = (await toutesLesFiches(locale))
     .map((f) => ({
       id: `${f.region}/${f.slug}`,
       titre: f.titre,

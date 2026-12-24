@@ -19,4 +19,4 @@ The project is run by one person, in France, with no ads and no tracking. Anyone
 
 Donations will open later, once the site is complete. They will be voluntary, with nothing in return, and not tax-deductible.
 
-Recipes are written in French for now. Their English versions will come step by step.
+Recipes are written in French first, then translated. One that is not translated yet, or that has just changed, is shown in French.

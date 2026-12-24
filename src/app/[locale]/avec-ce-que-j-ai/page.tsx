@@ -17,6 +17,7 @@ import { estIngredient } from "@/lib/contenu/lexique";
 import { regionParId } from "@/lib/contenu/regions";
 import { bilansParAdresse } from "@/lib/data/etiquettes";
 import { entreeParSlug } from "@/lib/data/lexique";
+import { trouveesDansLaLangue } from "@/lib/data/resultats";
 import { pasPour } from "@/lib/domain/etiquettes";
 import {
   avecCeQueJai,
@@ -57,7 +58,7 @@ export default async function PageAvec({
 
   const choisis: Choisi[] = [];
   const ajouter = (slug: string) => {
-    const e = entreeParSlug(slug);
+    const e = entreeParSlug(slug, locale);
     if (e && estIngredient(e.categorie) && !choisis.some((c) => c.slug === slug)) {
       choisis.push({ slug, nom: e.nom });
     }
@@ -76,10 +77,11 @@ export default async function PageAvec({
       else inconnu = ajout;
     }
     if (choisis.length) {
-      resultats = await avecCeQueJai(
+      const trouvees = await avecCeQueJai(
         choisis.map((c) => c.slug),
         placard,
       );
+      resultats = await trouveesDansLaLangue(trouvees, locale);
     }
   } catch (e) {
     erreur = true;
@@ -104,7 +106,7 @@ export default async function PageAvec({
           initiaux={choisis}
           placardInitial={placard}
           courants={COURANTS.flatMap((slug) => {
-            const e = entreeParSlug(slug);
+            const e = entreeParSlug(slug, locale);
             return e ? [{ slug, nom: e.nom }] : [];
           })}
           inconnu={inconnu}

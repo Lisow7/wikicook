@@ -34,6 +34,23 @@ Les premières fiches du site (SPEC § 6.4). Une fiche = un fichier
   sinon le champ `lexique` (`ghee-tadka` → `lexique: ghee`). La CI refuse un ingrédient sans mot.
 - **Jamais de texte copié** : on réécrit et on cite.
 
+## Traductions anglaises
+
+`traductions/en/recettes/<région>/<adresse>.yaml` et `traductions/en/lexique/<adresse>.yaml` : chaque
+texte français (`fr`) suivi de sa traduction (`en`). Doses, durées, ordre des étapes et allergènes ne
+sont pas recopiés : ils viennent toujours du français.
+
+- **Tout ou rien** : si un seul texte français a changé, la page anglaise revient en entier au français,
+  avec un bandeau, jusqu’à la mise à jour de la traduction. Changer un texte ici oblige donc à changer
+  sa traduction (`npm test` dit lesquelles manquent ou sont en trop).
+- **Anglais britannique** : « fresh coriander », « aubergine », « tbsp » et « tsp » ; g, ml et °C gardés.
+  Un verbe à l’impératif en tête, le repère à la fin (« … until the onion is translucent »).
+- **Étiquettes** : le site lit aussi l’anglais (« 3 days in the fridge », « From July to September. »).
+  Un test compare avec le français.
+- **Autres noms** : une traduction vide (`en: ""`) retire un nom qui n’a pas de sens en anglais.
+- Jamais « gluten-free » comme promesse, jamais un conseil de sécurité adouci ou ajouté.
+- **Statut** : `a_relire`. Une traduction ne porte jamais le tampon « Vérifiée » du français.
+
 ## Lexique
 
 Un mot = un fichier `lexique/<catégorie>/<adresse>.yaml`, affiché à `/fr/lexique/<adresse>`.

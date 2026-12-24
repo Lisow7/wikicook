@@ -11,12 +11,17 @@ import type { Fiche } from "@/lib/contenu/schema";
 import { entreeDe } from "@/lib/contenu/schema";
 import { entreeParSlug } from "@/lib/data/lexique";
 import {
+  estTraduite,
   ficheParAdresse,
   fichesEnAlerte,
   notesPubliques,
-  toutesLesFiches,
+  fichesOriginales,
 } from "@/lib/data/recettes";
-import { adresseAbsolue, alternatesOriginale } from "@/lib/referencement/adresses";
+import {
+  adresseAbsolue,
+  alternatesOriginale,
+  alternatesTraduites,
+} from "@/lib/referencement/adresses";
 import { recetteJsonLd, serialiserJsonLd } from "@/lib/referencement/recette";
 import { EnTete } from "@/components/EnTete/EnTete";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
@@ -48,7 +53,7 @@ export async function generateStaticParams({
   params: { locale: string; region?: string };
 }) {
   const langue = params.locale as Locale;
-  return (await toutesLesFiches()).flatMap((f) => {
+  return (await fichesOriginales()).flatMap((f) => {
     const region = regionParId(f.region);
     if (!region || (params.region && params.region !== region[langue].slug)) return [];
     return [{ region: region[langue].slug, slug: f.slug }];
@@ -79,7 +84,7 @@ async function liensLexique(fiche: Fiche): Promise<LiensLexique> {
   const t2 = await getTranslations("Recette");
   const liens: LiensLexique = {};
   for (const i of fiche.ingredients.flatMap((g) => g.liste)) {
-    const e = entreeParSlug(entreeDe(i));
+    const e = entreeParSlug(entreeDe(i), fiche.langue);
     if (!e) continue;
     const contient = e.allergenes?.contient ?? [];
     liens[i.id] = {
@@ -119,7 +124,7 @@ async function liensLexique(fiche: Fiche): Promise<LiensLexique> {
 function ingredientsCourses(fiche: Fiche): IngredientCourses[] {
   return fiche.ingredients.flatMap((g) =>
     g.liste.map((i) => {
-      const e = entreeParSlug(entreeDe(i));
+      const e = entreeParSlug(entreeDe(i), fiche.langue);
       const rayon: Rayon =
         e?.categorie === "fruits-et-legumes" ||
         e?.categorie === "herbes-et-epices" ||
@@ -163,17 +168,19 @@ const image = (fiche: Fiche) => `${URL_DU_SITE}/images/recettes/${fiche.slug}.pn
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { fiche } = await trouver(await params);
-  const originale = adresseAbsolue(hrefFiche(fiche), fiche.langue);
+  const reference = adresseAbsolue(hrefFiche(fiche), fiche.langue);
   return {
     title: fiche.titre,
     description: fiche.accroche,
-    // Une seule version existe : c'est elle que les moteurs doivent retenir (CA14.4).
-    alternates: alternatesOriginale(hrefFiche(fiche), fiche.langue),
+    // Une seule version existe ? C'est elle que les moteurs doivent retenir (CA14.4).
+    alternates: (await estTraduite(fiche))
+      ? alternatesTraduites(hrefFiche(fiche), fiche.langue)
+      : alternatesOriginale(hrefFiche(fiche), fiche.langue),
     openGraph: {
       type: "article",
       title: fiche.titre,
       description: fiche.accroche,
-      url: originale,
+      url: reference,
       siteName: NOM_DU_SITE,
       locale: fiche.langue,
       images: [{ url: image(fiche), width: 1200, height: 900, alt: fiche.titre }],

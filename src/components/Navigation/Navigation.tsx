@@ -39,7 +39,7 @@ export async function Navigation({
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("Navigation");
   const tr = await getTranslations("Recherche");
-  const fiches = await toutesLesFiches();
+  const fiches = await toutesLesFiches(locale);
   const courant = (r: Rubrique) => (actif === r ? ("page" as const) : undefined);
 
   const rail = (rubrique: Rubrique, href: Adresse, icone: NomIcone, nom: string) => (

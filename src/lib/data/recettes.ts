@@ -6,6 +6,8 @@ import { z } from "zod";
 import { lireFiches } from "@/lib/contenu/lire";
 import { regionParSlug, type Langue } from "@/lib/contenu/regions";
 import { incoherences, schemaFiche, STATUTS, type Fiche } from "@/lib/contenu/schema";
+import { traduireFiche } from "@/lib/contenu/traduction";
+import { textesAnglais } from "./traductions";
 
 /**
  * Accès aux fiches (DECISIONS.md, 2026-12-17). Depuis le jalon 5, la base fait foi : le site lit
@@ -139,8 +141,8 @@ export async function fichesDeLaBase(): Promise<Fiche[] | null> {
   return fiches;
 }
 
-/** Toutes les fiches : celles de la base, plus celles du dépôt pas encore importées. */
-export const toutesLesFiches = cache(async (): Promise<Fiche[]> => {
+/** Les originaux : les fiches de la base, plus celles du dépôt pas encore importées. */
+export const fichesOriginales = cache(async (): Promise<Fiche[]> => {
   const depot = fichesDuDepot();
   const base = await fichesDeLaBase();
   if (!base) return depot;
@@ -149,12 +151,35 @@ export const toutesLesFiches = cache(async (): Promise<Fiche[]> => {
   return [...base, ...depot.filter((f) => !enBase.has(cle(f)))];
 });
 
-export async function ficheParAdresse(
-  langue: Langue,
-  slugRegion: string,
-  slug: string,
-): Promise<Fiche | null> {
+/**
+ * Toutes les fiches, dans la langue demandée. Une fiche pas encore traduite, ou dont le français a
+ * changé depuis, reste dans sa langue : `fiche.langue` dit laquelle.
+ */
+export const toutesLesFiches = cache(async (langue: Langue): Promise<Fiche[]> => {
+  const originales = await fichesOriginales();
+  if (langue === "fr") return originales;
+  return originales.map(
+    (f) => traduireFiche(f, textesAnglais(`recettes/${f.region}/${f.slug}`)) ?? f,
+  );
+});
+
+/** Vrai si la fiche se lit dans toutes les langues du site. */
+export async function estTraduite(f: Pick<Fiche, "region" | "slug">): Promise<boolean> {
+  return (await toutesLesFiches("en")).some(
+    (x) => x.region === f.region && x.slug === f.slug && x.langue === "en",
+  );
+}
+
+const parAdresse = (fiches: Fiche[], langue: Langue, slugRegion: string, slug: string) => {
   const region = regionParSlug(langue, slugRegion);
-  if (!region) return null;
-  return (await toutesLesFiches()).find((f) => f.region === region.id && f.slug === slug) ?? null;
+  return fiches.find((f) => f.region === region?.id && f.slug === slug) ?? null;
+};
+
+export async function ficheParAdresse(langue: Langue, slugRegion: string, slug: string) {
+  return parAdresse(await toutesLesFiches(langue), langue, slugRegion, slug);
+}
+
+/** L'original, pour « Modifier » et l'historique : c'est lui qu'on corrige, la traduction suit. */
+export async function originaleParAdresse(langue: Langue, slugRegion: string, slug: string) {
+  return parAdresse(await fichesOriginales(), langue, slugRegion, slug);
 }

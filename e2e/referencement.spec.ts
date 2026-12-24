@@ -35,12 +35,15 @@ test.describe("référencement", () => {
       "https://wikicook.fr/en/recipes/south-asia",
     );
 
-    // Une fiche écrite en français : sa version anglaise renvoie vers l'original.
+    // Une fiche traduite : chaque langue est sa propre référence et annonce l'autre.
     await page.goto("/en/recipes/south-asia/dal-tadka");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
+      "https://wikicook.fr/en/recipes/south-asia/dal-tadka",
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang="fr"]')).toHaveAttribute(
+      "href",
       "https://wikicook.fr/fr/recettes/asie-du-sud/dal-tadka",
     );
-    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(0);
   });
 });
