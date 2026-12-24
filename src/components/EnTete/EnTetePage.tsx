@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Navigation, type Rubrique } from "@/components/Navigation/Navigation";
 import { Icone } from "@/components/Navigation/icones";
 import { Link } from "@/i18n/navigation";
@@ -20,7 +21,7 @@ export function EnTetePage({
 }: {
   retour: Retour;
   libelleRetour: string;
-  titre: string;
+  titre: ReactNode;
   actif?: Rubrique;
   /** Formulaire ou relecture : pas de menu en bas du téléphone. */
   tache?: boolean;

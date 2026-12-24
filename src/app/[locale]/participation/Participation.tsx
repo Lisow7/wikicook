@@ -202,6 +202,7 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
                   {c.reponse}
                 </p>
               ) : null}
+              {c.statut === "published" ? <p className={styles.type}>{t("merci")}</p> : null}
               {(c.statut === "asked" || c.statut === "refused") && lien ? (
                 <a className={styles.lien} href={lien}>
                   {t("reprendre")}
