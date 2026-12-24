@@ -6,6 +6,8 @@ import { Bouton, Onglets } from "@/components";
 import { Guet } from "@/components/Guet/Guet";
 import { Link } from "@/i18n/navigation";
 import {
+  choisirPersonnes,
+  choixPersonnes,
   lirePersonnes,
   PERSONNES_MAX,
   PERSONNES_MIN,
@@ -19,6 +21,8 @@ import { useFiche } from "./Vivante";
 
 /** Ce dont la partie interactive a besoin : rien de plus ne part vers le navigateur. */
 export type DonneesCorps = Pick<Fiche, "portions" | "ingredients" | "temps"> & {
+  /** « région/slug ». */
+  id: string;
   langue: LangueFiche;
 };
 
@@ -28,6 +32,8 @@ export type LiensLexique = Record<
   {
     slug: string;
     nom: string;
+    /** « Remplacer l’ail ». */
+    titre: string;
     pour?: string;
     options: { texte: string; dose?: string; effet: string }[];
     /** Ses allergènes, dessinés par le serveur. */
@@ -58,15 +64,15 @@ export function CorpsRecette({
   useEffect(() => {
     let actif = true;
     void lirePersonnes().then((p) => {
-      if (actif && p !== null) {
-        setTable(p);
-        changerPersonnes(p);
-      }
+      if (!actif) return;
+      setTable(p);
+      const n = choixPersonnes(fiche.id) ?? p;
+      if (n !== null) changerPersonnes(n);
     });
     return () => {
       actif = false;
     };
-  }, [changerPersonnes]);
+  }, [changerPersonnes, fiche.id]);
 
   const facteur = personnes / fiche.portions;
   const parId = useMemo(
@@ -76,7 +82,9 @@ export function CorpsRecette({
 
   function changer(delta: number) {
     setRetenue(false);
-    changerPersonnes(Math.min(PERSONNES_MAX, Math.max(PERSONNES_MIN, personnes + delta)));
+    const n = Math.min(PERSONNES_MAX, Math.max(PERSONNES_MIN, personnes + delta));
+    changerPersonnes(n);
+    choisirPersonnes(fiche.id, n);
   }
 
   async function retenir() {
@@ -139,10 +147,10 @@ export function CorpsRecette({
       </div>
       {fiche.ingredients.map((g) => (
         <section key={g.groupe} aria-labelledby={`groupe-${g.liste[0]?.id}`}>
-          <h3 id={`groupe-${g.liste[0]?.id}`} className={styles.groupe}>
+          <h3 id={`groupe-${g.liste[0]?.id}`} className={styles.groupe} lang={fiche.langue}>
             {g.groupe}
           </h3>
-          <ul className={styles.ingredients}>
+          <ul className={styles.ingredients} lang={fiche.langue}>
             {g.liste.map((i) => {
               const d = doseAffichee(i, facteur, fiche.langue);
               return (
@@ -199,10 +207,10 @@ export function CorpsRecette({
         return (
           <section key={tps.titre} aria-labelledby={`temps-${ti + 1}`}>
             <h3 id={`temps-${ti + 1}`} className={styles.temps}>
-              <span>{t("temps", { n: ti + 1, titre: tps.titre })}</span>
+              <span lang={fiche.langue}>{t("temps", { n: ti + 1, titre: tps.titre })}</span>
               <span className={styles.duree}>{t("minutes", { n: tps.duree_min })}</span>
             </h3>
-            <ol className={styles.etapes} start={debut}>
+            <ol className={styles.etapes} start={debut} lang={fiche.langue}>
               {tps.etapes.map((e, ei) => {
                 const numero = debut + ei;
                 const segments = segmenterEtape(e.texte, parId, facteur, fiche.langue);
@@ -267,7 +275,7 @@ function FeuilleRemplacer({ id, mot }: { id: string; mot: LiensLexique[string] }
         type="button"
         popoverTarget={id}
         className={styles.remplacerBouton}
-        aria-label={t("remplacerNom", { nom: mot.nom })}
+        aria-label={mot.titre}
       >
         <svg
           aria-hidden="true"

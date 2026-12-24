@@ -682,3 +682,24 @@
     columns: 2;
   }
 }
+
+.aFaire {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  border-bottom: 1px solid var(--filet);
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.aFaire b {
+  min-width: 28px;
+  padding: 0 var(--e-2);
+  border-radius: 14px;
+  background: var(--safran);
+  color: var(--sur-safran);
+  font: 700 14px/28px var(--police-chiffres);
+  text-align: center;
+}

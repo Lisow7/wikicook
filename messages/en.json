@@ -22,7 +22,9 @@
       "vegan": "Vegan",
       "prix": "Budget"
     },
-    "voirRegions": "See the regions"
+    "voirRegions": "See the regions",
+    "maTable": "My table",
+    "maTableAide": "diet, allergies"
   },
   "Navigation": {
     "principale": "Main navigation",
@@ -46,7 +48,12 @@
   "Introuvable": {
     "titre": "Page not found",
     "texte": "This page does not exist or has moved.",
-    "retour": "Back to home"
+    "retour": "See all recipes",
+    "menu": "Menu",
+    "lexique": "Glossary",
+    "carnet": "Notebook",
+    "chercher": "Search for a recipe, an ingredient or a word",
+    "ok": "Search"
   },
   "Composants": {
     "titre": "Components",
@@ -138,9 +145,8 @@
     "partager": "Share",
     "lienCopie": "Link copied.",
     "partageImpossible": "Copy the page address to share it.",
-    "nonTraduiteTitre": "Not translated yet",
-    "nonTraduiteTexte": "This recipe is not available in English yet. You can read it in the language it was written in.",
-    "lireVersion": "Read the original version",
+    "nonTraduiteTitre": "Shown in French for now.",
+    "nonTraduiteTexte": "The English version is on its way.",
     "combien": "How many?",
     "aGouterListe": "to taste: {liste}",
     "cuisinerPasAPas": "Cook step by step",
@@ -168,11 +174,11 @@
     "variantes": "Variations",
     "histoire": "About this dish",
     "plusActions": "More actions",
-    "ajouterCourses": "Add to shopping list",
-    "pourN": "{n, plural, one {for # person} other {for # people}}",
+    "pourN": "for {n}",
     "modifierAide": "account needed",
     "historiqueAide": "who changed what",
-    "nbSources": "{n, plural, one {# source} other {# sources}}, level {niveaux}"
+    "nbSources": "{n, plural, one {# source} other {# sources}}, level {niveaux}",
+    "memeQuantite": "same amount"
   },
   "Etiquettes": {
     "contient": "Contains",
@@ -226,7 +232,7 @@
     "progression": "{titre} · {n} / {total}",
     "termine": "{titre} · done",
     "ecranAllume": "screen on",
-    "ecranNormal": "normal screen",
+    "ecranNormal": "the screen may turn off",
     "ecranImpossible": "This device can’t keep the screen on. Tap the screen now and then, or lengthen the sleep delay in its settings.",
     "horsLigne": "offline",
     "horsLigneTexte": "No network. The recipe and the timers keep working.",
@@ -360,8 +366,8 @@
     "lexiqueTexte": "Ingredients, spices, equipment, techniques: definitions and other names",
     "regions": "World regions",
     "astuce": "Tip: other names work too, like “cilantro” or “hing”.",
-    "aucunTitre": "Nothing for “{q}”",
-    "aucunTexte": "Check the spelling or try a shorter word.",
+    "aucunTitre": "No “{q}” yet",
+    "aucunTexte": "WikiCook is growing bit by bit. Check the spelling, or try one of these recipes.",
     "elargir": "Search a single word:",
     "chercherMot": "{mot}",
     "parcourirLexique": "Browse the glossary",
@@ -376,7 +382,15 @@
     "filtrer": "Filter",
     "fermer": "Close",
     "retirerFiltre": "Remove filter",
-    "ouRegion": "Or start from a region"
+    "ouRegion": "Or start from a region",
+    "rapides": "The quickest",
+    "eviterTitre": "Avoiding: {nom}?",
+    "eviterViande": "No meat?",
+    "eviterTexte": "Say it once in “My table”: everywhere, recipes that don’t suit get a red label and move to the bottom of the lists.",
+    "eviterBouton": "Set my table",
+    "eviterPrudence": "Your choices stay on this device. If you have an allergy, always read product labels.",
+    "eviterRemplacer": "What you can swap",
+    "memeQuantite": "same amount"
   },
   "Avec": {
     "titre": "With what I have",
@@ -401,7 +415,10 @@
     "manque": "Missing:",
     "omissible": "{nom} (optional)",
     "aGouter": "to taste: {liste}",
-    "tri": "Sorted by the share of ingredients you have. A swappable ingredient counts as present."
+    "tri": "Sorted by the share of ingredients you have. A swappable ingredient counts as present.",
+    "courants": "Often in the kitchen",
+    "auMoinsUn": "Add at least one ingredient.",
+    "inconnu": "“{nom}” is not in the glossary yet. Try another name."
   },
   "Lexique": {
     "titre": "Glossary",
@@ -416,7 +433,7 @@
       "plats": "Dishes"
     },
     "bientot": "coming soon",
-    "compte": "{n, plural, one {# word so far} other {# words so far}}, written as drafts.",
+    "compte": "{n, plural, one {# word, not reviewed yet} other {# words, not reviewed yet}}",
     "filAriane": "Breadcrumb",
     "categorieVide": "No words in this category yet.",
     "lettres": "Jump to letter",
@@ -470,7 +487,8 @@
     },
     "partager": "Share",
     "lienCopie": "Link copied.",
-    "partageImpossible": "Copy the page address to share it."
+    "partageImpossible": "Copy the page address to share it.",
+    "memeQuantite": "same amount"
   },
   "Region": {
     "recettes": "{n, plural, =0 {Recipes} one {# recipe} other {# recipes}}",
@@ -493,7 +511,7 @@
     "cuisine": "Already cooked",
     "garder": "Save",
     "gardeeBouton": "Saved",
-    "auxCourses": "To shopping list",
+    "auxCourses": "Add to shopping list",
     "gardee": "Saved to your notebook.",
     "retiree": "Removed from your favourites.",
     "coursesAjoutees": "{n, plural, one {Ingredients added to your shopping list, for # person.} other {Ingredients added to your shopping list, for # people.}}",
@@ -522,7 +540,7 @@
     "collectionVide": "This collection is empty. Add recipes from “Saved” on a recipe.",
     "retirerDeCollection": "Remove “{titre}” from the collection",
     "coursesVideTitre": "Nothing to buy",
-    "coursesVideTexte": "On a recipe, tap “To shopping list”: its ingredients arrive here, sorted by aisle.",
+    "coursesVideTexte": "On a recipe, tap “Add to shopping list”: its ingredients arrive here, sorted by aisle.",
     "coursesRecettes": "Recipes in the list",
     "retirerDesCourses": "Remove {titre} from the shopping list",
     "pourN": "{titre} · {n}",
@@ -629,7 +647,7 @@
     "connexionDescription": "Find your notebook on all your devices.",
     "accroche": "Your notebook, everywhere.",
     "avantage1": "Favourites, collections and shopping list on all your devices",
-    "avantage2": "Your table and the recipe in progress follow you",
+    "avantage2": "Your number of people and the recipe in progress follow you. Diet and allergies stay on this device",
     "avantage3": "Nothing is lost: this device is merged into your account",
     "google": "Continue with Google",
     "discord": "Continue with Discord",
@@ -653,7 +671,7 @@
     "indisponible": "The service is not answering. Try again in a moment.",
     "pasConnecte": "You are not signed in.",
     "fusionTitre": "All merged, nothing lost.",
-    "fusionTexte": "This device and your account were merged: {favoris, plural, one {# favourite} other {# favourites}}, {collections, plural, one {# collection} other {# collections}}, {courses, plural, one {# recipe on the shopping list} other {# recipes on the shopping list}}.",
+    "fusionTexte": "This device and your account were merged: {liste}.",
     "fusionAide": "A favourite on both sides counts once. Otherwise, the most recent change wins.",
     "fermer": "Close",
     "synchronise": "Synced with your account.",
@@ -666,7 +684,7 @@
     "parFournisseur": "with {fournisseur}",
     "seDeconnecter": "Sign out",
     "deconnecte": "Signed out. Your notebook stays on this device.",
-    "nonConnecte": "Optional: Google or Discord",
+    "nonConnecte": "Optional: Google, Discord or email",
     "supprimerLien": "Delete my account…",
     "supprimerTitre": "Delete your account?",
     "supprimerDescription": "Immediate and permanent account deletion.",
@@ -711,7 +729,13 @@
     "connecteAvecEmail": "Signed in as {email}",
     "verifTitre": "A quick check",
     "verifEnCours": "Checking that you’re not a robot…",
-    "verifCase": "Tick the box below to get your code."
+    "verifCase": "Tick the box below to get your code.",
+    "aFaire": "To do",
+    "fusionElements": {
+      "favoris": "{n, plural, one {# favourite} other {# favourites}}",
+      "collections": "{n, plural, one {# collection} other {# collections}}",
+      "courses": "{n, plural, one {# recipe on the shopping list} other {# recipes on the shopping list}}"
+    }
   },
   "Signaler": {
     "titre": "Report",
@@ -813,7 +837,11 @@
       "cuisine": "I cooked it",
       "source": "I have a source",
       "connais": "I know this dish"
-    }
+    },
+    "quelleRecette": "Which recipe?",
+    "quelleRecetteExemple": "E.g. dal tadka",
+    "quelleRecetteAide": "Type two letters, then pick from the list.",
+    "recetteRequise": "Pick a recipe from the list."
   },
   "Participation": {
     "titre": "My activity",
@@ -824,7 +852,7 @@
     "resume": "Tracking code {code} · {nombre, plural, one {# report} other {# reports}}",
     "resumeCompte": "{nombre, plural, one {# report} other {# reports}}",
     "vide": "No reports. Thank you for keeping an eye out.",
-    "videContributions": "You haven’t edited anything yet. Every recipe has an “Edit” button at the bottom.",
+    "videContributions": "You haven’t edited anything yet. On a recipe, open the “…” menu, then “Suggest a change”.",
     "chargement": "Loading your reports…",
     "indisponible": "The server is not responding. Try again in a moment.",
     "reessayer": "Try again",
@@ -1050,7 +1078,8 @@
       "prix": "price"
     },
     "envoyerEssai": "Send the practice edit",
-    "essaiSuite": "Send the practice edit…"
+    "essaiSuite": "Send the practice edit…",
+    "email": "Continue with an email"
   },
   "Relecture": {
     "titre": "To do",
@@ -1330,7 +1359,8 @@
     "restaurer": "Restore v{numero}",
     "restaure": "Restored. The recipe updates in a few seconds.",
     "voirFiche": "See the recipe",
-    "restaurerUne": "Restore an earlier version"
+    "restaurerUne": "Restore an earlier version",
+    "uneSeule": "Only one version for now."
   },
   "Noter": {
     "titre": "So, how was it?",

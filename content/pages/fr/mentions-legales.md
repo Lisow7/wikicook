@@ -20,7 +20,7 @@ Contact : [contact@wikicook.fr](mailto:contact@wikicook.fr)
 
 Pour les autorités des États membres, la Commission européenne et les utilisateurs (règlement européen sur les services numériques, articles 11 et 12) : [contact@wikicook.fr](mailto:contact@wikicook.fr), en français ou en anglais.
 
-Pour un contenu illicite, utilisez plutôt le lien « Signaler » en bas de la page concernée : votre demande arrive directement aux relecteurs et vous recevez un code de suivi.
+Pour un contenu illicite, utilisez plutôt la page [Signaler un problème](/fr/signaler) : votre demande arrive directement aux relecteurs et vous recevez un code de suivi.
 
 ## Contenus et licence
 

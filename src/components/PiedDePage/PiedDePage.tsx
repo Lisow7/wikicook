@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import styles from "./PiedDePage.module.css";
@@ -21,8 +22,9 @@ const coeur = (
 /**
  * Pied de page (planche J6, B1) : en bas de chaque page de lecture, jamais en mode cuisine.
  * Aucun JavaScript : liens simples, non préchargés (budget de la fiche).
+ * `memePage` : l'adresse de cette page dans l'autre langue, pour ne pas revenir à l'accueil.
  */
-export function PiedDePage() {
+export function PiedDePage({ memePage }: { memePage: ComponentProps<typeof Link>["href"] }) {
   const t = useTranslations("Pied");
   const langue = useLocale();
   const wiki = [
@@ -81,7 +83,7 @@ export function PiedDePage() {
         <p className={styles.petit}>
           {t("licence")} ·{" "}
           <Link
-            href="/"
+            href={memePage}
             locale={langue === "fr" ? "en" : "fr"}
             prefetch={false}
             lang={langue === "fr" ? "en" : "fr"}

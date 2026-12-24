@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Puce } from "@/components/Puce/Puce";
 import styles from "./Recherche.module.css";
@@ -16,10 +16,16 @@ export function ChoixIngredients({
   action,
   initiaux,
   placardInitial,
+  courants,
+  inconnu,
 }: {
   action: string;
   initiaux: Choisi[];
   placardInitial: boolean;
+  /** Ingrédients proposés d'un geste tant que la liste est vide. */
+  courants: Choisi[];
+  /** Saisie envoyée que le lexique ne connaît pas. */
+  inconnu?: string;
 }) {
   const t = useTranslations("Avec");
   const langue = useLocale();
@@ -27,6 +33,8 @@ export function ChoixIngredients({
   const [choisis, setChoisis] = useState(initiaux);
   const [saisie, setSaisie] = useState("");
   const [placard, setPlacard] = useState(placardInitial);
+  const [erreur, setErreur] = useState(inconnu ? t("inconnu", { nom: inconnu }) : "");
+  const champ = useRef<HTMLInputElement>(null);
   const etat = useSuggestions(saisie, langue, "ingredient");
   const deja = new Set(choisis.map((c) => c.slug));
   const suggestions = etat.etat === "pret" ? etat.liste.filter((s) => !deja.has(s.slug)) : [];
@@ -34,10 +42,21 @@ export function ChoixIngredients({
   function ajouter(c: Choisi) {
     setChoisis((l) => (l.some((x) => x.slug === c.slug) ? l : [...l, c].slice(0, 30)));
     setSaisie("");
+    setErreur("");
   }
 
   return (
-    <form action={action} method="get" className={styles.barre}>
+    <form
+      action={action}
+      method="get"
+      className={styles.barre}
+      onSubmit={(e) => {
+        if (choisis.length > 0 || saisie.trim().length > 1) return;
+        e.preventDefault();
+        setErreur(t("auMoinsUn"));
+        champ.current?.focus();
+      }}
+    >
       {choisis.map((c) => (
         <input key={c.slug} type="hidden" name="i" value={c.slug} />
       ))}
@@ -57,11 +76,15 @@ export function ChoixIngredients({
           <path d="M12 5v14M5 12h14" />
         </svg>
         <input
+          ref={champ}
           id={`${id}-ajout`}
           name="ajout"
           type="text"
           value={saisie}
-          onChange={(e) => setSaisie(e.target.value)}
+          onChange={(e) => {
+            setSaisie(e.target.value);
+            setErreur("");
+          }}
           onKeyDown={(e) => {
             const s = suggestions[0];
             if (e.key === "Enter" && s) {
@@ -74,7 +97,8 @@ export function ChoixIngredients({
           autoCapitalize="none"
           enterKeyHint="done"
           maxLength={100}
-          aria-describedby={`${id}-etat`}
+          aria-invalid={erreur ? true : undefined}
+          aria-describedby={`${id}-etat ${id}-erreur`}
         />
       </div>
       <p id={`${id}-etat`} className={styles.lecteur} aria-live="polite">
@@ -116,6 +140,21 @@ export function ChoixIngredients({
         </ul>
       )}
 
+      {choisis.length === 0 && saisie === "" && (
+        <>
+          <p id={`${id}-courants`} className={styles.message}>
+            {t("courants")}
+          </p>
+          <ul className={styles.listePuces} aria-labelledby={`${id}-courants`}>
+            {courants.map((c) => (
+              <li key={c.slug}>
+                <Puce onClick={() => ajouter(c)}>+ {c.nom}</Puce>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
       <label className={styles.case}>
         <input type="checkbox" checked={placard} onChange={(e) => setPlacard(e.target.checked)} />
         <span>
@@ -125,6 +164,10 @@ export function ChoixIngredients({
         </span>
       </label>
       {!placard && <input type="hidden" name="placard" value="non" />}
+
+      <p id={`${id}-erreur`} className={styles.erreur} role="alert">
+        {erreur}
+      </p>
 
       <button type="submit" className={styles.principal}>
         {t("voir")}

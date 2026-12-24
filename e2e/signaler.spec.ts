@@ -36,10 +36,19 @@ test("la fiche mène à « Signaler », qui propose les deux chemins", async ({ 
   await page.getByRole("link", { name: /Signaler un problème/ }).click();
   await expect(page).toHaveURL(FICHE);
   await expect(page.getByRole("heading", { name: /Que voulez-vous signaler/ })).toBeVisible();
-  await expect(page.getByText("Sur la fiche Dal tadka.")).toBeVisible();
+  await expect(page.getByText("Sur la recette Dal tadka.")).toBeVisible();
   await expect(page.getByRole("button", { name: /Une erreur dans la recette/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /Un contenu illicite/ })).toBeVisible();
   await sansViolation(page, "signaler-choix");
+});
+
+test("sans recette dans l'adresse, on demande laquelle avant d'envoyer", async ({ page }) => {
+  await page.goto("/fr/signaler");
+  await page.getByRole("button", { name: /Une erreur dans la recette/ }).click();
+  await page.getByRole("button", { name: "Envoyer" }).click();
+  await expect(page.getByText("Choisissez une recette de la liste.")).toBeVisible();
+  await page.getByLabel(/Quelle recette/).fill("dal tadka");
+  await expect(page).toHaveURL(/\/fr\/signaler\/asie-du-sud\/dal-tadka\?genre=error/);
 });
 
 test("erreur : « Où » prérempli depuis l'adresse, champs vérifiés, code de suivi affiché", async ({

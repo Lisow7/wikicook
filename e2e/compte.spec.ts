@@ -116,11 +116,30 @@ test("carnet connecté : première synchronisation et résumé de la fusion", as
   );
   await page.goto("/fr/carnet?synchro=premiere");
   await expect(page.getByText("Tout est réuni, rien n’est perdu.")).toBeVisible();
-  await expect(page.getByText(/1 favori, 1 collection, 0 recette aux courses/)).toBeVisible();
+  await expect(page.getByText(/rassemblés.: 1 favori et 1 collection\./)).toBeVisible();
   await expect(page.getByText("Synchronisé avec votre compte.")).toBeVisible();
   await expect(page.getByRole("link", { name: "1 Favoris" })).toBeVisible();
   await expect(page).toHaveURL(/\/fr\/carnet$/);
   await sansViolation(page, "carnet-connecte");
+});
+
+test("carnet : un relecteur voit combien de personnes attendent, les autres ne voient rien", async ({
+  page,
+}) => {
+  await page.route("**/api/carnet", (r) => r.fulfill({ json: { elements: {} } }));
+  await page.route("**/api/relecture", (r) =>
+    r.fulfill({ json: { propositions: [{}, {}], signalements: [{}], fiches: [{}] } }),
+  );
+  await compte(page, CONNECTE);
+  await page.goto("/fr/carnet?synchro=premiere");
+  await expect(page.getByText("Synchronisé avec votre compte.")).toBeVisible();
+  await expect(page.getByRole("link", { name: /^À faire/ })).toHaveCount(0);
+  // Carnet vide des deux côtés : pas de « 0 favori ».
+  await expect(page.getByText("Tout est réuni")).toHaveCount(0);
+  await compte(page, { ...CONNECTE, relecteur: true });
+  await page.goto("/fr/carnet");
+  await expect(page.getByRole("link", { name: "À faire 3" })).toBeVisible();
+  await sansViolation(page, "carnet-relecteur");
 });
 
 test("carnet : base injoignable, le carnet reste lisible", async ({ page }) => {

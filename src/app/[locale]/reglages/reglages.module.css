@@ -279,3 +279,10 @@ a.bouton {
 .formulaire {
   margin: var(--e-5) 0 0;
 }
+
+/* Téléphone, tablette : pas de clavier, donc pas de raccourcis à régler. */
+@media not ((hover: hover) and (pointer: fine)) {
+  .clavier.clavier {
+    display: none;
+  }
+}

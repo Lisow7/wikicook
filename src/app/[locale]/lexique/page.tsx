@@ -76,7 +76,7 @@ export default async function PageLexique({ params }: PageProps<"/[locale]/lexiq
           );
         })}
       </main>
-      <PiedDePage />
+      <PiedDePage memePage="/lexique" />
     </>
   );
 }

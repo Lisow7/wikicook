@@ -24,7 +24,47 @@ test("une faute de frappe trouve quand même, et rien dit quoi faire", async ({ 
   await page.goto("/fr/recherche?q=corriandre");
   await expect(page.getByRole("link", { name: /Coriandre fraîche/ }).first()).toBeVisible();
   await page.goto("/fr/recherche?q=zzzqqq");
-  await expect(page.getByRole("heading", { name: "Rien pour « zzzqqq »" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pas encore de « zzzqqq »" })).toBeVisible();
+});
+
+test("rien de sûr : on le dit, et on propose de quoi cuisiner", async ({ page }) => {
+  await page.goto("/fr/recherche?q=gado%20gado");
+  await expect(page.getByRole("heading", { name: /^Pas encore de/ })).toBeVisible();
+  const rapides = page.locator("[data-liste-table]").getByRole("link");
+  await expect(rapides).toHaveCount(4);
+  await expect(page.getByRole("main").getByRole("link", { name: /^Ail/ })).toHaveCount(0);
+  // Un pays trouve ses recettes, sans prétendre que c'est un autre nom.
+  await page.goto("/fr/recherche?q=japon");
+  await expect(page.getByRole("link", { name: /^Oyakodon/ })).toBeVisible();
+  await expect(page.getByText(/c’est Dashi/)).toHaveCount(0);
+});
+
+test("« sans gluten » mène à « Ma table », sans rien promettre", async ({ page }) => {
+  await page.goto("/fr/recherche?q=sans%20gluten");
+  await expect(page.getByRole("heading", { name: /éviter.*gluten/ })).toBeVisible();
+  await expect(page.getByText(/lisez toujours l’étiquette/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Remplacer la sauce soja" })).toBeVisible();
+  await page.getByRole("link", { name: "Régler ma table" }).click();
+  await expect(page).toHaveURL(/\/fr\/ma-table$/);
+});
+
+test("avec ce que j'ai : sans ingrédient, on dit quoi faire", async ({ page }) => {
+  await page.goto("/fr/avec-ce-que-j-ai");
+  await page.getByRole("button", { name: "Voir les recettes" }).click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: "Ajoutez au moins un ingrédient." }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: /Oignon$/ }).click();
+  await page.getByRole("button", { name: "Voir les recettes" }).click();
+  await expect(page).toHaveURL(/i=oignon/);
+});
+
+test("page introuvable : la recherche et les recettes sont à portée", async ({ page }) => {
+  const reponse = await page.goto("/fr/adresse-inconnue");
+  expect(reponse?.status()).toBe(404);
+  await page.getByRole("searchbox").fill("dal");
+  await page.getByRole("button", { name: "Chercher" }).click();
+  await expect(page).toHaveURL(/\/fr\/recherche\?q=dal/);
 });
 
 test("avec ce que j'ai : le dal tadka à 9 sur 14, remplacements compris", async ({ page }) => {
@@ -41,7 +81,7 @@ test("avec ce que j'ai : le dal tadka à 9 sur 14, remplacements compris", async
 
 test("la fiche relie ses ingrédients au lexique et propose de les remplacer", async ({ page }) => {
   await page.goto("/fr/recettes/asie-du-sud/dal-tadka");
-  await page.getByRole("button", { name: "Remplacer Asa-fœtida" }).click();
+  await page.getByRole("button", { name: "Remplacer l’asa-fœtida" }).click();
   const feuille = page.getByRole("dialog");
   await expect(feuille).toContainText("1 gousse d’ail en plus");
   await feuille.getByRole("button", { name: "Fermer" }).click();
@@ -115,6 +155,8 @@ for (const schema of ["light", "dark"] as const) {
       "/fr/recherche?q=cilantro",
       "/fr/recherche?q=coriandre&genre=recette&temps=60",
       "/fr/recherche?q=zzz%20qqq",
+      "/fr/recherche?q=sans%20gluten",
+      "/fr/adresse-inconnue",
       "/fr/avec-ce-que-j-ai?i=oignon&i=ail",
       "/fr/lexique",
       "/fr/lexique/herbes-et-epices",

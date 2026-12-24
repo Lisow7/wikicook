@@ -158,6 +158,24 @@
   margin: var(--e-2) 0 var(--e-3);
 }
 
+.vide .prudence {
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.table {
+  display: inline-flex;
+  gap: var(--e-2);
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--e-4);
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .vide h3 {
   margin: var(--e-3) 0 var(--e-1);
   color: var(--galet);

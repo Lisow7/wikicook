@@ -57,7 +57,7 @@ export default async function PageCarnet({ params }: PageProps<"/[locale]/carnet
           <Carnet>{moi}</Carnet>
         </Suspense>
       </main>
-      <PiedDePage />
+      <PiedDePage memePage="/carnet" />
     </>
   );
 }

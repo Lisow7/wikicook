@@ -1,0 +1,21 @@
+/** L'article d'un ingrédient du lexique : « Remplacer l’ail », « la menthe », « les câpres ». */
+
+/** Premiers mots féminins du lexique (le reste est masculin) ; un test garde la liste à jour. */
+const FEMININS = new Set(
+  "carotte ciboule coriandre courgette crème farine feuille menthe noix patate pâte pomme sauce tomate".split(
+    " ",
+  ),
+);
+/** Un « h » aspiré garde son article entier. */
+const ASPIRES = /^(haricot|harissa)/;
+
+/** Dans une autre langue que le français, le nom seul : « Swap garlic ». */
+export function avecArticle(nom: string, langue: string): string {
+  const minuscule = nom.charAt(0).toLocaleLowerCase(langue) + nom.slice(1);
+  if (langue !== "fr") return minuscule;
+  const premier = minuscule.split(/[ ’'-]/)[0]!;
+  if (/[^o]s$/.test(premier) && !/^(ananas|anchois|mais|maïs|pois|radis)$/.test(premier))
+    return `les ${minuscule}`;
+  if (/^[aeiouyhàâéèêëîïôöûüœæ]/.test(premier) && !ASPIRES.test(premier)) return `l’${minuscule}`;
+  return `${FEMININS.has(premier) ? "la" : "le"} ${minuscule}`;
+}

@@ -11,7 +11,7 @@ The project is run by one person, in France, with no ads and no tracking. Anyone
 ## Help
 
 - [Report a mistake](/en/report): no account needed, it takes a minute.
-- Correct a recipe: the “Edit” link at the bottom of each recipe.
+- Correct a recipe: open its “…” menu, then “Suggest a change”.
 - Help with the code: it is open, [on GitHub](https://github.com/Lisow7/wikicook).
 - Tell people about the site.
 

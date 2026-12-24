@@ -68,6 +68,16 @@
   font-size: 15px;
 }
 
+.erreur {
+  margin: var(--e-4) 0 calc(-1 * var(--e-2));
+  color: var(--etat-urgent);
+  font-weight: 700;
+}
+
+.erreur:empty {
+  display: none;
+}
+
 .reconnu,
 .meta {
   margin: var(--e-3) 0 0;
