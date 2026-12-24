@@ -1,10 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { getPathname, Link } from "@/i18n/navigation";
-import { envoyer } from "@/lib/compte/client";
 import { regionParId } from "@/lib/contenu/regions";
 import { difference, motsRemplaces } from "@/lib/domain/differences";
 import styles from "../modifier/[region]/[slug]/editeur.module.css";
@@ -15,6 +14,7 @@ import { useNommer } from "./Difference";
 import { restauration, Restaurer } from "./Restaurer";
 import type { Boite, Directe, FicheARestaurer, Signalement } from "./types";
 import { useDecisions, type Decision } from "./useDecisions";
+import { useEnvoi } from "./useEnvoi";
 import { useGrandEcran, useTouches } from "./useTouches";
 import { Verifier } from "./Verifier";
 
@@ -153,24 +153,35 @@ export function AFaire({ langue }: { langue: "fr" | "en" }) {
       lueLe={etat.lueLe}
       relire={relire}
       changer={changer}
+      pied={
+        <p className={r.pied}>
+          <Link href="/relecture/essai" prefetch={false} className={r.lien}>
+            {t("entrainer")}
+          </Link>
+        </p>
+      }
     />
   );
 }
 
-function Liste({
+/** La boîte affichée, pour de vrai ou dans le bac à sable (`useEnvoi`). `pied` : sous la liste. */
+export function Liste({
   langue,
   boite,
   lueLe,
   relire,
   changer,
+  pied,
 }: {
   langue: "fr" | "en";
   boite: Boite;
   lueLe: Date;
   relire: () => Promise<boolean>;
   changer: (modifier: (b: Boite) => Boite) => void;
+  pied: ReactNode;
 }) {
   const t = useTranslations("Relecture");
+  const { essai, envoyer } = useEnvoi();
   const phrase = usePhrase();
   const { age, reperes } = useReperes(lueLe);
   const nommer = useNommer();
@@ -329,7 +340,11 @@ function Liste({
         <div className={r.vide}>
           <p className={r.titre}>{toutFait ? t("toutFait") : t("personne")}</p>
           <p className={styles.sous}>
-            {toutFait ? t("toutFaitTexte", { n: boite.total }) : t("discord")}
+            {essai
+              ? t("toutFaitEssai")
+              : toutFait
+                ? t("toutFaitTexte", { n: boite.total })
+                : t("discord")}
           </p>
         </div>
       ) : null}
@@ -441,6 +456,7 @@ function Liste({
           </ul>
         </section>
       ) : null}
+      {pied}
       {touches && grand ? <p className={r.touches}>{t("touches")}</p> : null}
     </>
   );

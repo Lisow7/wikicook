@@ -1048,7 +1048,9 @@
       "cuisson_min": "cooking",
       "niveau": "level",
       "prix": "price"
-    }
+    },
+    "envoyerEssai": "Send the practice edit",
+    "essaiSuite": "Send the practice edit…"
   },
   "Relecture": {
     "titre": "To do",
@@ -1250,7 +1252,17 @@
     "maintenir": "Keep the refusal",
     "maintenirParce": "Keep the refusal, because…",
     "aideFin": "The person reads this message. This second decision is final.",
-    "aideClasser": "The person reads this message in “My activity” and can challenge it."
+    "aideClasser": "The person reads this message in “My activity” and can challenge it.",
+    "entrainer": "Practise in the sandbox",
+    "toutFaitEssai": "This was practice: nobody received anything.",
+    "essai": {
+      "acceptee": "Accepted. {auteur} would get a thank-you.",
+      "accepteeAMoi": "Accepted. It would be live for everyone.",
+      "aideAuteur": "{auteur} would get this message and could challenge it.",
+      "aideClasser": "The person would read this message and could challenge it.",
+      "corrige": "Fixed. The person would get a thank-you.",
+      "demandee": "Question asked, just for practice."
+    }
   },
   "Decider": {
     "annuler": "Undo",
@@ -1417,5 +1429,13 @@
     "reglages": "Choose my emails in settings",
     "invalide": "This link doesn’t work (anymore). You can choose your emails in settings once signed in.",
     "erreur": "The server isn’t responding. Try again in a moment from the link in the email."
+  },
+  "BacASable": {
+    "titre": "Sandbox",
+    "bande": "Practice: nothing is sent",
+    "recommencer": "Start again",
+    "modifier": "Edit the practice recipe",
+    "quitter": "Leave the sandbox",
+    "retour": "‹ Back to the sandbox"
   }
 }
