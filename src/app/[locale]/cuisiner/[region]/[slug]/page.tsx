@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getPathname } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { regionParId } from "@/lib/contenu/regions";
-import { ficheParAdresse, toutesLesFiches } from "@/lib/data/recettes";
+import { ficheParAdresse, fichesOriginales } from "@/lib/data/recettes";
 import { TextesDePage } from "@/i18n/TextesDePage";
 import { cleSiteTurnstile } from "@/lib/contribuer/turnstile";
 import { ModeCuisine } from "./ModeCuisine";
@@ -23,7 +23,7 @@ type Params = { locale: string; region: string; slug: string };
 // ici, aucune page n'est construite pour les autres ; on renvoie donc toutes les langues.
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   const langue = params.locale as Locale;
-  return (await toutesLesFiches()).flatMap((f) => {
+  return (await fichesOriginales()).flatMap((f) => {
     const region = regionParId(f.region);
     return region ? [{ region: region[langue].slug, slug: f.slug }] : [];
   });

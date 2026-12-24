@@ -13,30 +13,32 @@ import { PageMot } from "./PageMot";
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return [...CATEGORIES, ...leLexique().entrees.map((e) => e.slug)].map((slug) => ({ slug }));
+  return [...CATEGORIES, ...leLexique("fr").entrees.map((e) => e.slug)].map((slug) => ({ slug }));
 }
 
 type Params = { locale: string; slug: string };
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale, slug } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Lexique" });
   const href = { pathname: "/lexique/[slug]" as const, params: { slug } };
   if (estCategorie(slug)) {
     return {
       title: t(`categories.${slug}`),
-      alternates: hasLocale(routing.locales, locale)
-        ? alternatesTraduites(href, locale)
-        : undefined,
+      alternates: alternatesTraduites(href, locale),
     };
   }
-  const e = entreeParSlug(slug);
+  const e = entreeParSlug(slug, locale);
   if (!e) return {};
-  // Le mot est écrit dans une seule langue : son adresse de référence est celle de cette langue.
+  // Écrit dans une seule langue, un mot a pour référence l'adresse de cette langue.
   return {
     title: e.nom,
     description: e.definition,
-    alternates: alternatesOriginale(href, e.langue),
+    alternates:
+      entreeParSlug(slug, "en")?.langue === "en"
+        ? alternatesTraduites(href, locale)
+        : alternatesOriginale(href, e.langue),
   };
 }
 
@@ -46,7 +48,7 @@ export default async function PageAdresse({ params }: { params: Promise<Params> 
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   if (estCategorie(slug)) return <PageCategorie categorie={slug} locale={locale} />;
-  const e = entreeParSlug(slug);
+  const e = entreeParSlug(slug, locale);
   if (!e) notFound();
   return <PageMot e={e} locale={locale} />;
 }

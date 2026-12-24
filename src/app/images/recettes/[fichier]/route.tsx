@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { NOM_DU_SITE } from "@/config/site";
-import { toutesLesFiches } from "@/lib/data/recettes";
+import { fichesOriginales } from "@/lib/data/recettes";
 
 /**
  * Image d'une fiche pour le partage et les données structurées (`image` est exigé par Google),
@@ -28,12 +28,12 @@ const REGIONS: Record<string, string> = {
 };
 
 export async function generateStaticParams() {
-  return (await toutesLesFiches()).map((f) => ({ fichier: `${f.slug}.png` }));
+  return (await fichesOriginales()).map((f) => ({ fichier: `${f.slug}.png` }));
 }
 
 export async function GET(_requete: Request, { params }: { params: Promise<{ fichier: string }> }) {
   const { fichier } = await params;
-  const fiche = (await toutesLesFiches()).find((f) => `${f.slug}.png` === fichier);
+  const fiche = (await fichesOriginales()).find((f) => `${f.slug}.png` === fichier);
   if (!fiche) notFound();
   const couleur = REGIONS[fiche.region] ?? ENCRE;
 

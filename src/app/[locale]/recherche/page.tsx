@@ -18,13 +18,8 @@ import { getPathname, Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { GENRES, type Genre } from "@/lib/contenu/indexRecherche";
 import { REGIONS } from "@/lib/contenu/regions";
-import {
-  estGenre,
-  nettoyer,
-  rechercher,
-  RechercheIndisponible,
-  type Resultat,
-} from "@/lib/data/recherche";
+import { estGenre, nettoyer, RechercheIndisponible, type Resultat } from "@/lib/data/recherche";
+import { chercher } from "@/lib/data/resultats";
 import { bilanDe, bilanEntree, bilansParAdresse } from "@/lib/data/etiquettes";
 import { entreeParSlug, leLexique } from "@/lib/data/lexique";
 import { toutesLesFiches } from "@/lib/data/recettes";
@@ -81,7 +76,7 @@ export default async function PageRecherche({
   const evite = aEviter(q);
   if (q.length >= 2 && !evite) {
     try {
-      const trouves = await rechercher(q, null, 50);
+      const trouves = await chercher(q, null, 50, locale);
       const rang = new Map<Genre, number>();
       tous = trouves.filter((r) => {
         rang.set(r.genre, (rang.get(r.genre) ?? 0) + 1);
@@ -166,7 +161,7 @@ export default async function PageRecherche({
           </div>
         )}
 
-        {evite && <Eviter evite={evite} />}
+        {evite && <Eviter evite={evite} locale={locale} />}
 
         {q.length >= 2 && !evite && !erreur && total === 0 && (
           <AucunResultat q={q} action={action} locale={locale} />
@@ -351,7 +346,7 @@ async function LigneResultat({ r, locale, bilan }: { r: Resultat; locale: Locale
   const t = await getTranslations("Recherche");
   const d = r.donnees;
   const recette = r.genre === "recette";
-  const entree = r.genre === "ingredient" ? entreeParSlug(r.slug) : undefined;
+  const entree = r.genre === "ingredient" ? entreeParSlug(r.slug, locale) : undefined;
   const detail = {
     recette: [String(d.origine ?? "").split(" · ")[0], t("minutes", { n: Number(d.minutes) })]
       .filter(Boolean)
@@ -374,7 +369,9 @@ async function LigneResultat({ r, locale, bilan }: { r: Resultat; locale: Locale
           {(recette || r.genre === "region") && <Carre region={r.region_id ?? r.slug} />}
           <span className={styles.titre}>
             {r.genre === "remplacement"
-              ? t("remplacerTitre", { nom: avecArticle(r.titre, "fr") })
+              ? t("remplacerTitre", {
+                  nom: avecArticle(r.titre, entreeParSlug(r.slug, locale)?.langue ?? "fr"),
+                })
               : r.titre}
           </span>
           {autreNom && <small>{autreNom}</small>}
@@ -456,21 +453,31 @@ async function Accueil({ action, locale }: { action: string; locale: Locale }) {
  * « sans gluten », « allergie aux noix » : on ne promet aucune recette « sans », on mène au réglage
  * qui trie toutes les listes, puis aux remplacements que le lexique connaît (CA2.4).
  */
-async function Eviter({ evite }: { evite: NonNullable<ReturnType<typeof aEviter>> }) {
+async function Eviter({
+  evite,
+  locale,
+}: {
+  evite: NonNullable<ReturnType<typeof aEviter>>;
+  locale: Locale;
+}) {
   const t = await getTranslations("Recherche");
   const tl = await getTranslations("Lexique");
   const allergene = ALLERGENES.find((a) => a === evite);
   const concerne = (e: Entree) =>
     allergene ? e.allergenes?.contient.includes(allergene) : e[evite as "vegetarien"] === false;
-  const remplacables = leLexique()
+  const remplacables = leLexique("fr")
     .entrees.filter(concerne)
     .flatMap((e) => {
-      const connu = remplacementPour(e, evite, entreeParSlug);
+      const connu = remplacementPour(e, evite, (slug) => entreeParSlug(slug, "fr"));
       // `par` vide : le lexique ne connaît pas ce remplaçant, on ne se fie qu'à ce qu'il en dit.
       const r = connu?.par.length
         ? connu
         : e.remplacer.find((x) => ditSans(`${x.texte}. ${x.effet}`, evite));
-      return r ? [{ slug: e.slug, nom: avecArticle(e.nom, e.langue), par: r.texte }] : [];
+      if (!r) return [];
+      // Choisi dans le texte français, montré dans la langue de la page : même place dans la liste.
+      const lu = entreeParSlug(e.slug, locale) ?? e;
+      const par = lu.remplacer[e.remplacer.indexOf(r)] ?? r;
+      return [{ slug: e.slug, nom: avecArticle(lu.nom, lu.langue), par: par.texte }];
     })
     .slice(0, 8);
   return (
@@ -518,7 +525,7 @@ async function Eviter({ evite }: { evite: NonNullable<ReturnType<typeof aEviter>
 async function AucunResultat({ q, action, locale }: { q: string; action: string; locale: Locale }) {
   const t = await getTranslations("Recherche");
   const mots = [...new Set(q.split(" "))].filter((m) => m.length >= 3);
-  const rapides = (await toutesLesFiches())
+  const rapides = (await toutesLesFiches(locale))
     .map((f) => ({ ...f, minutes: f.preparation_min + f.cuisson_min, bilan: bilanDe(f) }))
     .sort((a, b) => a.minutes - b.minutes)
     .slice(0, RAPIDES);

@@ -92,9 +92,12 @@ test("la fiche relie ses ingrédients au lexique et propose de les remplacer", a
 
 test("les adresses anglaises marchent", async ({ page }) => {
   await page.goto("/en/search?q=hing");
-  await expect(page.getByRole("link", { name: /Asa-fœtida/ }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Asafoetida/ }).first()).toBeVisible();
   await page.goto("/en/glossary/asa-foetida");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Asafoetida");
+  // La base ne connaît que « Riz sauté aux œufs » : le titre anglais se trouve quand même.
+  await page.goto("/en/search?q=fried%20rice");
+  await expect(page.getByRole("link", { name: /Egg fried rice/ })).toBeVisible();
 });
 
 test("les recettes se filtrent : une feuille sur téléphone, une colonne sur ordinateur", async ({

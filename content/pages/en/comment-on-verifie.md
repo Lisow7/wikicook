@@ -36,4 +36,4 @@ That we have cooked the recipe ourselves. We never claim that. “Verified” me
 
 ## Everything is visible
 
-The history of each recipe (the recipe’s “…” menu, then “History”, [for example the dal tadka’s](/fr/historique/asie-du-sud/dal-tadka), in French like the recipes for now) shows every version, who made it and why. Found a mistake? The same menu leads to “Report a problem”, no account needed.
+The history of each recipe (the recipe’s “…” menu, then “History”, [for example the dal tadka’s](/fr/historique/asie-du-sud/dal-tadka), in French, the original language of the recipes) shows every version, who made it and why. Found a mistake? The same menu leads to “Report a problem”, no account needed.

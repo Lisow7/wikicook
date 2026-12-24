@@ -9,8 +9,10 @@ import { documents, type Document } from "../../src/lib/contenu/indexRecherche.t
 import type { Entree } from "../../src/lib/contenu/lexique.ts";
 import { lireFiches } from "../../src/lib/contenu/lire.ts";
 import { lireLexique, type CopieWikidata } from "../../src/lib/contenu/lireLexique.ts";
+import { lireTraductions } from "../../src/lib/contenu/lireTraductions.ts";
 import { REGIONS } from "../../src/lib/contenu/regions.ts";
 import type { Fiche } from "../../src/lib/contenu/schema.ts";
+import type { Textes } from "../../src/lib/contenu/traduction.ts";
 
 const STATUTS = { brouillon: "draft", a_relire: "to_review", verifiee: "verified" } as const;
 const NIVEAUX = { facile: "easy", moyen: "medium", difficile: "hard" } as const;
@@ -99,7 +101,12 @@ where r.slug = ${slug} and v.recipe_id = r.id and v.content_hash = ${litteral(ha
 `;
 }
 
-export function sqlImport(fiches: Fiche[], entrees: Entree[], copie: CopieWikidata): string {
+export function sqlImport(
+  fiches: Fiche[],
+  entrees: Entree[],
+  copie: CopieWikidata,
+  traductions?: ReadonlyMap<string, Textes>,
+): string {
   const regions = REGIONS.map(
     (r, i) => `(${litteral(r.id)}, ${i + 1}, ${litteral(r.fr.nom)}, ${litteral(r.en.nom)})`,
   ).join(", ");
@@ -118,7 +125,7 @@ export function sqlImport(fiches: Fiche[], entrees: Entree[], copie: CopieWikida
     ...entrees.map(sqlEntree),
     `delete from public.glossary_entries where slug not in (${slugs || "''"});`,
     ...entrees.map(sqlRemplacements),
-    ...documents(fiches, entrees, copie)
+    ...documents(fiches, entrees, copie, traductions)
       .filter((d) => d.genre !== "recette")
       .map(sqlDocument),
     // Fiches : statut, ingrédients dérivés et index recalculés en base depuis la version
@@ -133,5 +140,12 @@ export function sqlImport(fiches: Fiche[], entrees: Entree[], copie: CopieWikida
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const contenu = (d: string) => fileURLToPath(new URL(`../../content/${d}`, import.meta.url));
   const { entrees, wikidata } = lireLexique(contenu("lexique"));
-  process.stdout.write(sqlImport(lireFiches(contenu("seed")), entrees, wikidata));
+  process.stdout.write(
+    sqlImport(
+      lireFiches(contenu("seed")),
+      entrees,
+      wikidata,
+      lireTraductions(contenu("traductions/en")),
+    ),
+  );
 }
