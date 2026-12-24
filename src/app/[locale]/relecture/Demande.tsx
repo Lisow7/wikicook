@@ -1,0 +1,337 @@
+"use client";
+
+import { useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
+import { envoyer } from "@/lib/compte/client";
+import styles from "../modifier/[region]/[slug]/editeur.module.css";
+import r from "./a-faire.module.css";
+import { Changements, DeuxTextes, useLibelle } from "./Difference";
+import { Raisons, type Raison } from "./Raisons";
+import type { Proposition, Signalement } from "./types";
+import type { Decision } from "./useDecisions";
+
+/**
+ * Une demande de la boîte « À faire » : une phrase, la différence, deux boutons. Les boutons portent
+ * `data-action` (« oui », « non ») pour les touches A et R du clavier.
+ */
+
+export type Ligne =
+  | { genre: "proposition"; id: string; p: Proposition }
+  | { genre: "signalement"; id: string; s: Signalement };
+
+const REFUS = ["erreur", "source", "sante", "copie", "spam"] as const;
+const CLASSER = ["juste", "deja", "flou", "spam"] as const;
+const CLASSER_ILLICITE = ["licite", "retire", "flou", "spam"] as const;
+const TRAITER_ILLICITE = ["retire", "modifie"] as const;
+
+/** La phrase d'une ligne : qui demande quoi, sur quelle fiche. */
+export function usePhrase() {
+  const t = useTranslations("Relecture");
+  return (l: Ligne): string => {
+    if (l.genre === "signalement") {
+      const { s } = l;
+      const quoi = t(`${s.genre === "illegal" ? "illicites" : "erreurs"}.${s.type}`);
+      return s.titre ? t("signale", { quoi, titre: s.titre }) : t("signalePage", { quoi });
+    }
+    const { p } = l;
+    const [c] = p.changements;
+    const quoi =
+      !c || p.changements.length > 1
+        ? t("quoi.plusieurs", { n: p.changements.length })
+        : c.genre === "info"
+          ? t(`quoi.${c.cle.replace(":", "_")}`)
+          : t(
+              `quoi.${c.genre}_${c.avant === undefined ? "ajout" : c.apres === undefined ? "retrait" : "autre"}`,
+            );
+    return p.a_moi
+      ? t("vousProposez", { quoi, titre: p.titre })
+      : t("propose", { auteur: p.auteur, quoi, titre: p.titre });
+  };
+}
+
+/** « il y a 2 heures · Étape 1.3 · nouveau compte » */
+export function useReperes(maintenant: Date) {
+  const t = useTranslations("Relecture");
+  const tp = useTranslations("Participation");
+  const libelle = useLibelle();
+  const format = useFormatter();
+  const age = (quand: string) => format.relativeTime(new Date(quand), maintenant);
+  const ou = (cible: string): string => {
+    const [genre = "", a = "", b = ""] = cible.split(":");
+    if (genre === "etape") return tp("cibles.etape", { temps: a, etape: b });
+    if (genre === "ingredient") return tp("cibles.ingredient", { nom: a.replace(/-/g, " ") });
+    const connus = ["entete", "temps", "sources", "photo", "page", "autre"];
+    return connus.includes(genre) ? tp(`cibles.${genre}`) : cible;
+  };
+  const reperes = (l: Ligne): string =>
+    (l.genre === "signalement"
+      ? [age(l.s.cree_le), ou(l.s.cible), l.s.statut === "in_progress" ? t("priseEnCharge") : ""]
+      : [
+          age(l.p.cree_le),
+          l.p.changements.length === 1 && l.p.changements[0] ? libelle(l.p.changements[0]) : "",
+          l.p.categories.includes("nouveau_compte") ? t("nouveauCompte") : "",
+        ]
+    )
+      .filter(Boolean)
+      .join(" · ");
+  return { age, reperes };
+}
+
+interface Props {
+  langue: "fr" | "en";
+  ligne: Ligne;
+  maintenant: Date;
+  /** La fiche publique, et l'éditeur : `null` pour une page qui n'est pas une fiche. */
+  liens: { fiche: string | null; editeur: string | null };
+  touches: boolean;
+  decider: (d: Decision) => void;
+  prendreEnCharge: (s: Signalement) => void;
+}
+
+type Feuille = "refuser" | "question" | "classer" | "traiter" | null;
+
+export function Demande({
+  langue,
+  ligne,
+  maintenant,
+  liens,
+  touches,
+  decider,
+  prendreEnCharge,
+}: Props) {
+  const t = useTranslations("Relecture");
+  const { reperes } = useReperes(maintenant);
+  const [feuille, setFeuille] = useState<Feuille>(null);
+  const lettre = (l: string) => (touches ? <kbd aria-hidden="true">{l}</kbd> : null);
+  const raccourci = (l: string) => (touches ? l : undefined);
+  const lienFiche = liens.fiche ? (
+    <a className={r.lien} href={liens.fiche} target="_blank" rel="noopener">
+      {t("voirFiche")}
+      <span className={styles.cache}> {t("nouvelOnglet")}</span>
+    </a>
+  ) : null;
+
+  const meta = <p className={r.meta}>{reperes(ligne)}</p>;
+
+  if (ligne.genre === "signalement") {
+    const { s } = ligne;
+    const illicite = s.genre === "illegal";
+    const traiter = (statut: "fixed" | "refused", reponse: string, texte: string) =>
+      decider({
+        id: s.id,
+        texte,
+        envoyer: (survit) =>
+          envoyer("/api/relecture/signalement", { id: s.id, statut, reponse }, survit),
+      });
+    const raisons = (groupe: string, cles: readonly string[]): Raison[] =>
+      cles.map((cle) => ({
+        cle,
+        titre: t(`${groupe}.${cle}`),
+        texte: t(`${groupe}Textes.${cle}`),
+      }));
+    const corrige = () =>
+      illicite ? setFeuille("traiter") : traiter("fixed", t("corrigeReponse"), t("corrige"));
+    // D'abord l'éditeur ; au retour, le même bouton dit que c'est fait.
+    const aCorriger = liens.editeur && s.statut === "received";
+    return (
+      <>
+        {meta}
+        {s.ecrit && s.juste ? (
+          <DeuxTextes avant={s.ecrit} apres={s.juste} noms={[t("ecrit"), t("juste")]} />
+        ) : s.ecrit || s.juste ? (
+          <DeuxTextes avant={s.ecrit ?? ""} apres={s.juste ?? ""} noms={[t("ecrit"), t("juste")]} />
+        ) : null}
+        {s.explication ? (
+          <p className={r.motif}>{t("citation", { texte: s.explication })}</p>
+        ) : null}
+        {s.comment.length > 0 ? (
+          <p className={r.motif}>{s.comment.map((c) => t(`comments.${c}`)).join(" ")}</p>
+        ) : null}
+        {s.nom && s.email ? (
+          <p className={r.motif}>
+            {s.nom}, <a href={`mailto:${s.email}`}>{s.email}</a>
+            <small>{t("nomEmailAide")}</small>
+          </p>
+        ) : null}
+        {s.bandeau ? <p className={r.motif}>{t("bandeau")}</p> : null}
+        <div className={r.boutons}>
+          <button
+            type="button"
+            className={r.contour}
+            data-action="non"
+            aria-keyshortcuts={raccourci("R")}
+            onClick={() => setFeuille("classer")}
+          >
+            {t("classer")}
+            {lettre("R")}
+          </button>
+          {aCorriger ? (
+            <a
+              className={r.plein}
+              href={liens.editeur!}
+              target="_blank"
+              rel="noopener"
+              data-action="oui"
+              aria-keyshortcuts={raccourci("A")}
+              onClick={() => prendreEnCharge(s)}
+            >
+              {t("corrigerFiche")}
+              <span className={styles.cache}> {t("nouvelOnglet")}</span>
+              {lettre("A")}
+            </a>
+          ) : (
+            <button
+              type="button"
+              className={r.plein}
+              data-action="oui"
+              aria-keyshortcuts={raccourci("A")}
+              onClick={corrige}
+            >
+              {t("cEstCorrige")}
+              {lettre("A")}
+            </button>
+          )}
+        </div>
+        <div className={r.liens}>
+          {!aCorriger && liens.editeur ? (
+            <a className={r.lien} href={liens.editeur} target="_blank" rel="noopener">
+              {t("rouvrirEditeur")}
+              <span className={styles.cache}> {t("nouvelOnglet")}</span>
+            </a>
+          ) : null}
+          {lienFiche}
+        </div>
+        {feuille === "classer" ? (
+          <Raisons
+            titre={t("classerParce")}
+            aide={t("aidePersonne")}
+            raisons={
+              illicite ? raisons("classements", CLASSER_ILLICITE) : raisons("classements", CLASSER)
+            }
+            fermer={() => setFeuille(null)}
+            choisir={(m, x) => {
+              setFeuille(null);
+              traiter("refused", m, t("classe", { raison: (x?.titre ?? "").toLowerCase() }));
+            }}
+          />
+        ) : feuille === "traiter" ? (
+          <Raisons
+            titre={t("traiterParce")}
+            aide={t("aidePersonne")}
+            raisons={raisons("traitements", TRAITER_ILLICITE)}
+            fermer={() => setFeuille(null)}
+            choisir={(m) => {
+              setFeuille(null);
+              traiter("fixed", m, t("traite"));
+            }}
+          />
+        ) : null}
+      </>
+    );
+  }
+
+  const { p } = ligne;
+  const envoi = (decision: string, texte: string, motif?: string) =>
+    decider({
+      id: p.id,
+      texte,
+      envoyer: (survit) =>
+        envoyer(
+          "/api/relecture/proposition",
+          { id: p.id, decision, ...(motif ? { motif } : {}) },
+          survit,
+        ),
+    });
+  return (
+    <>
+      {meta}
+      {p.changements.length === 1 ? (
+        <div className={r.unSeul}>
+          <Changements langue={langue} liste={p.changements} />
+        </div>
+      ) : (
+        <Changements langue={langue} liste={p.changements} />
+      )}
+      {p.alertes.map((a) => (
+        <p key={a.code + a.detail} className={r.alerte}>
+          {t(`alertes.${a.code}`, { detail: a.detail })}
+        </p>
+      ))}
+      <p className={r.motif}>{t("citation", { texte: p.motif })}</p>
+      {p.a_moi ? <p className={r.motif}>{t("aMoi")}</p> : null}
+      {p.a_jour ? null : <p className={r.alerte}>{t("pasAJour")}</p>}
+      <div className={r.boutons}>
+        <button
+          type="button"
+          className={r.contour}
+          data-action="non"
+          aria-keyshortcuts={raccourci("R")}
+          onClick={() => (p.a_moi ? envoi("withdrawn", t("retiree")) : setFeuille("refuser"))}
+        >
+          {p.a_moi ? t("retirer") : t("refuser")}
+          {lettre("R")}
+        </button>
+        {p.a_jour ? (
+          <button
+            type="button"
+            className={r.plein}
+            data-action="oui"
+            aria-keyshortcuts={raccourci("A")}
+            onClick={() =>
+              envoi("validated", p.a_moi ? t("accepteeAMoi") : t("acceptee", { auteur: p.auteur }))
+            }
+          >
+            {t("accepter")}
+            {lettre("A")}
+          </button>
+        ) : p.a_moi ? null : (
+          <button
+            type="button"
+            className={r.plein}
+            data-action="oui"
+            aria-keyshortcuts={raccourci("A")}
+            onClick={() => envoi("asked", t("demandee"), t("reprendreMessage"))}
+          >
+            {t("reprendre", { auteur: p.auteur })}
+            {lettre("A")}
+          </button>
+        )}
+      </div>
+      <div className={r.liens}>
+        {p.a_moi ? null : (
+          <button type="button" className={r.lien} onClick={() => setFeuille("question")}>
+            {t("question", { auteur: p.auteur })}
+          </button>
+        )}
+        {lienFiche}
+      </div>
+      {feuille === "refuser" ? (
+        <Raisons
+          titre={t("refuserParce")}
+          aide={t("aideAuteur", { auteur: p.auteur })}
+          raisons={REFUS.map((cle) => ({
+            cle,
+            titre: t(`refus.${cle}`),
+            texte: t(`refusTextes.${cle}`),
+          }))}
+          fermer={() => setFeuille(null)}
+          choisir={(m, x) => {
+            setFeuille(null);
+            envoi("refused", t("refusee", { raison: (x?.titre ?? "").toLowerCase() }), m);
+          }}
+        />
+      ) : feuille === "question" ? (
+        <Raisons
+          titre={t("questionTitre", { auteur: p.auteur })}
+          aide={t("questionAide")}
+          raisons={[]}
+          fermer={() => setFeuille(null)}
+          choisir={(m) => {
+            setFeuille(null);
+            envoi("asked", t("demandee"), m);
+          }}
+        />
+      ) : null}
+    </>
+  );
+}

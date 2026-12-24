@@ -99,7 +99,8 @@ test("la fiche mène à l'historique : versions, proposition cachée, comparaiso
   await sansViolation(page, "comparer");
 });
 
-test("un relecteur restaure une ancienne version, avec un motif", async ({ page }) => {
+test("un relecteur restaure une ancienne version, avec une raison", async ({ page }) => {
+  await page.clock.install();
   await serveur(page, true);
   let envoye: Record<string, unknown> | null = null;
   await page.route("**/api/fiches/restaurer", (r) => {
@@ -107,15 +108,24 @@ test("un relecteur restaure une ancienne version, avec un motif", async ({ page 
     return json(r, { ok: true });
   });
   await page.goto(HISTORIQUE);
+  // Depuis la comparaison, la version comparée est déjà choisie.
   await page.getByText("Import de la fiche d’amorçage").click();
   await page.getByRole("button", { name: "Comparer avec la version actuelle" }).click();
   await page.getByRole("button", { name: "Restaurer la v1" }).click();
-  await expect(page.getByText(/Dites en une phrase pourquoi/)).toBeVisible();
-  expect(envoye).toBeNull();
-  await page.getByLabel("Pourquoi ? (obligatoire)").fill("Vandalisme sur l’étape 1.");
+  await expect(page.getByRole("radio", { name: /v1/ })).toBeChecked();
+  await page.getByRole("button", { name: "Retour à l’historique" }).click();
+  await page.getByRole("button", { name: "Restaurer une ancienne version" }).click();
+  await expect(page.locator("mark", { hasText: "Bien rincer." })).toBeVisible();
+  await sansViolation(page, "restaurer");
   await page.getByRole("button", { name: "Restaurer la v1" }).click();
+  const feuille = page.getByRole("dialog", { name: "Restaurer la v1, parce que…" });
+  await feuille.getByRole("button", { name: "Spam ou vandalisme" }).click();
+  await expect(page.getByRole("status")).toHaveText("La v1 est restaurée.");
+  expect(envoye).toBeNull();
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(10_500);
   await expect(page.getByText(/C’est restauré/)).toBeVisible();
-  expect(envoye).toEqual({ version: V1, motif: "Vandalisme sur l’étape 1." });
+  expect(envoye).toEqual({ version: V1, motif: "Spam ou vandalisme." });
 });
 
 test("« Ma participation » : contributions, réponse du relecteur, reprendre", async ({ page }) => {
@@ -158,7 +168,7 @@ test("« Ma participation » : contributions, réponse du relecteur, reprendre",
     "href",
     "/fr/modifier/asie-du-sud/dal-tadka",
   );
-  await expect(page.getByRole("link", { name: "Espace relecteur" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "À faire" })).toHaveCount(0);
   await sansViolation(page, "contributions");
 });
 

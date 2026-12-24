@@ -55,7 +55,7 @@ export default async function PageHistorique({ params }: { params: Promise<Param
     <>
       <EnTeteSignaler titre={t("titre")} fermer={t("fermer")} adresse={adresse} />
       <main className={styles.page}>
-        <TextesDePage espaces={["Historique", "Modifier"]}>
+        <TextesDePage espaces={["Historique", "Decider", "Modifier"]}>
           <Historique
             langue={locale}
             fiche={{ id: `${fiche.region}/${fiche.slug}`, titre: fiche.titre, adresse }}

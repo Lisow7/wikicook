@@ -1,0 +1,550 @@
+/* Boîte « À faire » (planche du même nom) : une phrase, la différence, deux boutons. */
+
+.etroit {
+  max-width: 40rem;
+}
+
+.titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: 28px;
+  font-weight: 680;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.titre:focus,
+.demande h3:focus,
+.rangee > span:focus {
+  outline: none;
+}
+
+.meta {
+  display: block;
+  margin: 2px 0 0;
+  color: var(--galet);
+  font: 400 14px/1.45 var(--police-chiffres);
+}
+
+.rubrique {
+  display: flex;
+  gap: var(--e-2);
+  justify-content: space-between;
+  width: 100%;
+  margin: 26px 0 0;
+  padding: 0 0 6px;
+  border-bottom: 1.5px solid var(--encre);
+  color: var(--galet);
+  font: 400 14px/1.4 var(--police-chiffres);
+}
+
+.rubrique[data-urgent] {
+  border-color: var(--etat-urgent);
+  color: var(--etat-urgent);
+  font-weight: 700;
+}
+
+.vide {
+  padding: var(--e-4) 0 var(--e-2);
+}
+
+.vide + section .rubrique,
+.etroit > section:first-of-type .rubrique,
+.cote > section:first-child .rubrique {
+  margin-top: 0;
+}
+
+/* ——— Une demande ——— */
+
+.demande {
+  padding: var(--e-4) 0 18px;
+  border-bottom: 1px solid var(--filet);
+}
+
+.demande h3 {
+  margin: 0;
+  font: 700 18px/1.35 var(--police-texte);
+}
+
+.changements {
+  display: grid;
+  gap: var(--e-4);
+  margin: var(--e-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Un seul changement : son endroit est déjà dit au-dessus. */
+.unSeul .changements .meta {
+  display: none;
+}
+
+.unSeul .changements,
+.changements .diff {
+  margin-top: 0;
+}
+
+.diff {
+  display: grid;
+  gap: 6px;
+  margin: var(--e-3) 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.diff > div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--e-3);
+}
+
+.diff dt {
+  color: var(--galet);
+  font: 14px/1.6 var(--police-chiffres);
+}
+
+.diff dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.diff mark {
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  color: inherit;
+  font-weight: 700;
+}
+
+.unSeul {
+  margin-top: var(--e-3);
+}
+
+.alerte {
+  margin: 10px 0 0;
+  color: var(--etat-urgent);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.motif {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.motif a {
+  color: inherit;
+}
+
+.motif small {
+  display: block;
+  color: var(--galet);
+  font-size: 14px;
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: 14px;
+}
+
+.plein,
+.contour {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--e-1) 14px;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: none;
+  color: var(--encre);
+  font: 700 16px/1.3 var(--police-texte);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.plein {
+  flex-grow: 1.6;
+  border-color: var(--plein-fond);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+}
+
+/* Pas encore possible : contour pointillé, texte lisible (pas d'opacité). */
+.plein[aria-disabled="true"] {
+  border: 1.5px dashed var(--galet);
+  background: none;
+  color: var(--galet);
+  cursor: not-allowed;
+}
+
+.liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e-5);
+}
+
+.lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 600 16px/1.3 var(--police-texte);
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--safran-texte);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* ——— Fiches à vérifier, publié sans relecture ——— */
+
+.avancement {
+  height: 8px;
+  margin-top: var(--e-3);
+  overflow: hidden;
+  border-radius: var(--e-1);
+  background: var(--surface-2);
+}
+
+.avancement i {
+  display: block;
+  height: 100%;
+  background: var(--etat-verifiee);
+}
+
+.lignes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lignes li {
+  border-bottom: 1px solid var(--filet);
+}
+
+.rangee {
+  display: flex;
+  gap: var(--e-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.rangee > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rangee strong {
+  line-height: 1.3;
+}
+
+.rangee .contour {
+  flex: none;
+  min-height: 44px;
+}
+
+.points {
+  margin: var(--e-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.points label {
+  display: flex;
+  gap: 14px;
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--filet);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.points input {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  accent-color: var(--encre);
+}
+
+/* ——— Restaurer ——— */
+
+.versions {
+  margin: var(--e-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.version {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--e-1) var(--e-3);
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--filet);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+label.version {
+  cursor: pointer;
+}
+
+.version input {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--encre);
+}
+
+/* ——— « …, parce que » ——— */
+
+.raisons {
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1.5px solid var(--encre);
+  list-style: none;
+}
+
+.raisons button {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: var(--e-3) 0;
+  border: 0;
+  border-bottom: 1px solid var(--filet);
+  background: none;
+  color: var(--encre);
+  font: 17px/1.35 var(--police-texte);
+  text-align: start;
+  cursor: pointer;
+}
+
+.raisons button:hover {
+  background: var(--surface);
+}
+
+.raisons span {
+  display: block;
+  color: var(--galet);
+  font-size: 15px;
+}
+
+/* ——— « Annuler », 10 secondes ——— */
+
+.annonce {
+  position: fixed;
+  z-index: 20;
+  right: var(--e-3);
+  bottom: calc(var(--e-3) + env(safe-area-inset-bottom, 0px));
+  left: var(--e-3);
+  display: flex;
+  gap: var(--e-3);
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 10px var(--e-2) 14px var(--e-4);
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-size: 16px;
+  line-height: 1.35;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+
+.annonce button {
+  flex: none;
+  min-width: 104px;
+  min-height: 44px;
+  padding: 0 var(--e-3);
+  border: 0;
+  border-radius: var(--arrondi-champ);
+  background: var(--safran);
+  color: var(--sur-safran);
+  font: 700 16px var(--police-texte);
+  cursor: pointer;
+}
+
+.annonce button:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -4px;
+}
+
+.annonce i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: var(--safran);
+}
+
+.annonce[data-echec] {
+  border: 2px solid var(--etat-urgent);
+  background: var(--fond);
+  color: var(--encre);
+}
+
+/* La dernière ligne reste lisible au-dessus du bandeau. */
+.large {
+  padding-bottom: 140px;
+}
+
+/* ——— Chargement ——— */
+
+.attente {
+  display: grid;
+  gap: var(--e-3);
+  padding: var(--e-5) 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.attente i {
+  width: 88%;
+  height: 16px;
+  border-radius: var(--e-1);
+  background: var(--surface-2);
+}
+
+.attente i:nth-child(2) {
+  width: 45%;
+}
+
+.attente i:nth-child(3) {
+  width: 100%;
+  height: 46px;
+}
+
+.touches,
+.panneau kbd {
+  display: none;
+}
+
+/* ——— La liste à gauche, ce qu'on règle à droite ——— */
+
+@media (min-width: 900px) {
+  main.large {
+    max-width: 1360px;
+    padding: var(--e-3) 40px 110px;
+  }
+
+  .cadre {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 700px);
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .cote {
+    position: sticky;
+    top: 0;
+    max-height: 100dvh;
+    margin-inline: calc(-1 * var(--e-3));
+    padding: var(--e-1) var(--e-3) 90px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .cote .lignes li > button:not(.contour) {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: var(--e-3);
+    border: 0;
+    background: none;
+    color: var(--encre);
+    font: 16px/1.35 var(--police-texte);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .cote .lignes li > button:not(.contour):hover {
+    background: var(--surface);
+  }
+
+  .cote .lignes li > button[aria-current] {
+    border-radius: var(--arrondi-bouton);
+    background: var(--surface-2);
+    font-weight: 700;
+  }
+
+  .panneau .titre {
+    margin: var(--e-1) 0 14px;
+    font-size: 36px;
+  }
+
+  .panneau .diff {
+    font-size: 18px;
+  }
+
+  .panneau .changements {
+    padding: var(--e-4) 0;
+    border-block: 1px solid var(--filet);
+  }
+
+  .panneau .rubrique + .changements {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  .panneau .plein,
+  .panneau .contour {
+    flex: none;
+    padding-inline: var(--e-5);
+  }
+
+  .panneau .plein {
+    min-width: 200px;
+  }
+
+  .annonce {
+    right: 40px;
+    bottom: var(--e-6);
+    left: auto;
+    width: 460px;
+  }
+
+  dialog.feuille {
+    margin: auto;
+    border-radius: var(--arrondi-feuille);
+  }
+}
+
+@media (min-width: 1200px) {
+  .cadre {
+    column-gap: 56px;
+  }
+
+  .cote {
+    top: 68px;
+    max-height: calc(100dvh - 68px);
+  }
+}
+
+/* Les lettres ne s'affichent qu'avec un vrai clavier : souris ou pavé tactile. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .touches {
+    display: block;
+    margin: var(--e-4) 0 0;
+    color: var(--galet);
+    font: 13px/1.5 var(--police-chiffres);
+  }
+
+  .panneau kbd {
+    display: inline-block;
+    margin-left: var(--e-2);
+    padding: 0 7px;
+    border: 1px solid currentcolor;
+    border-radius: 5px;
+    font: 13px/1.5 var(--police-chiffres);
+  }
+}
