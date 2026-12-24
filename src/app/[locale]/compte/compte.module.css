@@ -10,6 +10,11 @@
   line-height: 1.1;
 }
 
+/* Vérification puis code à recopier : plus rien autour, une seule chose à faire. */
+.page:has([data-seul]) .autour {
+  display: none;
+}
+
 .avantages {
   margin: var(--e-4) 0 0;
   padding: 0;

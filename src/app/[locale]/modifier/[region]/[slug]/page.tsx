@@ -32,7 +32,7 @@ export async function generateStaticParams({ params }: { params: { locale: strin
 async function trouver(params: Params) {
   if (!hasLocale(routing.locales, params.locale)) notFound();
   const fiche = await ficheParAdresse(params.locale, params.region, params.slug);
-  if (!fiche || fiche.langue !== params.locale) notFound();
+  if (!fiche) notFound();
   return { locale: params.locale, fiche };
 }
 

@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { GENRES, type Genre } from "@/lib/contenu/indexRecherche";
+import { garderProches } from "@/lib/domain/recherche";
 
 /**
  * Accès à la recherche (F4) et à « avec ce que j'ai » (CA4.4) : fonctions SQL appelées par l'API
@@ -93,6 +94,10 @@ async function appeler(fonction: string, parametres: Record<string, unknown>): P
   return reponse.json();
 }
 
+/** Ce que la base rend au plus par genre : assez pour trier ici ce qui ressemble vraiment. */
+const PAR_GENRE_MAX = 50;
+
+/** Au plus `parGenre` résultats de chaque genre ; `total` dit combien il y en a pour de bon. */
 export async function rechercher(
   saisie: string,
   genre: Genre | null = null,
@@ -103,9 +108,14 @@ export async function rechercher(
   const brut = await appeler("rechercher", {
     p_texte: texte,
     p_genre: genre,
-    p_par_genre: parGenre,
+    p_par_genre: PAR_GENRE_MAX,
   });
-  return z.array(resultat).parse(brut);
+  const parGenres = new Map<Genre, Resultat[]>();
+  for (const r of garderProches(z.array(resultat).parse(brut), texte))
+    parGenres.set(r.genre, [...(parGenres.get(r.genre) ?? []), r]);
+  return [...parGenres.values()].flatMap((liste) =>
+    liste.slice(0, parGenre).map((r) => ({ ...r, total: liste.length })),
+  );
 }
 
 export async function avecCeQueJai(

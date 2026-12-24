@@ -19,8 +19,7 @@ export const dynamicParams = false;
 
 type Params = { locale: string; region: string; slug: string };
 
-// Mêmes adresses que la fiche. Une fiche pas encore traduite n'a pas de mode cuisine dans l'autre
-// langue : `trouver` répond 404. Constaté avec Next.js 16.5 : si une langue renvoie une liste vide
+// Mêmes adresses que la fiche, traduite ou non. Constaté avec Next.js 16.5 : si une langue renvoie une liste vide
 // ici, aucune page n'est construite pour les autres ; on renvoie donc toutes les langues.
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   const langue = params.locale as Locale;
@@ -33,7 +32,7 @@ export async function generateStaticParams({ params }: { params: { locale: strin
 async function trouver(params: Params) {
   if (!hasLocale(routing.locales, params.locale)) notFound();
   const fiche = await ficheParAdresse(params.locale, params.region, params.slug);
-  if (!fiche || fiche.langue !== params.locale) notFound();
+  if (!fiche) notFound();
   return { locale: params.locale, fiche };
 }
 

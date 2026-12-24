@@ -37,6 +37,29 @@
   display: none;
 }
 
+.telephone {
+  display: flex;
+  gap: var(--e-3);
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--e-4);
+  padding: 0 var(--e-4);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: none;
+  color: var(--encre);
+  font: 700 17px var(--police-texte);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.telephone small {
+  margin-left: auto;
+  color: var(--galet);
+  font: 400 13px var(--police-chiffres);
+}
+
 @media (max-width: 599.98px) {
   .bouton span {
     position: absolute;
@@ -332,6 +355,7 @@
 
 @media print {
   .actions,
+  .telephone,
   .toast {
     display: none;
   }

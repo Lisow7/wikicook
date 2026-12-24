@@ -1,0 +1,80 @@
+.menu {
+  display: flex;
+  gap: var(--e-5);
+  align-items: center;
+  padding: 0 var(--e-5);
+  border-bottom: 1.5px solid var(--encre);
+}
+
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.menu .marque {
+  margin-right: auto;
+  font: 650 22px var(--police-titre);
+}
+
+.marque span {
+  color: var(--safran-texte);
+}
+
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--e-8) var(--e-5);
+}
+
+.page h1 {
+  margin: 0;
+}
+
+.page form {
+  margin: var(--e-5) 0;
+}
+
+.page label {
+  display: block;
+  margin-bottom: var(--e-1);
+  color: var(--galet);
+}
+
+.page form div {
+  display: flex;
+  gap: var(--e-2);
+}
+
+.page input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 var(--e-4);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-champ);
+  background: var(--surface);
+  color: var(--encre);
+  font: 17px var(--police-texte);
+}
+
+.page button {
+  min-height: 52px;
+  padding: 0 var(--e-5);
+  border: 0;
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font: 700 17px var(--police-texte);
+  cursor: pointer;
+}
+
+.page > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  color: var(--encre);
+  font-weight: 700;
+}

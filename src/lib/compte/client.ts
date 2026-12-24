@@ -9,6 +9,7 @@ export interface EtatCompte {
   connecte: boolean;
   profil?: boolean;
   pseudo?: string | null;
+  relecteur?: boolean;
   nomPropose?: string;
   fournisseur?: string | null;
   email?: string | null;

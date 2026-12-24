@@ -173,11 +173,16 @@ test("aucune erreur dans la console", async ({ page }) => {
   expect(erreurs).toEqual([]);
 });
 
-test("en anglais, la fiche non traduite renvoie vers la version française", async ({ page }) => {
+test("en anglais, la recette s'affiche dans sa langue, avec un bandeau, et se cuisine", async ({
+  page,
+}) => {
   await page.goto("/en/recipes/south-asia/dal-tadka");
-  await expect(page.getByText(/not available in English yet/)).toBeVisible();
-  await page.getByRole("link", { name: "Read the original version" }).click();
-  await expect(page).toHaveURL(DAL);
+  await expect(page.getByText("Shown in French for now.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAttribute("lang", "fr");
+  await expect(page.getByText(/ghee/i).filter({ visible: true }).first()).toBeVisible();
+  await page.getByRole("link", { name: /^Cook/ }).filter({ visible: true }).first().click();
+  await expect(page).toHaveURL(/\/en\/cook\/south-asia\/dal-tadka$/);
+  await expect(page.getByRole("heading", { level: 2 }).first()).toContainText("Dal tadka");
 });
 
 test("une fiche inconnue donne la page introuvable", async ({ page }) => {

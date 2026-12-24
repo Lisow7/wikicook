@@ -39,6 +39,8 @@ test("se connecter par e-mail avec le code, puis créer le compte", async ({ pag
   const email = adresse(testInfo, "code");
   await demanderCode(page, email);
   await expect(page.getByText(`Nous avons envoyé un code à ${email}.`)).toBeVisible();
+  // Plus qu'une chose à faire : recopier le code.
+  await expect(page.getByRole("link", { name: "Continuer avec Google" })).toBeHidden();
   await expect(
     page.getByRole("button", { name: /Renvoyer le code \(dans \d+ s\)/ }),
   ).toBeDisabled();

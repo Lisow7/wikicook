@@ -31,7 +31,13 @@ import { Guet } from "@/components/Guet/Guet";
 import { modifier, poser, valeur } from "@/lib/appareil/carnet";
 import { useEcranAllume, useEnLigne } from "@/lib/appareil/ecran";
 import { preparerHorsConnexion } from "@/lib/appareil/horsConnexion";
-import { lirePersonnes, PERSONNES_MAX, PERSONNES_MIN } from "@/lib/appareil/table";
+import {
+  choisirPersonnes,
+  choixPersonnes,
+  lirePersonnes,
+  PERSONNES_MAX,
+  PERSONNES_MIN,
+} from "@/lib/appareil/table";
 import { arreterLecture, lireAVoixHaute, voixDisponible } from "@/lib/appareil/voix";
 import type { Fiche } from "@/lib/contenu/schema";
 import {
@@ -136,12 +142,16 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
       if (!actif) return;
       if (enCours?.fiche === recette.id) {
         setEcran(ecranValide(enCours.ecran, total));
-        setPersonnes(enCours.personnes);
         setCoches(enCours.coches);
         setMinuteurs(enCours.minuteurs);
-      } else if (table !== null) {
-        setPersonnes(table);
       }
+      // Le nombre réglé sur la fiche passe avant celui de la recette en cours et de la table.
+      setPersonnes(
+        (n) =>
+          choixPersonnes(recette.id) ??
+          (enCours?.fiche === recette.id ? enCours.personnes : table) ??
+          n,
+      );
       setLireEnArrivant(reglages.lireEnArrivant);
       setInstallationRefusee(reglages.installationRefusee);
       setNotif(permissionNotifications());
@@ -160,6 +170,12 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
       actif = false;
     };
   }, [recette.id, recette.adresse, recette.adresseFiche, total]);
+
+  // Les boutons s'arrêtent aux bornes ; la fiche reprend ce nombre au retour.
+  function changer(delta: number) {
+    setPersonnes(personnes + delta);
+    choisirPersonnes(recette.id, personnes + delta);
+  }
 
   // Proposition d'installation : seulement en fin de recette (CA11.2).
   useEffect(() => {
@@ -520,7 +536,7 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
                   className={styles.pas}
                   aria-label={t("moins")}
                   disabled={personnes <= PERSONNES_MIN}
-                  onClick={() => setPersonnes((p) => Math.max(PERSONNES_MIN, p - 1))}
+                  onClick={() => changer(-1)}
                 >
                   −
                 </button>
@@ -533,7 +549,7 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
                   className={styles.pas}
                   aria-label={t("plus")}
                   disabled={personnes >= PERSONNES_MAX}
-                  onClick={() => setPersonnes((p) => Math.min(PERSONNES_MAX, p + 1))}
+                  onClick={() => changer(1)}
                 >
                   +
                 </button>
@@ -542,7 +558,7 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
             {recette.materiel.length > 0 && (
               <>
                 <h3 className={styles.rubrique}>{t("materiel")}</h3>
-                <ul className={styles.liste}>
+                <ul className={styles.liste} lang={recette.langue}>
                   {recette.materiel.map((m) => (
                     <li key={m}>{m.charAt(0).toUpperCase() + m.slice(1)}</li>
                   ))}
@@ -563,17 +579,21 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
                 {t("etape", { n: etape.numero, temps: etape.temps })}
                 {etape.duree_min !== undefined && ` · ${t("minutes", { n: etape.duree_min })}`}
               </p>
-              <p className={styles.texteEtape}>
+              <p className={styles.texteEtape} lang={recette.langue}>
                 {morceaux.map((s, k) =>
                   s.type === "dose" ? <strong key={k}>{s.valeur}</strong> : s.valeur,
                 )}
               </p>
               {guet && (
-                <p className={`${styles.texteEtape} ${styles.repere}`}>
+                <p className={`${styles.texteEtape} ${styles.repere}`} lang={recette.langue}>
                   <Guet>{guet}</Guet>
                 </p>
               )}
-              {etape.note && <p className={styles.note}>{etape.note}</p>}
+              {etape.note && (
+                <p className={styles.note} lang={recette.langue}>
+                  {etape.note}
+                </p>
+              )}
               {(() => {
                 const aGouter = morceaux.flatMap((s) =>
                   s.type === "dose" && s.aGouter ? [parId.get(s.id)?.nom ?? s.id] : [],
@@ -626,7 +646,7 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
                         checked={coches.includes(cle)}
                         onChange={() => basculerCoche(cle)}
                       />
-                      <span className={styles.nomIngredient}>
+                      <span className={styles.nomIngredient} lang={recette.langue}>
                         {dose.nom.charAt(0).toUpperCase() + dose.nom.slice(1)}
                       </span>
                       <span className={styles.dose}>{dose.quantite}</span>
@@ -646,7 +666,7 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
             {recette.conservation.length > 0 && (
               <>
                 <h3 className={styles.rubrique}>{t("pourLesRestes")}</h3>
-                <ul className={styles.liste}>
+                <ul className={styles.liste} lang={recette.langue}>
                   {recette.conservation.map((c) => (
                     <li key={c}>{c}</li>
                   ))}

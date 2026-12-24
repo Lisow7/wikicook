@@ -5,7 +5,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getPathname } from "@/i18n/navigation";
 import { TextesDePage } from "@/i18n/TextesDePage";
 import { routing } from "@/i18n/routing";
+import { regionParId } from "@/lib/contenu/regions";
 import { cleSiteTurnstile } from "@/lib/contribuer/turnstile";
+import { toutesLesFiches } from "@/lib/data/recettes";
 import { COMMENT_SAIT, TYPES_ERREUR, TYPES_ILLICITE } from "@/lib/domain/signalement";
 import { EnTeteSignaler } from "./EnTeteSignaler";
 import { Signaler } from "./Signaler";
@@ -23,12 +25,29 @@ export async function generateMetadata({
   };
 }
 
-/** Signaler sans fiche précise (pied de page, lexique, recherche) : toute la page. */
+/**
+ * Signaler sans venir d'une fiche (« À propos », « Ma participation ») : une erreur de recette demande
+ * d'abord laquelle, puis continue sur le formulaire de cette fiche.
+ */
 export default async function PageSignaler({ params }: PageProps<"/[locale]/signaler">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("Signaler");
+  const recettes = (await toutesLesFiches())
+    .map((f) => ({
+      id: `${f.region}/${f.slug}`,
+      titre: f.titre,
+      adresse: getPathname({
+        locale,
+        href: {
+          pathname: "/signaler/[region]/[slug]",
+          params: { region: regionParId(f.region)?.[locale].slug ?? f.region, slug: f.slug },
+          query: { genre: "error" },
+        },
+      }),
+    }))
+    .sort((a, b) => a.titre.localeCompare(b.titre, locale));
   return (
     <>
       <EnTeteSignaler
@@ -42,6 +61,7 @@ export default async function PageSignaler({ params }: PageProps<"/[locale]/sign
             langue={locale}
             cleSite={cleSiteTurnstile()}
             fiche={null}
+            recettes={recettes}
             cibles={[]}
             typesErreur={TYPES_ERREUR}
             typesIllicite={TYPES_ILLICITE}

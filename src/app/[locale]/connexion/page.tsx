@@ -63,8 +63,8 @@ export default async function PageConnexion({ params }: PageProps<"/[locale]/con
         <div id="lien-expire" className={styles.erreur} role="alert">
           <strong>{t("lienExpireTitre")}</strong> {t("lienExpireTexte")}
         </div>
-        <h2 className={styles.grandTitre}>{t("accroche")}</h2>
-        <ul className={styles.avantages}>
+        <h2 className={`${styles.grandTitre} ${styles.autour}`}>{t("accroche")}</h2>
+        <ul className={`${styles.avantages} ${styles.autour}`}>
           {(["avantage1", "avantage2", "avantage3"] as const).map((a) => (
             <li key={a}>
               {coche}
@@ -72,7 +72,7 @@ export default async function PageConnexion({ params }: PageProps<"/[locale]/con
             </li>
           ))}
         </ul>
-        <div className={styles.fournisseurs}>
+        <div className={`${styles.fournisseurs} ${styles.autour}`}>
           <a
             href={`/api/compte/connexion?fournisseur=google&langue=${locale}`}
             className={styles.fournisseur}
@@ -92,10 +92,10 @@ export default async function PageConnexion({ params }: PageProps<"/[locale]/con
             {t("discord")}
           </a>
         </div>
-        <p className={styles.ou}>{t("ou")}</p>
+        <p className={`${styles.ou} ${styles.autour}`}>{t("ou")}</p>
         <ConnexionEmail langue={locale} cleSite={cleSiteTurnstile()} />
-        <p className={styles.aide}>{t("facultatif")}</p>
-        <p className={styles.centre}>
+        <p className={`${styles.aide} ${styles.autour}`}>{t("facultatif")}</p>
+        <p className={`${styles.centre} ${styles.autour}`}>
           <Link href="/carnet" prefetch={false} className={styles.lienTexte}>
             {t("plusTard")}
           </Link>

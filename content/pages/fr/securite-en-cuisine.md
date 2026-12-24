@@ -27,13 +27,13 @@ Les autres restes se gardent 3 jours au réfrigérateur dans une boîte fermée
 
 ## Œufs peu cuits
 
-Œufs mollets, à la coque, mayonnaise maison, tortilla baveuse : déconseillés aux femmes enceintes, aux jeunes enfants, aux personnes âgées ou fragiles. Les fiches concernées le disent.
+Œufs mollets, à la coque, mayonnaise maison, tortilla baveuse : déconseillés aux femmes enceintes, aux jeunes enfants, aux personnes âgées ou fragiles. Les recettes concernées le disent.
 
 ## Les 14 allergènes
 
 Céréales contenant du gluten, crustacés, œufs, poissons, arachides, soja, lait, fruits à coque, céleri, moutarde, graines de sésame, sulfites, lupin, mollusques.
 
-Sur chaque fiche, ils sont calculés à partir des ingrédients. Quand la plupart des produits du commerce en contiennent (l’asa-fœtida, presque toujours coupée au blé, par exemple), la fiche l’indique comme allergène ; quand seuls certains en contiennent des traces, en « peut contenir ».
+Sur chaque recette, ils sont calculés à partir des ingrédients. Quand la plupart des produits du commerce en contiennent (l’asa-fœtida, presque toujours coupée au blé, par exemple), la recette l’indique comme allergène ; quand seuls certains en contiennent des traces, en « peut contenir ».
 
 ## D’où viennent ces repères
 

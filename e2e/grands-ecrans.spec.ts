@@ -200,7 +200,13 @@ test.describe("ordinateur", () => {
     await expect(page.getByRole("searchbox")).toHaveValue("cilantro");
   });
 
-  test("le raccourci « / » se coupe dans les réglages (WCAG 2.1.4)", async ({ page }) => {
+  test("le raccourci « / » se coupe dans les réglages (WCAG 2.1.4)", async ({ page, isMobile }) => {
+    if (isMobile) {
+      // Écran tactile, donc pas de clavier : le réglage ne s'affiche pas.
+      await page.goto("/fr/reglages");
+      await expect(page.getByText("Raccourcis clavier")).toBeHidden();
+      return;
+    }
     await page.goto("/fr/reglages");
     const reglage = page.getByRole("checkbox", { name: /Raccourcis clavier/ });
     await expect(reglage).toBeEnabled();

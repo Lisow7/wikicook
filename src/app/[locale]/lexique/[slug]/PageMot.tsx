@@ -76,7 +76,7 @@ export async function PageMot({ e, locale }: { e: Entree; locale: Locale }) {
           nom: t(`categories.${e.categorie}`),
         }}
       />
-      <Cadre categorie={e.categorie} mot={e.nom} langue={e.langue}>
+      <Cadre categorie={e.categorie} mot={e.nom} adresse={e.slug} langue={e.langue}>
         <div className={mot.colonnes}>
           <div>
             <div className={mot.tete}>
@@ -141,7 +141,11 @@ export async function PageMot({ e, locale }: { e: Entree; locale: Locale }) {
                           <strong>{r.texte}</strong>{" "}
                           {r.ratio && (
                             <span className={mot.dose}>
-                              {!dose && r.pour ? `${r.pour} → ${r.ratio}` : r.ratio}
+                              {r.pour === r.ratio
+                                ? t("memeQuantite")
+                                : !dose && r.pour
+                                  ? `${r.pour} → ${r.ratio}`
+                                  : r.ratio}
                             </span>
                           )}
                           <p>{r.effet}</p>

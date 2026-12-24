@@ -1,22 +1,22 @@
 ---
 titre: Comment on vérifie
-description: Ce que veut dire « vérifiée » sur une fiche, et ce qui attend un relecteur.
+description: Ce que veut dire « vérifiée » sur une recette, et ce qui attend un relecteur.
 maj: 2026-12-24
 ---
 
-Une fiche est en ligne, ou en ligne et vérifiée. Voici ce que ça veut dire.
+Une recette est en ligne, ou en ligne et vérifiée. Voici ce que ça veut dire.
 
 ## Les deux états
 
-**En ligne** : la fiche est écrite à partir de sources, listées en bas de la page, mais personne ne l’a encore relue en entier. Elle ne porte aucune étiquette. Elle peut être juste ; elle n’a simplement pas encore été vérifiée.
+**En ligne** : la recette est écrite à partir de sources, listées en bas de la page, mais personne ne l’a encore relue en entier. Elle ne porte aucune étiquette. Elle peut être juste ; elle n’a simplement pas encore été vérifiée.
 
-**Vérifiée** : au moins deux sources sérieuses qui se recoupent, dont une de niveau A ou B, et une relecture de toute la fiche. Le relecteur contrôle les sources, les doses et les temps, les cuissons et les allergènes. L’étiquette « Vérifiée », à côté du titre, donne la date.
+**Vérifiée** : au moins deux sources sérieuses qui se recoupent, dont une de niveau A ou B, et une relecture de toute la recette. Le relecteur contrôle les sources, les doses et les temps, les cuissons et les allergènes. L’étiquette « Vérifiée », à côté du titre, donne la date.
 
-## Quand une fiche change
+## Quand une recette change
 
-Une modification sensible (allergène, cuisson, température, dose) attend un relecteur. En attendant, la fiche en ligne ne change pas.
+Une modification sensible (allergène, cuisson, température, dose) attend un relecteur. En attendant, la recette en ligne ne change pas.
 
-Une fois ce changement accepté, la fiche n’est plus « vérifiée » : elle doit être relue en entier. Revenir à une ancienne version a le même effet. Corriger une faute d’orthographe ne change rien.
+Une fois ce changement accepté, la recette n’est plus « vérifiée » : elle doit être relue en entier. Revenir à une ancienne version a le même effet. Corriger une faute d’orthographe ne change rien.
 
 ## Les niveaux de source
 
@@ -24,7 +24,7 @@ Une fois ce changement accepté, la fiche n’est plus « vérifiée » : 
 - **B** : média culinaire sérieux, livre de cuisine publié.
 - **C** : blog ou vidéo. Accepté en complément, jamais seul.
 
-Les sources sont listées en bas de chaque fiche, avec leur date de consultation.
+Les sources sont listées en bas de chaque recette, avec leur date de consultation.
 
 ## Qui relit
 
@@ -36,4 +36,4 @@ Que nous avons cuisiné la recette nous-mêmes. Nous ne l’affirmons jamais. «
 
 ## Tout est visible
 
-L’historique de chaque fiche (lien « Historique » en bas de la fiche, [par exemple celui du dal tadka](/fr/historique/asie-du-sud/dal-tadka)) montre chaque version, qui l’a faite et pourquoi. Une erreur ? Le lien « Signaler » en bas de la fiche, sans compte.
+L’historique de chaque recette (menu « … » de la recette, puis « Historique », [par exemple celui du dal tadka](/fr/historique/asie-du-sud/dal-tadka)) montre chaque version, qui l’a faite et pourquoi. Une erreur ? Le même menu mène à « Signaler un problème », sans compte.

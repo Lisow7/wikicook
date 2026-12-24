@@ -77,6 +77,15 @@
   display: none;
 }
 
+.nonTraduite {
+  margin: 0 0 var(--e-4);
+  padding: var(--e-3) 14px;
+  border-radius: var(--arrondi-bouton);
+  background: var(--surface-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 .alerteAllergene {
   display: flex;
   gap: var(--e-3);

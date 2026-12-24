@@ -44,3 +44,25 @@ export async function poserTableDatee(personnes: number, majLe: number): Promise
   const base = typeof actuelle === "object" && actuelle !== null ? actuelle : {};
   return ecrire("table", { ...base, personnes, majLe });
 }
+
+/**
+ * Le nombre de personnes réglé sur une fiche (« région/slug »), le temps de la visite : il suit dans le
+ * mode cuisine et au retour d'un mot du lexique, sans changer « Ma table ».
+ */
+const cleChoix = (fiche: string) => `wk-pour:${fiche}`;
+
+export function choixPersonnes(fiche: string): number | null {
+  try {
+    return personnesValides(Number(sessionStorage.getItem(cleChoix(fiche))));
+  } catch {
+    return null;
+  }
+}
+
+export function choisirPersonnes(fiche: string, personnes: number): void {
+  try {
+    sessionStorage.setItem(cleChoix(fiche), String(personnes));
+  } catch {
+    // Stockage refusé : le nombre vaut pour cette page seulement.
+  }
+}

@@ -16,7 +16,7 @@ Chaque modification dit en une phrase ce qui change et pourquoi : « La cuis
 
 ### 3. La sécurité est relue
 
-Allergènes, temps de cuisson, températures, doses de sel, d’alcool ou de piment, et fiches sensibles : ces modifications attendent un relecteur avant d’être publiées. Les autres sont publiées tout de suite.
+Allergènes, temps de cuisson, températures, doses de sel, d’alcool ou de piment, et recettes sensibles : ces modifications attendent un relecteur avant d’être publiées. Les autres sont publiées tout de suite.
 
 ## Ce qui n’a pas sa place ici
 

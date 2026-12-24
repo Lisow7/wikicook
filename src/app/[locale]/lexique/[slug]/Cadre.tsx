@@ -13,12 +13,15 @@ import styles from "./Cadre.module.css";
 export async function Cadre({
   categorie,
   mot,
+  adresse,
   langue,
   children,
 }: {
   categorie: Categorie;
   /** Le mot ouvert, au bout du fil d'Ariane. */
   mot?: string;
+  /** Son adresse dans le lexique. */
+  adresse?: string;
   langue?: string;
   children: ReactNode;
 }) {
@@ -71,7 +74,9 @@ export async function Cadre({
           {children}
         </main>
       </div>
-      <PiedDePage />
+      <PiedDePage
+        memePage={{ pathname: "/lexique/[slug]", params: { slug: adresse ?? categorie } }}
+      />
     </>
   );
 }

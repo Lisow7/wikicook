@@ -28,7 +28,7 @@ export async function Astuces({ fiche }: { fiche: Fiche }) {
       <h2 className={styles.titre}>{t("astuces")}</h2>
       {fiche.conservation.length > 0 && (
         <Bloc titre={t("conservation")} picto="froid">
-          <ul>
+          <ul lang={fiche.langue}>
             {fiche.conservation.map((c) => {
               const { durees, reste } = lireConservation(c);
               return (
@@ -51,7 +51,7 @@ export async function Astuces({ fiche }: { fiche: Fiche }) {
       )}
       {fiche.conseils.length > 0 && (
         <Bloc titre={t("bonASavoir")} picto="info">
-          <ul>
+          <ul lang={fiche.langue}>
             {fiche.conseils.map((c) => (
               <li key={c}>{c}</li>
             ))}
@@ -60,7 +60,7 @@ export async function Astuces({ fiche }: { fiche: Fiche }) {
       )}
       {fiche.si_ca_rate.length > 0 && (
         <Bloc titre={t("siCaRate")} picto="alerte">
-          <dl>
+          <dl lang={fiche.langue}>
             {fiche.si_ca_rate.map((c) => (
               <div key={c.probleme}>
                 <dt>{c.probleme}</dt>
@@ -72,7 +72,7 @@ export async function Astuces({ fiche }: { fiche: Fiche }) {
       )}
       {fiche.remplacer.length > 0 && (
         <Bloc titre={t("remplacer")} picto="remplacer">
-          <dl>
+          <dl lang={fiche.langue}>
             {fiche.remplacer.map((r) => (
               <div key={`${r.de}-${r.vers}`}>
                 <dt>
@@ -90,7 +90,7 @@ export async function Astuces({ fiche }: { fiche: Fiche }) {
       {fiche.variantes.length > 0 && (
         <details className={styles.pli}>
           <summary>{t("variantes")}</summary>
-          <dl>
+          <dl lang={fiche.langue}>
             {fiche.variantes.map((v) => (
               <div key={v.nom}>
                 <dt>{v.nom}</dt>
@@ -118,7 +118,9 @@ export async function Astuces({ fiche }: { fiche: Fiche }) {
           {fiche.origine.join(", ")}
         </p>
         {fiche.histoire.map((p) => (
-          <p key={p}>{p}</p>
+          <p key={p} lang={fiche.langue}>
+            {p}
+          </p>
         ))}
       </details>
     </div>

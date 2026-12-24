@@ -154,7 +154,7 @@ export async function PageFixe({ id, locale }: { id: IdPageFixe; locale: string 
           ))}
         </div>
       </main>
-      <PiedDePage />
+      <PiedDePage memePage={`/${id}`} />
     </>
   );
 }

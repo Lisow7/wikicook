@@ -5,7 +5,7 @@ maj: 2026-12-24
 essentiel:
   - "WikiCook est **gratuit**, et tout marche **sans compte**."
   - "Ce que vous écrivez reste à vous, mais tout le monde peut le réutiliser en citant WikiCook (**CC BY-SA 4.0**)."
-  - "Les fiches sont relues, mais ne remplacent **ni l’étiquette d’un produit, ni un avis médical**."
+  - "Les recettes sont relues, mais ne remplacent **ni l’étiquette d’un produit, ni un avis médical**."
   - "Un contenu retiré ou refusé l’est **avec un motif**, et vous pouvez le contester."
 ---
 
@@ -17,13 +17,13 @@ WikiCook rassemble des recettes du monde, un lexique et des solutions de remplac
 
 Avec un compte, vous pouvez proposer des modifications. En les envoyant, vous acceptez les [règles de la communauté](/fr/regles) et vous publiez vos textes sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) : chacun peut les copier, les modifier et les réutiliser, même commercialement, à condition de citer WikiCook et de garder la même licence.
 
-**Pour citer une fiche** : son titre, « WikiCook », l’adresse de la page et la licence CC BY-SA 4.0. L’historique de la fiche donne la liste des contributeurs.
+**Pour citer une recette** : son titre, « WikiCook », l’adresse de la page et la licence CC BY-SA 4.0. L’historique de la recette donne la liste des contributeurs.
 
 Vous garantissez que vos textes sont écrits avec vos mots, sans copie d’un livre, d’un site ou d’une vidéo, et que les sources citées sont réelles.
 
 ## Allergies et sécurité
 
-Les allergènes d’une fiche sont calculés à partir de ses ingrédients, parmi les 14 que l’Union européenne oblige à signaler. Un produit du commerce peut en contenir d’autres, ou changer de recette : **lisez toujours l’étiquette**. Les repères de cuisson et de conservation sont des conseils, pas des garanties. Rien sur WikiCook n’est un avis médical ou diététique. Voir [Sécurité en cuisine](/fr/securite-en-cuisine).
+Les allergènes d’une recette sont calculés à partir de ses ingrédients, parmi les 14 que l’Union européenne oblige à signaler. Un produit du commerce peut en contenir d’autres, ou changer de recette : **lisez toujours l’étiquette**. Les repères de cuisson et de conservation sont des conseils, pas des garanties. Rien sur WikiCook n’est un avis médical ou diététique. Voir [Sécurité en cuisine](/fr/securite-en-cuisine).
 
 ## Modération et recours
 

@@ -116,7 +116,7 @@ export function Reglages({ table }: { table: ReactNode }) {
           </Link>
         </span>
       </div>
-      <label className={styles.ligne}>
+      <label className={`${styles.ligne} ${styles.clavier}`}>
         <span>
           {t("raccourcis")}
           <span className={styles.sous}>{t("raccourcisAide")}</span>

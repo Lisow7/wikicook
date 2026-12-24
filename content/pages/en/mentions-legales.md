@@ -20,7 +20,7 @@ Contact: [contact@wikicook.fr](mailto:contact@wikicook.fr)
 
 For Member State authorities, the European Commission and users (EU Digital Services Act, articles 11 and 12): [contact@wikicook.fr](mailto:contact@wikicook.fr), in French or English.
 
-For illegal content, please use the “Report” link at the bottom of the page instead: your request goes straight to the reviewers and you get a tracking code.
+For illegal content, please use the [Report a problem](/en/report) page instead: your request goes straight to the reviewers and you get a tracking code.
 
 ## Content and licence
 

@@ -142,7 +142,12 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
           </div>
         </div>
       </main>
-      <PiedDePage />
+      <PiedDePage
+        memePage={{
+          pathname: "/recettes/[region]",
+          params: { region: region[locale === "fr" ? "en" : "fr"].slug },
+        }}
+      />
     </>
   );
 }

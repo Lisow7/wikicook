@@ -464,6 +464,13 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
             >
               {t("discord")}
             </a>
+            <Link
+              href={{ pathname: "/connexion", query: { suite: window.location.pathname } }}
+              prefetch={false}
+              className={styles.contour}
+            >
+              {t("email")}
+            </Link>
           </div>
         )}
         <p className={styles.aide}>

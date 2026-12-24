@@ -169,10 +169,42 @@
   text-decoration: none;
 }
 
-.region > span {
+.couleur {
+  flex: none;
   width: 6px;
   height: 22px;
   background: var(--couleur-region);
+}
+
+.nomRegion {
+  min-width: 0;
+}
+
+.plats {
+  display: block;
+  color: var(--galet);
+  font: 400 14px/1.35 var(--police-texte);
+}
+
+.maTable {
+  display: flex;
+  gap: var(--e-2);
+  align-items: center;
+  min-height: var(--zone-tactile);
+  margin-top: var(--e-2);
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.maTable small {
+  color: var(--galet);
+  font: 400 14px var(--police-texte);
+}
+
+.maTable::after {
+  margin-left: auto;
+  content: "›" / "";
 }
 
 .recettes,
@@ -228,6 +260,25 @@
 }
 
 @media (max-width: 599.98px) {
+  .region {
+    padding: var(--e-2) 0;
+  }
+
+  .couleur {
+    align-self: stretch;
+    height: auto;
+  }
+
+  /* À l'œil, le nombre seul ; « 3 recettes » pour les lecteurs d'écran. */
+  .compte {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .bande,
   .promesse,
   .raccourcis {
@@ -299,7 +350,10 @@
     font: 650 22px/1.15 var(--police-titre);
   }
 
-  .region > span {
+  .couleur,
+  .plats,
+  .nombre,
+  .maTable {
     display: none;
   }
 

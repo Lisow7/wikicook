@@ -78,7 +78,8 @@ test("pied de page : liens légaux, don inactif, autre langue", async ({ page })
     page.getByRole("contentinfo").getByRole("link", { name: "Soutenir le projet" }),
   ).toHaveCount(0);
   await page.getByRole("contentinfo").getByRole("link", { name: "English" }).click();
-  await expect(page).toHaveURL(/\/en$/);
+  // La même page dans l'autre langue, pas l'accueil.
+  await expect(page).toHaveURL(/\/en\/legal-notice$/);
 });
 
 test("accueil de lancement : plus de « en construction », les régions avec leurs fiches", async ({
