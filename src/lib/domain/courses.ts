@@ -18,7 +18,7 @@ export interface ArticleCourses {
   cle: string;
   entree?: string;
   nom: string;
-  /** Quantité totale, déjà écrite (« 300 g », « 3 », « 1 ½ c. à soupe ») ; vide = à goûter. */
+  /** Quantité totale, déjà écrite (« 300 g », « 3 », « 1 et ½ c. à soupe ») ; vide = à goûter. */
   quantite: string;
   aGouter: boolean;
   /** Titres des recettes qui en ont besoin. */
@@ -68,12 +68,12 @@ const INSECABLE = " ";
 /** Écrit une quantité additionnée : au-delà de 1 000 g (ou ml), en kg (ou l). */
 export function ecrireTotal(quantite: number, famille: Famille, langue: "fr" | "en"): string {
   if (famille === "g" && quantite >= 1000)
-    return `${ecrireQuantite(quantite / 1000)}${INSECABLE}kg`;
+    return `${ecrireQuantite(quantite / 1000, "kg", langue)}${INSECABLE}kg`;
   if (famille === "ml" && quantite >= 1000)
-    return `${ecrireQuantite(quantite / 1000)}${INSECABLE}l`;
+    return `${ecrireQuantite(quantite / 1000, "l", langue)}${INSECABLE}l`;
   const pluriel = langue === "fr" ? quantite >= 2 : quantite !== 1;
   const unite = UNITES[langue][famille]?.[pluriel ? 1 : 0] ?? "";
-  const nombre = ecrireQuantite(quantite);
+  const nombre = ecrireQuantite(quantite, famille, langue);
   return unite ? `${nombre}${INSECABLE}${unite}` : nombre;
 }
 

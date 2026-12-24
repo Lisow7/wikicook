@@ -17,7 +17,7 @@ export interface IngredientDose {
 }
 
 export interface DoseAffichee {
-  /** « 200 g », « 1 ½ c. à café », « 2 » (à la pièce). */
+  /** « 200 g », « 1 et ½ c. à café », « 2 » (à la pièce). */
   quantite: string;
   /** Nom accordé : « tomate » ou « tomates ». */
   nom: string;
@@ -73,7 +73,7 @@ export function doseAffichee(
   const calcul = calculerDose(ingredient, facteur);
   const pluriel = auPluriel(calcul.quantite, langue);
   const unite = UNITES[langue][calcul.unite][pluriel ? 1 : 0];
-  const nombre = ecrireQuantite(calcul.quantite);
+  const nombre = ecrireQuantite(calcul.quantite, calcul.unite, langue);
   const nom =
     calcul.unite === "piece" && pluriel && ingredient.pluriel ? ingredient.pluriel : ingredient.nom;
   return {

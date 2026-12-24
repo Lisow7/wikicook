@@ -44,7 +44,10 @@ describe("doseAffichee", () => {
     expect(doseAffichee(tomate, 1, "fr")).toMatchObject({ quantite: "2", nom: "tomates" });
     expect(doseAffichee(tomate, 0.5, "fr")).toMatchObject({ quantite: "1", nom: "tomate" });
     // En français, 1,5 reste au singulier.
-    expect(doseAffichee(tomate, 0.75, "fr")).toMatchObject({ quantite: "1\u00a0½", nom: "tomate" });
+    expect(doseAffichee(tomate, 0.75, "fr")).toMatchObject({
+      quantite: "1\u00a0et\u00a0½",
+      nom: "tomate",
+    });
     expect(doseAffichee(tomate, 0.75, "en")).toMatchObject({ nom: "tomates" });
   });
 

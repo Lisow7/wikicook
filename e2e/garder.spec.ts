@@ -125,7 +125,7 @@ test("aux courses pour 6 : rangées par rayon, doses additionnées, placard à p
   await expect(epicerie.getByText("toor dal")).toBeVisible();
   await expect(epicerie.getByText("300 g")).toBeVisible();
   // Ghee du masala (1 c. à soupe) et du tadka (2) : une seule ligne, pour 6 personnes.
-  await expect(epicerie.getByText("4 ½ c. à soupe")).toBeVisible();
+  await expect(epicerie.getByText("4 et ½ c. à soupe")).toBeVisible();
   // Sel et eau : placard de base.
   const placard = page.getByRole("region", { name: "Déjà dans mon placard" });
   await expect(placard.getByRole("button", { name: "Remettre sel à acheter" })).toBeVisible();

@@ -107,18 +107,22 @@ export function avertirTemps(facteur: number): boolean {
 
 const FRACTIONS: Record<number, string> = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
 
+/** Ce qui se compte à la main s'écrit en fractions ; ce qui se pèse ou se verse, en décimales. */
+const EN_FRACTIONS: ReadonlySet<string> = new Set(["c_cafe", "c_soupe", "piece", "pincee"]);
+
 /**
- * Écrit une quantité comme en cuisine : « 1 ½ », « ¼ », « 2,5 ».
- * Les quarts et les moitiés deviennent des fractions ; le reste garde la virgule française.
+ * Écrit une quantité sans ambiguïté : « 1 et ½ » cuillère ou oignon, « 1,5 » kg.
+ * Jamais « 1 ½ », qui se lit comme deux nombres ou comme « 11/2 ».
  */
-export function ecrireQuantite(valeur: number): string {
+export function ecrireQuantite(valeur: number, unite: string, langue: "fr" | "en"): string {
   const entier = Math.floor(valeur);
-  const reste = propre(valeur - entier);
-  const fraction = FRACTIONS[reste];
-  if (fraction) {
-    // U+00A0 : espace insécable entre l'entier et la fraction.
-    return entier === 0 ? fraction : `${entier} ${fraction}`;
+  const fraction = FRACTIONS[propre(valeur - entier)];
+  if (fraction && EN_FRACTIONS.has(unite)) {
+    // U+00A0 : la quantité n'est jamais coupée en fin de ligne.
+    return entier === 0
+      ? fraction
+      : `${entier}\u00a0${langue === "fr" ? "et" : "and"}\u00a0${fraction}`;
   }
-  if (reste === 0) return String(entier);
-  return String(propre(valeur)).replace(".", ",");
+  const decimale = String(propre(valeur));
+  return langue === "fr" ? decimale.replace(".", ",") : decimale;
 }
