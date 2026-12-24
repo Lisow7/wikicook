@@ -90,7 +90,7 @@ describe("listeDeCourses", () => {
     const l = listeDeCourses(carnet(), "fr");
     const legumes = l.rayons.find((r) => r.rayon === "fruits-et-legumes")?.articles ?? [];
     const oignons = legumes.find((a) => a.entree === "oignon");
-    expect(oignons?.quantite).toBe("3\u00a0½");
+    expect(oignons?.quantite).toBe("3\u00a0et\u00a0½");
     expect(oignons?.nom).toBe("oignons");
     expect(oignons?.recettes).toEqual(["Chana masala", "Dal tadka"]);
     const epicerie = l.rayons.find((r) => r.rayon === "ingredients")?.articles ?? [];
@@ -138,7 +138,8 @@ describe("ecrireTotal et listeEnTexte", () => {
     expect(ecrireTotal(1, "pincee", "en")).toBe("1 pinch");
     expect(ecrireTotal(2, "pincee", "en")).toBe("2 pinches");
     expect(ecrireTotal(250, "ml", "fr")).toBe("250 ml");
-    expect(ecrireTotal(1500, "g", "fr")).toBe("1\u00a0½\u00a0kg");
+    expect(ecrireTotal(1500, "g", "fr")).toBe("1,5\u00a0kg");
+    expect(ecrireTotal(1500, "ml", "en")).toBe("1.5\u00a0l");
     expect(ecrireTotal(3, "inconnue" as Parameters<typeof ecrireTotal>[1], "fr")).toBe("3");
   });
 
@@ -155,7 +156,7 @@ describe("ecrireTotal et listeEnTexte", () => {
       },
       "à goûter",
     );
-    expect(texte).toContain("Légumes\n- oignons : 3\u00a0½");
+    expect(texte).toContain("Légumes\n- oignons : 3\u00a0et\u00a0½");
     expect(texte).not.toContain("eau");
     expect(texte).not.toContain("Autres");
     c = poser({}, "libre", "a", { nom: "Sel fin" }, 1);
