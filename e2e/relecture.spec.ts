@@ -158,7 +158,8 @@ async function sansViolation(page: Page, nom: string) {
 const CAMILLE = "Camille propose un autre ingrédient ou une autre dose pour « Dal tadka ».";
 const SAM = "Sam propose un autre temps de cuisson pour « Dal tadka ».";
 /** La même phrase, quelles que soient les espaces insécables. */
-const dit = (phrase: string) => new RegExp(phrase.replace(/[.]/g, "\\.").replace(/ /g, "\\s"));
+const dit = (phrase: string) =>
+  new RegExp(phrase.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&").replace(/ /g, "\\s"));
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-17T10:00:00Z") });
