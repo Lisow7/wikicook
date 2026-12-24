@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { envoyer } from "@/lib/compte/client";
 import {
   changements,
   diffMots,
@@ -11,9 +10,12 @@ import {
   type Json,
 } from "@/lib/domain/edition";
 import styles from "../../../modifier/[region]/[slug]/editeur.module.css";
+import { Annonce } from "../../../relecture/Annonce";
+import { Restaurer } from "../../../relecture/Restaurer";
+import { useDecisions, type Decision } from "../../../relecture/useDecisions";
 import h from "./historique.module.css";
 
-/** Historique d'une fiche (planche J5 E1-E2) : versions, comparaison, restauration (relecteurs). */
+/** Historique d'une fiche (planche J5 E1-E2) : versions, comparaison ; restaurer (planche « À faire »). */
 
 interface Ligne {
   genre: "version" | "proposition";
@@ -32,7 +34,8 @@ type Ecran =
   | { e: "chargement" }
   | { e: "erreur"; quoi: "indisponible" | "introuvable" }
   | { e: "liste" }
-  | { e: "comparer"; de: Ligne; a: Ligne; changes: Changement[] | null };
+  | { e: "comparer"; de: Ligne; a: Ligne; changes: Changement[] | null }
+  | { e: "restaurer"; depart?: string };
 
 interface Props {
   langue: "fr" | "en";
@@ -60,42 +63,67 @@ async function lireVersion(id: string): Promise<FicheJson> {
   return ((await r.json()) as { contenu: FicheJson }).contenu;
 }
 
-export function Historique({ langue, fiche }: Props) {
+export function Historique(props: Props) {
+  // Compte les restaurations parties : chacune fait relire les versions, en silence.
+  const [restaurees, setRestaurees] = useState(0);
+  const decisions = useDecisions(
+    useCallback(async () => {
+      setRestaurees((n) => n + 1);
+      return true;
+    }, []),
+  );
+  const zone = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={zone}>
+      <Ecrans {...props} restaurees={restaurees} decider={decisions.decider} />
+      <Annonce
+        decisions={decisions}
+        rendre={() => zone.current?.querySelector<HTMLElement>("h2[tabindex]")?.focus()}
+      />
+    </div>
+  );
+}
+
+function Ecrans({
+  langue,
+  fiche,
+  restaurees,
+  decider,
+}: Props & { restaurees: number; decider: (d: Decision) => void }) {
   const t = useTranslations("Historique");
   const tm = useTranslations("Modifier");
   const [ecran, setEcran] = useState<Ecran>({ e: "chargement" });
   const [lignes, setLignes] = useState<Ligne[]>([]);
   const [relecteur, setRelecteur] = useState(false);
   const [choisie, setChoisie] = useState<string | null>(null);
-  const [motif, setMotif] = useState("");
-  const [motifErreur, setMotifErreur] = useState(false);
-  const [envoi, setEnvoi] = useState(false);
-  const [message, setMessage] = useState<{ ok: boolean; texte: string } | null>(null);
   const titre = useRef<HTMLHeadingElement>(null);
   const date = new Intl.DateTimeFormat(langue, { day: "numeric", month: "short", year: "numeric" });
 
-  const charger = useCallback(async () => {
-    setEcran({ e: "chargement" });
-    try {
-      const r = await fetch(`/api/fiches/historique?fiche=${encodeURIComponent(fiche.id)}`, {
-        credentials: "same-origin",
-        cache: "no-store",
-      });
-      if (r.status === 404) return setEcran({ e: "erreur", quoi: "introuvable" });
-      if (!r.ok) throw new Error(String(r.status));
-      const lu = (await r.json()) as { relecteur: boolean; lignes: Ligne[] };
-      setLignes(lu.lignes);
-      setRelecteur(lu.relecteur);
-      setEcran({ e: "liste" });
-    } catch {
-      setEcran({ e: "erreur", quoi: "indisponible" });
-    }
-  }, [fiche.id]);
+  const charger = useCallback(
+    async (silence = false) => {
+      if (!silence) setEcran({ e: "chargement" });
+      try {
+        const r = await fetch(`/api/fiches/historique?fiche=${encodeURIComponent(fiche.id)}`, {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        if (r.status === 404) return setEcran({ e: "erreur", quoi: "introuvable" });
+        if (!r.ok) throw new Error(String(r.status));
+        const lu = (await r.json()) as { relecteur: boolean; lignes: Ligne[] };
+        setLignes(lu.lignes);
+        setRelecteur(lu.relecteur);
+        if (!silence) setEcran({ e: "liste" });
+      } catch {
+        if (!silence) setEcran({ e: "erreur", quoi: "indisponible" });
+      }
+    },
+    [fiche.id],
+  );
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture au chargement
-    void charger();
-  }, [charger]);
+    void charger(restaurees > 0);
+  }, [charger, restaurees]);
 
   useEffect(() => {
     if (ecran.e === "liste" || ecran.e === "comparer") titre.current?.focus();
@@ -106,9 +134,6 @@ export function Historique({ langue, fiche }: Props) {
   const courante = versions.find((v) => v.courante) ?? versions[0];
 
   async function comparer(de: Ligne, a: Ligne) {
-    setMessage(null);
-    setMotif("");
-    setMotifErreur(false);
     setEcran({ e: "comparer", de, a, changes: null });
     try {
       const [avant, apres] = await Promise.all([lireVersion(de.id!), lireVersion(a.id!)]);
@@ -116,26 +141,6 @@ export function Historique({ langue, fiche }: Props) {
     } catch {
       setEcran({ e: "erreur", quoi: "indisponible" });
     }
-  }
-
-  async function restaurer(e: FormEvent, v: Ligne) {
-    e.preventDefault();
-    if (envoi) return;
-    if (motif.trim().length < 3) return setMotifErreur(true);
-    setEnvoi(true);
-    const r = await envoyer("/api/fiches/restaurer", { version: v.id, motif: motif.trim() });
-    setEnvoi(false);
-    if (r.statut === 200) {
-      setMessage({ ok: true, texte: t("restaure") });
-      setChoisie(null);
-      await charger();
-      setMessage({ ok: true, texte: t("restaure") });
-      return;
-    }
-    setMessage({
-      ok: false,
-      texte: r.statut === 403 ? t("restaurerRefuse") : t("indisponible"),
-    });
   }
 
   const auteur = (l: Ligne) => (l.importee ? t("import") : (l.auteur ?? t("ancienMembre")));
@@ -175,7 +180,28 @@ export function Historique({ langue, fiche }: Props) {
     );
   }
 
-  // ——— Comparer et restaurer (E2) ———
+  // ——— Restaurer (planche « À faire ») ———
+  if (ecran.e === "restaurer") {
+    const [region = "", slug = ""] = fiche.id.split("/");
+    return (
+      <div>
+        <button type="button" className={styles.lien} onClick={() => setEcran({ e: "liste" })}>
+          {t("retour")}
+        </button>
+        <Restaurer
+          langue={langue}
+          fiche={{ region, slug, titre: fiche.titre }}
+          depart={ecran.depart}
+          decider={(d) => {
+            setEcran({ e: "liste" });
+            decider(d);
+          }}
+        />
+      </div>
+    );
+  }
+
+  // ——— Comparer (E2) ———
   if (ecran.e === "comparer") {
     const { de, a, changes } = ecran;
     const ancienne = de.courante ? a : de;
@@ -185,14 +211,6 @@ export function Historique({ langue, fiche }: Props) {
         <h2 ref={titre} tabIndex={-1} className={styles.grandTitre}>
           {fiche.titre}
         </h2>
-        {message ? (
-          <p
-            className={message.ok ? styles.info : styles.alerte}
-            role={message.ok ? "status" : "alert"}
-          >
-            {message.texte}
-          </p>
-        ) : null}
         {changes === null ? (
           <p className={styles.chargement} aria-busy="true">
             {t("chargement")}
@@ -240,32 +258,13 @@ export function Historique({ langue, fiche }: Props) {
           </ul>
         )}
         {relecteur && !ancienne.courante && ancienne.id ? (
-          <form onSubmit={(e) => void restaurer(e, ancienne)} noValidate>
-            <h3 className={styles.rubrique}>{t("relecteurSeulement")}</h3>
-            <div className={styles.champ}>
-              <label htmlFor="motif-restaurer">{t("motif")}</label>
-              <textarea
-                id="motif-restaurer"
-                rows={2}
-                maxLength={500}
-                value={motif}
-                onChange={(e) => {
-                  setMotif(e.target.value);
-                  setMotifErreur(false);
-                }}
-                aria-invalid={motifErreur}
-                aria-describedby="motif-restaurer-aide"
-              />
-              <small id="motif-restaurer-aide" className={motifErreur ? styles.erreur : undefined}>
-                {motifErreur
-                  ? t("motifErreur")
-                  : t("restaurerAide", { numero: ancienne.numero ?? 0 })}
-              </small>
-            </div>
-            <button type="submit" className={styles.contour} disabled={envoi} aria-busy={envoi}>
-              {envoi ? t("envoi") : t("restaurer", { numero: ancienne.numero ?? 0 })}
-            </button>
-          </form>
+          <button
+            type="button"
+            className={styles.contour}
+            onClick={() => setEcran({ e: "restaurer", depart: ancienne.id! })}
+          >
+            {t("restaurer", { numero: ancienne.numero ?? 0 })}
+          </button>
         ) : null}
         <div className={styles.pied}>
           <button type="button" className={styles.lien} onClick={() => setEcran({ e: "liste" })}>
@@ -292,10 +291,19 @@ export function Historique({ langue, fiche }: Props) {
         {t("versions")}
       </h2>
       <p className={styles.sous}>{t("intro")}</p>
-      {message ? (
-        <p className={message.ok ? styles.info : styles.alerte} role="status">
-          {message.texte}
+      {restaurees > 0 ? (
+        <p className={styles.info} role="status">
+          {t("restaure")}
         </p>
+      ) : null}
+      {relecteur && versions.length > 1 ? (
+        <button
+          type="button"
+          className={styles.contour}
+          onClick={() => setEcran({ e: "restaurer" })}
+        >
+          {t("restaurerUne")}
+        </button>
       ) : null}
       <ul className={h.versions}>
         {propositions.map((p, i) => (

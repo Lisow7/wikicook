@@ -46,6 +46,9 @@ sont dans [DECISIONS.md](DECISIONS.md).
 | `supabase/` | La base : migrations, droits d’accès et leurs tests    |
 | `e2e/`      | Les parcours joués dans un vrai navigateur             |
 
+Les recettes se corrigent sur le site, et la base fait foi. Leur texte est copié chaque lundi dans la
+branche [`copie-fiches`](../../tree/copie-fiches), un fichier par fiche, sans pseudo ni compte.
+
 ## Licences
 
 - **Code** : [GNU AGPL 3.0](LICENSE). Vous pouvez l’utiliser, le modifier et le redistribuer. Si vous

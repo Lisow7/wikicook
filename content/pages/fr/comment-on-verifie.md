@@ -1,18 +1,22 @@
 ---
 titre: Comment on vérifie
-description: Ce que veulent dire « vérifiée », « à relire » et « brouillon » sur une fiche.
-maj: 2026-12-17
+description: Ce que veut dire « vérifiée » sur une fiche, et ce qui attend un relecteur.
+maj: 2026-12-24
 ---
 
-Chaque fiche affiche son statut en haut de la page. Voici ce qu’il veut dire.
+Une fiche est en ligne, ou en ligne et vérifiée. Voici ce que ça veut dire.
 
-## Les trois statuts
+## Les deux états
 
-**Vérifiée** : au moins deux sources sérieuses qui se recoupent, dont une de niveau A ou B, et une relecture par quelqu’un d’autre que l’auteur.
+**En ligne** : la fiche est écrite à partir de sources, listées en bas de la page, mais personne ne l’a encore relue en entier. Elle ne porte aucune étiquette. Elle peut être juste ; elle n’a simplement pas encore été vérifiée.
 
-**À relire** : une modification sensible (allergène, cuisson, température, dose) attend un relecteur. En attendant, vous voyez la dernière version relue.
+**Vérifiée** : au moins deux sources sérieuses qui se recoupent, dont une de niveau A ou B, et une relecture de toute la fiche. Le relecteur contrôle les sources, les doses et les temps, les cuissons et les allergènes. L’étiquette « Vérifiée », à côté du titre, donne la date.
 
-**Brouillon** : la fiche est écrite, mais pas encore assez sourcée ou pas encore relue. Elle peut être juste ; elle n’a simplement pas encore été vérifiée.
+## Quand une fiche change
+
+Une modification sensible (allergène, cuisson, température, dose) attend un relecteur. En attendant, la fiche en ligne ne change pas.
+
+Une fois ce changement accepté, la fiche n’est plus « vérifiée » : elle doit être relue en entier. Revenir à une ancienne version a le même effet. Corriger une faute d’orthographe ne change rien.
 
 ## Les niveaux de source
 

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Onglets } from "@/components";
 import { getPathname, Link } from "@/i18n/navigation";
 import { regionParId } from "@/lib/contenu/regions";
+import { Contester, type Recours } from "./Contester";
 import styles from "./participation.module.css";
 
 interface Ligne {
@@ -18,6 +19,7 @@ interface Ligne {
   statut: "received" | "in_progress" | "fixed" | "refused";
   reponse: string | null;
   cree_le: string;
+  recours?: Recours;
 }
 
 interface Contribution {
@@ -29,6 +31,7 @@ interface Contribution {
   motif: string;
   reponse: string | null;
   cree_le: string;
+  recours?: Recours;
 }
 
 /** Statut d'une contribution, rapproché des couleurs des signalements. */
@@ -147,6 +150,7 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
                     {l.reponse}
                   </p>
                 ) : null}
+                {l.recours ? <Contester genre="signalement" recours={l.recours} /> : null}
               </li>
             ))}
           </ul>
@@ -202,6 +206,8 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
                   {c.reponse}
                 </p>
               ) : null}
+              {c.recours ? <Contester genre="proposition" recours={c.recours} /> : null}
+              {c.statut === "published" ? <p className={styles.type}>{t("merci")}</p> : null}
               {(c.statut === "asked" || c.statut === "refused") && lien ? (
                 <a className={styles.lien} href={lien}>
                   {t("reprendre")}

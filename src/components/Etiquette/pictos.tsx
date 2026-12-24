@@ -47,6 +47,7 @@ const AUTRES = {
   froid: <path d="M7 3h10v18H7zM7 10h10M10 6v1.5M10 13v3" />,
   gel: <path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9" />,
   piment: <path d="M16 7c0 8-5 13-12 13 5-2 7-6 7-11 0-2 1-3 2.5-3S16 6 16 7zM14 6c0-2 1-3 3-3" />,
+  coche: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   alerte: <path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01" />,
   info: (
     <>

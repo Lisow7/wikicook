@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { CIBLE, libelleCible, messageDiscord, messageStatut, neutraliser } from "./signalement";
+import {
+  CIBLE,
+  estUrgent,
+  libelleCible,
+  messageContestation,
+  messageDiscord,
+  messagePropositionUrgente,
+  messageResume,
+  messageStatut,
+  neutraliser,
+} from "./signalement";
 
 describe("signalement vers Discord", () => {
   it("désarme les mentions, la mise en forme et les liens", () => {
@@ -63,5 +73,59 @@ describe("signalement vers Discord", () => {
       "**Corrigé** : Temps passé à 45 min",
     );
     expect(messageStatut("in_progress", null)).toBe("**Pris en charge**");
+  });
+});
+
+describe("alertes regroupées (planche « À faire »)", () => {
+  const BOITE = "https://exemple.test/fr/relecture";
+
+  it("prévient tout de suite pour la santé et l'illicite, pas pour le reste", () => {
+    expect(estUrgent("error", "allergene")).toBe(true);
+    expect(estUrgent("illegal", "copie")).toBe(true);
+    expect(estUrgent("error", "quantite")).toBe(false);
+  });
+
+  it("annonce une modification qui touche à la santé, sans mention possible", () => {
+    const { titre, contenu } = messagePropositionUrgente(
+      "asie-du-sud/dal-tadka",
+      [
+        { code: "allergene_retire", detail: "lait" },
+        { code: "nouvelle", detail: "@everyone" },
+      ],
+      BOITE,
+    );
+    expect(titre).toBe("[Santé] asie-du-sud/dal-tadka · modification à relire");
+    expect(contenu).toContain("Allergène retiré : lait");
+    expect(contenu).toContain("Alerte : @\u200Beveryone");
+    expect(contenu).toContain(`<${BOITE}>`);
+    expect(messagePropositionUrgente("a/b", [], BOITE).contenu).toContain("sécurité");
+  });
+
+  it("résume la journée en nombres", () => {
+    const maintenant = new Date("2026-12-24T07:30:00Z");
+    const r = {
+      propositions: 2,
+      signalements: 1,
+      contestations: 0,
+      depuis: "2026-12-22T07:00:00Z",
+    };
+    expect(messageResume(r, BOITE, maintenant)).toEqual({
+      titre: "[Résumé] 3 personnes attendent",
+      contenu: `2 modifications · 1 signalement\nLa plus ancienne attend depuis 2 jours.\nÀ faire : <${BOITE}>`,
+    });
+    const seul = { propositions: 0, signalements: 0, contestations: 1, depuis: null };
+    expect(messageResume(seul, BOITE, maintenant)).toEqual({
+      titre: "[Résumé] 1 personne attend",
+      contenu: `1 refus contesté\nÀ faire : <${BOITE}>`,
+    });
+    expect(messageResume({ ...seul, contestations: 0 }, BOITE, maintenant)).toBeNull();
+    const hier = { ...seul, contestations: 2, depuis: "2026-12-23T07:00:00Z" };
+    expect(messageResume(hier, BOITE, maintenant)?.contenu).toContain("depuis 1 jour.");
+  });
+
+  it("joint une contestation au fil du signalement", () => {
+    expect(messageContestation("J'ai une *source*")).toBe(
+      "**Refus contesté** : « J'ai une \\*source\\* »",
+    );
   });
 });

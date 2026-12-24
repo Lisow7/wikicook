@@ -30,10 +30,14 @@ export async function lireCompte(): Promise<EtatCompte | null> {
   }
 }
 
-/** POST JSON vers une route du compte ; renvoie le statut HTTP (0 hors connexion) et le corps. */
+/**
+ * POST JSON vers une route du compte ; renvoie le statut HTTP (0 hors connexion) et le corps.
+ * `survit` : l'envoi va au bout même si la page se ferme juste après.
+ */
 export async function envoyer(
   route: string,
   corps: unknown = {},
+  survit = false,
 ): Promise<{ statut: number; erreur?: string }> {
   try {
     const r = await fetch(route, {
@@ -41,6 +45,7 @@ export async function envoyer(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(corps),
       credentials: "same-origin",
+      keepalive: survit,
     });
     const lu = (await r.json().catch(() => ({}))) as { erreur?: string };
     return { statut: r.status, erreur: lu.erreur };

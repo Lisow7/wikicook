@@ -22,6 +22,7 @@ import { EnTete } from "@/components/EnTete/EnTete";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { Picto } from "@/components/Etiquette/pictos";
+import { Verifiee } from "@/components/Etiquette/Verifiee";
 import type { IngredientCourses, Rayon } from "@/lib/appareil/carnet";
 import { ActionsFiche } from "./ActionsFiche";
 import { bilanDe } from "@/lib/data/etiquettes";
@@ -299,12 +300,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
                 <PourMaTable fiche={fiche} bilan={bilan} />
                 <div className={styles.titreLigne}>
                   <h1 className={styles.titre}>{fiche.titre}</h1>
-                  <Link prefetch={false} href="/comment-on-verifie" className={etiquette.bouton}>
-                    <Etiquette genre="pratique" picto={<Picto nom="info" />}>
-                      {t(`statut.${fiche.statut}`)}
-                      <span className={styles.lecteur}> : {t(`statutAide.${fiche.statut}`)}</span>
-                    </Etiquette>
-                  </Link>
+                  {fiche.statut === "verifiee" ? <Verifiee le={fiche.verifieeLe} /> : null}
                 </div>
                 <p className={styles.accroche}>{fiche.accroche}</p>
                 <ul className={`${etiquette.liste} ${styles.reperes}`} aria-label={t("enBref")}>

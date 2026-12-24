@@ -1,7 +1,7 @@
 /**
- * Fiches à vérifier (planche « Fiches à vérifier ») : GET de la liste des fiches dont la version
- * courante n'est pas vérifiée ; POST { version } pour la marquer vérifiée, sans changer son contenu.
- * Réservé aux relecteurs, vérifié en base. Jamais mis en cache.
+ * Vérifier une fiche entière (planche « À faire ») : POST { version } marque la version courante
+ * vérifiée, sans changer son contenu. La liste des fiches à vérifier vient de /api/relecture.
+ * Réservé aux relecteurs, vérifié en base.
  */
 import { captureException } from "@sentry/nextjs";
 import { z } from "zod";
@@ -13,20 +13,6 @@ import {
   utilisateur,
 } from "@/lib/compte/serveur";
 import { fichesPubliees } from "@/lib/contribuer/fiches";
-
-export async function GET() {
-  try {
-    const client = await clientSupabase();
-    if (!(await utilisateur(client))) return reponse({ erreur: "connexion" }, 401);
-    const { data, error } = await client.rpc("fiches_a_verifier");
-    if (error?.code === "42501") return reponse({ erreur: "role" }, 403);
-    if (error) throw new Error(`fiches à vérifier : ${error.code ?? ""} ${error.message}`);
-    return reponse({ fiches: data ?? [] });
-  } catch (e) {
-    if (!(e instanceof CompteIndisponible)) captureException(e);
-    return reponse({ erreur: "indisponible" }, 503);
-  }
-}
 
 const schema = z.strictObject({ version: z.uuid() });
 

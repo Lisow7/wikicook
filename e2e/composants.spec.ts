@@ -6,6 +6,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("aucune violation d'accessibilité dans les composants (clair et sombre)", async ({ page }) => {
+  await page.locator("summary", { hasText: "Vérifiée" }).click();
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
     const resultat = await new AxeBuilder({ page })
@@ -64,4 +65,16 @@ test("toutes les cibles tactiles font au moins 44 px de haut", async ({ page }) 
     .locator("main button, main input, main textarea, main a")
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
   expect(Math.min(...hauteurs)).toBeGreaterThanOrEqual(44);
+});
+
+test("« Vérifiée » dit ce qui a été contrôlé, au clavier aussi", async ({ page }) => {
+  const texte = page.getByText("Relue en entier le 5 janvier 2027");
+  await expect(texte).toBeHidden();
+  await page.locator("summary", { hasText: "Vérifiée" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(texte).toBeVisible();
+  await expect(page.getByRole("link", { name: "Comment on vérifie" })).toHaveAttribute(
+    "href",
+    "/fr/comment-on-verifie",
+  );
 });

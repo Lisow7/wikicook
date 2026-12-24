@@ -114,7 +114,7 @@ Ces deux sujets font partie de « fini » : ils se vérifient sur chaque page, p
     Il décrit exactement ce que la page montre.
   - `sitemap.xml` avec la vraie date de modification, `robots.txt` par famille de robots
     (recherche, action d'un utilisateur, entraînement : voir DECISIONS.md).
-  - `noindex` sur les brouillons, les fiches « à relire », la recherche interne et les pages de compte.
+  - `noindex` sur la recherche interne, l'espace relecteur et les pages de compte.
   - Liens ajoutés par les contributeurs en `rel="nofollow ugc"`.
   - Pas de `llms.txt` ni de balisage « spécial IA » : Google les ignore ; ce qui compte, ce sont des
     fiches originales, sourcées et à jour.

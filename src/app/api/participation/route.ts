@@ -20,6 +20,18 @@ interface Ligne {
   code: string;
 }
 
+/** Ses refus : ce qu'elle a répondu, et ce qu'elle peut encore contester. */
+interface Recours {
+  genre: "proposition" | "signalement";
+  id: string;
+  numero: number | null;
+  contestation: string | null;
+  contestable: boolean;
+}
+
+/** Fonction pas encore en base : le site peut être publié avant la mise à jour de la base. */
+const PAS_ENCORE_EN_BASE = "PGRST202";
+
 export async function GET() {
   try {
     const client = await clientSupabase();
@@ -35,15 +47,28 @@ export async function GET() {
     const role = (profil as { role?: string } | null)?.role;
     // Ses propositions de modification (onglet Contributions), pour un vrai compte seulement.
     const propositions = lu.user.is_anonymous ? { data: [] } : await client.rpc("mes_propositions");
+    const { data: refus, error: panne } = await client.rpc("mes_recours");
+    if (panne && panne.code !== PAS_ENCORE_EN_BASE)
+      captureException(new Error(`recours : ${panne.code ?? ""} ${panne.message}`));
+    const recours = (refus ?? []) as Recours[];
+    const suite = (trouve: (r: Recours) => boolean) => {
+      const r = recours.find(trouve);
+      return r
+        ? { recours: { id: r.id, texte: r.contestation, contestable: r.contestable } }
+        : undefined;
+    };
     return reponse({
       code: lignes[0]?.code ?? null,
       compte: !lu.user.is_anonymous,
       relecteur: role === "reviewer" || role === "admin",
-      propositions: propositions.data ?? [],
+      propositions: ((propositions.data ?? []) as { id: string }[]).map((p) => ({
+        ...p,
+        ...suite((r) => r.genre === "proposition" && r.id === p.id),
+      })),
       signalements: lignes.map((l) => {
         const { code, ...reste } = l;
         void code;
-        return reste;
+        return { ...reste, ...suite((r) => r.genre === "signalement" && r.numero === l.numero) };
       }),
     });
   } catch (e) {
