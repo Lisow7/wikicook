@@ -125,7 +125,8 @@ export const notesPubliques = cache(
   },
 );
 
-async function fichesDeLaBase(): Promise<Fiche[] | null> {
+/** Les fiches de la base seulement, ou null si elle ne répond pas. */
+export async function fichesDeLaBase(): Promise<Fiche[] | null> {
   // Base pas encore migrée ou indisponible : on garde les fichiers.
   const lignes = await lireBase("fiches_publiees");
   if (!lignes) return null;
