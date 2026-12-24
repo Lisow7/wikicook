@@ -89,20 +89,17 @@
     "etoiles4": "4 étoiles sur 5",
     "noteDal": "Doubler le tadka la prochaine fois."
   },
+  "Verifiee": {
+    "titre": "Vérifiée",
+    "relueLe": "Relue en entier le {date}",
+    "relue": "Relue en entier",
+    "texte": "Sources croisées, doses, cuissons et allergènes contrôlés. « Vérifiée » ne veut pas dire « testée ».",
+    "comment": "Comment on vérifie"
+  },
   "Recette": {
     "filAriane": "Fil d’Ariane",
     "accueil": "Accueil",
     "recettes": "Recettes",
-    "statut": {
-      "brouillon": "Brouillon",
-      "a_relire": "À relire",
-      "verifiee": "Vérifiée"
-    },
-    "statutAide": {
-      "brouillon": "pas encore relue",
-      "a_relire": "une modification attend sa relecture",
-      "verifiee": "sources croisées et relue"
-    },
     "prix": "Prix",
     "minutes": "{n} min",
     "niveaux": {
@@ -887,7 +884,7 @@
     "regle2Titre": "Toujours un motif.",
     "regle2Texte": "Une phrase : ce qui change et pourquoi.",
     "regle3Titre": "La sécurité est relue.",
-    "regle3Texte": "Allergènes, cuissons, doses de sel, d’alcool ou de piment, et fiches sensibles attendent un relecteur avant d’être « vérifiées ».",
+    "regle3Texte": "Allergènes, cuissons, doses de sel, d’alcool ou de piment, et fiches sensibles attendent un relecteur avant d’être publiées.",
     "licence": "Vos textes sont publiés sous licence CC BY-SA 4.0 : tout le monde peut les reprendre en vous citant.",
     "accepter": "J’accepte les règles de la communauté et la licence CC BY-SA 4.0.",
     "accepterRequis": "Cochez la case pour commencer.",
@@ -1020,7 +1017,7 @@
       "nouveau_compte": "un compte de moins de 7 jours"
     },
     "alertes": {
-      "allergene_retire": "Allergène retiré : {detail}. Ce changement sera relu avant d’être « vérifié ».",
+      "allergene_retire": "Allergène retiré : {detail}. Ce changement sera relu avant d’être publié.",
       "ingredient_non_relie": "Ingrédient pas relié au lexique : {detail}. Ses allergènes sont inconnus.",
       "cuisson_baisse": "Cuisson baissée de plus de 25 % : {detail}.",
       "temperature_baisse": "Température baissée de plus de 25 % : {detail}."

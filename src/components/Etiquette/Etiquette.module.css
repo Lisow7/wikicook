@@ -41,6 +41,13 @@
   color: var(--etat-verifiee);
 }
 
+.etiquette[data-genre="verifiee"] {
+  border-color: currentColor;
+  background: transparent;
+  color: var(--etat-verifiee);
+  font-weight: 700;
+}
+
 .etiquette[data-genre="attention"] {
   border-color: currentColor;
   background: transparent;
