@@ -76,7 +76,7 @@ const TEXTES = {
       asked: (t: string) =>
         `Un relecteur a une question sur votre modification de ${t}. Vous pouvez lui répondre depuis « Ma participation ».`,
       refused: (t: string) =>
-        `Votre modification de ${t} n’a pas été retenue. Merci d’avoir proposé.`,
+        `Votre modification de ${t} n’a pas été retenue. Merci d’avoir proposé. Vous pouvez contester ce choix depuis « Ma participation ».`,
     },
   },
   en: {
@@ -100,7 +100,8 @@ const TEXTES = {
       validated: (t: string) => `Thank you! Your edit to ${t} was reviewed and published.`,
       asked: (t: string) =>
         `A reviewer has a question about your edit to ${t}. You can answer from “My contributions”.`,
-      refused: (t: string) => `Your edit to ${t} was not accepted. Thank you for suggesting it.`,
+      refused: (t: string) =>
+        `Your edit to ${t} was not accepted. Thank you for suggesting it. You can challenge this decision from “My activity”.`,
     },
   },
 } as const;

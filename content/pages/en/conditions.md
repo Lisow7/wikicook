@@ -1,7 +1,7 @@
 ---
 titre: Terms of use
 description: The site’s rules, the licence for its texts and what we promise (or not).
-maj: 2026-12-18
+maj: 2026-12-24
 essentiel:
   - "WikiCook is **free**, and everything works **without an account**."
   - "What you write stays yours, but anyone can reuse it by crediting WikiCook (**CC BY-SA 4.0**)."
@@ -29,7 +29,7 @@ A recipe’s allergens are worked out from its ingredients, among the 14 that th
 
 Any change affecting allergens, cooking, temperatures or certain amounts is reviewed before it is published. See [How we check](/en/how-we-check).
 
-Anyone can report a mistake or illegal content with the “Report” link, without an account. When we remove content, refuse a change or reject a report, we give the reason (EU Digital Services Act, article 17). You can challenge a decision by replying to the reason or by writing to [contact@wikicook.fr](mailto:contact@wikicook.fr): it will be looked at again. Serious offences (a threat to people’s life or safety) are reported to the authorities.
+Anyone can report a mistake or illegal content with the “Report” link, without an account. When we remove content, refuse a change or reject a report, we give the reason (EU Digital Services Act, article 17). You can challenge a decision for six months, with the “Challenge this” field in “My activity” or by writing to [contact@wikicook.fr](mailto:contact@wikicook.fr): it will be looked at again. Serious offences (a threat to people’s life or safety) are reported to the authorities.
 
 An account that repeatedly publishes clearly illegal content, or abuses reports, may be suspended after a warning.
 

@@ -1,10 +1,12 @@
 /**
  * Envoyer une modification (planche J5 C4, F2, F3) : POST { fiche, recette, base, contenu, motif }.
  * La base classe la modification : publiée tout de suite, ou en attente de relecture (tout le
- * bloc). Si la fiche a changé depuis le début, on renvoie la version publiée pour la fusion.
+ * bloc). Ce qui touche à la santé prévient les relecteurs sur Discord. Si la fiche a changé depuis le début, on renvoie la version publiée pour la fusion.
  */
 import { captureException } from "@sentry/nextjs";
+import { after } from "next/server";
 import { z } from "zod";
+import { getPathname } from "@/i18n/navigation";
 import {
   clientSupabase,
   CompteIndisponible,
@@ -12,12 +14,14 @@ import {
   reponse,
   utilisateur,
 } from "@/lib/compte/serveur";
+import { ouvrirFil } from "@/lib/contribuer/discord";
 import {
   ADRESSE_FICHE,
   ficheEnBase,
   fichesPubliees,
   problemesDeFiche,
 } from "@/lib/contribuer/fiches";
+import { messagePropositionUrgente } from "@/lib/domain/signalement";
 
 const schema = z.strictObject({
   fiche: z.string().regex(ADRESSE_FICHE),
@@ -76,6 +80,18 @@ export async function POST(requete: Request) {
       alerts: { code: string; detail: string }[];
     };
     if (r.status === "published") fichesPubliees();
+    else if (r.categories.includes("securite") || r.alerts.length > 0) {
+      after(async () => {
+        try {
+          const chemin = getPathname({ locale: "fr", href: "/relecture" });
+          const boite = new URL(chemin, requete.url).href;
+          const { titre, contenu } = messagePropositionUrgente(d.fiche, r.alerts, boite);
+          await ouvrirFil(titre, contenu);
+        } catch (e) {
+          captureException(e);
+        }
+      });
+    }
     return reponse({ statut: r.status, categories: r.categories, alertes: r.alerts });
   } catch (e) {
     if (!(e instanceof CompteIndisponible)) captureException(e);

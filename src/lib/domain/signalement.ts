@@ -141,3 +141,78 @@ export function messageStatut(statut: StatutSignalement, reponse: string | null)
   const base = `**${LIBELLES_STATUT[statut]}**`;
   return reponse ? `${base} : ${neutraliser(reponse, 1800)}` : base;
 }
+
+/** Message ajouté au fil quand la personne conteste le refus de son signalement. */
+export function messageContestation(texte: string): string {
+  return `**Refus contesté** : « ${neutraliser(texte, 1800)} »`;
+}
+
+/**
+ * Ce qui prévient les relecteurs tout de suite (planche « À faire ») : la santé et l'illicite.
+ * Le reste attend le résumé du jour.
+ */
+export function estUrgent(genre: "error" | "illegal", type: string): boolean {
+  return genre === "illegal" || type === "allergene";
+}
+
+const LIBELLES_ALERTE: Record<string, string> = {
+  allergene_retire: "Allergène retiré",
+  ingredient_non_relie: "Ingrédient pas relié au lexique",
+  cuisson_baisse: "Cuisson baissée de plus de 25 %",
+  temperature_baisse: "Température baissée de plus de 25 %",
+};
+
+/** Une modification qui touche à la santé : ni le nom de l'auteur, ni son texte. */
+export function messagePropositionUrgente(
+  fiche: string,
+  alertes: readonly { code: string; detail: string }[],
+  boite: string,
+): { titre: string; contenu: string } {
+  const lignes = alertes
+    .slice(0, 8)
+    .map((a) => `${LIBELLES_ALERTE[a.code] ?? "Alerte"} : ${neutraliser(a.detail, 120)}`);
+  return {
+    titre: neutraliser(`[Santé] ${fiche} · modification à relire`, 100, false),
+    contenu: [
+      "**Une modification attend, et n’est pas en ligne**",
+      ...(lignes.length > 0 ? lignes : ["Elle touche à la sécurité ou à un allergène."]),
+      `À faire : <${boite}>`,
+    ].join("\n"),
+  };
+}
+
+/** Ce que renvoie `resume_relecture` : des nombres, et la date de la plus ancienne demande. */
+export interface Resume {
+  propositions: number;
+  signalements: number;
+  contestations: number;
+  depuis: string | null;
+}
+
+/** Le résumé du jour, ou null si personne n'attend. */
+export function messageResume(
+  r: Resume,
+  boite: string,
+  maintenant: Date,
+): { titre: string; contenu: string } | null {
+  const total = r.propositions + r.signalements + r.contestations;
+  if (total === 0) return null;
+  const compte = (n: number, mot: string) => (n > 0 ? [`${n} ${mot}${n > 1 ? "s" : ""}`] : []);
+  const jours = r.depuis
+    ? Math.floor((maintenant.getTime() - new Date(r.depuis).getTime()) / 86_400_000)
+    : 0;
+  return {
+    titre: total > 1 ? `[Résumé] ${total} personnes attendent` : "[Résumé] 1 personne attend",
+    contenu: [
+      [
+        ...compte(r.propositions, "modification"),
+        ...compte(r.signalements, "signalement"),
+        ...compte(r.contestations, "refus contesté"),
+      ].join(" · "),
+      jours > 0 ? `La plus ancienne attend depuis ${jours} jour${jours > 1 ? "s" : ""}.` : null,
+      `À faire : <${boite}>`,
+    ]
+      .filter((l) => l !== null)
+      .join("\n"),
+  };
+}

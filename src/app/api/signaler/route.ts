@@ -5,7 +5,8 @@
  * anti-robot Turnstile (captcha des connexions anonymes). Avec une session (compte ou anonyme
  * déjà créé) : nous vérifions le jeton auprès de Cloudflare. Un jeton ne sert qu'une fois.
  * La base fait le reste : limite de 5 signalements par heure, contrôles, bandeau allergène.
- * Le fil Discord des relecteurs est ouvert après la réponse ; s'il échoue, rien n'est perdu.
+ * Un allergène ou un contenu illicite ouvre un fil Discord après la réponse ; s'il échoue, rien
+ * n'est perdu. Le reste attend le résumé du jour (/api/taches/resume), s'il est branché.
  */
 import { captureException } from "@sentry/nextjs";
 import { after } from "next/server";
@@ -15,8 +16,9 @@ import { regionParId } from "@/lib/contenu/regions";
 import { ouvrirFil } from "@/lib/contribuer/discord";
 import { fichesPubliees } from "@/lib/contribuer/fiches";
 import { schemaSignalement, type Signalement } from "@/lib/contribuer/schemas";
+import { resumeBranche } from "@/lib/contribuer/taches";
 import { verifierTurnstile } from "@/lib/contribuer/turnstile";
-import { messageDiscord } from "@/lib/domain/signalement";
+import { estUrgent, messageDiscord } from "@/lib/domain/signalement";
 
 const TAILLE_MAX = 16_000;
 
@@ -99,6 +101,7 @@ export async function POST(requete: Request) {
     if (s.genre === "error" && s.type === "allergene" && s.fiche) fichesPubliees();
 
     after(async () => {
+      if (!estUrgent(s.genre, s.type) && resumeBranche()) return;
       try {
         const region = s.fiche ? regionParId(s.fiche.split("/")[0] ?? "") : undefined;
         const adresse =

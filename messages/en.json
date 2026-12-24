@@ -860,7 +860,16 @@
     },
     "reprendre": "Pick it up in the editor",
     "motifContribution": "Your reason",
-    "merci": "Thank you, your change is live."
+    "merci": "Thank you, your change is live.",
+    "contester": "Challenge this",
+    "contesterExemple": "Say why, or add a source",
+    "contesterEnvoyer": "Send",
+    "contesterVide": "Say why, in a few words.",
+    "contesterEnvoye": "Sent. A reviewer will look at your request again.",
+    "contesterFini": "This decision can no longer be challenged.",
+    "contesterTrop": "You have already challenged 5 times today. Try again tomorrow.",
+    "contesterPanne": "Not sent: the server isn’t answering. Your text is kept here.",
+    "votreContestation": "Your challenge"
   },
   "Modifier": {
     "titre": "Edit",
@@ -1140,7 +1149,7 @@
     "refuser": "Decline",
     "refusee": "Declined: {raison}.",
     "refuserParce": "Decline, because…",
-    "aideAuteur": "{auteur} gets this message.",
+    "aideAuteur": "{auteur} gets this message and can challenge it.",
     "refus": {
       "erreur": "Mistake",
       "source": "No source",
@@ -1231,7 +1240,17 @@
       "faite": "{titre} is checked.",
       "corriger": "Fix",
       "restaurer": "Restore an earlier version"
-    }
+    },
+    "conteste": "{auteur} challenges your refusal on “{titre}”.",
+    "contesteSignalement": "Someone challenges your refusal: {quoi} in “{titre}”.",
+    "contestePage": "Someone challenges your refusal: {quoi} on a page of the site.",
+    "refuseLe": "declined on {quand}: {motif}",
+    "refuseLeSeul": "declined on {quand}",
+    "saContestation": "Their answer to your refusal",
+    "maintenir": "Keep the refusal",
+    "maintenirParce": "Keep the refusal, because…",
+    "aideFin": "The person reads this message. This second decision is final.",
+    "aideClasser": "The person reads this message in “My activity” and can challenge it."
   },
   "Decider": {
     "annuler": "Undo",
