@@ -1,7 +1,7 @@
 -- Rattacher les signalements d'un visiteur anonyme à son nouveau compte (pgTAP, jalon 5).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(9);
+select plan(10);
 
 insert into auth.users (id, email, is_anonymous) values
   ('00000000-0000-0000-0000-0000000000f1', null, true),
@@ -9,7 +9,12 @@ insert into auth.users (id, email, is_anonymous) values
   ('00000000-0000-0000-0000-0000000000f3', 'p@exemple.test', false);
 insert into public.profiles (id, pseudo, age_ok_le) values
   ('00000000-0000-0000-0000-0000000000f2', 'Membre', now()),
-  ('00000000-0000-0000-0000-0000000000f3', 'Pirate', now());
+  ('00000000-0000-0000-0000-0000000000f3', 'Pirate', now());insert into public.regions (id, position, name_fr, name_en) values ('essai6', 94, 'Essai', 'Test');
+insert into public.recipes (slug, region_id, servings, prep_min, cook_min, level, price)
+  values ('plat-rattache', 'essai6', 4, 10, 40, 'easy', 1);
+insert into public.ratings (recipe_id, user_id, stars)
+  select id, '00000000-0000-0000-0000-0000000000f1', 5 from public.recipes where slug = 'plat-rattache';
+
 create temp table j (jeton text);
 grant all on j to authenticated;
 
@@ -30,6 +35,11 @@ select is(public.rattacher_anonyme((select jeton from j)), 0, 'le jeton ne sert 
 select is((select count(*)::int from public.mes_signalements()), 1, '« Ma participation » montre le signalement');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000f3","role":"authenticated","is_anonymous":false}', true);
 select is((select count(*)::int from public.mes_signalements()), 0, 'personne d’autre ne le voit');
+
+reset role;
+select results_eq($$select n.user_id from public.ratings n join public.recipes r on r.id = n.recipe_id
+                     where r.slug = 'plat-rattache'$$,
+  $$values ('00000000-0000-0000-0000-0000000000f2'::uuid)$$, 'sa note suit, et ne compte qu’une fois');
 
 select * from finish();
 rollback;

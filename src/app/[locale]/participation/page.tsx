@@ -20,7 +20,7 @@ export async function generateMetadata({
   };
 }
 
-/** « Ma participation » (planche J5 B2) : signalements et, bientôt, contributions. */
+/** « Ma participation » (planche J5 B2) : signalements, contributions et recettes demandées. */
 export default async function PageParticipation({ params }: PageProps<"/[locale]/participation">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();

@@ -20,12 +20,12 @@ L’éditeur du site, un particulier (voir les [mentions légales](/fr/mentions-
 
 Vos favoris, collections, listes de courses, votre table (personnes, régimes, allergies), la recette en cours, le thème et la taille du texte sont gardés **sur votre appareil seulement**. Nous ne les recevons pas. Vous les effacez dans [Réglages › Mes données](/fr/reglages/donnees), ou en effaçant les données du site dans votre navigateur.
 
-### Signaler ou noter sans compte
+### Signaler, noter ou demander une recette sans compte
 
-Pour envoyer un signalement ou une note sans compte, nous ouvrons une session anonyme : un identifiant tiré au hasard, gardé dans un cookie. Nous gardons votre signalement ou votre note, et un compteur qui limite les envois (5 signalements par heure, 20 notes par jour).
+Pour envoyer un signalement, une note, une demande de recette ou une voix sans compte, nous ouvrons une session anonyme : un identifiant tiré au hasard, gardé dans un cookie. Nous gardons ce que vous envoyez, et un compteur qui limite les envois (5 signalements par heure, 20 notes et 10 demandes par jour). Une recette demandée peut être affichée à l’ardoise après relecture : on y voit le plat et le nombre de voix, jamais qui l’a demandé.
 
-- **Pourquoi** : traiter le signalement, éviter les abus (intérêt légitime).
-- **Combien de temps** : la session est effacée 30 jours après sa dernière utilisation. Le signalement et la note restent ensuite, sans lien vers personne.
+- **Pourquoi** : traiter le signalement, choisir les prochaines recettes, éviter les abus (intérêt légitime).
+- **Combien de temps** : la session est effacée 30 jours après sa dernière utilisation. Le signalement, la note, la demande et la voix restent ensuite, sans lien vers personne.
 
 ### Avec un compte
 
@@ -34,7 +34,7 @@ Pour envoyer un signalement ou une note sans compte, nous ouvrons une session an
 - La date à laquelle vous avez coché « J’ai 15 ans ou plus », et celle où vous avez accepté les règles de la communauté. Jamais votre date de naissance.
 - Votre **carnet synchronisé** (favoris, collections, courses, nombre de personnes, recette en cours). Votre régime et vos allergies n’en font pas partie : ils **restent sur votre appareil**.
 - L’**initiale** de votre nom affiché, gardée **sur votre appareil seulement**, pour vous montrer en haut des pages que vous êtes connecté. Elle s’efface quand vous vous déconnectez.
-- Vos **contributions** (modifications proposées, avec leur motif), vos signalements et vos notes.
+- Vos **contributions** (modifications proposées, avec leur motif), vos signalements, vos notes, vos recettes demandées et vos voix.
 - Le **jour de votre dernière visite**, pour savoir quand un compte n’est plus utilisé. Pas l’heure, ni les pages lues.
 
 **Pourquoi** : vous fournir le compte et la synchronisation que vous demandez (exécution du service). **Combien de temps** : jusqu’à la suppression du compte, qui est immédiate. Un compte **sans visite depuis deux ans** est supprimé : nous vous prévenons par e-mail 30 jours avant, et une visite, connecté, suffit pour le garder. Une connexion commencée mais jamais terminée (case « 15 ans » non cochée) est effacée au bout de 24 heures.

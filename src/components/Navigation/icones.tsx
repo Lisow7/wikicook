@@ -20,6 +20,9 @@ const TRACES = {
     <path d="M5 4h13a1 1 0 0 1 1 1v15H6.5A1.5 1.5 0 0 1 5 18.5zM5 18a2 2 0 0 1 2-2h12M9 8h6" />
   ),
   carnet: <path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M10 3v7l2-1.5 2 1.5V3" />,
+  carte: (
+    <path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9.5 8h5M9.5 12h5M9.5 16h3" />
+  ),
   panier: <path d="M4 7h16l-1.5 11h-13zM9 7V5h6v2" />,
   marmite: (
     <path d="M4 10h16M6 10v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7M2 12h2M20 12h2M9 6V4M13 6V3" />

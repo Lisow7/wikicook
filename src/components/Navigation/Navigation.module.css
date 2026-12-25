@@ -151,7 +151,8 @@
     line-height: 1.2;
   }
 
-  .entree[aria-current] {
+  .entree[aria-current],
+  .entree[data-actif] {
     border-top-color: var(--safran);
     font-weight: 700;
   }

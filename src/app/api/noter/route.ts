@@ -6,6 +6,7 @@
 import { captureException } from "@sentry/nextjs";
 import { z } from "zod";
 import { clientSupabase, CompteIndisponible, origineRefusee, reponse } from "@/lib/compte/serveur";
+import { ouvrirSession } from "@/lib/compte/session";
 import { ADRESSE_FICHE } from "@/lib/contribuer/fiches";
 import { MOTIFS_NOTE } from "@/lib/domain/note";
 
@@ -28,17 +29,8 @@ export async function POST(requete: Request) {
   }
   try {
     const client = await clientSupabase();
-    const { data: lu } = await client.auth.getUser();
-    if (!lu.user) {
-      const { error } = await client.auth.signInAnonymously({
-        options: { captchaToken: d.jeton },
-      });
-      if (error)
-        return reponse(
-          { erreur: error.status === 429 ? "trop" : "robot" },
-          error.status === 429 ? 429 : 403,
-        );
-    }
+    const refus = await ouvrirSession(client, d.jeton);
+    if (refus) return reponse({ erreur: refus }, refus === "trop" ? 429 : 403);
     const [region, slug] = d.fiche.split("/");
     const { data: rec } = await client
       .from("recipes")

@@ -2,7 +2,7 @@
  * Étiquettes pratiques d'un mot du lexique (planche F16, C1) : où le ranger et quand l'acheter,
  * lus dans ses textes. La phrase entière reste dans « En pratique » : l'étiquette la résume.
  */
-import { normaliser } from "../contenu/lexique.ts";
+import { normaliser } from "./normaliser.ts";
 
 export const LIEUX = [
   "hors-frigo",

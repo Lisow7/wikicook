@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 // Plan du site et liens entre langues (hreflang) : aucune adresse annoncée ne doit mener à une 404.
 test.describe("référencement", () => {
   test("chaque adresse du plan du site répond", async ({ request }) => {
+    // Quand d'autres tests viennent d'écrire en base, toutes les pages sont refaites une par une.
+    test.slow();
     const xml = await (await request.get("/sitemap.xml")).text();
     const adresses = [...xml.matchAll(/(?:<loc>|href=")https:\/\/wikicook\.fr([^<"]*)/g)].map(
       (m) => m[1] ?? "",

@@ -4,7 +4,7 @@
  * Ici on écarte ces rapprochements, pour dire franchement « pas encore » plutôt que montrer de l'ail.
  */
 import type { ALLERGENES } from "../contenu/lexique.ts";
-import { normaliser } from "../contenu/lexique.ts";
+import { normaliser } from "./normaliser.ts";
 import type { Regime } from "./etiquettes.ts";
 
 type Allergene = (typeof ALLERGENES)[number];

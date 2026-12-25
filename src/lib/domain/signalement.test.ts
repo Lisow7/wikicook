@@ -121,6 +121,11 @@ describe("alertes regroupées (planche « À faire »)", () => {
     expect(messageResume({ ...seul, contestations: 0 }, BOITE, maintenant)).toBeNull();
     const hier = { ...seul, contestations: 2, depuis: "2026-12-23T07:00:00Z" };
     expect(messageResume(hier, BOITE, maintenant)?.contenu).toContain("depuis 1 jour.");
+    const plats = (demandes: number) =>
+      messageResume({ ...seul, contestations: 0, demandes }, BOITE, maintenant)?.contenu;
+    expect(plats(1)).toContain("1 recette demandée\n");
+    expect(plats(2)).toContain("2 recettes demandées\n");
+    expect(plats(0)).toBeUndefined();
   });
 
   it("joint une contestation au fil du signalement", () => {

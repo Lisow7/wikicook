@@ -55,7 +55,7 @@ export const FICHE_ESSAI: FicheJson = {
 
 export const MON_ESSAI = "mon-essai";
 
-/** La boîte d'essai au départ : une proposition et un signalement, inventés. */
+/** La boîte d'essai au départ : une proposition, un signalement et une recette demandée, inventés. */
 export function boiteEssai(maintenant: Date): Boite {
   const ilYA = (heures: number) =>
     new Date(maintenant.getTime() - heures * 3_600_000).toISOString();
@@ -99,5 +99,19 @@ export function boiteEssai(maintenant: Date): Boite {
     fiches: [],
     total: 0,
     directes: [],
+    demandes: [
+      {
+        id: "essai-demande",
+        nom: "Gâteau au yaourt de mamie",
+        pays: null,
+        statut: "pending",
+        voix: 1,
+        cree_le: ilYA(26),
+        proche: null,
+        proche_nom: null,
+        recette: null,
+        recette_nom: null,
+      },
+    ],
   };
 }

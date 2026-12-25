@@ -7,6 +7,7 @@ import { lireFiches } from "@/lib/contenu/lire";
 import { regionParSlug, type Langue } from "@/lib/contenu/regions";
 import { incoherences, schemaFiche, STATUTS, type Fiche } from "@/lib/contenu/schema";
 import { traduireFiche } from "@/lib/contenu/traduction";
+import { lireBase } from "./base";
 import { textesAnglais } from "./traductions";
 
 /**
@@ -63,37 +64,12 @@ export function ficheDeLaBase(ligne: unknown): Fiche | null {
   return { ...fiche.data, histoire: paragraphes.data, ...(le ? { verifieeLe: le } : {}) };
 }
 
-/** Appelle une fonction publique de la base, mise en cache jusqu'à la prochaine publication. */
-async function lireBase(fonction: string, revalidate?: number): Promise<unknown[] | null> {
-  const url = process.env.SUPABASE_URL?.trim()
-    .replace(/\/+$/, "")
-    .replace(/\/rest\/v1$/, "");
-  const cle = process.env.SUPABASE_PUBLISHABLE_KEY?.trim();
-  if (!url || !cle) return null;
-  try {
-    const r = await fetch(`${url}/rest/v1/rpc/${fonction}`, {
-      method: "POST",
-      headers: { apikey: cle, Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
-      body: "{}",
-      cache: "force-cache",
-      next: revalidate ? { tags: [ETIQUETTE_FICHES], revalidate } : { tags: [ETIQUETTE_FICHES] },
-      signal: AbortSignal.timeout(10_000),
-    });
-    // Base pas encore migrée (fonction absente) ou indisponible.
-    if (!r.ok) return null;
-    const lu = (await r.json()) as unknown;
-    return Array.isArray(lu) ? lu : null;
-  } catch {
-    return null;
-  }
-}
-
 /**
  * Fiches qui affichent « Allergène en vérification » (planche F4), sous la forme
  * `région/slug`. Sans base joignable : aucune.
  */
 export const fichesEnAlerte = cache(async (): Promise<Set<string>> => {
-  const lignes = await lireBase("fiches_en_alerte");
+  const lignes = await lireBase("fiches_en_alerte", ETIQUETTE_FICHES);
   const alerte = z.object({ region: z.string(), slug: z.string() });
   return new Set(
     (lignes ?? []).flatMap((l) => {
@@ -109,7 +85,7 @@ export const fichesEnAlerte = cache(async (): Promise<Set<string>> => {
  */
 export const notesPubliques = cache(
   async (): Promise<Map<string, { moyenne: number; avis: number }>> => {
-    const lignes = await lireBase("notes_publiques", 3600);
+    const lignes = await lireBase("notes_publiques", ETIQUETTE_FICHES, 3600);
     const note = z.object({
       region: z.string(),
       slug: z.string(),
@@ -130,7 +106,7 @@ export const notesPubliques = cache(
 /** Les fiches de la base seulement, ou null si elle ne répond pas. */
 export async function fichesDeLaBase(): Promise<Fiche[] | null> {
   // Base pas encore migrée ou indisponible : on garde les fichiers.
-  const lignes = await lireBase("fiches_publiees");
+  const lignes = await lireBase("fiches_publiees", ETIQUETTE_FICHES);
   if (!lignes) return null;
   const fiches: Fiche[] = [];
   for (const l of lignes) {

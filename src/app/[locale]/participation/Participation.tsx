@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Onglets } from "@/components";
 import { getPathname, Link } from "@/i18n/navigation";
 import { regionParId } from "@/lib/contenu/regions";
+import type { MaDemande } from "@/lib/domain/demandes";
 import { Contester, type Recours } from "./Contester";
 import styles from "./participation.module.css";
 
@@ -43,6 +44,15 @@ const COULEUR: Record<Contribution["statut"], string> = {
   withdrawn: "received",
 };
 
+/** De même pour une recette demandée. */
+const COULEUR_DEMANDE: Record<MaDemande["statut"], string> = {
+  pending: "received",
+  listed: "in_progress",
+  writing: "in_progress",
+  published: "fixed",
+  refused: "refused",
+};
+
 type Etat =
   | { etat: "chargement" }
   | { etat: "erreur" }
@@ -54,6 +64,7 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
   const [etat, setEtat] = useState<Etat>({ etat: "chargement" });
   const [relecteur, setRelecteur] = useState(false);
   const [contributions, setContributions] = useState<Contribution[]>([]);
+  const [demandes, setDemandes] = useState<MaDemande[]>([]);
 
   const charger = useCallback(async () => {
     setEtat({ etat: "chargement" });
@@ -68,11 +79,13 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
         compte?: boolean;
         relecteur?: boolean;
         propositions?: Contribution[];
+        demandes?: MaDemande[];
         signalements: Ligne[];
       };
       setEtat({ etat: "pret", code: lu.code, compte: Boolean(lu.compte), lignes: lu.signalements });
       setRelecteur(Boolean(lu.relecteur));
       setContributions(lu.propositions ?? []);
+      setDemandes(lu.demandes ?? []);
     } catch {
       setEtat({ etat: "erreur" });
     }
@@ -219,6 +232,59 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
       </ul>
     );
 
+  const vueDemandes =
+    etat.etat !== "pret" ? (
+      signalements
+    ) : (
+      <>
+        {demandes.length === 0 ? (
+          <p className={styles.vide}>{t("videDemandes")}</p>
+        ) : (
+          <ul className={styles.liste}>
+            {demandes.map((d) => {
+              const region = d.region ? regionParId(d.region) : undefined;
+              return (
+                <li key={d.id}>
+                  <p className={styles.meta}>
+                    <span>
+                      {date(d.cree_le)} · {t("voix", { n: d.voix })}
+                    </span>
+                    <span className={styles.statut} data-statut={COULEUR_DEMANDE[d.statut]}>
+                      {t(`demandesStatuts.${d.statut}`)}
+                    </span>
+                  </p>
+                  <h3 className={styles.titre}>{d.nom}</h3>
+                  {d.reponse ? (
+                    <p className={styles.reponse} data-statut="refused">
+                      <span className={styles.qui}>{t("motif")}</span>
+                      {d.reponse}
+                    </p>
+                  ) : null}
+                  {d.statut === "published" && region && d.slug ? (
+                    <Link
+                      prefetch={false}
+                      className={styles.lien}
+                      href={{
+                        pathname: "/recettes/[region]/[slug]",
+                        params: { region: region[langue].slug, slug: d.slug },
+                      }}
+                    >
+                      {t("voirRecette")}
+                    </Link>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <p>
+          <Link href="/ardoise" prefetch={false} className={styles.lien}>
+            {t("voirArdoise")}
+          </Link>
+        </p>
+      </>
+    );
+
   return (
     <>
       {relecteur ? (
@@ -237,6 +303,7 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
             titre: t("contributions"),
             contenu: vueContributions,
           },
+          { id: "demandes", titre: t("demandes"), contenu: vueDemandes },
         ]}
       />
     </>
