@@ -1,19 +1,26 @@
 import {
   assiette,
+  baton,
   bol,
   cercle,
+  chou,
   coriandre,
   entre,
   feuille,
   forme,
+  gouttesDHuile,
   grainsDeRiz,
+  herbesHachees,
   oeuf,
   oignons,
   olive,
+  ovale,
   parmi,
   poele,
+  poisChiche,
   poser,
   poulet,
+  quartierDeCitron,
   rondelle,
   semer,
   tache,
@@ -134,4 +141,118 @@ export const DESSINS: Dessins = {
     coriandre(-52, -20, 0.8) +
     coriandre(18, 8, 0.9) +
     coriandre(26, -44, 0.8),
+  "couscous-aux-legumes": () => {
+    // Les légumes rayonnent autour de la viande, comme on dresse le plat.
+    const rayon = (degres: number, dessin: string) => poser(0, 0, degres, dessin);
+    return (
+      bol("#2f5aa0", "#1f3f78", "#d99a2b") +
+      forme(tache(74, 0.03), "#efc968") +
+      semer(210, 73, 5, (x, y) =>
+        cercle(x, y, entre(1.2, 2), parmi(["#f9e09a", "#dcae48", "#fff0bd"])),
+      ) +
+      [0, 180]
+        .map((a) =>
+          rayon(
+            a,
+            baton(48, -7, 4, ["#e9762b", "#f8b277"], 44, 12) +
+              baton(48, 7, -4, ["#ee8a37", "#f8b277"], 44, 12),
+          ),
+        )
+        .join("") +
+      [62, 242]
+        .map((a) =>
+          rayon(
+            a,
+            baton(48, -7, 4, ["#4f8f3a", "#a9d07c"], 42, 12) +
+              baton(48, 7, -4, ["#cfe39c", "#ffffff"], 42, 12),
+          ),
+        )
+        .join("") +
+      chou(-32, 46, 215, 1.15) +
+      chou(32, -46, 35, 1.15) +
+      forme(tache(13, 0.1, 9, -7, 57), "rgba(40,15,0,.28)", 'transform="translate(1.5 3)"') +
+      forme(tache(13, 0.1, 9, -7, 57), "#f6efe2") +
+      trait("M-15 53Q-7 46 1 53", "#c56aa0", 3) +
+      forme(tache(13, 0.1, 9, 5, -56), "rgba(40,15,0,.28)", 'transform="translate(1.5 3)"') +
+      forme(tache(13, 0.1, 9, 5, -56), "#f0992e") +
+      trait("M-3 -60Q4 -67 12 -60", "#fbc77d", 2.6) +
+      poulet(-13, -8, "#8a4f2a", 1.5) +
+      poulet(14, 0, "#7a4222", 1.45) +
+      poulet(-5, 16, "#8a4f2a", 1.35) +
+      [
+        [52, 24],
+        [40, 32],
+        [54, 38],
+        [-52, -24],
+        [-42, -34],
+        [-56, -38],
+        [-48, 20],
+        [48, -20],
+      ]
+        .map(([x, y]) => poisChiche(x!, y!))
+        .join("") +
+      coriandre(4, -10, 0.9) +
+      coriandre(-18, 8, 0.7)
+    );
+  },
+  thieboudienne: () => {
+    const chair = "M-34 -6C-30 -26 26 -30 36 -8C42 10 26 28 2 27C-22 28 -40 14 -34 -6Z";
+    return (
+      assiette("#f6ead3", "#dfcba4", "#00774b") +
+      forme(tache(69, 0.04), "#c4501f") +
+      grainsDeRiz(190, 67, ["#e5793a", "#d9652a", "#f0965a", "#b8431a"], 5.4) +
+      poser(
+        -4,
+        4,
+        -14,
+        forme(chair, "rgba(40,10,0,.32)", 'transform="translate(2 4)"') +
+          forme(chair, "#7c6a5c") +
+          forme(chair, "#f7ead6", 'transform="translate(0 .5) scale(.91)"') +
+          trait(
+            "M-24 -4C-18 -14 -8 -17 -3 -15M7 -16C17 -17 25 -12 27 -5M-22 8C-16 17 -6 20 0 19M9 19C18 17 25 12 27 6",
+            "#e2c7a2",
+            2.2,
+          ) +
+          cercle(2, 1, 5.5, "#e6d2b4") +
+          cercle(2, 1, 2.6, "#b99a78") +
+          forme(tache(5, 0.3, 8, -15, 1), "#3f7f35") +
+          forme(tache(4, 0.3, 8, 18, 3), "#3f7f35"),
+        1.05,
+      ) +
+      baton(-38, -36, -38, ["#ee8a37", "#f8b277"], 36, 11) +
+      baton(-26, -46, -30, ["#e9762b", "#f8b277"], 34, 10) +
+      baton(18, -48, 14, ["#f8f0d8", "#ffffff"], 34, 12) +
+      baton(46, -26, 58, ["#d9742b", "#f2a765"], 30, 13) +
+      chou(44, 28, 118, 0.95) +
+      poser(
+        -36,
+        44,
+        34,
+        ovale(1.5, 3, 20, 10, "rgba(40,10,0,.3)") +
+          ovale(0, 0, 20, 10, "#4c2a56") +
+          ovale(1, 1, 16, 7, "#d9bd84") +
+          trait("M-8 1H9", "#b8965a", 1.4),
+      ) +
+      forme(tache(8.5, 0.14, 8, 6, 49), "#e2551f") +
+      trait("M3 45Q6 48 5 53M10 45Q9 48 11 52", "#b93a12", 1.4) +
+      trait("M6 42Q6 37 11 36", "#5d7a2c", 3) +
+      quartierDeCitron(28, 56, 160, ["#6ea52f", "#dcecae"])
+    );
+  },
+  harira: () =>
+    bol("#f3ead6", "#cfe0d6", "#b8541f") +
+    `<circle r="88" fill="none" stroke="#00774b" stroke-width="2.6" stroke-dasharray="7 6"/>` +
+    forme(tache(74, 0.03), "#cf6a2a") +
+    forme(tache(52, 0.08), "#dc7d38", 'opacity=".7"') +
+    semer(60, 70, 7, (x, y) =>
+      ovale(x, y, 3.6, 2.6, parmi(["#7a4a22", "#8f5a2b", "#67401d"]), entre(0, 180)),
+    ) +
+    grainsDeRiz(26, 68, ["#f7ecd0", "#fff6df"], 10) +
+    semer(7, 50, 28, (x, y) => poulet(x, y, parmi(["#7a4222", "#8a4f2a"]), 0.95)) +
+    semer(15, 62, 18, (x, y) => poisChiche(x, y)) +
+    gouttesDHuile(14, 68, "#f0a050", [1.4, 3.2]) +
+    herbesHachees(16, 60) +
+    coriandre(-4, 0, 1.1) +
+    coriandre(16, -14, 0.85) +
+    quartierDeCitron(48, -46, 34, undefined, 1.1),
 };

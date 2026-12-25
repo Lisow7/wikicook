@@ -7,10 +7,16 @@ import {
   des,
   entre,
   forme,
+  grainsDeRiz,
+  haricot,
+  laitue,
+  lardons,
   oignons,
+  ovale,
   parmi,
   pave,
   poser,
+  poulet,
   quartierDeCitron,
   rondelle,
   semer,
@@ -169,5 +175,327 @@ export const DESSINS: Dessins = {
       pave(-13, -8, 30, 24, 4, "rgba(60,25,0,.35)") +
         pave(-15, -13, 30, 24, 4, "#f7d977") +
         pave(-12, -11, 23, 17, 3, "#fff0b4"),
+    ),
+  brownies: () =>
+    assiette("#dfe9ea", "#bfd0d3", "#8f4478") +
+    (
+      [
+        [-28, -30, -8],
+        [30, -26, 10],
+        [-32, 30, 6],
+        [27, 33, -12],
+      ] as const
+    )
+      .map(([x, y, angle]) =>
+        poser(
+          x,
+          y,
+          angle,
+          pave(-25, -21, 54, 54, 5, "rgba(20,5,0,.3)") +
+            pave(-27, -27, 54, 57, 5, "#33170c") +
+            pave(-27, -27, 54, 52, 5, "#5f3019") +
+            forme(tache(21, 0.12, 10, -1, -2), "#74401f") +
+            // La croûte fine et craquelée.
+            trait(
+              "M-24 -10L-13 -14L-6 -6L6 -11L15 -3L25 -8M-13 -14L-16 -25M6 -11L9 -25M-6 -6L-9 8L-20 13M-9 8L4 15L2 24M15 -3L13 10L24 14",
+              "#a06a3e",
+              1.5,
+            ) +
+            semer(4, 19, 14, (u, v) =>
+              poser(
+                u,
+                v,
+                entre(0, 360),
+                forme(
+                  "M-7 0C-7 -6 -1 -6 0 -3C2 -7 8 -5 7 1C7 6 1 6 0 3C-2 6 -7 5 -7 0Z",
+                  "rgba(20,5,0,.4)",
+                  'transform="translate(1 2)"',
+                ) +
+                  forme(
+                    "M-7 0C-7 -6 -1 -6 0 -3C2 -7 8 -5 7 1C7 6 1 6 0 3C-2 6 -7 5 -7 0Z",
+                    "#d9a566",
+                  ) +
+                  trait("M-4 0Q0 -1 4 0.5", "#a8733a", 1.2),
+              ),
+            ),
+        ),
+      )
+      .join(""),
+  hamburger: () =>
+    assiette("#f6efe4", "#ddcfba", "#8f4478") +
+    laitue(6, 8, 60) +
+    cercle(7, 11, 50, "rgba(40,15,0,.35)") +
+    cercle(5, 7, 50, "#5c2f18") +
+    semer(26, 46, 9, (x, y) => cercle(x + 5, y + 7, entre(1.5, 3), "#7b4425"), { vide: 34 }) +
+    poser(
+      6,
+      8,
+      14,
+      pave(-39, -36, 80, 80, 5, "rgba(60,25,0,.35)") +
+        pave(-41, -41, 80, 80, 5, "#f5a92a") +
+        trait("M-36 -36H26", "#fbd07a", 2.4),
+    ) +
+    [
+      [34, 24],
+      [6, 44],
+    ]
+      .map(([x, y]) =>
+        rondelle(
+          x!,
+          y!,
+          19,
+          "#e8503a",
+          "#c42f20",
+          [0, 1, 2, 3, 4]
+            .map((i) => {
+              const a = (i / 5) * 2 * Math.PI;
+              return ovale(
+                x! + 9 * Math.cos(a),
+                y! + 9 * Math.sin(a),
+                4.2,
+                2.8,
+                "#f7a07f",
+                (a * 180) / Math.PI,
+              );
+            })
+            .join(""),
+        ),
+      )
+      .join("") +
+    [
+      [46, -2, 11],
+      [-14, 50, 10],
+    ]
+      .map(
+        ([x, y, r]) =>
+          `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fdf6ea" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r! + 1.8}" fill="none" stroke="#c9a6c4" stroke-width="1"/>`,
+      )
+      .join("") +
+    // Le pain du dessus, un peu décalé pour montrer la garniture.
+    cercle(-7, -4, 48, "rgba(40,15,0,.35)") +
+    cercle(-11, -11, 48, "#b86a24") +
+    cercle(-12, -12.5, 45.5, "#d98f3c") +
+    cercle(-16, -18, 34, "#e8a957") +
+    ovale(-26, -30, 14, 7, "#f8d49a", -40, 'opacity=".8"') +
+    [
+      [-66, 46],
+      [-52, 58],
+      [-72, 30],
+    ]
+      .map(([x, y]) => rondelle(x!, y!, 9, "#b5c45a", "#5f7a2a", cercle(x!, y!, 3.6, "#d5dd92")))
+      .join(""),
+  "tacos-al-pastor": () =>
+    assiette("#f7efe0", "#e0d0b0", "#8f4478") +
+    (
+      [
+        [-32, -28],
+        [36, -20],
+        [-4, 36],
+      ] as const
+    )
+      .map(
+        ([x, y]) =>
+          forme(tache(36, 0.03, 14, x + 2, y + 4), "rgba(40,15,0,.28)") +
+          forme(tache(36, 0.03, 14, x, y), "#e0ad4c") +
+          forme(tache(33, 0.03, 14, x, y), "#f4cf7a") +
+          semer(9, 31, 9, (u, v) => cercle(u, v, entre(1.4, 3), "#b97a2c", 'opacity=".6"'), {
+            x,
+            y,
+            vide: 22,
+          }) +
+          semer(13, 20, 8, (u, v) => poulet(u, v, parmi(["#b8431f", "#a53618", "#c9572a"]), 0.62), {
+            x,
+            y,
+          }) +
+          semer(
+            5,
+            19,
+            13,
+            (u, v) =>
+              poser(
+                u,
+                v,
+                entre(0, 90),
+                pave(-4, -3, 9.5, 8, 2, "rgba(40,15,0,.3)") +
+                  pave(-5, -5, 9.5, 8, 2, "#f9d84a") +
+                  pave(-3.5, -4, 5, 1.6, 0.8, "#fff6b8"),
+              ),
+            { x, y },
+          ) +
+          semer(
+            11,
+            21,
+            6,
+            (u, v) => poser(u, v, entre(0, 90), pave(-1.8, -1.8, 3.8, 3.8, 0.8, "#fffdf6")),
+            { x, y },
+          ) +
+          coriandre(x + entre(-9, 9), y + entre(-9, 9), 0.62) +
+          coriandre(x + entre(-12, 12), y + entre(-12, 12), 0.5),
+      )
+      .join("") +
+    quartierDeCitron(52, 42, -36, ["#6ea52f", "#dcecae"], 1.05) +
+    quartierDeCitron(-60, 30, 60, ["#6ea52f", "#dcecae"], 0.9),
+  "empanadas-argentines": () => {
+    const chausson = "M-34 10C-36 -22 36 -22 34 10C26 18 -26 18 -34 10Z";
+    const empanada = (x: number, y: number, angle: number) =>
+      poser(
+        x,
+        y,
+        angle,
+        forme(chausson, "rgba(40,15,0,.32)", 'transform="translate(2 5)"') +
+          // Le bord torsadé à la main.
+          Array.from({ length: 11 }, (_, i) => {
+            const u = -31 + i * 6.2;
+            const v = 11 + 4.5 * (1 - (u / 33) ** 2);
+            return (
+              ovale(u, v, 4.6, 3.6, "#b9712a", -35) +
+              ovale(u - 0.6, v - 0.8, 3.6, 2.5, "#e9b768", -35)
+            );
+          }).join("") +
+          forme(chausson, "#c5802f", 'transform="translate(0 -1.5) scale(.95)"') +
+          forme(chausson, "#e3a64c", 'transform="translate(-.6 -2.6) scale(.88)"') +
+          forme(tache(11, 0.2, 9, -8, -6, 0.6), "#f0c377", 'opacity=".9"') +
+          semer(5, 20, 11, (u, v) =>
+            forme(tache(entre(2, 4), 0.3, 7, u, v * 0.4 - 2), "#b8692a", 'opacity=".6"'),
+          ) +
+          trait("M-24 -7C-15 -15 2 -16 12 -13", "#fbe3b0", 2.4, 'opacity=".85"'),
+        1.14,
+      );
+    return (
+      assiette("#e6ecea", "#c6d3cf", "#8f4478") +
+      empanada(-28, -44, -8) +
+      empanada(38, -20, 12) +
+      empanada(-36, 8, -4) +
+      // Une empanada coupée : bœuf, olive verte et œuf dur.
+      poser(
+        20,
+        38,
+        -10,
+        ovale(2, 5, 36, 20, "rgba(40,15,0,.32)") +
+          ovale(0, 0, 36, 20, "#c5802f") +
+          ovale(0, 0, 33, 17, "#f0cd8a") +
+          ovale(0, 0.5, 30, 14.5, "#5f2f18") +
+          semer(34, 27, 5, (u, v) =>
+            Math.abs(v) > 25
+              ? ""
+              : cercle(u, v * 0.46, entre(2, 3.6), parmi(["#8a4a26", "#a3582c", "#74381b"])),
+          ) +
+          ovale(-13, -2, 7, 5.6, "#fffdf6", 12) +
+          cercle(-13, -2, 3.2, "#f2b632") +
+          ovale(11, 3, 6.4, 5, "#fffdf6", -20) +
+          cercle(11, 3, 2.8, "#f2b632") +
+          [
+            [1, -6],
+            [21, -3],
+            [-2, 7],
+          ]
+            .map(([u, v]) => cercle(u!, v!, 3.8, "#8d9a3a") + cercle(u!, v!, 1.5, "#4d5a1c"))
+            .join(""),
+      )
+    );
+  },
+  feijoada: () =>
+    assiette("#f7efe0", "#e0d0b0", "#8f4478") +
+    // Le riz, le chou, la farofa et l'orange entourent les haricots.
+    forme(tache(33, 0.08, 12, 30, -32), "#e8dfca") +
+    forme(tache(31, 0.08, 12, 29, -34), "#fffdf5") +
+    grainsDeRiz(60, 29, ["#efe8d8", "#e4dac4", "#fff"], 5.5, { x: 29, y: -34 }) +
+    forme(tache(26, 0.1, 12, 40, 24), "#d59a45") +
+    semer(
+      80,
+      25,
+      3.6,
+      (x, y) => cercle(x, y, entre(1.2, 2.4), parmi(["#f0c878", "#e3b25c", "#f8dc9c"])),
+      { x: 40, y: 24 },
+    ) +
+    semer(
+      34,
+      27,
+      6,
+      (x, y) =>
+        poser(
+          x,
+          y,
+          entre(0, 360),
+          trait("M-11 1C-5 -6 4 5 11 -2", "#1f4f25", 5.4) +
+            trait("M-11 0C-5 -7 4 4 11 -3", parmi(["#3a8c45", "#2f7a3a", "#4fa050"]), 4),
+        ),
+      { x: 2, y: 48 },
+    ) +
+    forme(tache(43, 0.06, 13, -27, -7), "#1d1210") +
+    forme(tache(38, 0.07, 13, -27, -8), "#33201a") +
+    semer(46, 38, 9.5, (x, y) => haricot(x, y, parmi(["#2a1512", "#1b0e0d", "#40221c"]), 1.05), {
+      x: -27,
+      y: -7,
+    }) +
+    poulet(-40, -22, "#8a3f22", 1.25) +
+    poulet(-14, 8, "#7a361d", 1.2) +
+    [
+      [-12, -26],
+      [-44, 8],
+      [-26, -4],
+    ]
+      .map(([x, y]) =>
+        rondelle(
+          x!,
+          y!,
+          9.5,
+          "#c9513a",
+          "#7d2417",
+          semer(5, 6, 4, (u, v) => cercle(u, v, 1.2, "#f3b9a0"), { x: x!, y: y! }),
+        ),
+      )
+      .join("") +
+    lardons(4, 28, 18, { x: -28, y: -6 }) +
+    [
+      [-46, 48, -30],
+      [-30, 58, 10],
+    ]
+      .map(([x, y, a]) =>
+        poser(
+          x!,
+          y!,
+          a!,
+          cercle(1.5, 3, 15, "rgba(40,15,0,.25)") +
+            cercle(0, 0, 15, "#f08a1c") +
+            cercle(0, 0, 12.8, "#fde2a8") +
+            cercle(0, 0, 11.6, "#f9a83a") +
+            [0, 45, 90, 135]
+              .map((b) => poser(0, 0, b, trait("M-11 0H11", "#fde2a8", 1.4)))
+              .join(""),
+        ),
+      )
+      .join(""),
+  "macaroni-and-cheese": () =>
+    pave(-108, -15, 30, 30, 10, "#7d2a22") +
+    pave(78, -15, 30, 30, 10, "#7d2a22") +
+    bol("#b5402f", "#7d2a22", "#d9831c") +
+    forme(tache(75, 0.03), "#f0a52b") +
+    semer(95, 72, 11.5, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 360),
+        trait("M-8 3C-6 -6 6 -6 8 3", "#b5641a", 8.4) +
+          trait("M-8 3C-6 -6 6 -6 8 3", parmi(["#f9c04a", "#f6b236", "#fccf6b"]), 6.4) +
+          cercle(8, 3, 2, "#c97a1f") +
+          trait("M-6 0C-4 -5 3 -6 5 -3", "#fdeab4", 1.4, 'opacity=".9"'),
+      ),
+    ) +
+    // Le dessus gratiné, puis la chapelure au beurre.
+    semer(20, 64, 17, (x, y) =>
+      forme(
+        tache(entre(5, 10), 0.25, 8, x, y),
+        parmi(["#d9801f", "#c76c1a", "#fbd98a"]),
+        'opacity=".55"',
+      ),
+    ) +
+    semer(120, 68, 5, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 90),
+        pave(-1.7, -1.4, entre(2.6, 4), 2.8, 0.8, parmi(["#b9702a", "#dba14e", "#8f4f1c"])),
+      ),
     ),
 };

@@ -1,14 +1,17 @@
 import {
-  cercle,
   assiette,
+  basilic,
   bol,
+  cercle,
   coriandre,
   entre,
+  feuille,
   forme,
   gouttesDHuile,
   ovale,
   parmi,
   pave,
+  pilon,
   piment,
   poisChiche,
   poser,
@@ -106,6 +109,135 @@ export const DESSINS: Dessins = {
           ),
         )
         .join("")
+    );
+  },
+  "biryani-de-poulet": () =>
+    bol("#c98a4b", "#96602b", "#f3dfae") +
+    forme(tache(76, 0.02), "#f8ecca") +
+    semer(230, 74, 5, (x, y) => {
+      // Le safran ne colore qu'une partie du riz.
+      const dore = Math.sin(x / 17) + Math.cos(y / 14 + x / 40) > 0.1;
+      return ovale(
+        x,
+        y,
+        5,
+        1.4,
+        parmi(dore ? ["#f3b52c", "#e79a1c", "#f8cc58"] : ["#fffdf5", "#efe2c2", "#fff"]),
+        entre(0, 180),
+      );
+    }) +
+    poulet(-24, -20, "#b45a22", 2) +
+    poulet(26, -12, "#a34e1c", 1.85) +
+    poulet(2, 28, "#b45a22", 2) +
+    semer(22, 60, 11, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 360),
+        trait("M-8 1C-5 -6 5 -6 8 1", "rgba(40,15,0,.3)", 3.4, 'transform="translate(1 2)"') +
+          trait("M-8 1C-5 -6 5 -6 8 1", parmi(["#7a3d16", "#93501f", "#5f2c0e"]), 3),
+      ),
+    ) +
+    [
+      [-52, 14],
+      [44, 34],
+      [2, -52],
+    ]
+      .map(([x, y]) =>
+        poser(
+          x!,
+          y!,
+          entre(0, 180),
+          ovale(1, 2, 7, 4, "rgba(40,15,0,.3)") +
+            ovale(0, 0, 7, 4, "#8ea457") +
+            trait("M-5 0H5M-4 -2H4", "#647a35", 0.9),
+        ),
+      )
+      .join("") +
+    poser(44, -44, 140, feuille("#6d8a45", "#45602a", 24)) +
+    basilic(-34, 36, 20, 0.75) +
+    basilic(6, -4, 130, 0.8) +
+    coriandre(50, 8, 0.8) +
+    coriandre(-34, -48, 0.8),
+  "poulet-tandoori": () => {
+    const cuit = ["#c9401f", "#ec7a4a", "#8f2412"] as const;
+    const brule = (x: number, y: number) =>
+      semer(
+        9,
+        17,
+        8,
+        (u, v) => forme(tache(entre(2, 4.5), 0.35, 7, u, v), "#3a120a", 'opacity=".75"'),
+        { x, y },
+      );
+    return (
+      assiette("#2f6f78", "#1f525a", "#e9c46a") +
+      pilon(-22, -36, -16, cuit, 1.18) +
+      brule(-34, -34) +
+      pilon(28, -4, 158, cuit, 1.2) +
+      brule(40, -10) +
+      pilon(-20, 34, 14, cuit, 1.18) +
+      brule(-32, 30) +
+      semer(24, 56, 8, (x, y) =>
+        poser(x, y, entre(0, 180), pave(-2.6, -1.2, 5.2, 2.4, 1, parmi(["#5d7a2c", "#8aa84a"]))),
+      ) +
+      quartierDeCitron(44, 44, -30, undefined, 1.25) +
+      quartierDeCitron(54, -46, 40, undefined, 1.1)
+    );
+  },
+  samosas: () => {
+    const triangle =
+      "M0 -31Q4 -32 7 -27L33 17Q36 24 28 25L-28 25Q-36 24 -33 17L-7 -27Q-4 -32 0 -31Z";
+    const samosa = (x: number, y: number, angle: number) =>
+      poser(
+        x,
+        y,
+        angle,
+        forme(triangle, "rgba(10,20,20,.4)", 'transform="translate(2 5)"') +
+          forme(triangle, "#b5702a") +
+          forme(triangle, "#dda04a", 'transform="translate(-.8 -1) scale(.91)"') +
+          forme("M0 -26L24 16L-4 4Z", "#ebbb6c", 'opacity=".9"') +
+          trait("M0 -26L-4 4L-26 18M-4 4L26 18", "#b5702a", 1.8) +
+          semer(11, 24, 8, (u, v) =>
+            v < -8 && Math.abs(u) > 6
+              ? ""
+              : cercle(u, v, entre(1.2, 2.4), parmi(["#f4cf8c", "#b5702a"])),
+          ),
+      );
+    return (
+      assiette("#e8c65a", "#c9a236", "#a3452a") +
+      samosa(-34, -30, -18) +
+      samosa(30, -36, 22) +
+      samosa(-40, 28, 40) +
+      // Un samosa ouvert : pommes de terre et petits pois.
+      poser(
+        26,
+        26,
+        -12,
+        forme(triangle, "rgba(10,20,20,.4)", 'transform="translate(3 6) scale(1.12)"') +
+          forme(triangle, "#b5702a", 'transform="scale(1.12)"') +
+          forme(triangle, "#f0cd8a", 'transform="scale(1)"') +
+          forme(triangle, "#b98422", 'transform="translate(0 1) scale(.86)"') +
+          semer(13, 21, 9.5, (u, v) =>
+            v < 24 - Math.abs(u) * 0.6 && v > -20 + Math.abs(u) * 1.5
+              ? poser(
+                  u,
+                  v,
+                  entre(0, 90),
+                  pave(-4, -3, 9.5, 9, 2, "rgba(60,30,0,.3)") +
+                    pave(-5, -5, 9.5, 9, 2, parmi(["#f6da7c", "#f9e59c"])),
+                )
+              : "",
+          ) +
+          semer(16, 21, 8, (u, v) =>
+            v < 20 && v > -18 + Math.abs(u) * 1.6
+              ? cercle(u + 0.8, v + 1.6, 4, "rgba(30,40,0,.35)") +
+                cercle(u, v, 4, "#6fae45") +
+                cercle(u - 1.2, v - 1.4, 1.2, "#d3ebaa")
+              : "",
+          ),
+      ) +
+      coriandre(-4, -4, 1) +
+      coriandre(0, 56, 0.85)
     );
   },
 };

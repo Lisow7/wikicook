@@ -3,16 +3,22 @@ import {
   bol,
   cercle,
   coriandre,
+  coupelle,
   des,
   entre,
   forme,
+  gouttesDHuile,
   grainsDeRiz,
   herbesHachees,
+  laitue,
   ovale,
   parmi,
+  pave,
   poisChiche,
   poser,
+  poulet,
   quartierDeCitron,
+  rondelle,
   semer,
   tache,
   trait,
@@ -138,4 +144,72 @@ export const DESSINS: Dessins = {
     coriandre(-28, 12, 0.9) +
     coriandre(26, 26, 0.8) +
     quartierDeCitron(48, 54, 150, undefined, 1),
+  "chawarma-de-poulet": () => {
+    const rouleau = (x: number, y: number, angle: number) =>
+      poser(
+        x,
+        y,
+        angle,
+        pave(-50, -13, 92, 40, 16, "rgba(40,15,0,.3)") +
+          pave(-54, -20, 92, 40, 16, "#d9a860") +
+          pave(-54, -19, 90, 34, 15, "#f3d9a4") +
+          semer(13, 40, 11, (u, v) =>
+            Math.abs(v) > 32
+              ? ""
+              : forme(
+                  tache(entre(2.5, 5), 0.25, 8, u - 10, v * 0.42 - 2),
+                  "#b9732e",
+                  'opacity=".6"',
+                ),
+          ) +
+          trait("M-46 9C-20 15 10 14 28 10", "#c99650", 1.8) +
+          // Le bout coupé montre la garniture.
+          ovale(38, 0, 14, 21, "#e6bf80") +
+          ovale(39, 0, 11.5, 18, "#6fae45") +
+          semer(6, 14, 7, (u, v) =>
+            poulet(38.5 + u * 0.5, v, parmi(["#b8662a", "#a5531f"]), 0.48),
+          ) +
+          ovale(41, -9, 4.5, 3.6, "#dd4a30", 20) +
+          ovale(37, 10, 4.5, 3.4, "#dd4a30", -20) +
+          cercle(43, 3, 3.4, "#a9ba4a") +
+          trait("M33 -4Q38 1 36 7", "#fffaf0", 3),
+      );
+    return (
+      assiette("#f4ecdb", "#dccfb4", "#626a00") +
+      laitue(-32, 38, 26, 40) +
+      rouleau(-8, -26, -10) +
+      rouleau(-4, 20, 6) +
+      coupelle(44, 52, 20, ["#4d5422", "#6b7434", "#fbf5e6"]) +
+      semer(5, 12, 8, (x, y) => cercle(x, y, 1.3, "#b3452a"), { x: 44, y: 52 }) +
+      [
+        [-2, 58],
+        [12, 64],
+      ]
+        .map(([x, y]) =>
+          rondelle(x!, y!, 8.5, "#b5c45a", "#5f7a2a", cercle(x!, y!, 3.4, "#d5dd92")),
+        )
+        .join("")
+    );
+  },
+  "baba-ganoush": () =>
+    bol("#b5643c", "#86421f", "#a98f64") +
+    forme(tache(75, 0.02), "#cbb489") +
+    forme(tache(62, 0.05), "#d9c59c") +
+    trait(
+      "M-48 8C-52 -34 -6 -58 30 -42C62 -28 58 26 18 38C-16 46 -40 18 -20 -6C-8 -20 18 -12 12 6",
+      "#b89f72",
+      11,
+    ) +
+    trait("M-50 4C-53 -36 -6 -61 30 -45C52 -36 58 -14 50 8", "#ece0c0", 3.4) +
+    trait("M-42 14C-46 -24 -6 -48 24 -36C50 -24 48 18 16 29", "#c9a22a", 6, 'opacity=".85"') +
+    gouttesDHuile(10, 50, "#d4af38", [2, 4.4]) +
+    // Un peu de peau grillée reste dans la purée.
+    semer(20, 64, 13, (x, y) =>
+      forme(tache(entre(1.4, 3), 0.4, 6, x, y), parmi(["#3a2a26", "#5a4436"]), 'opacity=".8"'),
+    ) +
+    semer(26, 60, 9, (x, y) => ovale(x, y, 2.2, 1.2, "#f3ead0", entre(0, 180))) +
+    herbesHachees(20, 44, { x: -4, y: 2 }) +
+    coriandre(-2, 0, 1.25) +
+    coriandre(-22, 40, 0.9) +
+    quartierDeCitron(44, 48, -24, undefined, 1.15),
 };
