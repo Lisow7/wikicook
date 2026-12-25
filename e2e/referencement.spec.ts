@@ -3,12 +3,13 @@ import { expect, test } from "@playwright/test";
 // Plan du site et liens entre langues (hreflang) : aucune adresse annoncée ne doit mener à une 404.
 test.describe("référencement", () => {
   test("chaque adresse du plan du site répond", async ({ request }) => {
+    test.slow(); // Le plan grandit avec les recettes : près de 600 adresses à l'ouverture.
     const xml = await (await request.get("/sitemap.xml")).text();
     const adresses = [...xml.matchAll(/(?:<loc>|href=")https:\/\/wikicook\.fr([^<"]*)/g)].map(
       (m) => m[1] ?? "",
     );
     expect(adresses.length).toBeGreaterThan(100);
-    // Par lots de 8 : une par une, les 150 pages prennent la moitié du temps permis.
+    // Par lots de 8 : une par une, elles prendraient tout le temps permis.
     const chemins = [...new Set(adresses)];
     for (let i = 0; i < chemins.length; i += 8) {
       await Promise.all(

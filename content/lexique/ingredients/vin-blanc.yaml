@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "vin-blanc"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Vin blanc sec"
+autres_noms: []
+definition: "Il décolle les sucs, apporte de l’acidité et s’évapore vite. Un vin simple mais buvable suffit."
+wikidata: "Q10210"
+regions: [europe, mediterranee]
+allergenes:
+  contient: [sulfites]
+  peut_contenir: [oeufs, lait]
+  note: "Presque tous les vins contiennent des sulfites ; certains sont clarifiés avec du blanc d’œuf ou de la caséine."
+vegetarien: true
+vegan: false
+conservation: "Ouvert, 3 jours au réfrigérateur."
+bon_a_savoir: "La cuisson ne fait pas disparaître tout l’alcool."
+remplacer:
+  - par: [bouillon]
+    texte: "Bouillon et un filet de citron"
+    pour: "10 cl"
+    ratio: "10 cl"
+    effet: "Sans alcool, presque aussi vif."
+voir_aussi: [vin-rouge]

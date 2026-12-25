@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "ketchup"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Ketchup"
+autres_noms:
+  - texte: "sauce tomate sucrée"
+definition: "Sauce de tomate, vinaigre, sucre et épices. Aigre-douce, elle accompagne les grillades et les frites."
+wikidata: "Q178143"
+regions: [ameriques]
+allergenes:
+  contient: []
+  peut_contenir: [celeri, moutarde]
+vegetarien: true
+vegan: true
+conservation: "Ouvert, 1 mois au réfrigérateur."
+remplacer:
+  - par: [concentre-de-tomate, vinaigre, sucre]
+    texte: "Concentré de tomate, vinaigre et sucre"
+    pour: "4 c. à soupe"
+    ratio: "2 c. à soupe, 1 c. à soupe et 1 c. à soupe"
+    effet: "Moins sucré, goût de tomate plus net."
+voir_aussi: [tomate, concentre-de-tomate]

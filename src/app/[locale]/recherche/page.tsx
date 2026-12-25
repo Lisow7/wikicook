@@ -24,6 +24,7 @@ import { bilanDe, bilanEntree, bilansParAdresse } from "@/lib/data/etiquettes";
 import { entreeParSlug, leLexique } from "@/lib/data/lexique";
 import { toutesLesFiches } from "@/lib/data/recettes";
 import { ALLERGENES, type Entree } from "@/lib/contenu/lexique";
+import { dureesDe, estRapide } from "@/lib/domain/choix";
 import { pasPour, remplacementPour, type Bilan } from "@/lib/domain/etiquettes";
 import { avecArticle } from "@/lib/domain/article";
 import { aEviter, ditSans } from "@/lib/domain/recherche";
@@ -526,7 +527,8 @@ async function AucunResultat({ q, action, locale }: { q: string; action: string;
   const t = await getTranslations("Recherche");
   const mots = [...new Set(q.split(" "))].filter((m) => m.length >= 3);
   const rapides = (await toutesLesFiches(locale))
-    .map((f) => ({ ...f, minutes: f.preparation_min + f.cuisson_min, bilan: bilanDe(f) }))
+    .map((f) => ({ ...f, ...dureesDe(f), bilan: bilanDe(f) }))
+    .filter(estRapide)
     .sort((a, b) => a.minutes - b.minutes)
     .slice(0, RAPIDES);
   return (

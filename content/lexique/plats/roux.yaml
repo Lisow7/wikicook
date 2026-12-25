@@ -1,0 +1,12 @@
+# Entrée du lexique (format : content/README.md).
+slug: "roux"
+langue: "fr"
+categorie: "plats"
+statut: "brouillon"
+nom: "Roux"
+autres_noms: []
+definition: "Mélange de beurre et de farine cuits ensemble, qui épaissit une sauce. Blanc, il cuit 2 min sans colorer ; brun, il prend un goût de noisette."
+wikidata: "Q746427"
+regions: [europe]
+bon_a_savoir: "Versez un liquide froid sur un roux chaud, ou l’inverse : il fait moins de grumeaux."
+voir_aussi: [bechamel]

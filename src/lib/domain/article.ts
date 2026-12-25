@@ -2,7 +2,7 @@
 
 /** Premiers mots féminins du lexique (le reste est masculin) ; un test garde la liste à jour. */
 const FEMININS = new Set(
-  "badiane cacahuète cannelle carotte cassonade ciboule coriandre courgette crème crevette farine feuille levure menthe moutarde mozzarella noix pancetta patate pâte pomme sauce tomate vanille".split(
+  "badiane bière cacahuète cannelle cardamome carotte cassonade ciboule coriandre courge courgette crevette crème farine feuille fécule galette laitue levure menthe moutarde mozzarella noix pancetta patate pomme pâte sauce semoule tomate tortilla vanille".split(
     " ",
   ),
 );

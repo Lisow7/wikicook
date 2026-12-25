@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "porc"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Porc"
+autres_noms:
+  - texte: "échine"
+  - texte: "épaule de porc"
+  - texte: "poitrine de porc"
+definition: "L’échine, persillée, reste moelleuse à feu vif comme en ragoût. Le filet, plus maigre, sèche vite."
+wikidata: "Q191768"
+regions: []
+vegetarien: false
+vegan: false
+conservation: "Cru, 3 jours au réfrigérateur dans la partie la plus froide."
+bon_a_savoir: "À cuire à cœur."
+remplacer:
+  - par: [poulet]
+    texte: "Hauts de cuisse de poulet"
+    pour: "800 g"
+    ratio: "800 g"
+    effet: "Cuit un peu plus vite, goût plus doux."
+voir_aussi: [porc-hache]

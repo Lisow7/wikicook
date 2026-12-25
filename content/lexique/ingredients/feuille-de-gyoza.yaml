@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "feuille-de-gyoza"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Feuille de gyoza"
+autres_noms:
+  - texte: "pâte à gyoza"
+  - texte: "feuille de ravioli chinois"
+definition: "Fins disques de farine de blé et d’eau, au rayon frais ou surgelé des épiceries asiatiques."
+regions: [asie-de-l-est]
+allergenes:
+  contient: [gluten]
+  peut_contenir: [oeufs]
+  note: "Contient du blé. Certaines marques ajoutent de l’œuf."
+vegetarien: true
+vegan: true
+conservation: "Fraîches, jusqu’à la date ; surgelées, plusieurs mois. Une fois ouvertes, couvrez-les : elles sèchent en quelques minutes."
+remplacer:
+  - par: [farine-de-ble]
+    texte: "Pâte maison, farine et eau bouillante"
+    pour: "40 feuilles"
+    ratio: "300 g pour 16 cl d’eau"
+    effet: "Plus épaisse et plus moelleuse, 1 h de travail en plus."
+voir_aussi: [farine-de-ble]

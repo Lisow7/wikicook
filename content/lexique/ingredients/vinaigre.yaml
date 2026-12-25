@@ -1,0 +1,33 @@
+# Entrée du lexique (format : content/README.md).
+slug: "vinaigre"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Vinaigre"
+autres_noms:
+  - texte: "vinaigre de vin"
+  - texte: "vinaigre de cidre"
+  - texte: "vinaigre de Xérès"
+  - texte: "vinaigre de malt"
+definition: "Alcool devenu acide en fermentant. Il réveille une sauce, équilibre le gras et aide à conserver."
+wikidata: "Q41354"
+regions: []
+allergenes:
+  contient: []
+  peut_contenir: [sulfites]
+  note: "Les vinaigres de vin contiennent souvent des sulfites ; celui de malt vient de l’orge."
+vegetarien: true
+vegan: true
+conservation: "Au placard, bouteille fermée, des années."
+remplacer:
+  - par: [citron]
+    texte: "Jus de citron"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à soupe"
+    effet: "Plus frais, plus fruité."
+  - par: [citron-vert]
+    texte: "Jus de citron vert"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à soupe"
+    effet: "Plus vif et parfumé."
+voir_aussi: [vinaigre-de-riz]

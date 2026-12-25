@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pain-de-mie"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pain de mie"
+autres_noms:
+  - texte: "pain toast"
+  - texte: "pain à sandwich"
+definition: "Pain à croûte fine et mie serrée, cuit dans un moule fermé. Il dore bien au beurre."
+wikidata: "Q134152"
+regions: []
+allergenes:
+  contient: [gluten]
+  peut_contenir: [lait, oeufs, soja, sesame]
+  note: "Contient du blé. Beaucoup de pains du commerce ajoutent du lait, des œufs ou du soja : lisez l’étiquette."
+vegetarien: true
+vegan: false
+conservation: "5 jours dans son sachet fermé, à température ambiante."
+remplacer:
+  - par: [pain]
+    texte: "Pain de campagne en tranches"
+    pour: "8 tranches"
+    ratio: "8 tranches"
+    effet: "Plus croustillant, goût plus marqué."
+voir_aussi: [pain]

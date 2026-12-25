@@ -142,6 +142,8 @@ describe("attentionDe", () => {
     ["The fish stays raw: not recommended for pregnant women.", "cru"],
     ["Le riz cuit laissé tiède plusieurs heures peut rendre malade.", "riz"],
     ["S’il éclate, le plat devient très fort : gardez le piment entier.", "piment"],
+    ["Pour les enfants et les personnes fragiles, cuisez le steak haché à cœur.", "cuire"],
+    ["For pregnant women, cook minced beef right through.", "cuire"],
     ["Les haricots rouges secs, crus ou mal cuits, sont toxiques.", "cuire"],
     ["Un mortier donne la meilleure texture.", null],
     ["Pour un plat sans piment fort, retirez les graines.", null],
@@ -151,6 +153,6 @@ describe("attentionDe", () => {
     const conseils = lireFiches(join(process.cwd(), "content", "seed")).flatMap((f) => f.conseils);
     const fragiles = conseils.filter((c) => /enceinte|fragile/.test(c));
     expect(fragiles.length).toBeGreaterThan(3);
-    for (const c of fragiles) expect(["oeuf", "cru"], c).toContain(attentionDe(c));
+    for (const c of fragiles) expect(["oeuf", "cru", "cuire"], c).toContain(attentionDe(c));
   });
 });

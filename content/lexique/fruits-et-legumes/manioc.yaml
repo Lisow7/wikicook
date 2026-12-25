@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "manioc"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Manioc"
+autres_noms:
+  - texte: "yuca"
+    precision: "espagnol"
+  - texte: "mandioca"
+    precision: "portugais"
+definition: "Racine à écorce brune et chair blanche, ferme et farineuse. On le trouve frais ou surgelé, déjà épluché."
+wikidata: "Q83124"
+regions: [afrique, ameriques]
+vegetarien: true
+vegan: true
+choisir: "Chair bien blanche, sans traits noirs."
+conservation: "Frais, 3 jours ; surgelé, plusieurs mois."
+bon_a_savoir: "Jamais cru : épluchez-le, puis cuisez-le jusqu’à ce qu’il soit tendre, car cru il est toxique."
+remplacer:
+  - par: [pomme-de-terre]
+    texte: "Pomme de terre à chair ferme"
+    pour: "300 g"
+    ratio: "300 g"
+    effet: "Moins dense, 10 min de cuisson en moins."
+voir_aussi: [patate-douce]

@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "achiote"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Achiote"
+autres_noms:
+  - texte: "rocou"
+  - texte: "roucou"
+    precision: "Antilles"
+  - texte: "pâte de rocou"
+definition: "Graines rouges d’Amérique, vendues entières ou en pâte épicée. Elles colorent en orange et ont un goût terreux et doux."
+wikidata: "Q425902"
+regions: [ameriques]
+allergenes:
+  contient: []
+  peut_contenir: [gluten]
+  note: "La pâte du commerce peut contenir du blé ou d’autres épices : lisez l’étiquette."
+vegetarien: true
+vegan: true
+conservation: "Pâte ouverte, 3 mois au réfrigérateur ; graines, 1 an."
+remplacer:
+  - par: [paprika]
+    texte: "Paprika doux et une pincée de curcuma"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à soupe"
+    effet: "Couleur proche, goût plus sucré, moins terreux."
+voir_aussi: [paprika]

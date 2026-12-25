@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "tortilla-de-mais"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Tortilla de maïs"
+autres_noms:
+  - texte: "galette de maïs"
+definition: "Fine galette de maïs traité à la chaux (nixtamal). C’est la base des tacos mexicains."
+wikidata: "Q15660894"
+regions: [ameriques]
+allergenes:
+  contient: []
+  peut_contenir: [gluten]
+  note: "Certaines marques mélangent de la farine de blé : lisez l’étiquette."
+vegetarien: true
+vegan: true
+conservation: "Ouvertes, 5 jours au réfrigérateur ; 3 mois au congélateur."
+bon_a_savoir: "Réchauffez-les 30 s par face dans une poêle sèche, puis gardez-les dans un torchon : froides, elles cassent."
+remplacer:
+  - par: []
+    texte: "Tortillas de blé"
+    pour: "12 tortillas"
+    ratio: "12 tortillas"
+    effet: "Plus souples et plus douces. Contiennent du gluten."
+voir_aussi: [mais]

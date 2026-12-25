@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "chou-blanc"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Chou blanc"
+autres_noms:
+  - texte: "chou pommé"
+  - texte: "chou vert"
+definition: "Chou serré, croquant cru, doux et fondant une fois mijoté."
+wikidata: "Q113199286"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Lourd pour sa taille, feuilles serrées."
+saison: "D’octobre à avril."
+conservation: "2 semaines au réfrigérateur."
+remplacer:
+  - par: []
+    texte: "Chou chinois"
+    pour: "300 g"
+    ratio: "300 g"
+    effet: "Plus tendre et plus juteux : cuisson deux fois plus courte."
+voir_aussi: []

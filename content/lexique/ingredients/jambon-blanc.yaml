@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "jambon-blanc"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Jambon blanc"
+autres_noms:
+  - texte: "jambon cuit"
+  - texte: "jambon de Paris"
+definition: "Cuisse de porc désossée, saumurée puis cuite dans un bouillon. Doux et peu salé."
+wikidata: "Q170486"
+regions: [europe]
+allergenes:
+  contient: []
+  peut_contenir: [lait]
+vegetarien: false
+vegan: false
+conservation: "Au réfrigérateur ; ouvert, 3 jours."
+remplacer:
+  - par: []
+    texte: "Blanc de dinde cuit"
+    pour: "4 tranches"
+    ratio: "4 tranches"
+    effet: "Plus maigre, goût plus discret."
+  - par: [champignon-de-paris]
+    texte: "Champignons poêlés"
+    pour: "4 tranches"
+    ratio: "250 g"
+    effet: "Version sans viande."
+voir_aussi: [gruyere]

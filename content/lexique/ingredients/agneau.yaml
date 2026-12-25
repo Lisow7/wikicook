@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "agneau"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Agneau"
+autres_noms:
+  - texte: "épaule d’agneau"
+  - texte: "collier d’agneau"
+  - texte: "souris d’agneau"
+definition: "Viande tendre au goût marqué. L’épaule et le collier fondent en mijotant ; le gigot et les côtes se rôtissent."
+wikidata: "Q643419"
+regions: [mediterranee, moyen-orient, afrique, asie-du-sud]
+vegetarien: false
+vegan: false
+conservation: "Cru, 3 jours au réfrigérateur dans la partie la plus froide."
+remplacer:
+  - par: [boeuf]
+    texte: "Bœuf à mijoter"
+    pour: "1 kg"
+    ratio: "1 kg"
+    effet: "Goût plus neutre, 1 h de cuisson en plus."
+  - par: [poulet]
+    texte: "Cuisses de poulet"
+    pour: "1 kg"
+    ratio: "1 kg"
+    effet: "Plus léger, prêt en 45 min."
+voir_aussi: [agneau-hache]

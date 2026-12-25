@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "poivre-du-sichuan"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Poivre du Sichuan"
+autres_noms:
+  - texte: "huajiao"
+    precision: "chinois"
+  - texte: "sansho"
+    precision: "proche, Japon"
+definition: "Petites enveloppes roses au goût d’agrume, qui font picoter et engourdissent la langue. Ce n’est pas un vrai poivre."
+wikidata: "Q756800"
+regions: [asie-de-l-est]
+vegetarien: true
+vegan: true
+choisir: "Enveloppes ouvertes, sans les graines noires, très parfumées."
+conservation: "Entier, dans un bocal fermé, 1 an."
+remplacer:
+  - par: [poivre-noir]
+    texte: "Poivre noir et zeste de citron"
+    pour: "1 c. à café"
+    ratio: "½ c. à café"
+    effet: "Piquant et citronné, sans le picotement."
+voir_aussi: [poivre-noir]

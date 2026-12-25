@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "navet"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Navet"
+autres_noms: []
+definition: "Racine blanche et violette, douce et légèrement piquante. Elle boit le bouillon sans se défaire."
+wikidata: "Q3916957"
+regions: [europe, afrique]
+vegetarien: true
+vegan: true
+choisir: "Petit, lourd, à la peau lisse."
+saison: "D’octobre à mars."
+conservation: "1 semaine au réfrigérateur, sans les fanes."
+remplacer:
+  - par: [carotte]
+    texte: "Carotte"
+    pour: "2 navets"
+    ratio: "2 carottes"
+    effet: "Plus sucrée, sans la note piquante."
+voir_aussi: []

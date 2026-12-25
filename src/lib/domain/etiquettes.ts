@@ -181,6 +181,8 @@ export function attentionDe(conseil: string): Attention | null {
     if (/\b(oeufs?|jaunes?|eggs?|yolks?)\b/.test(c)) return "oeuf";
     // Poisson mariné, viande à peine chauffée par le bouillon.
     if (/\b(crue?s?|raw)\b/.test(c)) return "cru";
+    // Viande hachée : le conseil demande de cuire jusqu'au centre.
+    if (/\ba coeur\b|\bright through\b/.test(c)) return "cuire";
   }
   if (
     /\b(riz|rice)\b/.test(c) &&

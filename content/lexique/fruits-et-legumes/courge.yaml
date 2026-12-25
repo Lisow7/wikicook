@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "courge"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Courge"
+autres_noms:
+  - texte: "potiron"
+  - texte: "butternut"
+  - texte: "potimarron"
+definition: "Légume à chair orange, douce et sucrée. Elle fond vite : on l’ajoute en fin de mijotage."
+wikidata: "Q5339237"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Peau intacte, queue sèche."
+saison: "De septembre à janvier."
+conservation: "Entière, 2 mois au frais ; coupée, 4 jours au réfrigérateur."
+remplacer:
+  - par: [patate-douce]
+    texte: "Patate douce"
+    pour: "400 g"
+    ratio: "400 g"
+    effet: "Plus ferme et plus sucrée."
+voir_aussi: [patate-douce]

@@ -13,7 +13,7 @@ import { routing } from "@/i18n/routing";
 import { REGIONS } from "@/lib/contenu/regions";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { toutesLesFiches } from "@/lib/data/recettes";
-import { choixDe, compterParChoix } from "@/lib/domain/choix";
+import { choixDe, compterParChoix, dureesDe } from "@/lib/domain/choix";
 import { pasPour } from "@/lib/domain/etiquettes";
 import { alternatesTraduites } from "@/lib/referencement/adresses";
 import { ChoixAccueil } from "./ChoixAccueil";
@@ -40,12 +40,12 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
   const tr = await getTranslations("Recherche");
   const fiches = (await toutesLesFiches(locale)).map((f) => {
     const bilan = bilanDe(f);
-    const minutes = f.preparation_min + f.cuisson_min;
+    const durees = dureesDe(f);
     return {
       ...f,
       bilan,
-      minutes,
-      choix: choixDe({ minutes, prix: f.prix, regime: bilan.regime }),
+      minutes: durees.minutes,
+      choix: choixDe({ ...durees, prix: f.prix, regime: bilan.regime }),
     };
   });
 

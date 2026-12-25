@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "romarin"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Romarin"
+autres_noms: []
+definition: "Aiguilles vertes très parfumées, au goût de résine. Une branche suffit pour tout un plat."
+wikidata: "Q102240169"
+regions: [mediterranee]
+vegetarien: true
+vegan: true
+conservation: "Frais, 10 jours au réfrigérateur dans un linge humide ; séché, 1 an."
+remplacer:
+  - par: [thym]
+    texte: "Thym"
+    pour: "1 branche"
+    ratio: "1 c. à café"
+    effet: "Plus doux, moins résineux."
+voir_aussi: [thym]

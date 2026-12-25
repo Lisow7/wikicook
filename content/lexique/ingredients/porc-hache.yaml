@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "porc-hache"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Porc haché"
+autres_noms:
+  - texte: "viande de porc hachée"
+  - texte: "échine hachée"
+definition: "Un porc un peu gras, échine ou poitrine, donne des farces moelleuses."
+regions: [asie-de-l-est, asie-du-sud-est, europe]
+vegetarien: false
+vegan: false
+conservation: "Cru, 24 h au réfrigérateur au plus."
+bon_a_savoir: "À cuire à cœur, sans partie rose."
+remplacer:
+  - par: [poulet]
+    texte: "Cuisse de poulet hachée"
+    pour: "300 g"
+    ratio: "300 g"
+    effet: "Plus maigre : ajoutez 1 c. à soupe d’huile."
+  - par: [tofu]
+    texte: "Tofu ferme émietté"
+    pour: "300 g"
+    ratio: "300 g"
+    effet: "Version sans viande, à bien presser. Contient du soja."
+voir_aussi: [porc]

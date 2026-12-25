@@ -228,13 +228,16 @@ test.describe("ordinateur", () => {
     await expect(sommaire.getByRole("link").first()).toBeInViewport({ ratio: 1 });
   });
 
-  test("région : « + 5 » reste sur la ligne des ingrédients", async ({ page }) => {
+  test("région : « + n » reste sur la ligne des ingrédients", async ({ page }) => {
     await page.goto("/fr/recettes/asie-du-sud");
+    // Le nombre et les mots suivent le contenu : on lit la dernière étiquette avant « + n ».
+    const mots = page.getByRole("region", { name: "On y cuisine avec" }).getByRole("link");
     const plus = (await page.locator("summary").boundingBox())!;
-    const dernier = (await page.getByRole("link", { name: "Piment rouge séché" }).boundingBox())!;
+    const dernier = (await mots.last().boundingBox())!;
     expect(Math.abs(plus.y - dernier.y)).toBeLessThan(2);
+    const avant = await mots.count();
     await page.locator("summary").click();
-    await expect(page.getByRole("link", { name: "Toor dal" })).toBeVisible();
+    await expect.poll(() => mots.count()).toBeGreaterThan(avant);
   });
 
   test("« Aller au contenu » saute la navigation", async ({ page }) => {

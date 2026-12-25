@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "biere"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Bière blonde"
+autres_noms:
+  - texte: "bière"
+definition: "Boisson fermentée à base d’orge maltée. Dans une pâte à frire, ses bulles et son alcool donnent une croûte légère."
+wikidata: "Q44"
+regions: [europe]
+allergenes:
+  contient: [gluten]
+  peut_contenir: []
+  note: "Contient de l’orge, donc du gluten. Certaines sont clarifiées avec de la colle de poisson et ne sont pas véganes."
+vegetarien: true
+vegan: true
+conservation: "Au frais et à l’abri de la lumière."
+remplacer:
+  - par: [eau]
+    texte: "Eau pétillante très froide"
+    pour: "30 cl"
+    ratio: "30 cl"
+    effet: "Sans alcool, aussi léger, goût plus neutre."
+voir_aussi: [levure-chimique]
