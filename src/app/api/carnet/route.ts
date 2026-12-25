@@ -43,7 +43,14 @@ export async function POST(requete: Request) {
     if (!profil) return reponse({ erreur: "profil" }, 403);
     await noterVisite(client, profil.vu_le);
 
-    const { data, error } = await client.rpc("fusionner_carnet", { p_elements: elements });
+    let { data, error } = await client.rpc("fusionner_carnet", { p_elements: elements });
+    // Une base pas encore à jour refuse les semaines : le reste du carnet passe quand même.
+    if (error?.code === "23514") {
+      const connus = Object.entries(elements).filter(([cle]) => !cle.startsWith("semaine:"));
+      ({ data, error } = await client.rpc("fusionner_carnet", {
+        p_elements: Object.fromEntries(connus),
+      }));
+    }
     if (error) throw new Error(`fusionner_carnet : ${error.code ?? ""} ${error.message}`);
     const fusionne = Object.fromEntries(
       ((data ?? []) as { cle: string; v: unknown; t: number }[]).map((e) => [

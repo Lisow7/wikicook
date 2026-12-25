@@ -18,7 +18,7 @@ L’éditeur du site, un particulier (voir les [mentions légales](/fr/mentions-
 
 ### Sans compte
 
-Vos favoris, collections, listes de courses, votre table (personnes, régimes, allergies), la recette en cours, le thème et la taille du texte sont gardés **sur votre appareil seulement**. Nous ne les recevons pas. Vous les effacez dans [Réglages › Mes données](/fr/reglages/donnees), ou en effaçant les données du site dans votre navigateur.
+Vos favoris, collections, listes de courses, votre semaine, votre table (personnes, régimes, allergies), la recette en cours, le thème et la taille du texte sont gardés **sur votre appareil seulement**. Nous ne les recevons pas. Vous les effacez dans [Réglages › Mes données](/fr/reglages/donnees), ou en effaçant les données du site dans votre navigateur.
 
 ### Signaler, noter ou demander une recette sans compte
 
@@ -32,7 +32,7 @@ Pour envoyer un signalement, une note, une demande de recette ou une voix sans c
 - Votre **adresse e-mail** et, si vous passez par Google ou Discord, les informations qu’ils nous transmettent : identifiant, nom, adresse e-mail et photo de profil (que nous n’affichons pas).
 - Le **nom affiché** que vous choisissez : il est public quand vous contribuez.
 - La date à laquelle vous avez coché « J’ai 15 ans ou plus », et celle où vous avez accepté les règles de la communauté. Jamais votre date de naissance.
-- Votre **carnet synchronisé** (favoris, collections, courses, nombre de personnes, recette en cours). Votre régime et vos allergies n’en font pas partie : ils **restent sur votre appareil**.
+- Votre **carnet synchronisé** (favoris, collections, courses, semaine, nombre de personnes, recette en cours). Votre régime et vos allergies n’en font pas partie : ils **restent sur votre appareil**.
 - L’**initiale** de votre nom affiché, gardée **sur votre appareil seulement**, pour vous montrer en haut des pages que vous êtes connecté. Elle s’efface quand vous vous déconnectez.
 - Vos **contributions** (modifications proposées, avec leur motif), vos signalements, vos notes, vos recettes demandées et vos voix.
 - Le **jour de votre dernière visite**, pour savoir quand un compte n’est plus utilisé. Pas l’heure, ni les pages lues.
