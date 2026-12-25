@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Carre } from "@/components/Etiquette/Carre";
 import { Dessin } from "@/components/Navigation/Dessin";
+import { Plat } from "@/components/Plat/Plat";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { oublierNouveau } from "@/lib/appareil/pastille";
@@ -56,10 +56,8 @@ function LienRecette({
       className={styles.lienRecette}
       prefetch={false}
     >
-      <span className={styles.nom}>
-        <Carre region={r.region} />
-        {r.titre}
-      </span>
+      <Plat petit slug={r.slug} />
+      <span className={styles.nom}>{r.titre}</span>
       <span className={styles.meta}>{[region[locale].nom, suite].filter(Boolean).join(" · ")}</span>
     </Link>
   );
