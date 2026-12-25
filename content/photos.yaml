@@ -1,4 +1,29 @@
 # Photos libres des plats, une par recette. Mode d'emploi : content/README.md, « Les photos ».
+- slug: chakchouka
+  auteur: HaJunkiyada
+  titre: Liat Portal for Foodie Disorder - Shakshuka cooked at home
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Shakshuka_cooked_at_home.jpg
+  alt:
+    fr: Un œuf au milieu d’une compotée rouge de tomates et de poivrons, dans une poêle, avec de la coriandre
+    en: An egg in the middle of a red tomato and pepper stew, in a pan, with fresh coriander
+  centre:
+    - 50
+    - 47
+- slug: chana-masala
+  auteur: Nithyasrm
+  titre: Channa masala picture
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Channa_masala_picture.JPG
+  alt:
+    fr: Pois chiches dans une sauce épaisse aux épices, avec de la coriandre et un peu d’oignon cru
+    en: Chickpeas in a thick, spiced sauce, with fresh coriander and a little raw onion
+  centre:
+    - 51
+    - 56
+  zoom: 1.1
 - slug: crepes
   auteur: Chaojoker
   titre: Նրբաբլիթ
@@ -75,6 +100,46 @@
   en_plus:
     fr: du paprika
     en: paprika
+- slug: mafe
+  auteur: A Healthier Michigan
+  titre: African Chicken Peanut Stew (37673757141)
+  licence: CC BY-SA 2.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:African_Chicken_Peanut_Stew_(37673757141).jpg
+  alt:
+    fr: Morceaux de poulet et de patate douce dans une sauce orangée à l’arachide
+    en: Pieces of chicken and sweet potato in an orange peanut sauce
+  en_plus:
+    fr: des cacahuètes et des herbes hachées
+    en: peanuts and chopped herbs
+- slug: mujaddara
+  auteur: HaJunkiyada
+  titre: Liat Portal for Foodie Disorder - Mujaddara
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Mujaddara.jpg
+  alt:
+    fr: Riz et lentilles brunes mélangés, avec des lanières d’oignon bien dorées
+    en: Rice and brown lentils mixed together, with strips of well-browned onion
+  centre:
+    - 50
+    - 55
+- slug: nasi-goreng
+  auteur: pelican
+  titre: Nasi goreng (336231863)
+  licence: CC BY-SA 2.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:Nasi_goreng_(336231863).jpg
+  alt:
+    fr: Riz sauté brun-rouge coiffé d’un œuf au plat, avec des tranches de concombre
+    en: Red-brown fried rice topped with a fried egg, with slices of cucumber
+  centre:
+    - 40
+    - 55
+  zoom: 1.3
+  en_plus:
+    fr: du concombre
+    en: cucumber
 - slug: oyakodon
   auteur: Ocdp
   titre: Oyakodon 001
@@ -105,6 +170,22 @@
   alt:
     fr: Courgettes, aubergines et poivrons rouges dorés dans une poêle, avec une feuille de laurier
     en: Browned courgettes, aubergines and red peppers in a pan, with a bay leaf
+- slug: riz-saute-aux-oeufs
+  auteur: Peachyeung316
+  titre: Fried rice in home
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Fried_rice_in_home.jpg
+  alt:
+    fr: Riz sauté avec de l’œuf brouillé et de la ciboule, dans une assiette à bord décoré
+    en: Fried rice with scrambled egg and spring onion, on a plate with a decorated rim
+  centre:
+    - 43
+    - 58
+  zoom: 1.75
+  en_plus:
+    fr: une lamelle de gingembre
+    en: a slice of ginger
 - slug: soupe-a-l-oignon
   auteur: Ralph Daily
   titre: French Onion Soup (6635668505)
@@ -117,6 +198,18 @@
   en_plus:
     fr: un peu de persil
     en: a little parsley
+- slug: taboule
+  auteur: Aseel zm
+  titre: Tabola
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Tabola.jpg
+  alt:
+    fr: Taboulé très vert, plein de persil, avec de petits dés de tomate, dans une assiette blanche
+    en: Very green tabbouleh, full of parsley, with small pieces of tomato, on a white plate
+  centre:
+    - 50
+    - 51
 - slug: tortilla-de-patatas
   auteur: Amasuela - Luis Lafuente Agudín
   titre: Tortilla de patatas
