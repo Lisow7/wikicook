@@ -3,18 +3,13 @@
     "description": "World recipes, checked and adapted to your table."
   },
   "Accueil": {
-    "titre": "What are we cooking?",
+    "titre": "What are we cooking<moment></moment>?",
+    "moment": {
+      "midi": "for lunch",
+      "soir": "tonight"
+    },
     "promesse": "Recipes from around the world, sourced and adapted to your table.",
-    "raccourcis": "Where to start",
     "chercher": "Search a recipe or an ingredient",
-    "avecCeQueJai": "Cook with what I have",
-    "lexique": "Browse the glossary",
-    "parRegion": "By region",
-    "fiches": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
-    "toutVoir": "See all",
-    "minutes": "{n} min",
-    "recettes": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
-    "lesRecettes": "Recipes",
     "choisir": "Pick a recipe",
     "choix": {
       "rapide": "30 min or less",
@@ -22,9 +17,26 @@
       "vegan": "Vegan",
       "prix": "Budget"
     },
-    "voirRegions": "See the regions",
+    "effacerChoix": "Clear choices",
+    "lesRecettes": "Recipes",
+    "recettes": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
+    "minutes": "{n} min",
+    "plateau": "The recipe carousel",
+    "precedent": "Previous dish",
+    "suivant": "Next dish",
+    "voirRecette": "See the recipe",
+    "auHasard": "Surprise me",
+    "pasPourTable": "Not for your table",
     "maTable": "My table",
-    "maTableAide": "diet, allergies"
+    "maTableAide": "diet, allergies",
+    "regions": "Where shall we eat?",
+    "main": "What have you got to hand?",
+    "mainVide": "Tap an ingredient.",
+    "mainAvec": "with {liste}",
+    "mainRien": "Nothing with all of that",
+    "mainProches": "Some recipes come close.",
+    "mainVoir": "See the recipes",
+    "mot": "Word of the day"
   },
   "Navigation": {
     "principale": "Main navigation",

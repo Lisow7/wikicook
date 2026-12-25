@@ -14,7 +14,7 @@ export async function preparerHorsConnexion(pages: readonly string[]): Promise<v
       .map((r) => r.name)
       .filter((u) => {
         const url = new URL(u, location.href);
-        return url.origin === location.origin && url.pathname.startsWith("/_next/static/");
+        return url.origin === location.origin && /^\/(_next\/static|dessins)\//.test(url.pathname);
       });
     pret.active?.postMessage({ type: "garder", urls: [...pages, ...fichiers] });
   } catch {

@@ -6,6 +6,7 @@ import { captureException } from "@sentry/nextjs";
 import { EnTete } from "@/components/EnTete/EnTete";
 import { Icone } from "@/components/Navigation/icones";
 import { Carre } from "@/components/Etiquette/Carre";
+import { Plat } from "@/components/Plat/Plat";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { PasPourTable } from "@/components/Etiquette/PasPourTable";
@@ -365,8 +366,9 @@ async function LigneResultat({ r, locale, bilan }: { r: Resultat; locale: Locale
   return (
     <li data-pas-pour={bilan && pasPour(bilan)}>
       <Link prefetch={false} href={lienResultat(r, locale)} className={styles.resultat}>
+        {recette && <Plat petit slug={r.slug} />}
         <span className={styles.ligne}>
-          {(recette || r.genre === "region") && <Carre region={r.region_id ?? r.slug} />}
+          {r.genre === "region" && <Carre region={r.region_id ?? r.slug} />}
           <span className={styles.titre}>
             {r.genre === "remplacement"
               ? t("remplacerTitre", {
@@ -557,8 +559,8 @@ async function AucunResultat({ q, action, locale }: { q: string; action: string;
                 href={lienResultat({ genre: "recette", slug: f.slug, region_id: f.region }, locale)}
                 className={styles.resultat}
               >
+                <Plat petit slug={f.slug} />
                 <span className={styles.ligne}>
-                  <Carre region={f.region} />
                   <span className={styles.titre}>{f.titre}</span>
                 </span>
                 <span className={`${styles.sousTitre} ${page.detail}`}>

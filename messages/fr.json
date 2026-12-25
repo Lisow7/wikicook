@@ -3,18 +3,13 @@
     "description": "Les recettes du monde, vérifiées et adaptées à votre table."
   },
   "Accueil": {
-    "titre": "Qu’est-ce qu’on cuisine ?",
+    "titre": "Qu’est-ce qu’on cuisine<moment></moment> ?",
+    "moment": {
+      "midi": "ce midi",
+      "soir": "ce soir"
+    },
     "promesse": "Les recettes du monde, sourcées et adaptées à votre table.",
-    "raccourcis": "Par où commencer",
     "chercher": "Chercher une recette ou un ingrédient",
-    "avecCeQueJai": "Cuisiner avec ce que j’ai",
-    "lexique": "Parcourir le lexique",
-    "parRegion": "Par région",
-    "fiches": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}",
-    "toutVoir": "Tout voir",
-    "minutes": "{n} min",
-    "recettes": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}",
-    "lesRecettes": "Les recettes",
     "choisir": "Choisir une recette",
     "choix": {
       "rapide": "30 min max",
@@ -22,9 +17,26 @@
       "vegan": "Végan",
       "prix": "Petit prix"
     },
-    "voirRegions": "Voir les régions",
+    "effacerChoix": "Effacer les choix",
+    "lesRecettes": "Les recettes",
+    "recettes": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}",
+    "minutes": "{n} min",
+    "plateau": "Le plateau des recettes",
+    "precedent": "Plat précédent",
+    "suivant": "Plat suivant",
+    "voirRecette": "Voir la recette",
+    "auHasard": "Au hasard",
+    "pasPourTable": "Pas pour votre table",
     "maTable": "Ma table",
-    "maTableAide": "régime, allergies"
+    "maTableAide": "régime, allergies",
+    "regions": "Où part-on manger ?",
+    "main": "Qu’avez-vous sous la main ?",
+    "mainVide": "Touchez un ingrédient.",
+    "mainAvec": "avec {liste}",
+    "mainRien": "Rien avec tout ça",
+    "mainProches": "Des recettes s’en approchent.",
+    "mainVoir": "Voir les recettes",
+    "mot": "Le mot du jour"
   },
   "Navigation": {
     "principale": "Navigation principale",
