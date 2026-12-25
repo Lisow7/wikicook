@@ -21,14 +21,15 @@ describe("vérification du contenu", () => {
     expect(unitesSeparees({ a: { b: "2 gousses" } })).toEqual([]);
   });
 
-  it("demande à chaque photo sa recette, ses deux images légères et son crédit", () => {
+  it("demande à chaque photo sa recette, ses images légères et son crédit", () => {
     const publics = mkdtempSync(join(tmpdir(), "photos-"));
     mkdirSync(join(publics, "photos"));
     const ecrire = (nom: string, ko: number) =>
       writeFileSync(join(publics, "photos", nom), Buffer.alloc(ko * 1024));
     const photo = { slug: "mafe", alt: { fr: "Un mafé et du riz", en: "" } } as Photo;
     ecrire("mafe.webp", 200);
-    ecrire("mafe-petite.webp", 90);
+    ecrire("mafe.avif", 120);
+    ecrire("mafe-petite.avif", 50);
     expect(verifierPhotos([photo], ["mafe"], publics)).toEqual([]);
 
     expect(verifierPhotos([photo], [], publics)).toEqual([
@@ -41,7 +42,7 @@ describe("vérification du contenu", () => {
       "photos › /photos/inconnue.webp n’a pas de crédit dans photos.yaml",
     ]);
     expect(verifierPhotos([{ ...photo, slug: "houmous" }], ["houmous"], publics)).toContain(
-      "photos › houmous › /photos/houmous-petite.webp manque : npm run photos",
+      "photos › houmous › /photos/houmous-petite.avif manque : npm run photos",
     );
   });
 });

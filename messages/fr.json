@@ -1812,6 +1812,7 @@
   },
   "Photo": {
     "credit": "Photo : {auteur}, {licence}",
+    "en_plus": "Sur la photo, en plus de la recette : {quoi}.",
     "titre": "Crédit de la photo",
     "fermer": "Fermer",
     "oeuvre": "« {titre} », sur Wikimedia Commons. Licence {licence}. Photo recadrée et allégée.",

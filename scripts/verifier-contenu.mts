@@ -11,7 +11,13 @@ import { ingredientsSansEntree } from "../src/lib/contenu/indexRecherche.ts";
 import { lireFiches } from "../src/lib/contenu/lire.ts";
 import type { Entree } from "../src/lib/contenu/lexique.ts";
 import { lireLexique } from "../src/lib/contenu/lireLexique.ts";
-import { adresseDePhoto, lirePhotos, type Photo } from "../src/lib/contenu/photos.ts";
+import {
+  adresseDePhoto,
+  IMAGES_PHOTO,
+  lirePhotos,
+  type ImagePhoto,
+  type Photo,
+} from "../src/lib/contenu/photos.ts";
 import type { Fiche } from "../src/lib/contenu/schema.ts";
 import { fautes } from "./verifier-typo.mts";
 
@@ -59,22 +65,19 @@ export function verifierEntree(entree: Entree): string[] {
   );
 }
 
-/** Au-delà, la page de la recette s'ouvre trop lentement sur un téléphone. */
-const POIDS_MAX = { grande: 260, petite: 130 } as const;
-
 /** `publics` : le dossier des images du site. */
 export function verifierPhotos(photos: Photo[], recettes: string[], publics: string): string[] {
   const attendues = new Set<string>();
-  const fautesPhotos = photos.flatMap(({ slug, alt }) => {
-    const liste = [...fautes({ alt: alt.fr }), ...unitesSeparees({ alt: alt.fr })];
+  const fautesPhotos = photos.flatMap(({ slug, alt, en_plus }) => {
+    const textes = { alt: alt.fr, en_plus: en_plus?.fr ?? "" };
+    const liste = [...fautes(textes), ...unitesSeparees(textes)];
     if (!recettes.includes(slug)) liste.push("aucune recette à cette adresse");
-    for (const taille of ["grande", "petite"] as const) {
-      const adresse = adresseDePhoto(slug, taille);
+    for (const [image, { poids }] of Object.entries(IMAGES_PHOTO)) {
+      const adresse = adresseDePhoto(slug, image as ImagePhoto);
       const fichier = join(publics, adresse);
       attendues.add(adresse);
       if (!existsSync(fichier)) liste.push(`${adresse} manque : npm run photos`);
-      else if (statSync(fichier).size > POIDS_MAX[taille] * 1024)
-        liste.push(`${adresse} dépasse ${POIDS_MAX[taille]} Ko`);
+      else if (statSync(fichier).size > poids * 1024) liste.push(`${adresse} dépasse ${poids} Ko`);
     }
     return liste.map((f) => `photos › ${slug} › ${f}`);
   });

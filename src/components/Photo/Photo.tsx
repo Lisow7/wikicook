@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { adresseDePhoto, TAILLES_PHOTO, type Photo as PhotoLibre } from "@/lib/contenu/photos";
+import { adresseDePhoto, IMAGES_PHOTO, type Photo as PhotoLibre } from "@/lib/contenu/photos";
 import styles from "./Photo.module.css";
 
 /**
@@ -9,21 +9,28 @@ import styles from "./Photo.module.css";
  */
 export function Photo({ photo, langue }: { photo: PhotoLibre; langue: "fr" | "en" }) {
   const t = useTranslations("Photo");
-  const largeur = TAILLES_PHOTO.grande;
+  const { petite, grande } = IMAGES_PHOTO;
   return (
     <figure className={styles.photo}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- déjà aux bonnes tailles. */}
-      <img
-        src={adresseDePhoto(photo.slug, "grande")}
-        srcSet={`${adresseDePhoto(photo.slug, "petite")} ${TAILLES_PHOTO.petite}w, ${adresseDePhoto(photo.slug, "grande")} ${largeur}w`}
-        sizes="(min-width: 1024px) 440px, 100vw"
-        alt={photo.alt[langue]}
-        width={largeur}
-        height={(largeur * 3) / 4}
-        fetchPriority="high"
-        decoding="async"
-      />
+      <picture>
+        <source
+          type="image/avif"
+          srcSet={`${adresseDePhoto(photo.slug, "petite")} ${petite.largeur}w, ${adresseDePhoto(photo.slug, "grande")} ${grande.largeur}w`}
+          sizes="(min-width: 1024px) 440px, 100vw"
+        />
+        <img
+          src={adresseDePhoto(photo.slug, "secours")}
+          alt={photo.alt[langue]}
+          width={grande.largeur}
+          height={(grande.largeur * 3) / 4}
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
       <figcaption>
+        {photo.en_plus && (
+          <p className={styles.enPlus}>{t("en_plus", { quoi: photo.en_plus[langue] })}</p>
+        )}
         <button type="button" popoverTarget="credit-photo" className={styles.credit}>
           {t("credit", { auteur: photo.auteur, licence: photo.licence })}
         </button>

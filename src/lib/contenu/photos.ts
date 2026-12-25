@@ -26,6 +26,10 @@ export const schemaPhoto = z.strictObject({
   alt: z.strictObject({ fr: texte, en: texte }),
   /** Le point à garder au centre en recadrant, en pourcentage. */
   centre: z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)]).default([50, 50]),
+  /** 1 : le cadre le plus large possible. Plus : cadre serré, pour laisser dehors ce qui entoure le plat. */
+  zoom: z.number().min(1).max(2).default(1),
+  /** Ce que la photo montre et que la recette n'a pas (une herbe posée dessus) : la page le dit. */
+  en_plus: z.strictObject({ fr: texte, en: texte }).optional(),
 });
 export type Photo = z.infer<typeof schemaPhoto>;
 
@@ -46,7 +50,16 @@ export function lirePhotos(brut: string): Photo[] {
   return liste.data;
 }
 
-/** Deux tailles, au format 4:3 : le téléphone prend la petite, un écran très fin la grande. */
-export const TAILLES_PHOTO = { grande: 1280, petite: 800 } as const;
-export const adresseDePhoto = (slug: string, taille: keyof typeof TAILLES_PHOTO) =>
-  `/photos/${slug}${taille === "petite" ? "-petite" : ""}.webp`;
+/**
+ * Les images d'une photo, au format 4:3, avec leur poids maximal en Ko : au-delà, la page de la
+ * recette s'ouvre trop lentement sur un téléphone. AVIF pour presque tout le monde, WebP pour Google
+ * et les navigateurs plus anciens.
+ */
+export const IMAGES_PHOTO = {
+  petite: { suite: "-petite.avif", largeur: 800, poids: 60 },
+  grande: { suite: ".avif", largeur: 1280, poids: 150 },
+  secours: { suite: ".webp", largeur: 1280, poids: 260 },
+} as const;
+export type ImagePhoto = keyof typeof IMAGES_PHOTO;
+export const adresseDePhoto = (slug: string, image: ImagePhoto) =>
+  `/photos/${slug}${IMAGES_PHOTO[image].suite}`;

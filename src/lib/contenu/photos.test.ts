@@ -15,7 +15,7 @@ const PHOTO = `
 
 describe("photos des plats", () => {
   it("lit une photo et son crédit, centrée si rien n'est dit", () => {
-    expect(lirePhotos(PHOTO)).toMatchObject([{ slug: "chakchouka", centre: [50, 50] }]);
+    expect(lirePhotos(PHOTO)).toMatchObject([{ slug: "chakchouka", centre: [50, 50], zoom: 1 }]);
     expect(lirePhotos("[]\n")).toEqual([]);
     expect(lirePhotos("# Rien encore\n")).toEqual([]);
   });
@@ -25,14 +25,16 @@ describe("photos des plats", () => {
     expect(() => lirePhotos(PHOTO.replace(/ {2}auteur: .*\n/, ""))).toThrow(/auteur/);
     expect(() => lirePhotos(PHOTO.replace("https://commons", "http://commons"))).toThrow(/page/);
     expect(() => lirePhotos(PHOTO.replace(/ {4}en: .*\n/, ""))).toThrow(/alt/);
+    expect(() => lirePhotos(`${PHOTO}  en_plus:\n    fr: du persil\n`)).toThrow(/en_plus/);
   });
 
   it("refuse deux photos pour la même recette", () => {
     expect(() => lirePhotos(PHOTO + PHOTO)).toThrow(/deux photos/);
   });
 
-  it("range chaque taille à son adresse", () => {
-    expect(adresseDePhoto("mafe", "grande")).toBe("/photos/mafe.webp");
-    expect(adresseDePhoto("mafe", "petite")).toBe("/photos/mafe-petite.webp");
+  it("range chaque image à son adresse", () => {
+    expect(adresseDePhoto("mafe", "grande")).toBe("/photos/mafe.avif");
+    expect(adresseDePhoto("mafe", "petite")).toBe("/photos/mafe-petite.avif");
+    expect(adresseDePhoto("mafe", "secours")).toBe("/photos/mafe.webp");
   });
 });

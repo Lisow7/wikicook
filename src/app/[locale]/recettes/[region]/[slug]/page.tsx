@@ -222,7 +222,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
   const url = adresseAbsolue(hrefFiche(fiche), locale);
   const photo = photoDe(fiche.slug);
   const images = [
-    ...(photo ? [`${URL_DU_SITE}${adresseDePhoto(fiche.slug, "grande")}`] : []),
+    ...(photo ? [`${URL_DU_SITE}${adresseDePhoto(fiche.slug, "secours")}`] : []),
     image(fiche),
   ];
   const jsonLd = serialiserJsonLd(recetteJsonLd(fiche, url, images, NOM_DU_SITE));
