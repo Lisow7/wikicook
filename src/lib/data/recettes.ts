@@ -19,8 +19,16 @@ import { textesAnglais } from "./traductions";
 const DOSSIER = join(process.cwd(), "content", "seed");
 export const ETIQUETTE_FICHES = "fiches";
 
-/** Les fiches du dépôt : sources de l'import, et repli si la base ne répond pas. */
-export const fichesDuDepot = cache((): Fiche[] => lireFiches(DOSSIER));
+let duDepot: Fiche[] | undefined;
+
+/**
+ * Les fiches du dépôt : sources de l'import, et repli si la base ne répond pas. Lues une seule
+ * fois : elles ne changent qu'avec le site, et les relire prenait l'essentiel du temps de
+ * chaque page.
+ */
+export function fichesDuDepot(): Fiche[] {
+  return (duDepot ??= lireFiches(DOSSIER));
+}
 
 const STATUT_DE_LA_BASE: Record<string, Fiche["statut"]> = {
   draft: "brouillon",
