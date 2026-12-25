@@ -29,7 +29,7 @@ async function poster(route: string, corps: unknown) {
  * Connexion par e-mail (CA8.1, planche J6 A1-A3) : l'adresse, puis le code à 6 chiffres reçu.
  * L'anti-robot Turnstile n'est chargé qu'au premier toucher du champ (pas pour tout le monde).
  * La vérification est une étape après « Recevoir un code » : le formulaire laisse la place à
- * « Vérification… », et à la case de Cloudflare si elle est demandée, puis l'envoi continue seul.
+ * « Vérification… » (seule à l'écran, `data-seul`), et à la case de Cloudflare si elle est demandée, puis l'envoi continue seul.
  */
 export function ConnexionEmail({ langue, cleSite }: { langue: "fr" | "en"; cleSite: string }) {
   const t = useTranslations("Compte");
@@ -126,7 +126,7 @@ export function ConnexionEmail({ langue, cleSite }: { langue: "fr" | "en"; cleSi
 
   const formulaire =
     etape === "code" ? (
-      <form onSubmit={(e) => void valider(e)} noValidate className={styles.blocEmail}>
+      <form onSubmit={(e) => void valider(e)} noValidate className={styles.blocEmail} data-seul>
         <h2 ref={titre} tabIndex={-1} className={styles.titreEmail}>
           {t("codeTitre")}
         </h2>
@@ -198,7 +198,7 @@ export function ConnexionEmail({ langue, cleSite }: { langue: "fr" | "en"; cleSi
     );
 
   const verification = (
-    <div className={styles.blocEmail}>
+    <div className={styles.blocEmail} data-seul>
       <h2 ref={titreVerif} tabIndex={-1} className={styles.titreEmail}>
         {t("verifTitre")}
       </h2>

@@ -48,11 +48,11 @@ function Bloc({
 export async function PageMot({ e, locale }: { e: Entree; locale: Locale }) {
   const t = await getTranslations("Lexique");
   const te = await getTranslations("Etiquettes");
-  const { wikidata } = leLexique();
-  const fiches = await fichesAvec(e.slug);
+  const { wikidata } = leLexique(locale);
+  const fiches = await fichesAvec(e.slug, locale);
   const nomLangue = new Intl.DisplayNames([locale], { type: "language" });
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
-  const voir = e.voir_aussi.flatMap((slug) => entreeParSlug(slug) ?? []);
+  const voir = e.voir_aussi.flatMap((slug) => entreeParSlug(slug, locale) ?? []);
   const noms = nomsDuMot(e.autres_noms);
   const traductions = autresLangues(e, wikidata);
   const ingredient = estIngredient(e.categorie);
@@ -76,7 +76,7 @@ export async function PageMot({ e, locale }: { e: Entree; locale: Locale }) {
           nom: t(`categories.${e.categorie}`),
         }}
       />
-      <Cadre categorie={e.categorie} mot={e.nom} langue={e.langue}>
+      <Cadre categorie={e.categorie} mot={e.nom} adresse={e.slug} langue={e.langue}>
         <div className={mot.colonnes}>
           <div>
             <div className={mot.tete}>
@@ -134,14 +134,20 @@ export async function PageMot({ e, locale }: { e: Entree; locale: Locale }) {
                   <ul className={mot.options}>
                     {e.remplacer.map((r) => {
                       const apporte = new Set(
-                        r.par.flatMap((slug) => entreeParSlug(slug)?.allergenes?.contient ?? []),
+                        r.par.flatMap(
+                          (slug) => entreeParSlug(slug, locale)?.allergenes?.contient ?? [],
+                        ),
                       );
                       return (
                         <li key={r.texte}>
                           <strong>{r.texte}</strong>{" "}
                           {r.ratio && (
                             <span className={mot.dose}>
-                              {!dose && r.pour ? `${r.pour} → ${r.ratio}` : r.ratio}
+                              {r.pour === r.ratio
+                                ? t("memeQuantite")
+                                : !dose && r.pour
+                                  ? `${r.pour} → ${r.ratio}`
+                                  : r.ratio}
                             </span>
                           )}
                           <p>{r.effet}</p>

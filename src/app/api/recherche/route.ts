@@ -6,7 +6,9 @@
 import { captureException } from "@sentry/nextjs";
 import { getPathname } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
-import { estGenre, nettoyer, rechercher, RechercheIndisponible } from "@/lib/data/recherche";
+import { estGenre, nettoyer, RechercheIndisponible } from "@/lib/data/recherche";
+import { chercher } from "@/lib/data/resultats";
+import { aEviter } from "@/lib/domain/recherche";
 import { lienResultat } from "@/lib/recherche/liens";
 
 export async function GET(requete: Request) {
@@ -19,7 +21,10 @@ export async function GET(requete: Request) {
     : routing.defaultLocale;
 
   try {
-    const resultats = await rechercher(q, estGenre(genre) ? genre : null, 5);
+    // « sans gluten » : la page de recherche répond mieux qu'une liste d'ingrédients.
+    const resultats = aEviter(q)
+      ? []
+      : await chercher(q, estGenre(genre) ? genre : null, 5, langue);
     const suggestions = resultats.slice(0, 6).map((r) => {
       // getPathname ne garde pas l'ancre (#remplacer) : on la remet à la main.
       const { hash, ...lien } = { hash: undefined, ...lienResultat(r, langue) };

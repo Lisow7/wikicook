@@ -17,6 +17,7 @@ import { estIngredient } from "@/lib/contenu/lexique";
 import { regionParId } from "@/lib/contenu/regions";
 import { bilansParAdresse } from "@/lib/data/etiquettes";
 import { entreeParSlug } from "@/lib/data/lexique";
+import { trouveesDansLaLangue } from "@/lib/data/resultats";
 import { pasPour } from "@/lib/domain/etiquettes";
 import {
   avecCeQueJai,
@@ -28,6 +29,8 @@ import {
 import page from "../recherche/page.module.css";
 
 type Params = { i?: string | string[]; ajout?: string | string[]; placard?: string };
+/** Proposés d'un geste quand rien n'est encore choisi (planche « sans se perdre »). */
+const COURANTS = ["oignon", "oeuf", "tomate", "riz", "poulet", "pois-chiche"];
 const liste = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : []);
 
 export async function generateMetadata({
@@ -55,7 +58,7 @@ export default async function PageAvec({
 
   const choisis: Choisi[] = [];
   const ajouter = (slug: string) => {
-    const e = entreeParSlug(slug);
+    const e = entreeParSlug(slug, locale);
     if (e && estIngredient(e.categorie) && !choisis.some((c) => c.slug === slug)) {
       choisis.push({ slug, nom: e.nom });
     }
@@ -64,18 +67,21 @@ export default async function PageAvec({
 
   let resultats: RecetteTrouvee[] | null = null;
   let erreur = false;
+  let inconnu: string | undefined;
   try {
     // Sans JavaScript, le texte tapé est résolu ici : le premier ingrédient trouvé.
     const ajout = nettoyer(liste(sp.ajout)[0]);
     if (ajout.length >= 2) {
       const [trouve] = await rechercher(ajout, "ingredient", 1);
       if (trouve) ajouter(trouve.slug);
+      else inconnu = ajout;
     }
     if (choisis.length) {
-      resultats = await avecCeQueJai(
+      const trouvees = await avecCeQueJai(
         choisis.map((c) => c.slug),
         placard,
       );
+      resultats = await trouveesDansLaLangue(trouvees, locale);
     }
   } catch (e) {
     erreur = true;
@@ -95,10 +101,15 @@ export default async function PageAvec({
         <h1>{t("question")}</h1>
         <ChoixIngredients
           // La clé force un nouvel état quand la page change (ingrédients venus de l'adresse).
-          key={choisis.map((c) => c.slug).join(",") + String(placard)}
+          key={choisis.map((c) => c.slug).join(",") + String(placard) + (inconnu ?? "")}
           action={action}
           initiaux={choisis}
           placardInitial={placard}
+          courants={COURANTS.flatMap((slug) => {
+            const e = entreeParSlug(slug, locale);
+            return e ? [{ slug, nom: e.nom }] : [];
+          })}
+          inconnu={inconnu}
         />
 
         {erreur && (

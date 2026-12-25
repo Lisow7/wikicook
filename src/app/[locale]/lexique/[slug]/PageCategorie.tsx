@@ -33,7 +33,7 @@ export async function PageCategorie({
   locale: Locale;
 }) {
   const t = await getTranslations("Lexique");
-  const entrees = entreesDe(categorie);
+  const entrees = entreesDe(categorie, locale);
   /** Le premier mot de chaque lettre, où mène la rangée de lettres. */
   const premiers = new Map<string, string>();
   for (const e of entrees) {
@@ -78,7 +78,9 @@ export async function PageCategorie({
             );
           })}
         </ul>
-        {locale !== "fr" && <p className={styles.meta}>{t("enFrancais")}</p>}
+        {entrees.some((e) => e.langue !== locale) && (
+          <p className={styles.meta}>{t("enFrancais")}</p>
+        )}
       </Cadre>
     </>
   );

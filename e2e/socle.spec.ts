@@ -52,7 +52,7 @@ test("les en-têtes de sécurité sont présents", async ({ request }) => {
 test("une page inconnue renvoie 404 avec un lien de retour", async ({ page }) => {
   const reponse = await page.goto("/fr/page-qui-n-existe-pas");
   expect(reponse?.status()).toBe(404);
-  await expect(page.getByRole("link", { name: "Revenir à l’accueil" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Voir toutes les recettes" })).toBeVisible();
 });
 
 test("aucune violation d'accessibilité grave (clair et sombre)", async ({ page }) => {

@@ -149,7 +149,6 @@ export function ActionsFiche({
   }
 
   async function auxCourses() {
-    fermerPlus();
     const avant = carnet ? valeur(carnet, "courses", id) : null;
     const recette: RecetteCourses = {
       titre,
@@ -236,6 +235,18 @@ export function ActionsFiche({
         </button>
       </div>
 
+      {/* Téléphone : juste au-dessus des ingrédients, où l'on pense aux courses. */}
+      <button
+        type="button"
+        className={styles.telephone}
+        onClick={() => void auxCourses()}
+        disabled={carnet === null}
+      >
+        {panier}
+        {t("auxCourses")}
+        <small>{tr("pourN", { n: personnes })}</small>
+      </button>
+
       <div
         id={PLUS}
         popover="auto"
@@ -258,13 +269,6 @@ export function ActionsFiche({
           </button>
         </div>
         <ul>
-          <li className={styles.telephone}>
-            <button type="button" onClick={() => void auxCourses()} disabled={carnet === null}>
-              {panier}
-              {tr("ajouterCourses")}
-              <small>{tr("pourN", { n: personnes })}</small>
-            </button>
-          </li>
           <li>
             <button
               type="button"

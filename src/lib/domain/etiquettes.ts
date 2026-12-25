@@ -99,20 +99,20 @@ export function remplacementPour(
 
 /** Comment une note du lexique parle de chaque allergène (texte normalisé). */
 const MOTS: Record<Allergene, RegExp> = {
-  gluten: /\b(gluten|ble)\b/,
-  crustaces: /\b(crustaces?|crevettes?)\b/,
-  oeufs: /\boeufs?\b/,
-  poissons: /\bpoissons?\b/,
-  arachides: /\barachides?\b/,
-  soja: /\bsoja\b/,
-  lait: /\b(lait|laitiers?|lactose|fromages?)\b/,
-  "fruits-a-coque": /\b(fruits? a coque|noix|amandes?|noisettes?)\b/,
-  celeri: /\bceleris?\b/,
-  moutarde: /\bmoutarde\b/,
+  gluten: /\b(gluten|ble|wheat)\b/,
+  crustaces: /\b(crustaces?|crevettes?|crustaceans?|shrimps?|prawns?)\b/,
+  oeufs: /\b(oeufs?|eggs?)\b/,
+  poissons: /\b(poissons?|fish)\b/,
+  arachides: /\b(arachides?|peanuts?)\b/,
+  soja: /\b(soja|soya?)\b/,
+  lait: /\b(lait|laitiers?|lactose|fromages?|milk|dairy|cheese)\b/,
+  "fruits-a-coque": /\b(fruits? a coque|noix|amandes?|noisettes?|nuts?)\b/,
+  celeri: /\b(celeris?|celery)\b/,
+  moutarde: /\b(moutarde|mustard)\b/,
   sesame: /\bsesame\b/,
-  sulfites: /\bsulfites?\b/,
+  sulfites: /\bsul(f|ph)ites?\b/,
   lupin: /\blupin\b/,
-  mollusques: /\bmollusques?\b/,
+  mollusques: /\b(mollusques?|molluscs?)\b/,
 };
 
 /**
@@ -138,12 +138,17 @@ const UNITE: Record<string, Duree["unite"]> = {
   jour: "jours",
   jours: "jours",
   mois: "mois",
+  day: "jours",
+  days: "jours",
+  month: "mois",
+  months: "mois",
 };
-const DUREE = /(\d+)\s(h|jours?|mois)\sau\s(réfrigérateur|congélateur)/g;
+const DUREE =
+  /(\d+)\s(h|jours?|mois|days?|months?)\s(?:au|in\sthe)\s(réfrigérateur|congélateur|fridge|freezer)/g;
 const CONGELE = /se\scongèle[^.]*?(\d+)\smois/i;
 /** La phrase commence par la durée : l'étiquette la dit déjà, on ne garde que la suite. */
 const DEBUT =
-  /^(?:\d+\s(?:h|jours?|mois)\sau\s(?:réfrigérateur|congélateur)|se\scongèle\s\d+\smois)/i;
+  /^(?:\d+\s(?:h|jours?|mois|days?|months?)\s(?:au|in\sthe)\s(?:réfrigérateur|congélateur|fridge|freezer)|se\scongèle\s\d+\smois)/i;
 
 /**
  * « 3 mois au congélateur, sans le tadka. » → étiquette « 3 mois congelé » + « Sans le tadka. »
@@ -151,7 +156,7 @@ const DEBUT =
  */
 export function lireConservation(texte: string): { durees: Duree[]; reste: string } {
   const durees: Duree[] = [...texte.matchAll(DUREE)].map((m) => ({
-    lieu: m[3] === "réfrigérateur" ? "frais" : "congele",
+    lieu: m[3] === "réfrigérateur" || m[3] === "fridge" ? "frais" : "congele",
     n: Number(m[1]),
     unite: UNITE[m[2]!]!,
   }));
@@ -168,12 +173,22 @@ export type Attention = "oeuf" | "riz" | "piment" | "cuire";
 /**
  * Les conseils de sécurité qui reviennent d'une fiche à l'autre deviennent une étiquette ; le
  * texte complet s'ouvre quand on la touche. Un conseil non reconnu reste dans « Astuces ».
+ * Les deux langues se lisent ici ; un test vérifie qu'une traduction garde les étiquettes du français.
  */
 export function attentionDe(conseil: string): Attention | null {
   const c = normaliser(conseil);
-  if (/\b(oeufs?|jaunes?)\b/.test(c) && /\b(enceintes?|fragiles?)\b/.test(c)) return "oeuf";
-  if (/\briz\b/.test(c) && /rendre malade|temperature ambiante/.test(c)) return "riz";
-  if (/\btoxiques?\b/.test(c)) return "cuire";
-  if (/\bpiments?\b/.test(c) && /tres fort|plus forts?\b/.test(c)) return "piment";
+  if (/\b(oeufs?|jaunes?|eggs?|yolks?)\b/.test(c) && /\b(enceintes?|fragiles?|pregnant)\b/.test(c))
+    return "oeuf";
+  if (
+    /\b(riz|rice)\b/.test(c) &&
+    /rendre malade|temperature ambiante|make you ill|room temp/.test(c)
+  )
+    return "riz";
+  if (/\b(toxiques?|toxic)\b/.test(c)) return "cuire";
+  if (
+    /\b(piments?|chill?ie?s?|scotch bonnets?)\b/.test(c) &&
+    /tres fort|plus forts?\b|very hot|hottest/.test(c)
+  )
+    return "piment";
   return null;
 }

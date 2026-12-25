@@ -24,6 +24,8 @@ interface Props {
   langue: "fr" | "en";
   cleSite: string;
   fiche: { id: string; titre: string; adresse: string } | null;
+  /** Sans fiche : les recettes proposées, avec l'adresse de leur formulaire. */
+  recettes?: readonly { id: string; titre: string; adresse: string }[];
   cibles: readonly CibleAffichee[];
   typesErreur: readonly string[];
   typesIllicite: readonly string[];
@@ -102,6 +104,7 @@ export function Signaler({
   langue,
   cleSite,
   fiche,
+  recettes = [],
   cibles,
   typesErreur,
   typesIllicite,
@@ -116,6 +119,7 @@ export function Signaler({
   const [envoye, setEnvoye] = useState<Envoye | null>(null);
   const [compte, setCompte] = useState(false);
   const [bonneFoi, setBonneFoi] = useState(false);
+  const [nomRecette, setNomRecette] = useState("");
   const [dernier, setDernier] = useState<"error" | "illegal">("error");
   const formulaire = ecran === "error" || ecran === "illegal";
   const turnstile = useTurnstile(formulaire, cleSite, langue);
@@ -179,10 +183,28 @@ export function Signaler({
     maj("cible", valeur);
   }
 
+  /** Recette reconnue : on continue sur son formulaire, qui connaît ses étapes. Rien n'est perdu. */
+  function choisirRecette(nom: string) {
+    setNomRecette(nom);
+    if (erreurs.recette) setErreurs({});
+    // « crepes » vaut « Crêpes ».
+    const trouvee = recettes.find(
+      (r) => r.titre.localeCompare(nom.trim(), langue, { sensitivity: "base" }) === 0,
+    );
+    if (!trouvee) return;
+    try {
+      localStorage.setItem(CLE_BROUILLON, JSON.stringify({ ...b, fiche: trouvee.id }));
+    } catch {
+      // Stockage refusé : le formulaire de la fiche s'ouvre vide.
+    }
+    window.location.assign(trouvee.adresse);
+  }
+
   function verifier(genre: "error" | "illegal"): Record<string, string> {
     const e: Record<string, string> = {};
     if (!b.cible && fiche) e.cible = t("champRequis");
     if (genre === "error") {
+      if (!fiche) e.recette = t("recetteRequise");
       if (!b.type) e.type = t("champRequis");
     } else {
       if (!b.typeIllicite) e.typeIllicite = t("champRequis");
@@ -381,6 +403,35 @@ export function Signaler({
         <h2 ref={titreEcran} tabIndex={-1} className={styles.titreForm}>
           {t("erreurTitre")}
         </h2>
+        {fiche ? null : (
+          <div className={styles.champ}>
+            <label htmlFor="champ-recette" className={styles.etiquette}>
+              {t("quelleRecette")}
+            </label>
+            <input
+              id="champ-recette"
+              data-champ="recette"
+              list="recettes"
+              value={nomRecette}
+              onChange={(e) => choisirRecette(e.target.value)}
+              placeholder={t("quelleRecetteExemple")}
+              autoComplete="off"
+              maxLength={120}
+              aria-invalid={Boolean(erreurs.recette)}
+              aria-describedby={erreurs.recette ? "err-recette" : "aide-recette"}
+            />
+            <datalist id="recettes">
+              {recettes.map((r) => (
+                <option key={r.id} value={r.titre} />
+              ))}
+            </datalist>
+            {erreurs.recette ? (
+              <Erreur id="err-recette">{erreurs.recette}</Erreur>
+            ) : (
+              <small id="aide-recette">{t("quelleRecetteAide")}</small>
+            )}
+          </div>
+        )}
         {champCible}
         <fieldset
           className={styles.groupe}

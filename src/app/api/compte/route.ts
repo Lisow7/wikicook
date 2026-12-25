@@ -9,7 +9,7 @@ export async function GET() {
     if (!moi) return reponse({ connecte: false });
     const { data: profil } = await client
       .from("profiles")
-      .select("pseudo")
+      .select("pseudo, role")
       .eq("id", moi.id)
       .maybeSingle();
     const meta = moi.user_metadata as Record<string, unknown>;
@@ -20,6 +20,8 @@ export async function GET() {
       connecte: true,
       profil: profil !== null,
       pseudo: profil?.pseudo ?? null,
+      // Un lien vers « À faire » dans le carnet ; le droit est revérifié là-bas.
+      relecteur: profil?.role === "reviewer" || profil?.role === "admin",
       nomPropose: nom?.trim().slice(0, 40) ?? "",
       fournisseur: moi.app_metadata.provider ?? null,
       email: moi.email ?? null,

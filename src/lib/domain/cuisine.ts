@@ -74,6 +74,6 @@ export function choixMinuteurs(etape: EtapeSource): ChoixMinuteur[] {
  * fondent en sauce »). Les étapes s'écrivent « …, jusqu’à ce que <repère>. » (charte des fiches).
  */
 export function repere(texte: string): string | null {
-  const m = texte.match(/jusqu[’']à ce qu(?:e |[’'])([^.;]+?)(?:[.;]|$)/i);
+  const m = texte.match(/(?:jusqu[’']à ce qu(?:e |[’'])|\buntil )([^.;]+?)(?:[.;]|$)/i);
   return m?.[1] ? m[1].trim() : null;
 }

@@ -51,7 +51,7 @@ test("noter en fin de recette : étoiles, motifs, merci", async ({ page }) => {
   await expect(page.getByText("Choisissez de 1 à 5 étoiles.")).toBeVisible();
   expect(envoye).toBeNull();
   await page.locator(`label:has(input[name="etoiles"][value="4"])`).click();
-  await expect(page.getByText(/4 sur 5 · « Très bon »/)).toBeVisible();
+  await expect(page.getByText(/4 sur 5 · «\s*Très bon\s*»/)).toBeVisible();
   await page.getByText("Facile à suivre").click();
   await page.getByText("Quantités fausses").click();
   await expect(page.getByRole("link", { name: "Signaler une quantité" })).toHaveAttribute(

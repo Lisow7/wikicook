@@ -17,7 +17,7 @@ export interface IngredientDose {
 }
 
 export interface DoseAffichee {
-  /** « 200 g », « 1 ½ c. à café », « 2 » (à la pièce). */
+  /** « 200 g », « 1 et ½ c. à café », « 2 » (à la pièce). */
   quantite: string;
   /** Nom accordé : « tomate » ou « tomates ». */
   nom: string;
@@ -50,9 +50,9 @@ const UNITES: Record<LangueFiche, Record<Unite, readonly [string, string]>> = {
   },
 };
 
-/** En français, le pluriel commence à 2 (« 1,5 gousse ») ; en anglais, dès que ce n'est pas 1. */
+/** En français, le pluriel commence à 2 (« 1,5 gousse ») ; en anglais, dès qu'on dépasse 1. */
 function auPluriel(quantite: number, langue: LangueFiche): boolean {
-  return langue === "fr" ? quantite >= 2 : quantite !== 1;
+  return langue === "fr" ? quantite >= 2 : quantite > 1;
 }
 
 /** Une quantité telle qu'elle est écrite dans la fiche, sans arrondi (relecture) : « 2,25 c. à café ». */
@@ -73,7 +73,7 @@ export function doseAffichee(
   const calcul = calculerDose(ingredient, facteur);
   const pluriel = auPluriel(calcul.quantite, langue);
   const unite = UNITES[langue][calcul.unite][pluriel ? 1 : 0];
-  const nombre = ecrireQuantite(calcul.quantite);
+  const nombre = ecrireQuantite(calcul.quantite, calcul.unite, langue);
   const nom =
     calcul.unite === "piece" && pluriel && ingredient.pluriel ? ingredient.pluriel : ingredient.nom;
   return {
@@ -95,7 +95,8 @@ export function doseDansPhrase(
   langue: LangueFiche,
 ): string {
   const d = doseAffichee(ingredient, facteur, langue);
-  if (ingredient.unite === "piece" || langue === "en") return `${d.quantite} ${d.nom}`;
+  if (langue === "en") return `${d.quantite} ${ingredient.unite === "pincee" ? "of " : ""}${d.nom}`;
+  if (ingredient.unite === "piece") return `${d.quantite} ${d.nom}`;
   const elision = ingredient.elision ?? VOYELLE.test(d.nom);
   return `${d.quantite} ${elision ? "d’" : "de "}${d.nom}`;
 }

@@ -11,12 +11,17 @@ import type { Fiche } from "@/lib/contenu/schema";
 import { entreeDe } from "@/lib/contenu/schema";
 import { entreeParSlug } from "@/lib/data/lexique";
 import {
+  estTraduite,
   ficheParAdresse,
   fichesEnAlerte,
   notesPubliques,
-  toutesLesFiches,
+  fichesOriginales,
 } from "@/lib/data/recettes";
-import { adresseAbsolue, alternatesOriginale } from "@/lib/referencement/adresses";
+import {
+  adresseAbsolue,
+  alternatesOriginale,
+  alternatesTraduites,
+} from "@/lib/referencement/adresses";
 import { recetteJsonLd, serialiserJsonLd } from "@/lib/referencement/recette";
 import { EnTete } from "@/components/EnTete/EnTete";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
@@ -25,6 +30,7 @@ import { Picto } from "@/components/Etiquette/pictos";
 import { Verifiee } from "@/components/Etiquette/Verifiee";
 import type { IngredientCourses, Rayon } from "@/lib/appareil/carnet";
 import { ActionsFiche } from "./ActionsFiche";
+import { avecArticle } from "@/lib/domain/article";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { Allergenes } from "./Allergenes";
 import { Astuces } from "./Astuces";
@@ -47,7 +53,7 @@ export async function generateStaticParams({
   params: { locale: string; region?: string };
 }) {
   const langue = params.locale as Locale;
-  return (await toutesLesFiches()).flatMap((f) => {
+  return (await fichesOriginales()).flatMap((f) => {
     const region = regionParId(f.region);
     if (!region || (params.region && params.region !== region[langue].slug)) return [];
     return [{ region: region[langue].slug, slug: f.slug }];
@@ -75,18 +81,25 @@ function hrefFiche(fiche: Fiche) {
 async function liensLexique(fiche: Fiche): Promise<LiensLexique> {
   const t = await getTranslations("Etiquettes");
   const tl = await getTranslations("Lexique");
+  const t2 = await getTranslations("Recette");
   const liens: LiensLexique = {};
   for (const i of fiche.ingredients.flatMap((g) => g.liste)) {
-    const e = entreeParSlug(entreeDe(i));
+    const e = entreeParSlug(entreeDe(i), fiche.langue);
     if (!e) continue;
     const contient = e.allergenes?.contient ?? [];
     liens[i.id] = {
       slug: e.slug,
       nom: e.nom,
+      titre: t2("remplacerNom", { nom: avecArticle(e.nom, e.langue) }),
       pour: e.remplacer[0]?.pour,
       options: e.remplacer.map((r) => ({
         texte: r.texte,
-        dose: r.pour && r.ratio ? `${r.pour} → ${r.ratio}` : undefined,
+        dose:
+          r.pour && r.ratio
+            ? r.pour === r.ratio
+              ? t2("memeQuantite")
+              : `${r.pour} → ${r.ratio}`
+            : undefined,
         effet: r.effet,
       })),
       allergenes: contient.length > 0 && (
@@ -111,7 +124,7 @@ async function liensLexique(fiche: Fiche): Promise<LiensLexique> {
 function ingredientsCourses(fiche: Fiche): IngredientCourses[] {
   return fiche.ingredients.flatMap((g) =>
     g.liste.map((i) => {
-      const e = entreeParSlug(entreeDe(i));
+      const e = entreeParSlug(entreeDe(i), fiche.langue);
       const rayon: Rayon =
         e?.categorie === "fruits-et-legumes" ||
         e?.categorie === "herbes-et-epices" ||
@@ -154,20 +167,20 @@ function Icone({ children }: { children: React.ReactNode }) {
 const image = (fiche: Fiche) => `${URL_DU_SITE}/images/recettes/${fiche.slug}.png`;
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const { locale, fiche } = await trouver(await params);
-  const t = await getTranslations({ locale, namespace: "Recette" });
-  const originale = adresseAbsolue(hrefFiche(fiche), fiche.langue);
-  const traduite = fiche.langue === locale;
+  const { fiche } = await trouver(await params);
+  const reference = adresseAbsolue(hrefFiche(fiche), fiche.langue);
   return {
-    title: traduite ? fiche.titre : `${fiche.titre} (${t("nonTraduiteTitre")})`,
-    description: traduite ? fiche.accroche : t("nonTraduiteTexte"),
-    // Une seule version existe : c'est elle que les moteurs doivent retenir (CA14.4).
-    alternates: alternatesOriginale(hrefFiche(fiche), fiche.langue),
+    title: fiche.titre,
+    description: fiche.accroche,
+    // Une seule version existe ? C'est elle que les moteurs doivent retenir (CA14.4).
+    alternates: (await estTraduite(fiche))
+      ? alternatesTraduites(hrefFiche(fiche), fiche.langue)
+      : alternatesOriginale(hrefFiche(fiche), fiche.langue),
     openGraph: {
       type: "article",
       title: fiche.titre,
       description: fiche.accroche,
-      url: originale,
+      url: reference,
       siteName: NOM_DU_SITE,
       locale: fiche.langue,
       images: [{ url: image(fiche), width: 1200, height: 900, alt: fiche.titre }],
@@ -193,35 +206,14 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
       }}
       cuisiner={{
         pathname: "/cuisiner/[region]/[slug]",
-        params: { region: region[fiche.langue].slug, slug: fiche.slug },
+        params: { region: region[locale].slug, slug: fiche.slug },
       }}
     />
   );
 
-  // Fiche pas encore traduite : on le dit et on renvoie vers la version d'origine (CA14.4).
-  if (fiche.langue !== locale) {
-    return (
-      <>
-        {entete}
-        <main className={styles.page}>
-          <h1 className={styles.titre}>{fiche.titre}</h1>
-          <p className={styles.accroche}>{t("nonTraduiteTexte")}</p>
-          <p>
-            <Link
-              href={{
-                pathname: "/recettes/[region]/[slug]",
-                params: { region: region[fiche.langue].slug, slug: fiche.slug },
-              }}
-              locale={fiche.langue}
-              hrefLang={fiche.langue}
-            >
-              {t("lireVersion")}
-            </Link>
-          </p>
-        </main>
-      </>
-    );
-  }
+  // Fiche pas encore traduite : son texte d'origine, avec les boutons dans la langue choisie, et un
+  // bandeau qui le dit (CA14.4, planche « sans se perdre »).
+  const traduite = fiche.langue === locale;
 
   const url = adresseAbsolue(hrefFiche(fiche), locale);
   const jsonLd = serialiserJsonLd(recetteJsonLd(fiche, url, [image(fiche)], NOM_DU_SITE));
@@ -239,7 +231,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
   const nombre = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const cuisiner = {
     pathname: "/cuisiner/[region]/[slug]",
-    params: { region: region[fiche.langue].slug, slug: fiche.slug },
+    params: { region: region[locale].slug, slug: fiche.slug },
   } as const;
   const { preparation_min: preparation, cuisson_min: cuisson } = fiche;
 
@@ -248,12 +240,14 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
       {entete}
       <main className={styles.page}>
         <Reprendre />
-        <script
-          type="application/ld+json"
-          // Exception justifiée (DECISIONS.md) : JSON sérialisé et échappé par serialiserJsonLd.
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: jsonLd }}
-        />
+        {traduite ? (
+          <script
+            type="application/ld+json"
+            // Exception justifiée (DECISIONS.md) : JSON sérialisé et échappé par serialiserJsonLd.
+            // eslint-disable-next-line react/no-danger
+            dangerouslySetInnerHTML={{ __html: jsonLd }}
+          />
+        ) : null}
         <nav aria-label={t("filAriane")} className={styles.ariane}>
           <ol>
             <li>
@@ -297,12 +291,21 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
                     </span>
                   </p>
                 ) : null}
+                {traduite ? null : (
+                  <p className={styles.nonTraduite}>
+                    <strong>{t("nonTraduiteTitre")}</strong> {t("nonTraduiteTexte")}
+                  </p>
+                )}
                 <PourMaTable fiche={fiche} bilan={bilan} />
                 <div className={styles.titreLigne}>
-                  <h1 className={styles.titre}>{fiche.titre}</h1>
+                  <h1 className={styles.titre} lang={fiche.langue}>
+                    {fiche.titre}
+                  </h1>
                   {fiche.statut === "verifiee" ? <Verifiee le={fiche.verifieeLe} /> : null}
                 </div>
-                <p className={styles.accroche}>{fiche.accroche}</p>
+                <p className={styles.accroche} lang={fiche.langue}>
+                  {fiche.accroche}
+                </p>
                 <ul className={`${etiquette.liste} ${styles.reperes}`} aria-label={t("enBref")}>
                   <li>
                     <Etiquette genre="pratique" picto={<Picto nom="horloge" />}>
@@ -425,6 +428,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
             <CorpsRecette
               lexique={await liensLexique(fiche)}
               fiche={{
+                id: `${fiche.region}/${fiche.slug}`,
                 langue: fiche.langue,
                 portions: fiche.portions,
                 ingredients: fiche.ingredients,
@@ -472,7 +476,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
           </Vivante>
         </article>
       </main>
-      <PiedDePage />
+      <PiedDePage memePage={hrefFiche(fiche)(locale === "fr" ? "en" : "fr")} />
     </>
   );
 }

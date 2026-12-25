@@ -148,7 +148,7 @@ test("une dose changée passe tout le bloc en relecture", async ({ page }) => {
     page.getByText(/Tout attendra la relecture, car la modification touche\s:\sune dose/),
   ).toBeVisible();
   await expect(
-    page.getByText("Tant que ce n’est pas relu, la fiche publique ne change pas."),
+    page.getByText("Tant que ce n’est pas relu, la recette publique ne change pas."),
   ).toBeVisible();
   await page.getByLabel("Pourquoi ? (obligatoire)").fill("Un peu plus de sel pour 4.");
   await page.getByRole("button", { name: "Publier", exact: true }).click();
@@ -186,7 +186,7 @@ test("la fiche a changé entre-temps : rien n'est écrasé sans choix", async ({
   await page.getByLabel("Pourquoi ? (obligatoire)").fill("Accroche plus courte.");
   await page.getByRole("button", { name: "Publier", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "La fiche a changé pendant que vous écriviez." }),
+    page.getByRole("heading", { name: "La recette a changé pendant que vous écriviez." }),
   ).toBeVisible();
   await sansViolation(page, "conflit");
   await page.getByRole("button", { name: "Continuer avec ces choix" }).click();
@@ -230,9 +230,9 @@ test("une fiche impossible à lire montre une erreur claire", async ({ page }) =
   );
   await page.goto(EDITEUR);
   await expect(page.locator("main").getByRole("alert")).toHaveText(
-    "Cette fiche ne peut pas encore être modifiée depuis le site.",
+    "Cette recette ne peut pas encore être modifiée depuis le site.",
   );
-  await expect(page.getByRole("link", { name: "Voir la fiche" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Voir la recette" })).toBeVisible();
 });
 
 test("une base en panne n'est pas prise pour une absence de compte", async ({ page }) => {

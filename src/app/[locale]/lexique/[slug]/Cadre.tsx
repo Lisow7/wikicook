@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 import { CATEGORIES, type Categorie } from "@/lib/contenu/lexique";
 import { entreesDe, leLexique } from "@/lib/data/lexique";
 import styles from "./Cadre.module.css";
@@ -13,23 +14,27 @@ import styles from "./Cadre.module.css";
 export async function Cadre({
   categorie,
   mot,
+  adresse,
   langue,
   children,
 }: {
   categorie: Categorie;
   /** Le mot ouvert, au bout du fil d'Ariane. */
   mot?: string;
+  /** Son adresse dans le lexique. */
+  adresse?: string;
   langue?: string;
   children: ReactNode;
 }) {
   const t = await getTranslations("Lexique");
+  const locale = (await getLocale()) as Locale;
   const lien = (c: Categorie) => ({ pathname: "/lexique/[slug]" as const, params: { slug: c } });
   return (
     <>
       <div className={styles.cadre}>
         <nav className={styles.cote} aria-labelledby="cote-lexique">
           <p id="cote-lexique">
-            {t("titre")} · {t("mots", { n: leLexique().entrees.length })}
+            {t("titre")} · {t("mots", { n: leLexique(locale).entrees.length })}
           </p>
           <ul>
             {CATEGORIES.map((c) => (
@@ -40,7 +45,7 @@ export async function Cadre({
                   aria-current={c === categorie ? (mot ? "true" : "page") : undefined}
                 >
                   {t(`categories.${c}`)}
-                  <small>{entreesDe(c).length}</small>
+                  <small>{entreesDe(c, locale).length}</small>
                 </Link>
               </li>
             ))}
@@ -71,7 +76,9 @@ export async function Cadre({
           {children}
         </main>
       </div>
-      <PiedDePage />
+      <PiedDePage
+        memePage={{ pathname: "/lexique/[slug]", params: { slug: adresse ?? categorie } }}
+      />
     </>
   );
 }

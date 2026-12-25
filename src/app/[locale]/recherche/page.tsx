@@ -18,16 +18,15 @@ import { getPathname, Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { GENRES, type Genre } from "@/lib/contenu/indexRecherche";
 import { REGIONS } from "@/lib/contenu/regions";
-import {
-  estGenre,
-  nettoyer,
-  rechercher,
-  RechercheIndisponible,
-  type Resultat,
-} from "@/lib/data/recherche";
-import { bilanEntree, bilansParAdresse } from "@/lib/data/etiquettes";
-import { entreeParSlug } from "@/lib/data/lexique";
-import { pasPour, type Bilan } from "@/lib/domain/etiquettes";
+import { estGenre, nettoyer, RechercheIndisponible, type Resultat } from "@/lib/data/recherche";
+import { chercher } from "@/lib/data/resultats";
+import { bilanDe, bilanEntree, bilansParAdresse } from "@/lib/data/etiquettes";
+import { entreeParSlug, leLexique } from "@/lib/data/lexique";
+import { toutesLesFiches } from "@/lib/data/recettes";
+import { ALLERGENES, type Entree } from "@/lib/contenu/lexique";
+import { pasPour, remplacementPour, type Bilan } from "@/lib/domain/etiquettes";
+import { avecArticle } from "@/lib/domain/article";
+import { aEviter, ditSans } from "@/lib/domain/recherche";
 import { lienResultat } from "@/lib/recherche/liens";
 import page from "./page.module.css";
 
@@ -35,6 +34,10 @@ type Recherche = { q?: string | string[]; genre?: string; temps?: string; region
 
 const premier = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 const TEMPS = [20, 45, 60] as const;
+/** Résultats montrés par genre sous « Tout » ; la suite est derrière « Tout voir ». */
+const PAR_GROUPE = 4;
+/** Recettes proposées quand il n'y a rien pour cette recherche. */
+const RAPIDES = 4;
 const FILTRES = "filtres";
 const sansAccent = (s: string) =>
   s
@@ -70,12 +73,16 @@ export default async function PageRecherche({
   let tous: Resultat[] = [];
   let duGenre: Resultat[] = [];
   let erreur = false;
-  if (q.length >= 2) {
+  const evite = aEviter(q);
+  if (q.length >= 2 && !evite) {
     try {
-      [tous, duGenre] = await Promise.all([
-        rechercher(q, null, 4),
-        genre ? rechercher(q, genre, 50) : Promise.resolve([]),
-      ]);
+      const trouves = await chercher(q, null, 50, locale);
+      const rang = new Map<Genre, number>();
+      tous = trouves.filter((r) => {
+        rang.set(r.genre, (rang.get(r.genre) ?? 0) + 1);
+        return rang.get(r.genre)! <= PAR_GROUPE;
+      });
+      duGenre = trouves.filter((r) => r.genre === genre);
     } catch (e) {
       erreur = true;
       if (e instanceof RechercheIndisponible) console.error(e.message);
@@ -154,7 +161,9 @@ export default async function PageRecherche({
           </div>
         )}
 
-        {q.length >= 2 && !erreur && total === 0 && (
+        {evite && <Eviter evite={evite} locale={locale} />}
+
+        {q.length >= 2 && !evite && !erreur && total === 0 && (
           <AucunResultat q={q} action={action} locale={locale} />
         )}
 
@@ -326,11 +335,9 @@ async function Filtres({
 /** « cilantro » = coriandre : le nom reconnu est dit en clair (planche J3, A2 et A3). */
 async function Reconnu({ r, q }: { r: Resultat; q: string }) {
   const t = await getTranslations("Recherche");
-  if (!r.nom_trouve || r.score < 2) {
-    return r.score < 2 ? (
-      <p className={styles.meta}>{t("corrige", { titre: r.titre, q })}</p>
-    ) : null;
-  }
+  if (r.score < 1) return <p className={styles.meta}>{t("corrige", { titre: r.titre, q })}</p>;
+  // De 1 à 2, un mot de la fiche (« japon », « dessert ») : ce n'est pas un autre nom.
+  if (!r.nom_trouve || r.score < 2) return null;
   if (sansAccent(r.titre).includes(sansAccent(r.nom_trouve))) return null;
   return <p className={styles.meta}>{t("reconnu", { nom: r.nom_trouve, titre: r.titre })}</p>;
 }
@@ -339,14 +346,15 @@ async function LigneResultat({ r, locale, bilan }: { r: Resultat; locale: Locale
   const t = await getTranslations("Recherche");
   const d = r.donnees;
   const recette = r.genre === "recette";
-  const entree = r.genre === "ingredient" ? entreeParSlug(r.slug) : undefined;
+  const entree = r.genre === "ingredient" ? entreeParSlug(r.slug, locale) : undefined;
   const detail = {
     recette: [String(d.origine ?? "").split(" · ")[0], t("minutes", { n: Number(d.minutes) })]
       .filter(Boolean)
       .join(" · "),
     ingredient: r.sous_titre,
     mot: r.sous_titre,
-    remplacement: r.sous_titre,
+    // « Quinoa (300 g → 300 g) » : la même dose des deux côtés se dit en deux mots.
+    remplacement: r.sous_titre.replace(/\((.+) → \1\)$/, `(${t("memeQuantite")})`),
     region: t("recettes", { n: Number(d.recettes) }),
   }[r.genre];
   // « Coriandre en poudre · dhania » : le nom tapé, quand ce n'est pas celui du titre.
@@ -360,7 +368,11 @@ async function LigneResultat({ r, locale, bilan }: { r: Resultat; locale: Locale
         <span className={styles.ligne}>
           {(recette || r.genre === "region") && <Carre region={r.region_id ?? r.slug} />}
           <span className={styles.titre}>
-            {r.genre === "remplacement" ? t("remplacerTitre", { nom: r.titre }) : r.titre}
+            {r.genre === "remplacement"
+              ? t("remplacerTitre", {
+                  nom: avecArticle(r.titre, entreeParSlug(r.slug, locale)?.langue ?? "fr"),
+                })
+              : r.titre}
           </span>
           {autreNom && <small>{autreNom}</small>}
           {bilan && <Signes bilan={bilan} dessous />}
@@ -437,9 +449,86 @@ async function Accueil({ action, locale }: { action: string; locale: Locale }) {
   );
 }
 
+/**
+ * « sans gluten », « allergie aux noix » : on ne promet aucune recette « sans », on mène au réglage
+ * qui trie toutes les listes, puis aux remplacements que le lexique connaît (CA2.4).
+ */
+async function Eviter({
+  evite,
+  locale,
+}: {
+  evite: NonNullable<ReturnType<typeof aEviter>>;
+  locale: Locale;
+}) {
+  const t = await getTranslations("Recherche");
+  const tl = await getTranslations("Lexique");
+  const allergene = ALLERGENES.find((a) => a === evite);
+  const concerne = (e: Entree) =>
+    allergene ? e.allergenes?.contient.includes(allergene) : e[evite as "vegetarien"] === false;
+  const remplacables = leLexique("fr")
+    .entrees.filter(concerne)
+    .flatMap((e) => {
+      const connu = remplacementPour(e, evite, (slug) => entreeParSlug(slug, "fr"));
+      // `par` vide : le lexique ne connaît pas ce remplaçant, on ne se fie qu'à ce qu'il en dit.
+      const r = connu?.par.length
+        ? connu
+        : e.remplacer.find((x) => ditSans(`${x.texte}. ${x.effet}`, evite));
+      if (!r) return [];
+      // Choisi dans le texte français, montré dans la langue de la page : même place dans la liste.
+      const lu = entreeParSlug(e.slug, locale) ?? e;
+      const par = lu.remplacer[e.remplacer.indexOf(r)] ?? r;
+      return [{ slug: e.slug, nom: avecArticle(lu.nom, lu.langue), par: par.texte }];
+    })
+    .slice(0, 8);
+  return (
+    <div className={page.vide}>
+      <div>
+        <h2>
+          {allergene
+            ? t("eviterTitre", { nom: tl(`allergene.${allergene}`).toLowerCase() })
+            : t("eviterViande")}
+        </h2>
+        <p>{t("eviterTexte")}</p>
+        <Link prefetch={false} href="/ma-table" className={page.table}>
+          {t("eviterBouton")} <span aria-hidden="true">→</span>
+        </Link>
+        <p className={page.prudence}>{t("eviterPrudence")}</p>
+      </div>
+      {remplacables.length > 0 && (
+        <div>
+          <h3>{t("eviterRemplacer")}</h3>
+          <ul className={page.liste}>
+            {remplacables.map((e) => (
+              <li key={e.slug}>
+                <Link
+                  prefetch={false}
+                  href={{
+                    pathname: "/lexique/[slug]",
+                    params: { slug: e.slug },
+                    hash: "remplacer",
+                  }}
+                  className={styles.resultat}
+                >
+                  <span className={styles.titre}>{t("remplacerTitre", { nom: e.nom })}</span>
+                  <span className={`${styles.sousTitre} ${page.detail}`}>{e.par}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Rien : on le dit, et on propose tout de suite de quoi cuisiner. */
 async function AucunResultat({ q, action, locale }: { q: string; action: string; locale: Locale }) {
   const t = await getTranslations("Recherche");
   const mots = [...new Set(q.split(" "))].filter((m) => m.length >= 3);
+  const rapides = (await toutesLesFiches(locale))
+    .map((f) => ({ ...f, minutes: f.preparation_min + f.cuisson_min, bilan: bilanDe(f) }))
+    .sort((a, b) => a.minutes - b.minutes)
+    .slice(0, RAPIDES);
   return (
     <div className={page.vide}>
       <div>
@@ -459,13 +548,34 @@ async function AucunResultat({ q, action, locale }: { q: string; action: string;
             </ul>
           </>
         )}
-        <Link prefetch={false} href="/lexique" className={styles.tout}>
-          {t("parcourirLexique")}
-        </Link>
+        <h3>{t("rapides")}</h3>
+        <ul className={page.liste} data-liste-table>
+          {rapides.map((f) => (
+            <li key={f.slug} data-pas-pour={pasPour(f.bilan)}>
+              <Link
+                prefetch={false}
+                href={lienResultat({ genre: "recette", slug: f.slug, region_id: f.region }, locale)}
+                className={styles.resultat}
+              >
+                <span className={styles.ligne}>
+                  <Carre region={f.region} />
+                  <span className={styles.titre}>{f.titre}</span>
+                </span>
+                <span className={`${styles.sousTitre} ${page.detail}`}>
+                  {t("minutes", { n: f.minutes })}
+                </span>
+                <PasPourTable bilan={f.bilan} />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
       <div>
         <h3>{t("ouRegion")}</h3>
         <Regions locale={locale} libelle={t("regions")} />
+        <Link prefetch={false} href="/lexique" className={styles.tout}>
+          {t("parcourirLexique")}
+        </Link>
       </div>
     </div>
   );

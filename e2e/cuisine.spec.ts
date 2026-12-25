@@ -277,7 +277,21 @@ test("l'application est installable : manifeste et icônes", async ({ request })
   expect(sw.headers()["cache-control"]).toContain("no-cache");
 });
 
-test("pas de mode cuisine pour une fiche pas encore traduite", async ({ page }) => {
-  const reponse = await page.goto("/en/cook/south-asia/dal-tadka");
-  expect(reponse?.status()).toBe(404);
+test("le nombre de personnes choisi sur la recette suit en cuisine, puis au retour", async ({
+  page,
+}) => {
+  await page.goto("/fr/recettes/asie-du-sud/dal-tadka");
+  await page.getByRole("button", { name: "Une personne de plus" }).click();
+  await page
+    .getByRole("link", { name: /^Cuisiner/ })
+    .filter({ visible: true })
+    .first()
+    .click();
+  await expect(page.getByRole("heading", { name: "Dal tadka pour 5" })).toBeVisible();
+  await page.getByRole("button", { name: "Une personne de plus" }).click();
+  await expect(page.getByRole("heading", { name: "Dal tadka pour 6" })).toBeVisible();
+  await page.getByRole("link", { name: /Recette$/ }).click();
+  await expect(page.getByRole("group", { name: "Pour combien" }).getByRole("status")).toContainText(
+    "6",
+  );
 });

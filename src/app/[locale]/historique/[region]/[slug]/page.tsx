@@ -6,7 +6,7 @@ import { getPathname } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { TextesDePage } from "@/i18n/TextesDePage";
 import { regionParId } from "@/lib/contenu/regions";
-import { ficheParAdresse, toutesLesFiches } from "@/lib/data/recettes";
+import { originaleParAdresse, fichesOriginales } from "@/lib/data/recettes";
 import { EnTeteSignaler } from "../../../signaler/EnTeteSignaler";
 import styles from "../../../modifier/[region]/[slug]/editeur.module.css";
 import { Historique } from "./Historique";
@@ -21,7 +21,7 @@ type Params = { locale: string; region: string; slug: string };
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   const langue = params.locale as Locale;
-  return (await toutesLesFiches()).flatMap((f) => {
+  return (await fichesOriginales()).flatMap((f) => {
     const region = regionParId(f.region);
     return region ? [{ region: region[langue].slug, slug: f.slug }] : [];
   });
@@ -29,8 +29,8 @@ export async function generateStaticParams({ params }: { params: { locale: strin
 
 async function trouver(params: Params) {
   if (!hasLocale(routing.locales, params.locale)) notFound();
-  const fiche = await ficheParAdresse(params.locale, params.region, params.slug);
-  if (!fiche || fiche.langue !== params.locale) notFound();
+  const fiche = await originaleParAdresse(params.locale, params.region, params.slug);
+  if (!fiche) notFound();
   return { locale: params.locale, fiche };
 }
 

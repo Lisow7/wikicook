@@ -28,10 +28,11 @@ export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan 
   const ingredients = new Map(fiche.ingredients.flatMap((g) => g.liste.map((i) => [i.id, i])));
   const noms = (ids: string[]) => [...new Set(ids.map((id) => ingredients.get(id)?.nom ?? id))];
 
+  const trouver = (slug: string) => entreeParSlug(slug, fiche.langue);
   const lire = (ids: string[]) =>
     ids.flatMap((id) => {
       const i = ingredients.get(id);
-      const e = i && entreeParSlug(entreeDe(i));
+      const e = i && trouver(entreeDe(i));
       return i && e ? [{ i, e }] : [];
     });
 
@@ -40,13 +41,11 @@ export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan 
     const lignes = new Map(
       lire(ids).flatMap(({ i, e }) => {
         if (i.facultatif) return [[i.nom, t("facultatif")] as const];
-        const r = remplacementPour(e, evite, entreeParSlug);
+        const r = remplacementPour(e, evite, trouver);
         if (!r) return [];
         // Le remplaçant peut apporter un autre allergène (arachide → tahini, du sésame) : on le dit.
-        const autres = new Set(
-          r.par.flatMap((slug) => entreeParSlug(slug)?.allergenes?.contient ?? []),
-        );
-        const vers = r.texte.charAt(0).toLocaleLowerCase("fr") + r.texte.slice(1);
+        const autres = new Set(r.par.flatMap((slug) => trouver(slug)?.allergenes?.contient ?? []));
+        const vers = r.texte.charAt(0).toLocaleLowerCase(fiche.langue) + r.texte.slice(1);
         const liste = [...autres].map((a) => tl(`allergene.${a}`).toLocaleLowerCase()).join(", ");
         return [[i.nom, liste ? `${vers} (${t("contientListe", { liste })})` : vers] as const];
       }),

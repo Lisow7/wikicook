@@ -8,7 +8,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { regionParId } from "@/lib/contenu/regions";
 import { ciblesDe, type Cible } from "@/lib/contribuer/cibles";
 import { cleSiteTurnstile } from "@/lib/contribuer/turnstile";
-import { ficheParAdresse, toutesLesFiches } from "@/lib/data/recettes";
+import { ficheParAdresse, fichesOriginales } from "@/lib/data/recettes";
 import { COMMENT_SAIT, TYPES_ERREUR, TYPES_ILLICITE } from "@/lib/domain/signalement";
 import { EnTeteSignaler } from "../../EnTeteSignaler";
 import { Signaler } from "../../Signaler";
@@ -22,7 +22,7 @@ type Params = { locale: string; region: string; slug: string };
 // Toutes les langues, comme le mode cuisine (piège Next.js 16.5 : une liste vide bloque tout).
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   const langue = params.locale as Locale;
-  return (await toutesLesFiches()).flatMap((f) => {
+  return (await fichesOriginales()).flatMap((f) => {
     const region = regionParId(f.region);
     return region ? [{ region: region[langue].slug, slug: f.slug }] : [];
   });
@@ -31,7 +31,7 @@ export async function generateStaticParams({ params }: { params: { locale: strin
 async function trouver(params: Params) {
   if (!hasLocale(routing.locales, params.locale)) notFound();
   const fiche = await ficheParAdresse(params.locale, params.region, params.slug);
-  if (!fiche || fiche.langue !== params.locale) notFound();
+  if (!fiche) notFound();
   return { locale: params.locale, fiche };
 }
 

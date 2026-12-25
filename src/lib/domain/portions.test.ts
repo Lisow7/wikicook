@@ -105,16 +105,16 @@ describe("avertirTemps", () => {
 });
 
 describe("ecrireQuantite", () => {
-  it("écrit quarts et moitiés en fractions avec espace insécable", () => {
-    expect(ecrireQuantite(0.25)).toBe("¼");
-    expect(ecrireQuantite(1.5)).toBe("1 ½");
-    expect(ecrireQuantite(2.75)).toBe("2 ¾");
+  it("relie l'entier et la fraction par un mot, sans coupure possible", () => {
+    expect(ecrireQuantite(0.25, "c_cafe", "fr")).toBe("¼");
+    expect(ecrireQuantite(1.5, "piece", "fr")).toBe("1\u00a0et\u00a0½");
+    expect(ecrireQuantite(2.75, "c_soupe", "en")).toBe("2\u00a0and\u00a0¾");
   });
 
-  it("garde la virgule française pour le reste", () => {
-    expect(ecrireQuantite(3)).toBe("3");
-    expect(ecrireQuantite(10.5)).toBe("10 ½");
-    expect(ecrireQuantite(3.667)).toBe("3,667");
-    expect(ecrireQuantite(0.05)).toBe("0,05");
+  it("écrit en décimales ce qui se pèse ou se verse, selon la langue", () => {
+    expect(ecrireQuantite(3, "piece", "fr")).toBe("3");
+    expect(ecrireQuantite(1.5, "kg", "fr")).toBe("1,5");
+    expect(ecrireQuantite(10.5, "cl", "en")).toBe("10.5");
+    expect(ecrireQuantite(3.667, "g", "fr")).toBe("3,667");
   });
 });

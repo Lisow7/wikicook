@@ -365,7 +365,7 @@ function Ecrans({
           ) : null}
         </div>
       ) : (
-        <p className={styles.aide}>{t("choisir")}</p>
+        <p className={styles.aide}>{t(versions.length > 1 ? "choisir" : "uneSeule")}</p>
       )}
     </div>
   );

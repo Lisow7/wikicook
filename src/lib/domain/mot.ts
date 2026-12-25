@@ -17,13 +17,13 @@ export const LIEUX = [
 export type Lieu = (typeof LIEUX)[number];
 
 const SIGNES: Record<Exclude<Lieu, "hors-frigo">, RegExp> = {
-  frais: /\bau (refrigerateur|frais)\b/,
-  congele: /\b(congele|congelateur)\b/,
-  placard: /\bau placard\b/,
-  sec: /\bau sec\b/,
-  bocal: /\bbocal\b/,
-  ferme: /\b(pot|boite|bouteille)( \w+)? fermee?\b/,
-  eau: /\bdans un verre d eau\b/,
+  frais: /\bau (refrigerateur|frais)\b|\bin the fridge\b|\bke(ep|pt) cool\b/,
+  congele: /\b(congele|congelateur|frozen|freezer|freezes)\b/,
+  placard: /\bau placard\b|\bin the cupboard\b/,
+  sec: /\bau sec\b|\bke(ep|pt) ([a-z]+ )*dry\b/,
+  bocal: /\bbocal\b|\bin a (closed |tightly closed )?jar\b/,
+  ferme: /\b(pot|boite|bouteille)( \w+)? fermee?\b|\b(sealed jar|closed (container|bottle))\b/,
+  eau: /\bdans un verre d eau\b|\bin a glass of water\b/,
 };
 
 /**
@@ -31,7 +31,9 @@ const SIGNES: Record<Exclude<Lieu, "hors-frigo">, RegExp> = {
  * réfrigérateur. » parle d'abord de ce qu'on achète. « Jamais au réfrigérateur » vaut partout.
  */
 export function lieuxDe(conservation: string): Lieu[] {
-  const horsFrigo = /\b(pas|jamais) au refrigerateur\b/.test(normaliser(conservation));
+  const horsFrigo = /\b(pas|jamais) au refrigerateur\b|\b(not|never) in the fridge\b/.test(
+    normaliser(conservation),
+  );
   const debut = normaliser(conservation.split(/;|\.\s/, 1)[0] ?? "");
   return LIEUX.filter((lieu) => {
     if (lieu === "hors-frigo") return horsFrigo;
@@ -42,7 +44,7 @@ export function lieuxDe(conservation: string): Lieu[] {
 
 /** « De juillet à septembre. » → « Juillet à septembre » ; rien si la saison dure toute l'année. */
 export function saisonCourte(saison: string): string | null {
-  const mois = /^De (\p{L}+ à \p{L}+)\.$/u.exec(saison)?.[1];
+  const mois = /^(?:De|From) (\p{L}+ (?:à|to) \p{L}+)\.$/u.exec(saison)?.[1];
   return mois ? mois.charAt(0).toLocaleUpperCase("fr") + mois.slice(1) : null;
 }
 
@@ -74,6 +76,23 @@ const AILLEURS = new Set([
   "tamoul",
   "thaï",
   "yoruba",
+  "Americas",
+  "Arab world",
+  "Arabic",
+  "Caribbean",
+  "Chinese",
+  "English",
+  "Gujarati",
+  "Hindi",
+  "India",
+  "Indonesian",
+  "Italian",
+  "Malay",
+  "North America",
+  "Spanish",
+  "Tamil",
+  "Thai",
+  "Yoruba",
 ]);
 
 /**

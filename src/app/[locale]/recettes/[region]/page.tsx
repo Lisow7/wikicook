@@ -58,8 +58,8 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
   const t = await getTranslations("Region");
   const tr = await getTranslations("Recette");
 
-  const fiches = (await toutesLesFiches()).filter((f) => f.region === region.id);
-  const mots = leLexique().entrees.filter((e) => e.regions.includes(region.id));
+  const fiches = (await toutesLesFiches(locale)).filter((f) => f.region === region.id);
+  const mots = leLexique(locale).entrees.filter((e) => e.regions.includes(region.id));
   const ingredients = mots.filter((e) => estIngredient(e.categorie));
   const gestes = mots.filter((e) => !estIngredient(e.categorie));
   // « + 5 » plutôt que « + 1 » : on ne replie que si cela raccourcit vraiment la page.
@@ -142,7 +142,12 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
           </div>
         </div>
       </main>
-      <PiedDePage />
+      <PiedDePage
+        memePage={{
+          pathname: "/recettes/[region]",
+          params: { region: region[locale === "fr" ? "en" : "fr"].slug },
+        }}
+      />
     </>
   );
 }

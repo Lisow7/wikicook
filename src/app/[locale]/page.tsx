@@ -38,7 +38,7 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
   const t = await getTranslations("Accueil");
   const tr = await getTranslations("Recherche");
-  const fiches = (await toutesLesFiches()).map((f) => {
+  const fiches = (await toutesLesFiches(locale)).map((f) => {
     const bilan = bilanDe(f);
     const minutes = f.preparation_min + f.cuisson_min;
     return {
@@ -101,6 +101,10 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
             prix: <b aria-hidden="true">€</b>,
           }}
         />
+        <Link prefetch={false} href="/ma-table" className={styles.maTable}>
+          <span>{t("maTable")}</span>
+          <small>{t("maTableAide")}</small>
+        </Link>
         <section aria-label={t("lesRecettes")} className={styles.regions}>
           <h2>
             <span>{t("parRegion")}</span>
@@ -121,9 +125,24 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
                   style={{ "--couleur-region": `var(--region-${r.id})` } as CSSProperties}
                 >
                   <Link href={adresse} prefetch={false} className={styles.region}>
-                    <span aria-hidden="true" />
-                    {r[locale].nom}
-                    <small>{t("fiches", { n: deLaRegion.length })}</small>
+                    <span aria-hidden="true" className={styles.couleur} />
+                    <span className={styles.nomRegion}>
+                      {r[locale].nom}
+                      {/* Téléphone : le nom des plats, sans ouvrir chaque région. */}
+                      <span className={styles.plats}>
+                        {deLaRegion.map((f) => f.titre).join(", ") || t("fiches", { n: 0 })}
+                      </span>
+                    </span>
+                    {deLaRegion.length > 0 && (
+                      <small>
+                        <span aria-hidden="true" className={styles.nombre}>
+                          {deLaRegion.length}
+                        </span>
+                        <span className={styles.compte}>
+                          {t("fiches", { n: deLaRegion.length })}
+                        </span>
+                      </small>
+                    )}
                   </Link>
                   <ul className={styles.recettes} data-liste-table>
                     {deLaRegion.map((f, i) => (
@@ -165,7 +184,7 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
           </ul>
         </section>
       </main>
-      <PiedDePage />
+      <PiedDePage memePage="/" />
     </>
   );
 }
