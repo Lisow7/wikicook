@@ -1,4 +1,188 @@
 # Photos libres des plats, une par recette. Mode d'emploi : content/README.md, « Les photos ».
+- slug: adobo-de-poulet
+  auteur: CapitalCRUZ
+  titre: Filipino Chicken Adobo
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Filipino_Chicken_Adobo.JPG
+  alt:
+    fr: Un morceau de poulet laqué et brillant sur du riz blanc, couvert de ciboule
+    en: A glossy, glazed piece of chicken on white rice, topped with spring onion
+  centre:
+    - 51
+    - 50
+  zoom: 1.05
+  en_plus:
+    fr: de la ciboule
+    en: spring onion
+- slug: arepas
+  auteur: Mitdralla
+  titre: Arepa-reina-pepiada-arepasdelgringo
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Arepa-reina-pepiada-arepasdelgringo.jpg
+  alt:
+    fr: Une petite galette de maïs ouverte en deux et garnie de poulet à l’avocat, avec un demi-avocat à côté
+    en: A small corn cake split open and filled with chicken and avocado, half an avocado beside it
+  centre:
+    - 47
+    - 52
+- slug: baba-ganoush
+  auteur: Ji-Elle
+  titre: Baba ganoush-Jordanie
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Baba_ganoush-Jordanie.jpg
+  alt:
+    fr: Une purée d’aubergine claire dans une assiette creuse, avec de l’huile d’olive et des taches de sumac pourpre
+    en: Pale aubergine purée in a shallow bowl, with olive oil and patches of purple sumac
+  centre:
+    - 50
+    - 49
+  zoom: 1.05
+  en_plus:
+    fr: du sumac, une épice acidulée
+    en: sumac, a tangy spice
+- slug: baklava
+  auteur: Tamorlan
+  titre: Baklava-Granada
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Baklava-Granada.jpg
+  alt:
+    fr: "Un baklava plié, vu de près : de fines couches de pâte dorée et des éclats de pistache"
+    en: "A folded piece of baklava up close: thin golden layers of pastry and chopped pistachio"
+  centre:
+    - 53
+    - 53
+  zoom: 1.3
+- slug: biryani-de-poulet
+  auteur: Rittik Sarkar
+  titre: Cafe Adda Special Chicken Biriyani
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Cafe_Adda_Special_Chicken_Biriyani.jpg
+  alt:
+    fr: Du riz basmati aux longs grains blancs et dorés, parfumé aux épices, avec des herbes fraîches
+    en: Basmati rice with long white and golden grains, fragrant with spices, with fresh herbs
+  centre:
+    - 35
+    - 47
+  zoom: 1.58
+- slug: blanquette-de-veau
+  auteur: Dr. Bernd Gross
+  titre: Blanquette de Veau (3)
+  licence: CC BY-SA 3.0 de
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0/de
+  page: https://commons.wikimedia.org/wiki/File:Blanquette_de_Veau_(3).JPG
+  alt:
+    fr: Des morceaux de veau, des carottes et des champignons dans une sauce blanche à la crème, sur du riz
+    en: Pieces of veal, carrots and mushrooms in a white cream sauce, over rice
+  centre:
+    - 50
+    - 52
+  zoom: 1.05
+  en_plus:
+    fr: un peu de persil
+    en: a little parsley
+- slug: boeuf-bourguignon
+  auteur: ZhengZhou
+  titre: Boeuf Bourguignon 2022
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Boeuf_Bourguignon_2022.jpg
+  alt:
+    fr: De gros morceaux de bœuf au vin rouge dans un bol, avec des lardons, des petits oignons et une carotte
+    en: Large pieces of beef in red wine in a bowl, with bacon, pearl onions and carrot
+  centre:
+    - 48
+    - 57
+  zoom: 1.2
+  en_plus:
+    fr: un peu de persil
+    en: a little parsley
+- slug: bortsch
+  auteur: Кулинар1952
+  titre: '"Borshch"'
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:%22Borshch%22.JPG
+  alt:
+    fr: Une soupe de betterave rouge sombre dans une assiette creuse, avec de la crème et des herbes au milieu
+    en: A dark red beetroot soup in a bowl, with cream and herbs in the middle
+  centre:
+    - 45
+    - 49
+  zoom: 1.15
+  en_plus:
+    fr: de la ciboule
+    en: spring onion
+- slug: boulettes-suedoises
+  auteur: Number55
+  titre: Kottbullar
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Kottbullar.jpg
+  alt:
+    fr: Des petites boulettes de viande rondes et bien dorées
+    en: Small, round, well-browned meatballs
+  centre:
+    - 45
+    - 45
+  zoom: 1.15
+- slug: brownies
+  auteur: Stephanie Clifford
+  titre: Blue Ribbon Brownies (26223402505)
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Blue_Ribbon_Brownies_(26223402505).jpg
+  alt:
+    fr: Un grand brownie dans son moule, à la croûte brune, fine et craquelée
+    en: A large brownie in its tin, with a thin, brown, crackly crust
+  centre:
+    - 50
+    - 36
+- slug: bulgogi
+  auteur: Brücke-Osteuropa
+  titre: Bulgogi in Seoul
+  licence: CC0
+  lien_licence: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Bulgogi_in_Seoul.jpg
+  alt:
+    fr: De fines tranches de bœuf avec de l’oignon et de la ciboule, sur une plaque en fonte posée sur du bois
+    en: Thin slices of beef with onion and spring onion, on a cast-iron plate set on wood
+  centre:
+    - 50
+    - 48
+- slug: butter-chicken
+  auteur: Mack Male
+  titre: Butter Chicken (2446546141)
+  licence: CC BY-SA 2.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:Butter_Chicken_(2446546141).jpg
+  alt:
+    fr: Du poulet dans une sauce orange, épaisse et crémeuse, vu de près dans la casserole
+    en: Chicken in a thick, creamy orange sauce, seen up close in the pan
+  centre:
+    - 47
+    - 56
+  zoom: 1.15
+- slug: ceviche
+  auteur: Luis Delboy (Don Lucho)
+  titre: Cebiche-don-lucho
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Cebiche-don-lucho.jpg
+  alt:
+    fr: Des morceaux de poisson blanc citronné avec des lamelles d’oignon rouge, du piment et de la patate douce
+    en: Pieces of white fish in citrus with slices of red onion, chilli and sweet potato
+  centre:
+    - 53
+    - 46
+  zoom: 1.1
+  en_plus:
+    fr: des feuilles de salade
+    en: lettuce leaves
 - slug: chakchouka
   auteur: HaJunkiyada
   titre: Liat Portal for Foodie Disorder - Shakshuka cooked at home
@@ -24,6 +208,73 @@
     - 51
     - 56
   zoom: 1.1
+- slug: chawarma-de-poulet
+  auteur: Dr. Chinchu C.
+  titre: Chicken Shawarma (94298)
+  licence: CC BY 4.0
+  lien_licence: https://creativecommons.org/licenses/by/4.0
+  page: https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_(94298).jpg
+  alt:
+    fr: Un pain plat garni de poulet effiloché aux épices et d’une sauce blanche au yaourt
+    en: A flatbread filled with shredded spiced chicken and a white yoghurt sauce
+  centre:
+    - 53
+    - 28
+  zoom: 1.77
+  en_plus:
+    fr: des graines sur le pain
+    en: seeds on the bread
+- slug: cookies-pepites-chocolat
+  auteur: Rebecca Siegel
+  titre: Browned butter chocolate chip cookies (7133349441)
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Browned_butter_chocolate_chip_cookies_(7133349441).jpg
+  alt:
+    fr: Quatre cookies dorés aux pépites de chocolat, empilés dans une assiette carrée
+    en: Four golden chocolate chip cookies piled on a square plate
+  centre:
+    - 55
+    - 61
+  zoom: 1.25
+- slug: coq-au-vin
+  auteur: Arnaud 25
+  titre: Coq au vin (Bourgogne) 02
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Coq_au_vin_(Bourgogne)_02.jpg
+  alt:
+    fr: Un morceau de coq dans une sauce au vin rouge brillante, avec des lardons et des oignons
+    en: A piece of rooster in a glossy red wine sauce, with bacon and onions
+  centre:
+    - 46
+    - 50
+  zoom: 1.05
+  en_plus:
+    fr: une herbe fraîche posée dessus
+    en: a fresh herb on top
+- slug: couscous-aux-legumes
+  auteur: Beata Gorecka
+  titre: Couscous of Fes
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Couscous_of_Fes.JPG
+  alt:
+    fr: Un grand plat de semoule couvert de carottes, de courgettes, de navets, de potiron et de pois chiches
+    en: A large dish of couscous covered with carrots, courgettes, turnips, pumpkin and chickpeas
+  centre:
+    - 47
+    - 55
+  zoom: 1.05
+- slug: creme-brulee
+  auteur: BenFrantzDale
+  titre: Crem brule closeup
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Crem_brule_closeup.jpg
+  alt:
+    fr: La croûte de sucre caramélisé d’une crème brûlée, vue de très près
+    en: The caramelised sugar crust of a crème brûlée, seen very close up
 - slug: crepes
   auteur: Chaojoker
   titre: Նրբաբլիթ
@@ -36,6 +287,22 @@
   centre:
     - 50
     - 45
+- slug: croque-monsieur
+  auteur: Benoît Prieur
+  titre: Un croque-monsieur - Bouillon Croix-Rousse - décembre 2021
+  licence: CC0
+  lien_licence: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Un_croque-monsieur_-_Bouillon_Croix-Rousse_-_d%C3%A9cembre_2021.jpg
+  alt:
+    fr: Un croque-monsieur bien gratiné, avec une salade frisée à côté
+    en: A well-browned croque-monsieur with a curly green salad beside it
+  centre:
+    - 47
+    - 55
+  zoom: 1.1
+  en_plus:
+    fr: de la salade verte
+    en: green salad
 - slug: curry-vert
   auteur: Chainwit.
   titre: Rongros - Thai green curry
@@ -57,6 +324,125 @@
   centre:
     - 62
     - 50
+- slug: empanadas-argentines
+  auteur: Basilicofresco
+  titre: Empanada mendocina de carne
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Empanada_mendocina_de_carne.jpg
+  alt:
+    fr: Un chausson doré au bord torsadé, avec des taches brunes de cuisson
+    en: A golden turnover with a twisted edge and dark spots from the oven
+  zoom: 1.05
+- slug: escalope-viennoise
+  auteur: Travel Junction (www.traveljunction.com)
+  titre: Authentic Wiener Schnitzel, Vienna, Austria (22463648757)
+  licence: CC BY-SA 2.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:Authentic_Wiener_Schnitzel,_Vienna,_Austria_(22463648757).jpg
+  alt:
+    fr: De fines escalopes panées et dorées dans une assiette, avec un quartier de citron
+    en: Thin, golden breaded cutlets on a plate, with a wedge of lemon
+  centre:
+    - 44
+    - 56
+  zoom: 1.35
+- slug: falafel
+  auteur: Popo le Chien
+  titre: Falafels 2
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Falafels_2.jpg
+  alt:
+    fr: Des rangées de petites boulettes brunes et croustillantes
+    en: Rows of small, crisp brown balls
+  centre:
+    - 42
+    - 50
+- slug: feijoada
+  auteur: Andre Rebeiro
+  titre: Feijoada completa
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Feijoada_completa.jpg
+  alt:
+    fr: Des haricots noirs et des morceaux de porc, avec du riz et du chou vert à la farine de manioc
+    en: Black beans and pieces of pork, with rice and greens tossed in cassava flour
+  centre:
+    - 52
+    - 55
+  zoom: 1.1
+- slug: fish-and-chips
+  auteur: AleWi
+  titre: Viking Cinderella, Melody, Fish'n chips, 20240416 - 30
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Viking_Cinderella,_Melody,_Fish%27n_chips,_20240416_-_30.jpg
+  alt:
+    fr: Un filet de poisson en beignet doré sur des frites, avec un quartier de citron
+    en: A golden battered fish fillet on chips, with a wedge of lemon
+  centre:
+    - 42
+    - 51
+  zoom: 1.3
+  en_plus:
+    fr: de l’aneth et du citron
+    en: dill and lemon
+- slug: fondue-moitie-moitie
+  auteur: Rosmarie Voegtli
+  titre: Vive la Fondue
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Vive_la_Fondue.jpg
+  alt:
+    fr: Un caquelon de fromage fondu et trois fourchettes, dont une porte un morceau de pain nappé
+    en: A pot of melted cheese and three forks, one holding a piece of coated bread
+  centre:
+    - 50
+    - 60
+- slug: gaspacho
+  auteur: Juan Emilio Prades Bel
+  titre: Gazpacho andaluz
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Gazpacho_andaluz.jpg
+  alt:
+    fr: Une soupe froide rouge clair, avec des croûtons et des petits dés de concombre et de poivron
+    en: A pale red cold soup, with croutons and small dice of cucumber and pepper
+- slug: gateau-au-yaourt
+  auteur: Mathieu MD
+  titre: Recette du Gâteau au Yaourt 14
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Recette_du_G%C3%A2teau_au_Yaourt_14.jpg
+  alt:
+    fr: Un gâteau doré tout juste cuit, dans un plat en verre
+    en: A golden cake just out of the oven, in a glass dish
+  centre:
+    - 50
+    - 51
+- slug: gaufres-de-bruxelles
+  auteur: Fernando Losada Rodríguez
+  titre: Gaufre de Brussel.001 - Brussel
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Gaufre_de_Brussel.001_-_Brussel.jpg
+  alt:
+    fr: Une gaufre rectangulaire aux grands trous carrés, poudrée de sucre glace
+    en: A rectangular waffle with large square holes, dusted with icing sugar
+  centre:
+    - 49
+    - 53
+  zoom: 1.12
+- slug: ghormeh-sabzi
+  auteur: Amin Majidi
+  titre: Ghormeh Sabzi
+  licence: CC0
+  lien_licence: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Ghormeh_Sabzi.JPG
+  alt:
+    fr: Un ragoût d’herbes vert sombre avec de l’agneau et des haricots rouges, dans une assiette fleurie
+    en: A dark green herb stew with lamb and red kidney beans, in a flowered dish
 - slug: gratin-dauphinois
   auteur: Ludovic Péron
   titre: Gratin dauphinois
@@ -85,6 +471,60 @@
     - 46
     - 63
   zoom: 1.34
+- slug: gyoza
+  auteur: Guilhem Vellut
+  titre: Gyoza @ Ippudo @ Ikebukuro (13097987804)
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Gyoza_@_Ippudo_@_Ikebukuro_(13097987804).jpg
+  alt:
+    fr: Quatre raviolis grillés au ventre doré, alignés sur un plat noir
+    en: Four pan-fried dumplings with golden undersides, lined up on a black dish
+  centre:
+    - 54
+    - 50
+- slug: hachis-parmentier
+  auteur: Sodanie Chea
+  titre: Shepherd's Pie (8227698373)
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Shepherd%27s_Pie_(8227698373).jpg
+  alt:
+    fr: Un hachis gratiné dans un petit plat blanc, à la purée bien dorée
+    en: A browned cottage pie in a small white dish, with golden mashed potato
+  centre:
+    - 37
+    - 52
+  zoom: 1.2
+- slug: hamburger
+  auteur: Kurtkaiser
+  titre: Cheeseburger with lettuce
+  licence: CC0
+  lien_licence: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Cheeseburger_with_lettuce.jpg
+  alt:
+    fr: Un hamburger au pain rond et doré, avec du cheddar fondu et une feuille de salade
+    en: A hamburger in a round golden bun, with melted cheddar and a lettuce leaf
+  centre:
+    - 47
+    - 52
+  zoom: 1.2
+- slug: harira
+  auteur: Miansari66
+  titre: Harira.
+  licence: CC0
+  lien_licence: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Harira..JPG
+  alt:
+    fr: Un bol de soupe à la tomate, aux pois chiches et à la viande, avec des vermicelles
+    en: A bowl of tomato soup with chickpeas and meat, and thin noodles
+  centre:
+    - 51
+    - 51
+  zoom: 1.2
+  en_plus:
+    fr: des vermicelles de blé, comme dans la variante
+    en: wheat vermicelli, as in the variation
 - slug: houmous
   auteur: Cloud2225
   titre: Hummus topped with whole chickpeas, olive oil and paprika
@@ -100,6 +540,79 @@
   en_plus:
     fr: du paprika
     en: paprika
+- slug: kimchi
+  auteur: Daderot
+  titre: Kimchi - Massachusetts
+  licence: CC0
+  lien_licence: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Kimchi_-_Massachusetts.jpg
+  alt:
+    fr: Des morceaux de chou fermenté, rouges de piment, dans un bol bleu
+    en: Pieces of fermented cabbage, red with chilli, in a blue bowl
+  centre:
+    - 50
+    - 52
+- slug: kofte
+  auteur: E4024
+  titre: Turkish koftes
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Turkish_koftes.jpg
+  alt:
+    fr: Des petites galettes de viande grillées, avec du riz, des tomates et des piments doux grillés, et du persil
+    en: Small grilled meat patties, with rice, grilled tomatoes and mild peppers, and parsley
+  centre:
+    - 52
+    - 54
+  zoom: 1.2
+  en_plus:
+    fr: du riz, des tomates et des piments doux grillés
+    en: rice, grilled tomatoes and mild peppers
+- slug: koshari
+  auteur: Dina Said
+  titre: Egyptian Food
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Egyptian_Food.jpg
+  alt:
+    fr: "Une assiette en rangées : oignons frits, pois chiches, lentilles et petits tubes de pâtes"
+    en: "A plate arranged in rows: fried onions, chickpeas, lentils and small pasta tubes"
+  centre:
+    - 50
+    - 49
+  zoom: 1.45
+  en_plus:
+    fr: des vermicelles grillés et du piment rouge
+    en: toasted vermicelli and red chilli
+- slug: lasagnes-bolognaise
+  auteur: Chi King
+  titre: Lasagne! (5502264930)
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Lasagne!_(5502264930).jpg
+  alt:
+    fr: Une part de lasagnes aux fines couches de pâte et de viande, au dessus gratiné
+    en: A slice of lasagne with thin layers of pasta and meat, browned on top
+  centre:
+    - 61
+    - 52
+  zoom: 1.32
+- slug: macaroni-and-cheese
+  auteur: Sumeet Jain
+  titre: Macaroni and cheese (2)
+  licence: CC BY-SA 2.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:Macaroni_and_cheese_(2).jpg
+  alt:
+    fr: Un plat de petites pâtes nappées d’une sauce au fromage jaune orangé
+    en: A dish of small pasta coated in an orange-yellow cheese sauce
+  centre:
+    - 43
+    - 62
+  zoom: 1.3
+  en_plus:
+    fr: une herbe séchée
+    en: a dried herb
 - slug: mafe
   auteur: A Healthier Michigan
   titre: African Chicken Peanut Stew (37673757141)
@@ -112,6 +625,52 @@
   en_plus:
     fr: des cacahuètes et des herbes hachées
     en: peanuts and chopped herbs
+- slug: mapo-tofu
+  auteur: Rezwalker
+  titre: Homemade Mapo doufu
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Homemade_Mapo_doufu.jpg
+  alt:
+    fr: Des cubes de tofu dans une sauce rouge et brune à la viande hachée, avec de la ciboule
+    en: Cubes of tofu in a red-brown minced meat sauce, with spring onion
+- slug: momos
+  auteur: Especandel
+  titre: Momos con salsa
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Momos_con_salsa.jpg
+  alt:
+    fr: Des raviolis vapeur plissés, rangés en rond autour d’un bol de sauce à la tomate
+    en: Pleated steamed dumplings arranged in a circle around a bowl of tomato sauce
+  centre:
+    - 50
+    - 52
+- slug: moules-marinieres
+  auteur: Benoît Prieur
+  titre: Moules marinières cuisinées en octobre 2019
+  licence: CC0
+  lien_licence: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Moules_marini%C3%A8res_cuisin%C3%A9es_en_octobre_2019.jpg
+  alt:
+    fr: Des moules ouvertes, tout juste cuites
+    en: Open mussels, just cooked
+  centre:
+    - 50
+    - 45
+- slug: mousse-au-chocolat
+  auteur: Marianne Casamance
+  titre: Lafare - Bistrot de Pays 6
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Lafare_-_Bistrot_de_Pays_6.jpg
+  alt:
+    fr: Une mousse au chocolat dans un plat en terre, avec une cuillère
+    en: Chocolate mousse in an earthenware dish, with a spoon
+  centre:
+    - 50
+    - 60
+  zoom: 1.25
 - slug: mujaddara
   auteur: HaJunkiyada
   titre: Liat Portal for Foodie Disorder - Mujaddara
@@ -124,6 +683,22 @@
   centre:
     - 50
     - 55
+- slug: naan
+  auteur: snowpea&bokchoi
+  titre: Annapurna Naan
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Annapurna_Naan.jpg
+  alt:
+    fr: Un naan gonflé et doré, avec des taches brunes de cuisson et de la coriandre
+    en: A puffy golden naan with dark spots from the heat and coriander on top
+  centre:
+    - 51
+    - 50
+  zoom: 1.05
+  en_plus:
+    fr: de l’ail et de la coriandre, comme dans la variante
+    en: garlic and coriander, as in the variation
 - slug: nasi-goreng
   auteur: pelican
   titre: Nasi goreng (336231863)
@@ -140,6 +715,19 @@
   en_plus:
     fr: du concombre
     en: cucumber
+- slug: nems
+  auteur: SauceSupreme
+  titre: Cha Gio
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Cha_Gio.jpg
+  alt:
+    fr: Des nems dorés et croustillants dans une assiette, avec des feuilles d’herbes fraîches
+    en: Crisp golden spring rolls on a plate, with fresh herb leaves
+  centre:
+    - 54
+    - 55
+  zoom: 1.05
 - slug: oyakodon
   auteur: Ocdp
   titre: Oyakodon 001
@@ -152,6 +740,72 @@
   en_plus:
     fr: une herbe fraîche posée dessus
     en: a fresh herb on top
+- slug: pad-thai
+  auteur: Stu Spivak
+  titre: Pad thai mound
+  licence: CC BY-SA 2.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:Pad_thai_mound.jpg
+  alt:
+    fr: Des nouilles de riz sautées aux crevettes, couvertes de cacahuètes, avec des quartiers de citron vert
+    en: Stir-fried rice noodles with prawns, covered in peanuts, with lime wedges
+  centre:
+    - 55
+    - 50
+- slug: palak-paneer
+  auteur: Arkapriya Das
+  titre: Creamy yummy palang paneer
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Creamy_yummy_palang_paneer.jpg
+  alt:
+    fr: Des cubes de paneer dans une sauce verte aux épinards, avec un filet de crème
+    en: Cubes of paneer in a green spinach sauce, with a swirl of cream
+  centre:
+    - 50
+    - 37
+  zoom: 1.47
+  en_plus:
+    fr: un piment rouge
+    en: a red chilli
+- slug: pancakes
+  auteur: Dr Smurf
+  titre: Amerikansk Pannkaka
+  licence: Domaine public
+  lien_licence: https://creativecommons.org/publicdomain/mark/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Amerikansk_Pannkaka.JPG
+  alt:
+    fr: Un pancake rond et doré qui cuit dans une poêle
+    en: A round golden pancake cooking in a pan
+  centre:
+    - 45
+    - 52
+  zoom: 1.1
+- slug: panna-cotta
+  auteur: Arnaud 25
+  titre: Panna cotta 02
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Panna_cotta_02.jpg
+  alt:
+    fr: Une panna cotta blanche dans un verre, sous une couche de coulis rouge
+    en: A white panna cotta in a glass, under a layer of red fruit sauce
+  centre:
+    - 50
+    - 52
+- slug: pasteis-de-nata
+  auteur: fw42
+  titre: Pastel de nata (18616473070)
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Pastel_de_nata_(18616473070).jpg
+  alt:
+    fr: Des petites tartes à la crème sur une plaque, au dessus brun et caramélisé
+    en: Small custard tarts on a tray, with brown, caramelised tops
+  centre:
+    - 44
+    - 54
+  zoom: 1.35
 - slug: pates-puttanesca
   auteur: Popo le Chien
   titre: Pasta Puttanesca (cropped)
@@ -161,6 +815,133 @@
   alt:
     fr: Spaghettis à la sauce tomate, avec des olives noires, des câpres et du persil
     en: Spaghetti in tomato sauce, with black olives, capers and parsley
+- slug: pesto-a-la-genoise
+  auteur: Ɱ
+  titre: BasilPesto
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:BasilPesto.JPG
+  alt:
+    fr: Un petit bol en verre rempli de pesto vert vif
+    en: A small glass bowl filled with bright green pesto
+  centre:
+    - 50
+    - 47
+  zoom: 1.1
+- slug: pho-bo
+  auteur: Ji-Elle
+  titre: Soupe vietnamienne-Hanoi
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Soupe_vietnamienne-Hanoi.jpg
+  alt:
+    fr: Un bol de bouillon clair aux nouilles de riz et au bœuf, avec de la ciboule et de l’oignon
+    en: A bowl of clear broth with rice noodles and beef, with spring onion and onion
+  centre:
+    - 48
+    - 39
+  zoom: 1.29
+- slug: pierogi-ruskie
+  auteur: Mike Peel (www.mikepeel.net)
+  titre: Cheese, potato, and onion pierogi
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Cheese,_potato,_and_onion_pierogi.jpg
+  alt:
+    fr: Des raviolis en demi-lune, au bord pincé, dans une assiette
+    en: Half-moon dumplings with pinched edges on a plate
+  centre:
+    - 47
+    - 46
+  zoom: 1.15
+- slug: pizza-margherita
+  auteur: Lombroso
+  titre: Pizza Margherita ()
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Pizza_Margherita_().JPG
+  alt:
+    fr: Une pizza à la tomate et à la mozzarella, avec du basilic et un bord gonflé, noirci par endroits
+    en: A tomato and mozzarella pizza with basil and a puffy crust, charred in places
+  centre:
+    - 50
+    - 47
+  zoom: 1.05
+- slug: poulet-kung-pao
+  auteur: George N
+  titre: Kung Pao
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Kung_Pao.jpg
+  alt:
+    fr: Des morceaux de poulet laqués, avec des piments rouges séchés, des cacahuètes et de la ciboule
+    en: Glazed pieces of chicken with dried red chillies, peanuts and spring onion
+  centre:
+    - 55
+    - 54
+  zoom: 1.15
+- slug: poulet-tandoori
+  auteur: Sumit Surai
+  titre: Food-Tandoori-Chicken-3
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Food-Tandoori-Chicken-3.jpg
+  alt:
+    fr: Deux cuisses de poulet rouges et grillées, noircies aux bords, dans une assiette blanche
+    en: Two red grilled chicken legs, charred at the edges, on a white plate
+  centre:
+    - 55
+    - 44
+  zoom: 1.2
+  en_plus:
+    fr: de la coriandre fraîche
+    en: fresh coriander
+- slug: poulet-yassa
+  auteur: Arnaud 25
+  titre: Poulet yassa 01
+  licence: CC0
+  lien_licence: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Poulet_yassa_01.jpg
+  alt:
+    fr: Des morceaux de poulet dans une sauce aux oignons fondus, avec du riz blanc
+    en: Pieces of chicken in a sauce of soft onions, with white rice
+- slug: poutine
+  auteur: Mack Male
+  titre: La Poutine (5744879535)
+  licence: CC BY-SA 2.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:La_Poutine_(5744879535).jpg
+  alt:
+    fr: Un bol de frites couvertes de fromage en grains et de sauce brune
+    en: A bowl of chips covered with cheese curds and brown gravy
+- slug: quiche-lorraine
+  auteur: Claude Humbert
+  titre: 54. Quiche lorraine
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:54._Quiche_lorraine.jpg
+  alt:
+    fr: Une grande quiche dorée aux lardons, dans un plat en verre
+    en: A large golden quiche with bacon, in a glass dish
+  centre:
+    - 49
+    - 50
+- slug: ramen-au-shoyu
+  auteur: Guilhem Vellut
+  titre: Shoyu Ramen -2 @ 69'N'Roll One @ Akasaka (12798250114)
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Shoyu_Ramen_-2_@_69%27N%27Roll_One_@_Akasaka_(12798250114).jpg
+  alt:
+    fr: Un bol de nouilles dans un bouillon brun et clair, avec un œuf, du porc et de la ciboule
+    en: A bowl of noodles in a clear brown broth, with an egg, pork and spring onion
+  centre:
+    - 49
+    - 50
+  zoom: 1.05
+  en_plus:
+    fr: des pousses de bambou
+    en: bamboo shoots
 - slug: ratatouille
   auteur: Schnobby
   titre: Ratatouille 2
@@ -170,6 +951,28 @@
   alt:
     fr: Courgettes, aubergines et poivrons rouges dorés dans une poêle, avec une feuille de laurier
     en: Browned courgettes, aubergines and red peppers in a pan, with a bay leaf
+- slug: rendang-de-boeuf
+  auteur: Onyaso
+  titre: Sepotong rendang2
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Sepotong_rendang2.jpg
+  alt:
+    fr: Du bœuf brun et fondant couvert d’épices, dans un peu d’huile rouge
+    en: Tender dark brown beef coated in spices, in a little red oil
+  centre:
+    - 50
+    - 54
+  zoom: 1.1
+- slug: risotto-a-la-milanaise
+  auteur: Michele Ursino
+  titre: Risotto giallo (6954045202)
+  licence: CC BY-SA 2.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:Risotto_giallo_(6954045202).jpg
+  alt:
+    fr: Une casserole de risotto crémeux, jaune de safran
+    en: A pan of creamy risotto, yellow with saffron
 - slug: riz-saute-aux-oeufs
   auteur: Peachyeung316
   titre: Fried rice in home
@@ -186,6 +989,19 @@
   en_plus:
     fr: une lamelle de gingembre
     en: a slice of ginger
+- slug: samosas
+  auteur: Vis M
+  titre: Samosa 13
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Samosa_13.jpg
+  alt:
+    fr: Des samosas triangulaires et dorés, empilés sur une plaque
+    en: Golden triangular samosas piled on a tray
+  centre:
+    - 55
+    - 31
+  zoom: 1.55
 - slug: soupe-a-l-oignon
   auteur: Ralph Daily
   titre: French Onion Soup (6635668505)
@@ -198,6 +1014,45 @@
   en_plus:
     fr: un peu de persil
     en: a little parsley
+- slug: soupe-miso
+  auteur: Ocdp
+  titre: Miso Soup 001
+  licence: CC0
+  lien_licence: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:Miso_Soup_001.jpg
+  alt:
+    fr: Un bol laqué rouge rempli de soupe miso, avec des cubes de tofu et des algues wakamé
+    en: A red lacquered bowl of miso soup, with cubes of tofu and wakame seaweed
+  centre:
+    - 50
+    - 49
+  zoom: 1.1
+- slug: souvlaki
+  auteur: EntaXoyas
+  titre: Ελληνικό Σουβλάκι - panoramio
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CF%8C_%CE%A3%CE%BF%CF%85%CE%B2%CE%BB%CE%AC%CE%BA%CE%B9_-_panoramio.jpg
+  alt:
+    fr: Des brochettes de porc qui grillent sur un barbecue
+    en: Pork skewers cooking on a grill
+  centre:
+    - 52
+    - 45
+  zoom: 1.15
+- slug: spaghetti-carbonara
+  auteur: Luca Nebuloni
+  titre: Spaghetti alla carbonara (32998643591)
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Spaghetti_alla_carbonara_(32998643591).jpg
+  alt:
+    fr: Un nid de spaghettis nappés d’une sauce jaune, avec des dés de guanciale et du poivre noir
+    en: A nest of spaghetti coated in yellow sauce, with diced guanciale and black pepper
+  centre:
+    - 62
+    - 50
+  zoom: 1.1
 - slug: taboule
   auteur: Aseel zm
   titre: Tabola
@@ -210,6 +1065,88 @@
   centre:
     - 50
     - 51
+- slug: tacos-al-pastor
+  auteur: City Foodsters
+  titre: "(El Flaco) Al Pastor Tacos"
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:(El_Flaco)_Al_Pastor_Tacos.jpg
+  alt:
+    fr: Quatre petits tacos de porc grillé, avec de l’oignon haché et de la coriandre
+    en: Four small tacos of grilled pork, with chopped onion and coriander
+  centre:
+    - 56
+    - 53
+- slug: tajine-poulet-citron-confit
+  auteur: Foodista
+  titre: Moroccan food-Chicken tagine with preserved lemons and olives-01
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Moroccan_food-Chicken_tagine_with_preserved_lemons_and_olives-01.jpg
+  alt:
+    fr: Des morceaux de poulet dorés au curcuma, avec du citron confit et de la coriandre
+    en: Pieces of chicken golden with turmeric, with preserved lemon and coriander
+- slug: tarte-tatin
+  auteur: Djenghisz
+  titre: Franse tarte tatin
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Franse_tarte_tatin.jpg
+  alt:
+    fr: Une tarte Tatin vue de dessus, aux pommes caramélisées bien rangées
+    en: A tarte Tatin from above, with neatly arranged caramelised apples
+  centre:
+    - 51
+    - 44
+  zoom: 1.42
+- slug: tartiflette
+  auteur: Rémi Guillot
+  titre: Tartiflette reblochon
+  licence: CC BY-SA 3.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/3.0
+  page: https://commons.wikimedia.org/wiki/File:Tartiflette_reblochon.jpg
+  alt:
+    fr: Un plat de pommes de terre et de lardons, avec un reblochon fondu au milieu
+    en: A dish of potatoes and bacon, with a melted reblochon cheese in the middle
+  centre:
+    - 49
+    - 50
+  zoom: 1.25
+- slug: thieboudienne
+  auteur: Alweaver2
+  titre: Ceebu jen, Senegalese cuisine
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Ceebu_jen,_Senegalese_cuisine.JPG
+  alt:
+    fr: Un grand plat de riz rouge à la tomate, avec du poisson, des carottes et du chou
+    en: A large dish of tomato-red rice, with fish, carrots and cabbage
+  centre:
+    - 49
+    - 50
+  zoom: 1.05
+- slug: tiramisu
+  auteur: 胡蘿蔔
+  titre: Homemade Tiramisù
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:Homemade_Tiramis%C3%B9.jpg
+  alt:
+    fr: Une part de tiramisu avec ses couches de biscuit au café et de crème, poudrée de cacao
+    en: A slice of tiramisu with layers of coffee-soaked biscuit and cream, dusted with cocoa
+  zoom: 1.02
+- slug: tom-yam-kung
+  auteur: Vee Satayamas
+  titre: Tom yam kung 1
+  licence: CC BY 2.0
+  lien_licence: https://creativecommons.org/licenses/by/2.0
+  page: https://commons.wikimedia.org/wiki/File:Tom_yam_kung_1.jpg
+  alt:
+    fr: Une soupe rouge et relevée aux crevettes et aux champignons, avec de la coriandre fraîche
+    en: A red, spicy soup with prawns and mushrooms, topped with fresh coriander
+  centre:
+    - 48
+    - 50
 - slug: tortilla-de-patatas
   auteur: Amasuela - Luis Lafuente Agudín
   titre: Tortilla de patatas
@@ -223,3 +1160,16 @@
     - 49
     - 60
   zoom: 1.24
+- slug: tzatziki
+  auteur: Anagoria
+  titre: 20240429 Tsatsiki Restaurant Achilles anagoria
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:20240429_Tsatsiki_Restaurant_Achilles_anagoria.jpg
+  alt:
+    fr: Une crème de yaourt au concombre et aux herbes, arrosée d’huile d’olive
+    en: A yoghurt dip with cucumber and herbs, drizzled with olive oil
+  zoom: 1.1
+  en_plus:
+    fr: une olive noire
+    en: a black olive
