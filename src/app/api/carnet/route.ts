@@ -7,6 +7,7 @@ import { carnetValide } from "@/lib/appareil/carnet";
 import {
   clientSupabase,
   CompteIndisponible,
+  noterVisite,
   origineRefusee,
   reponse,
   utilisateur,
@@ -36,10 +37,11 @@ export async function POST(requete: Request) {
     if (!moi) return reponse({ erreur: "connexion" }, 401);
     const { data: profil } = await client
       .from("profiles")
-      .select("id")
+      .select("*")
       .eq("id", moi.id)
       .maybeSingle();
     if (!profil) return reponse({ erreur: "profil" }, 403);
+    await noterVisite(client, profil.vu_le);
 
     const { data, error } = await client.rpc("fusionner_carnet", { p_elements: elements });
     if (error) throw new Error(`fusionner_carnet : ${error.code ?? ""} ${error.message}`);

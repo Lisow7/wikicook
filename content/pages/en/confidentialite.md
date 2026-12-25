@@ -1,7 +1,7 @@
 ---
 titre: Your data
 description: What WikiCook keeps, why, for how long, and how to erase it all.
-maj: 2026-12-22
+maj: 2026-12-25
 essentiel:
   - "**Without an account, nothing leaves your phone**: notebook, table and settings stay on it."
   - "**With an account**: your email address, the display name you choose and your notebook."
@@ -35,10 +35,11 @@ To send a report or a rating without an account, we open an anonymous session: a
 - Your **synced notebook** (favourites, collections, shopping, number of people, recipe in progress). Your diet and allergies are not part of it: they **stay on your device**.
 - The **initial** of your display name, kept **on your device only**, to show at the top of the pages that you are signed in. It is erased when you sign out.
 - Your **contributions** (suggested changes, with their reason), your reports and your ratings.
+- The **day of your last visit**, to know when an account is no longer used. Not the time, nor the pages you read.
 
-**Why**: to provide the account and sync you ask for (performance of the service). **For how long**: until the account is deleted, which is immediate. A sign-in that was started but never finished (“15 or over” box not ticked) is erased after 24 hours.
+**Why**: to provide the account and sync you ask for (performance of the service). **For how long**: until the account is deleted, which is immediate. An account with **no visit for two years** is deleted: we email you 30 days before, and one visit while signed in is enough to keep it. A sign-in that was started but never finished (“15 or over” box not ticked) is erased after 24 hours.
 
-Your published changes stay on the wiki after the account is deleted, under an anonymised name: this is the rule of the CC BY-SA licence, which keeps the history of the texts.
+Your published changes stay on the wiki after the account is deleted, signed “former member”: this is the rule of the CC BY-SA licence, which keeps the history of the texts. Those that were never published are erased.
 
 ### Reporting illegal content
 
@@ -46,7 +47,9 @@ Your name and email address are requested (EU Digital Services Act, article 16).
 
 ### Emails
 
-The sign-in code is sent to you by email. The “report fixed” and “reply to my changes” emails are only sent if you turned them on (consent), and each one contains a link to stop receiving them. You can also turn them off in [Settings > Emails](/en/settings/emails).
+The sign-in code is sent to you by email. The “report fixed” and “reply to my changes” emails are only sent if you turned them on (consent), and each one contains a link to stop receiving them. You can also turn them off in [My account > Emails](/en/settings/emails).
+
+A few security emails are always sent, with no advertising: your address has changed, someone tried to put it on another account, your account has been deleted, or it is about to be because you no longer visit. **Why**: to protect your account (legitimate interest).
 
 ### Technical errors and security
 
@@ -79,7 +82,8 @@ When data leaves the European Union, the transfer relies on the EU–US Data Pri
 
 You can at any time access your data, correct it, erase it, export it, object to its processing or ask for it to be restricted. The simplest way:
 
-- **export**: [Settings › My data](/en/settings/data), JSON file;
+- **correct**: your name, your address and your sign-in methods, in [My account](/en/account);
+- **export**: [My data](/en/settings/data), a page to read or a complete JSON file;
 - **erase everything**: [Delete my account](/en/settings/delete-account), immediate;
 - for anything else: [contact@wikicook.fr](mailto:contact@wikicook.fr). We reply within one month.
 

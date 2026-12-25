@@ -36,10 +36,12 @@ export async function envoyerCourriel(
       subject: courriel.sujet,
       html: courriel.html,
       text: courriel.texte,
-      headers: {
-        "List-Unsubscribe": `<${courriel.desabonnement}>`,
-        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-      },
+      ...(courriel.desabonnement && {
+        headers: {
+          "List-Unsubscribe": `<${courriel.desabonnement}>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
+      }),
     }),
     signal: AbortSignal.timeout(8000),
   });
