@@ -1,5 +1,7 @@
 import "server-only";
+import { captureException } from "@sentry/nextjs";
 import { createServerClient } from "@supabase/ssr";
+import type { User } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
 /**
@@ -67,6 +69,51 @@ export const PAS_DE_CACHE = { "Cache-Control": "no-store" } as const;
 
 export function reponse(corps: unknown, status = 200): Response {
   return Response.json(corps, { status, headers: PAS_DE_CACHE });
+}
+
+/** Fonction absente de la base : le site est en ligne avant la migration qui l'ajoute. */
+export const ABSENTE = "PGRST202";
+/** Limite de la base atteinte (`consommer_limite`). */
+export const LIMITE = "54001";
+
+export type Client = Awaited<ReturnType<typeof clientSupabase>>;
+
+/**
+ * Enveloppe commune des routes du compte : refuse une écriture venue d'un autre site, exige une
+ * personne connectée, et répond « indisponible » si la base ne répond pas. L'erreur part chez
+ * Sentry, sans rien dire de plus au navigateur.
+ */
+export async function avecCompte(
+  requete: Request,
+  agir: (client: Client, moi: User) => Promise<Response>,
+): Promise<Response> {
+  if (requete.method !== "GET" && origineRefusee(requete)) {
+    return reponse({ erreur: "origine" }, 403);
+  }
+  try {
+    const client = await clientSupabase();
+    const moi = await utilisateur(client);
+    if (!moi) return reponse({ erreur: "connexion" }, 401);
+    return await agir(client, moi);
+  } catch (e) {
+    if (!(e instanceof CompteIndisponible)) captureException(e);
+    return reponse({ erreur: "indisponible" }, 503);
+  }
+}
+
+/**
+ * Note la visite du jour (`profiles.vu_le`), une fois par jour au plus : c'est elle qui garde le
+ * compte ouvert. Sans effet tant que la base n'a pas cette date. Un échec ne gêne pas la page.
+ */
+export async function noterVisite(client: Client, vuLe: unknown): Promise<void> {
+  if (typeof vuLe !== "string" || vuLe >= new Date().toISOString().slice(0, 10)) return;
+  const { error } = await client.rpc("noter_visite");
+  if (error) captureException(erreurBase("visite", error));
+}
+
+/** Une erreur de la base, avec son code, pour Sentry. Jamais montrée à la personne. */
+export function erreurBase(quoi: string, error: { code?: string; message: string }): Error {
+  return new Error(`${quoi} : ${error.code ?? ""} ${error.message}`);
 }
 
 export const FOURNISSEURS = ["google", "discord"] as const;

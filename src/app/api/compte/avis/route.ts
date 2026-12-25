@@ -1,5 +1,5 @@
 /**
- * Réglages > E-mails (planche J6 A6, CA8.5) : GET lit l'adresse et les deux choix ;
+ * Mon compte > E-mails (planche J6 A6, CA8.5) : GET lit l'adresse et les deux choix ;
  * POST { signalement?, modifications? } les change. Désactivés par défaut.
  */
 import { captureException } from "@sentry/nextjs";

@@ -68,10 +68,19 @@ export type Aller = {
   verificateur: string;
   langue: "fr" | "en";
   suite: string | null;
+  /** Vrai pour ajouter Google au compte déjà ouvert, et non pour se connecter. */
+  ajout: boolean;
 };
 
-export function nouvelAller(langue: "fr" | "en", suite: string | null): Aller {
-  return { etat: aleatoire(), nonce: aleatoire(), verificateur: aleatoire(48), langue, suite };
+export function nouvelAller(langue: "fr" | "en", suite: string | null, ajout = false): Aller {
+  return {
+    etat: aleatoire(),
+    nonce: aleatoire(),
+    verificateur: aleatoire(48),
+    langue,
+    suite,
+    ajout,
+  };
 }
 
 export async function urlGoogle(config: ConfigGoogle, origine: string, a: Aller): Promise<URL> {
@@ -119,7 +128,7 @@ export function lireAller(valeur: string | undefined): Aller | null {
       (a.suite !== null && typeof a.suite !== "string")
     )
       return null;
-    return a as Aller;
+    return { ...(a as Aller), ajout: a.ajout === true };
   } catch {
     return null;
   }

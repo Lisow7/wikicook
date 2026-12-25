@@ -1,6 +1,12 @@
 /** État du compte pour les pages (GET) : connecté ou non, profil créé ou non. Jamais mis en cache. */
 import { captureException } from "@sentry/nextjs";
-import { clientSupabase, CompteIndisponible, reponse, utilisateur } from "@/lib/compte/serveur";
+import {
+  clientSupabase,
+  CompteIndisponible,
+  noterVisite,
+  reponse,
+  utilisateur,
+} from "@/lib/compte/serveur";
 
 export async function GET() {
   try {
@@ -9,9 +15,11 @@ export async function GET() {
     if (!moi) return reponse({ connecte: false });
     const { data: profil } = await client
       .from("profiles")
-      .select("pseudo, role")
+      // Toutes les colonnes : « vu_le » n'existe pas encore sur une base en retard d'une migration.
+      .select("*")
       .eq("id", moi.id)
       .maybeSingle();
+    await noterVisite(client, profil?.vu_le);
     const meta = moi.user_metadata as Record<string, unknown>;
     const nom = [meta.full_name, meta.name, meta.user_name, meta.preferred_username].find(
       (v): v is string => typeof v === "string" && v.trim().length > 0,

@@ -15,21 +15,16 @@ export async function generateMetadata({
   return { title: t("titre"), description: t("description"), robots: { index: false } };
 }
 
-/** Réglages > E-mails (planche J6 A6, CA8.5) : les deux e-mails du site, désactivés par défaut. */
+/** Mon compte > E-mails (planche J6 A6, CA8.5) : les deux e-mails du site, désactivés par défaut. */
 export default async function PageEmails({ params }: PageProps<"/[locale]/reglages/emails">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("Emails");
-  const tc = await getTranslations("Carnet");
+  const tm = await getTranslations("MonCompte");
   return (
     <>
-      <EnTetePage
-        actif="carnet"
-        retour="/reglages"
-        libelleRetour={tc("retour")}
-        titre={t("titre")}
-      />
+      <EnTetePage actif="carnet" retour="/compte" libelleRetour={tm("retour")} titre={t("titre")} />
       <main className={styles.page}>
         <ReglagesEmails />
         <p className={styles.aide}>{t("pied")}</p>

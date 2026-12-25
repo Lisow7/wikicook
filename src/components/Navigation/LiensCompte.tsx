@@ -25,7 +25,7 @@ export function LiensCompte({ rail }: { rail?: { entree: string; icone: string; 
         </Link>
         <Link
           prefetch={false}
-          href="/reglages"
+          href="/compte"
           className={`${rail.entree} ${styles.rail} ${styles.avec}`}
         >
           <span className={rail.icone}>
@@ -45,7 +45,7 @@ export function LiensCompte({ rail }: { rail?: { entree: string; icone: string; 
       </Link>
       <Link
         prefetch={false}
-        href="/reglages"
+        href="/compte"
         className={`${styles.rond} ${styles.avec}`}
         aria-label={t("compte")}
       >
