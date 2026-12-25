@@ -4,7 +4,6 @@
  * sur un allergène, car on ne promet jamais qu'une recette est « sans » : c'est « ma table » qui
  * prévient.
  */
-import { ATTENTE_MAX } from "./choix.ts";
 import type { Regime } from "./etiquettes.ts";
 
 /** Dans l'ordre de la carte. */
@@ -14,7 +13,7 @@ export type TypePlat = (typeof TYPES)[number];
 export const NIVEAUX = ["facile", "moyen", "difficile"] as const;
 export type Niveau = (typeof NIVEAUX)[number];
 
-/** Préparation et cuisson réunies, en minutes, sans longue attente (voir `ATTENTE_MAX`). */
+/** Préparation et cuisson réunies, en minutes. */
 export const TEMPS = ["30", "60"] as const;
 
 /** Une recette de la carte : juste de quoi la filtrer et la trier. */
@@ -24,7 +23,7 @@ export type Plat = {
   titre: string;
   type: TypePlat;
   minutes: number;
-  /** Marinade, levée, repos au frais : en minutes. */
+  /** Une longue attente (marinade, levée, repos au frais), en minutes ; 0 si on enchaîne. */
   attente: number;
   niveau: Niveau;
   regime: Regime | null;
@@ -44,7 +43,7 @@ export const DEPART: Demande = { type: "", tri: "rapide", ...SANS_FILTRE };
 
 /** Une recette végane est aussi végétarienne. */
 const REPOND: Record<Filtre, (plat: Plat, valeur: string) => boolean> = {
-  temps: (p, v) => p.minutes <= Number(v) && p.attente <= ATTENTE_MAX,
+  temps: (p, v) => p.minutes <= Number(v) && !p.attente,
   regime: (p, v) => p.regime === "vegan" || p.regime === v,
   niveau: (p, v) => p.niveau === v,
   pays: (p, v) => p.pays.includes(v),

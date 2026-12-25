@@ -7,7 +7,7 @@ nom_origine:
   texte: كشري
   transcription: kušarī
   langue: ar
-region: afrique
+region: moyen-orient
 origine: [Égypte, Le Caire]
 type: plat
 statut: brouillon

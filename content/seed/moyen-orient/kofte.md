@@ -6,7 +6,7 @@ titre: Köfte grillées
 nom_origine:
   texte: Izgara köfte
   langue: tr
-region: mediterranee
+region: moyen-orient
 origine: [Turquie]
 type: plat
 statut: brouillon

@@ -59,6 +59,7 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
       if (!region) return [];
       const bilan = bilanDe(f);
       const { minutes, attente } = dureesDe(f);
+      const longue = attente > ATTENTE_MAX ? attente : 0;
       const pays = paysDe(f.origine, f.langue);
       return [
         {
@@ -66,7 +67,7 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
           titre: f.titre,
           type: f.type,
           minutes,
-          attente,
+          attente: longue,
           niveau: f.niveau,
           regime: bilan.regime,
           pays,
@@ -79,7 +80,7 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
                   <b lang={f.langue === locale ? undefined : f.langue}>{f.titre}</b>
                   <span>
                     {duree(minutes)}
-                    {attente > ATTENTE_MAX && ` ${t("repos")}`}
+                    {longue > 0 && ` ${t("repos")}`}
                   </span>
                 </span>
                 <small>{pays.join(", ") || f.origine[0]}</small>

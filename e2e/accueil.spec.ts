@@ -222,11 +222,10 @@ test("sous la main : les recettes qui ont tout ça, puis « Avec ce que j'ai » 
   await main.getByRole("checkbox", { name: "Œuf" }).check();
   await main.getByRole("checkbox", { name: "Oignon" }).check();
   await expect(main.getByRole("status")).toHaveText(/^\d+ recettes?avec œuf, oignon$/);
-  await main.getByRole("checkbox", { name: "Citron" }).check();
-  await main.getByRole("checkbox", { name: "Poulet" }).check();
+  for (const aliment of await main.getByRole("checkbox").all()) await aliment.check();
   await expect(main.getByRole("status")).toContainText("Rien avec tout ça");
   await main.getByRole("button", { name: "Voir les recettes" }).click();
-  await expect(page).toHaveURL(/avec-ce-que-j-ai\?i=oeuf&i=oignon&i=poulet&i=citron$/);
+  await expect(page).toHaveURL(/avec-ce-que-j-ai\?i=oeuf&i=tomate&(i=[a-z-]+&?){6}$/);
   await expect(page.getByRole("heading", { name: /^\d+ recettes?/ })).toBeVisible();
 });
 
