@@ -1,7 +1,7 @@
 ---
 titre: Vos données
 description: Ce que WikiCook garde, pourquoi, combien de temps, et comment tout effacer.
-maj: 2026-12-22
+maj: 2026-12-25
 essentiel:
   - "**Sans compte, rien ne quitte votre téléphone** : carnet, table et réglages restent dessus."
   - "**Avec un compte** : votre adresse e-mail, le nom affiché que vous choisissez et votre carnet."
@@ -35,10 +35,11 @@ Pour envoyer un signalement ou une note sans compte, nous ouvrons une session an
 - Votre **carnet synchronisé** (favoris, collections, courses, nombre de personnes, recette en cours). Votre régime et vos allergies n’en font pas partie : ils **restent sur votre appareil**.
 - L’**initiale** de votre nom affiché, gardée **sur votre appareil seulement**, pour vous montrer en haut des pages que vous êtes connecté. Elle s’efface quand vous vous déconnectez.
 - Vos **contributions** (modifications proposées, avec leur motif), vos signalements et vos notes.
+- Le **jour de votre dernière visite**, pour savoir quand un compte n’est plus utilisé. Pas l’heure, ni les pages lues.
 
-**Pourquoi** : vous fournir le compte et la synchronisation que vous demandez (exécution du service). **Combien de temps** : jusqu’à la suppression du compte, qui est immédiate. Une connexion commencée mais jamais terminée (case « 15 ans » non cochée) est effacée au bout de 24 heures.
+**Pourquoi** : vous fournir le compte et la synchronisation que vous demandez (exécution du service). **Combien de temps** : jusqu’à la suppression du compte, qui est immédiate. Un compte **sans visite depuis deux ans** est supprimé : nous vous prévenons par e-mail 30 jours avant, et une visite, connecté, suffit pour le garder. Une connexion commencée mais jamais terminée (case « 15 ans » non cochée) est effacée au bout de 24 heures.
 
-Vos modifications publiées restent sur le wiki après la suppression du compte, sous un nom anonymisé : c’est la règle de la licence CC BY-SA, qui garde l’historique des textes.
+Vos modifications publiées restent sur le wiki après la suppression du compte, signées « ancien membre » : c’est la règle de la licence CC BY-SA, qui garde l’historique des textes. Celles qui n’ont jamais été publiées sont effacées.
 
 ### Signaler un contenu illicite
 
@@ -46,7 +47,9 @@ Votre nom et votre adresse e-mail sont demandés (règlement européen sur les s
 
 ### E-mails
 
-Le code de connexion vous est envoyé par e-mail. Les e-mails « signalement corrigé » et « réponse à mes modifications » ne partent que si vous les avez activés (consentement), et chacun contient un lien pour ne plus les recevoir. Vous pouvez aussi les couper dans [Réglages > E-mails](/fr/reglages/emails).
+Le code de connexion vous est envoyé par e-mail. Les e-mails « signalement corrigé » et « réponse à mes modifications » ne partent que si vous les avez activés (consentement), et chacun contient un lien pour ne plus les recevoir. Vous pouvez aussi les couper dans [Mon compte > E-mails](/fr/reglages/emails).
+
+Quelques e-mails de sécurité partent toujours, sans publicité : votre adresse a changé, quelqu’un a voulu la mettre sur un autre compte, votre compte est supprimé, ou il va l’être parce que vous ne venez plus. **Pourquoi** : protéger votre compte (intérêt légitime).
 
 ### Erreurs techniques et sécurité
 
@@ -79,7 +82,8 @@ Quand des données quittent l’Union européenne, le transfert s’appuie sur l
 
 Vous pouvez à tout moment accéder à vos données, les corriger, les effacer, les exporter, vous opposer à un traitement ou en demander la limitation. Le plus simple :
 
-- **exporter** : [Réglages › Mes données](/fr/reglages/donnees), fichier JSON ;
+- **corriger** : votre nom, votre adresse et vos connexions, dans [Mon compte](/fr/compte) ;
+- **exporter** : [Mes données](/fr/reglages/donnees), une page à lire ou un fichier JSON complet ;
 - **tout effacer** : [Supprimer mon compte](/fr/reglages/supprimer), immédiat ;
 - pour le reste : [contact@wikicook.fr](mailto:contact@wikicook.fr). Nous répondons sous un mois.
 

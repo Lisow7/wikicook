@@ -24,11 +24,18 @@ export default async function PageReglages({ params }: PageProps<"/[locale]/regl
   setRequestLocale(locale);
   const t = await getTranslations("Reglages");
   const tc = await getTranslations("Carnet");
+  const tm = await getTranslations("MonCompte");
   return (
     <>
-      <EnTetePage actif="carnet" retour="/carnet" libelleRetour={tc("retour")} titre={t("titre")} />
+      <EnTetePage
+        actif="carnet"
+        retour="/carnet"
+        libelleRetour={tc("retour")}
+        retourConnecte={tm("retour")}
+        titre={t("titre")}
+      />
       <main className={styles.page}>
-        <CompteReglages />
+        <CompteReglages monCompte={tm("titre")} />
         <Reglages table={<LienMaTable />} />
       </main>
     </>

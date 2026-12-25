@@ -7,7 +7,7 @@ import { envoyer, lireCompte, nomFournisseur, type EtatCompte } from "@/lib/comp
 import { suiteValide } from "@/lib/compte/suite";
 import styles from "../compte.module.css";
 
-type Erreur = "" | "pseudo" | "age" | "indisponible";
+type Erreur = "" | "pseudo" | "reserve" | "age" | "indisponible";
 
 export function Bienvenue({ langue }: { langue: "fr" | "en" }) {
   const t = useTranslations("Compte");
@@ -46,7 +46,7 @@ export function Bienvenue({ langue }: { langue: "fr" | "en" }) {
     setEnvoi(false);
     if (r.statut === 200) {
       continuer();
-    } else if (r.erreur === "age" || r.erreur === "pseudo") {
+    } else if (r.erreur === "age" || r.erreur === "pseudo" || r.erreur === "reserve") {
       setErreur(r.erreur);
     } else if (r.statut === 401) {
       setCompte({ connecte: false });
@@ -89,14 +89,14 @@ export function Bienvenue({ langue }: { langue: "fr" | "en" }) {
           onChange={(e) => setPseudo(e.target.value)}
           maxLength={40}
           autoComplete="nickname"
-          aria-invalid={erreur === "pseudo"}
+          aria-invalid={erreur === "pseudo" || erreur === "reserve"}
           aria-describedby="pseudo-aide"
         />
         <small id="pseudo-aide">{t("pseudoAide")}</small>
       </label>
-      {erreur === "pseudo" ? (
+      {erreur === "pseudo" || erreur === "reserve" ? (
         <p className={styles.messageErreur} role="alert">
-          {t("pseudoErreur")}
+          {t(erreur === "pseudo" ? "pseudoErreur" : "pseudoErreurReserve")}
         </p>
       ) : null}
       <label className={styles.case}>

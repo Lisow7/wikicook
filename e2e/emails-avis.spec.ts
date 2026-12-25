@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// Jalon 6, Réglages > E-mails et désinscription (planche J6 A6-A7). Compte créé en vrai par le
+// Jalon 6, Mon compte > E-mails et désinscription (planche J6 A6-A7). Compte créé en vrai par le
 // code reçu dans Mailpit ; l'envoi lui-même (adresse, droits, désinscription par jeton) est
 // testé par pgTAP (avis_email.test.sql) et les modèles par vitest.
 const MAILPIT = "http://127.0.0.1:54324";
@@ -44,7 +44,7 @@ test("choisir ses e-mails : désactivés par défaut, enregistrés tout de suite
 }, testInfo) => {
   const email = `avis-${testInfo.project.name}-${Date.now()}@exemple.test`;
   await creerCompte(page, email);
-  await page.goto("/fr/reglages");
+  await page.goto("/fr/compte");
   await page.getByRole("link", { name: /E-mails/ }).click();
   await expect(page).toHaveURL(/\/fr\/reglages\/emails/);
   await expect(page.getByText(email)).toBeVisible();

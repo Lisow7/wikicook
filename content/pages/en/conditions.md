@@ -1,7 +1,7 @@
 ---
 titre: Terms of use
 description: The site’s rules, the licence for its texts and what we promise (or not).
-maj: 2026-12-24
+maj: 2026-12-25
 essentiel:
   - "WikiCook is **free**, and everything works **without an account**."
   - "What you write stays yours, but anyone can reuse it by crediting WikiCook (**CC BY-SA 4.0**)."
@@ -35,7 +35,7 @@ An account that repeatedly publishes clearly illegal content, or abuses reports,
 
 ## Accounts
 
-You must be 15 or over to create an account. You sign in with Google, Discord or a code sent by email: we keep no passwords. You can delete your account at any time, immediately, in [Settings](/en/settings).
+You must be 15 or over to create an account. You sign in with Google, Discord or a code sent by email: we keep no passwords. You can delete your account at any time, immediately, in [My account](/en/account). An account with no visit for two years is deleted, after an email sent 30 days before.
 
 ## Liability
 

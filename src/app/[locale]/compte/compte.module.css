@@ -326,3 +326,79 @@ a.contour {
   opacity: 0.6;
   cursor: default;
 }
+
+/* Mon compte et ses pages (planche du 2026-12-25). */
+.coupe {
+  overflow-wrap: anywhere;
+}
+
+.large {
+  width: 100%;
+  margin-top: var(--e-3);
+}
+
+.apercu,
+.confirmation {
+  margin-top: var(--e-5);
+  padding: var(--e-3) var(--e-4);
+  border: 1px solid var(--filet);
+  border-radius: var(--arrondi-champ);
+  background: var(--surface);
+  line-height: 1.4;
+}
+
+.confirmation {
+  border: 1.5px solid var(--etat-urgent);
+}
+
+.apercu p,
+.confirmation p {
+  margin: 0;
+}
+
+.apercu p + p,
+.confirmation p + p {
+  margin-top: var(--e-1);
+}
+
+.apercu small {
+  color: var(--galet);
+  font-size: 14px;
+}
+
+.connexions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.connexions li > span:first-child {
+  min-width: 0;
+  padding: var(--e-2) 0;
+}
+
+.connexions li > :last-child {
+  flex: none;
+}
+
+.messageOk {
+  margin: var(--e-2) 0;
+  font-weight: 700;
+}
+
+.messageOk:empty,
+.messageErreur:empty {
+  display: none;
+}
+
+.caseSuite {
+  margin-top: var(--e-2);
+}
+
+a.lienBouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-decoration: none;
+}
