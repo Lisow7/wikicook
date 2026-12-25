@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "epinard"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Épinard"
+autres_noms: []
+definition: "Feuilles vertes qui fondent en une minute : 1 kg de feuilles crues en donne environ 200 g cuites."
+wikidata: "Q81464"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Feuilles vertes et croquantes, sans taches jaunes."
+saison: "De mars à mai, puis à l’automne."
+conservation: "2 jours au réfrigérateur, dans un sachet."
+remplacer:
+  - par: []
+    texte: "Blettes, le vert seulement"
+    pour: "250 g"
+    ratio: "250 g"
+    effet: "Goût plus terreux, 2 min de cuisson en plus."
+voir_aussi: []

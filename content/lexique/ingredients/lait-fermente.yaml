@@ -1,0 +1,32 @@
+# Entrée du lexique (format : content/README.md).
+slug: "lait-fermente"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Lait fermenté"
+autres_noms:
+  - texte: "lait ribot"
+  - texte: "babeurre"
+  - texte: "lben"
+    precision: "arabe"
+definition: "Lait épaissi par des ferments, frais et acidulé. Il fait gonfler les pancakes et attendrit les viandes."
+wikidata: "Q106612"
+regions: []
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+vegetarien: true
+vegan: false
+conservation: "Au réfrigérateur jusqu’à la date indiquée ; ouvert, 3 jours."
+remplacer:
+  - par: [lait, citron]
+    texte: "Lait et jus de citron, 10 min de repos"
+    pour: "40 cl"
+    ratio: "38 cl + 2 c. à soupe"
+    effet: "Presque identique en pâtisserie."
+  - par: [yaourt, eau]
+    texte: "Yaourt délayé à l’eau"
+    pour: "40 cl"
+    ratio: "30 cl + 10 cl"
+    effet: "Un peu plus épais."
+voir_aussi: [yaourt]

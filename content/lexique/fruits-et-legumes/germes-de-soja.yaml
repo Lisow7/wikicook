@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "germes-de-soja"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Germes de haricot mungo"
+autres_noms:
+  - texte: "germes de soja"
+  - texte: "pousses de soja"
+definition: "Jeunes pousses blanches et croquantes. On les vend sous le nom de « soja », mais ce sont le plus souvent des haricots mungo."
+regions: [asie-de-l-est, asie-du-sud-est]
+vegetarien: true
+vegan: true
+choisir: "Blancs, fermes, sans odeur."
+conservation: "1 jour au réfrigérateur, dans l’eau froide."
+bon_a_savoir: "Crus, ils peuvent porter des bactéries : pour les femmes enceintes, les jeunes enfants et les personnes fragiles, ébouillantez-les 1 min."
+remplacer:
+  - par: []
+    texte: "Chou blanc en fines lanières"
+    pour: "120 g"
+    ratio: "120 g"
+    effet: "Croquant proche, goût plus marqué."
+voir_aussi: []

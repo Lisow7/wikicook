@@ -2,7 +2,7 @@
  * Étiquettes pratiques d'un mot du lexique (planche F16, C1) : où le ranger et quand l'acheter,
  * lus dans ses textes. La phrase entière reste dans « En pratique » : l'étiquette la résume.
  */
-import { normaliser } from "../contenu/lexique.ts";
+import { normaliser } from "./normaliser.ts";
 
 export const LIEUX = [
   "hors-frigo",
@@ -42,9 +42,9 @@ export function lieuxDe(conservation: string): Lieu[] {
   }).slice(0, 2);
 }
 
-/** « De juillet à septembre. » → « Juillet à septembre » ; rien si la saison dure toute l'année. */
+/** « De juillet à septembre. », « D’août à mars. » → « Juillet à septembre », « Août à mars » ; rien si la saison dure toute l'année. */
 export function saisonCourte(saison: string): string | null {
-  const mois = /^(?:De|From) (\p{L}+ (?:à|to) \p{L}+)\.$/u.exec(saison)?.[1];
+  const mois = /^(?:De |D’|From )(\p{L}+ (?:à|to) \p{L}+)\.$/u.exec(saison)?.[1];
   return mois ? mois.charAt(0).toLocaleUpperCase("fr") + mois.slice(1) : null;
 }
 
@@ -63,22 +63,30 @@ const AILLEURS = new Set([
   "Antilles",
   "Inde",
   "La Réunion",
+  "Maroc",
+  "Pérou",
+  "Québec",
   "monde arabe",
   "anglais",
   "arabe",
+  "berbère",
   "chinois",
   "espagnol",
   "gujarati",
   "hindi",
   "indonésien",
   "italien",
+  "japonais",
   "malais",
+  "portugais",
   "tamoul",
   "thaï",
+  "vietnamien",
   "yoruba",
   "Americas",
   "Arab world",
   "Arabic",
+  "Amazigh",
   "Caribbean",
   "Chinese",
   "English",
@@ -87,11 +95,17 @@ const AILLEURS = new Set([
   "India",
   "Indonesian",
   "Italian",
+  "Japanese",
   "Malay",
+  "Morocco",
   "North America",
+  "Peru",
+  "Portuguese",
+  "Quebec",
   "Spanish",
   "Tamil",
   "Thai",
+  "Vietnamese",
   "Yoruba",
 ]);
 

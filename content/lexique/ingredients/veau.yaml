@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "veau"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Veau"
+autres_noms:
+  - texte: "viande de veau"
+  - texte: "épaule de veau"
+  - texte: "flanchet"
+definition: "Viande de jeune bovin, claire et douce. L’épaule, le flanchet et le tendron deviennent fondants en mijotant à petits frémissements."
+wikidata: "Q957434"
+regions: [europe]
+vegetarien: false
+vegan: false
+choisir: "Chair rosée, gras blanc et nacré."
+conservation: "Cru, 3 jours au réfrigérateur dans la partie la plus froide."
+remplacer:
+  - par: []
+    texte: "Dinde ou épaule d’agneau"
+    pour: "1 kg"
+    ratio: "1 kg"
+    effet: "La dinde cuit en 45 min ; l’agneau a un goût plus fort."
+voir_aussi: [boeuf, bouquet-garni]

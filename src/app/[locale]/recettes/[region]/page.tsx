@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Plat } from "@/components/Plat/Plat";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -72,8 +73,10 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
         bande={`var(--region-${region.id})`}
         retour={{ href: "/", nom: tr("accueil") }}
       />
-      <main className={styles.page}>
-        <h1>{region[locale].nom}</h1>
+      <main>
+        <div className={styles.nappe} data-nappe={region.id}>
+          <h1>{region[locale].nom}</h1>
+        </div>
         <div className={styles.colonnes}>
           {fiches.length ? (
             <ul className={styles.recettes} data-liste-table>
@@ -81,7 +84,7 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
               {fiches.map((f) => {
                 const bilan = bilanDe(f);
                 return (
-                  <li key={f.slug} data-pas-pour={pasPour(bilan)}>
+                  <li key={f.slug} className={styles.recette} data-pas-pour={pasPour(bilan)}>
                     <h2>
                       <Link
                         prefetch={false}
@@ -94,6 +97,7 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
                       </Link>
                     </h2>
                     <p>{f.accroche}</p>
+                    <Plat petit slug={f.slug} />
                     <ul className={etiquette.liste}>
                       <li>
                         <Etiquette genre="pratique" picto={<Picto nom="horloge" />}>

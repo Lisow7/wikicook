@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pecorino"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pecorino romano"
+autres_noms: []
+definition: "Fromage italien au lait de brebis, dur, très salé et un peu piquant. C’est celui de la carbonara."
+wikidata: "Q1246024"
+regions: [mediterranee]
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+vegetarien: false
+vegan: false
+conservation: "3 semaines au réfrigérateur, emballé dans un papier."
+bon_a_savoir: "Il est fait avec de la présure animale : il n’est donc pas végétarien."
+remplacer:
+  - par: [parmesan]
+    texte: "Parmesan"
+    pour: "60 g"
+    ratio: "60 g"
+    effet: "Moins salé, plus doux : goûtez et resalez."
+voir_aussi: [parmesan]

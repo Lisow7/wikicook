@@ -3,18 +3,13 @@
     "description": "Les recettes du monde, vérifiées et adaptées à votre table."
   },
   "Accueil": {
-    "titre": "Qu’est-ce qu’on cuisine ?",
+    "titre": "Qu’est-ce qu’on cuisine<moment></moment> ?",
+    "moment": {
+      "midi": "ce midi",
+      "soir": "ce soir"
+    },
     "promesse": "Les recettes du monde, sourcées et adaptées à votre table.",
-    "raccourcis": "Par où commencer",
     "chercher": "Chercher une recette ou un ingrédient",
-    "avecCeQueJai": "Cuisiner avec ce que j’ai",
-    "lexique": "Parcourir le lexique",
-    "parRegion": "Par région",
-    "fiches": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}",
-    "toutVoir": "Tout voir",
-    "minutes": "{n} min",
-    "recettes": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}",
-    "lesRecettes": "Les recettes",
     "choisir": "Choisir une recette",
     "choix": {
       "rapide": "30 min max",
@@ -22,9 +17,27 @@
       "vegan": "Végan",
       "prix": "Petit prix"
     },
-    "voirRegions": "Voir les régions",
+    "effacerChoix": "Effacer les choix",
+    "lesRecettes": "Les recettes",
+    "recettes": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}",
+    "minutes": "{n} min",
+    "plateau": "Le plateau des recettes",
+    "precedent": "Plat précédent",
+    "suivant": "Plat suivant",
+    "voirRecette": "Voir la recette",
+    "auHasard": "Au hasard",
+    "pasPourTable": "Pas pour votre table",
+    "toutes": "Toutes les recettes",
     "maTable": "Ma table",
-    "maTableAide": "régime, allergies"
+    "maTableAide": "régime, allergies",
+    "regions": "Où part-on manger ?",
+    "main": "Qu’avez-vous sous la main ?",
+    "mainVide": "Touchez un ingrédient.",
+    "mainAvec": "avec {liste}",
+    "mainRien": "Rien avec tout ça",
+    "mainProches": "Des recettes s’en approchent.",
+    "mainVoir": "Voir les recettes",
+    "mot": "Le mot du jour"
   },
   "Navigation": {
     "principale": "Navigation principale",
@@ -43,7 +56,8 @@
     "compteCourt": "Compte",
     "retour": "Retour :",
     "cuisiner": "Cuisiner",
-    "fiches": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}"
+    "fiches": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}",
+    "recettes": "Recettes"
   },
   "Introuvable": {
     "titre": "Page introuvable",
@@ -135,6 +149,7 @@
     "bonASavoir": "Bon à savoir",
     "conservation": "Garder les restes",
     "siCaRate": "Si ça rate",
+    "autreSouci": "Un autre souci ? Sauver mon plat",
     "remplacer": "Remplacer",
     "sources": "Sources",
     "niveauSource": "niveau {niveau}",
@@ -194,6 +209,7 @@
     "vegetarien": "Végétarien",
     "attentions": {
       "oeuf": "Œuf peu cuit",
+      "cru": "Servi cru",
       "riz": "Riz : vite au frais",
       "piment": "Piment fort",
       "cuire": "À bien cuire"
@@ -390,7 +406,9 @@
     "eviterBouton": "Régler ma table",
     "eviterPrudence": "Vos choix restent sur cet appareil. En cas d’allergie, lisez toujours l’étiquette des produits.",
     "eviterRemplacer": "Ce que vous pouvez remplacer",
-    "memeQuantite": "même quantité"
+    "memeQuantite": "même quantité",
+    "toutesTitre": "Toutes les recettes",
+    "toutesTexte": "La carte entière : entrées, plats, desserts, à trier comme vous voulez."
   },
   "Avec": {
     "titre": "Avec ce que j’ai",
@@ -496,6 +514,60 @@
     "ingredients": "On y cuisine avec",
     "gestes": "Mots à connaître",
     "suite": "{n, plural, one {autre} other {autres}}"
+  },
+  "Toutes": {
+    "titre": "Toutes les recettes",
+    "description": "Entrées, plats, accompagnements et desserts du monde entier, à trier par temps, régime, difficulté ou pays.",
+    "type": "Type de plat",
+    "tout": "Tout",
+    "types": {
+      "entree": "Entrées",
+      "plat": "Plats",
+      "accompagnement": "Accompagnements",
+      "dessert": "Desserts",
+      "boisson": "Boissons",
+      "base": "Bases"
+    },
+    "filtrer": "Filtrer",
+    "fermer": "Fermer",
+    "filtresPoses": "{n, plural, one {# filtre posé} other {# filtres posés}}",
+    "filtres": {
+      "temps": "Temps total",
+      "regime": "Régime",
+      "niveau": "Difficulté",
+      "pays": "Pays"
+    },
+    "choix": {
+      "temps": {
+        "30": "30 min max",
+        "60": "1 h max"
+      },
+      "regime": {
+        "vegetarien": "Végétarien",
+        "vegan": "Végan"
+      },
+      "niveau": {
+        "facile": "Facile",
+        "moyen": "Moyen",
+        "difficile": "Difficile"
+      }
+    },
+    "trier": "Trier",
+    "tris": {
+      "rapide": "Les plus rapides",
+      "nom": "De A à Z",
+      "pays": "Par pays"
+    },
+    "enlever": "Enlever le filtre {nom}",
+    "effacer": "Effacer",
+    "voir": "{n, plural, =0 {Aucune recette} one {Voir # recette} other {Voir # recettes}}",
+    "recettes": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}",
+    "minutes": "{n} min",
+    "heures": "{h} h{m, plural, =0 {} other { {m, number, ::00}}}",
+    "repos": "+ repos",
+    "rienTitre": "Rien avec tout ça",
+    "rienTexte": "Enlevez un filtre pour revoir des recettes.",
+    "toutEnlever": "Enlever les filtres"
   },
   "Carnet": {
     "partoutTitre": "Retrouvez ce carnet partout",
@@ -632,7 +704,7 @@
     "surCompte": "Sur votre compte",
     "compte1": "Nom affiché, adresse e-mail, connexions",
     "compte2": "Carnet : favoris, collections, courses, nombre de personnes",
-    "compte3": "Modifications, signalements et notes",
+    "compte3": "Modifications, signalements, notes et recettes demandées",
     "compte4": "Choix d’e-mails, dates des accords et de la dernière visite",
     "appareilSeul": "Sur cet appareil seulement",
     "appareil": "Sur cet appareil",
@@ -846,7 +918,7 @@
       "reste": "Reste sur le wiki",
       "reste1": "Vos modifications publiées, signées « ancien membre » (licence CC BY-SA)",
       "restePubliees": "{n, plural, one {Votre modification publiée, signée} other {Vos # modifications publiées, signées}} « ancien membre » (licence CC BY-SA)",
-      "reste2": "Vos signalements et vos notes, sans votre nom",
+      "reste2": "Vos signalements, vos notes et vos recettes demandées, sans votre nom",
       "sauvegardes": "Une copie chiffrée reste jusqu’à 90 jours dans les sauvegardes. Si vous avez signalé un contenu illicite, votre nom et votre e-mail sont gardés un an après la décision.",
       "avant": "Télécharger mes données avant",
       "vider": "Vider aussi cet appareil",
@@ -897,6 +969,7 @@
     "signalements": "Mes signalements",
     "numero": "n° {n}",
     "notes": "Mes notes",
+    "demandes": "Mes recettes demandées",
     "etoiles": "{n, plural, one {# étoile} other {# étoiles}}",
     "appareil": "Sur cet appareil seulement",
     "personnes": "Personnes à table",
@@ -1010,7 +1083,7 @@
   },
   "Participation": {
     "titre": "Ma participation",
-    "description": "Vos signalements et leur suivi.",
+    "description": "Vos signalements, vos recettes demandées et leur suivi.",
     "retour": "Carnet",
     "signalements": "Signalements",
     "contributions": "Contributions",
@@ -1062,7 +1135,19 @@
     "contesterFini": "Cette décision ne peut plus être contestée.",
     "contesterTrop": "Vous avez déjà contesté 5 fois aujourd’hui. Réessayez demain.",
     "contesterPanne": "Pas envoyé : le serveur ne répond pas. Votre texte est gardé ici.",
-    "votreContestation": "Votre contestation"
+    "votreContestation": "Votre contestation",
+    "demandes": "Recettes demandées",
+    "videDemandes": "Aucune recette demandée. S’il vous manque un plat, dites-le à l’ardoise.",
+    "voix": "{n, plural, one {# voix} other {# voix}}",
+    "demandesStatuts": {
+      "pending": "Bientôt lue",
+      "listed": "À l’ardoise",
+      "writing": "En train d’être écrite",
+      "published": "En ligne",
+      "refused": "Écartée"
+    },
+    "voirRecette": "Voir la recette",
+    "voirArdoise": "Voir l’ardoise"
   },
   "Modifier": {
     "titre": "Modifier",
@@ -1264,7 +1349,8 @@
       "attend": "Quelqu’un attend",
       "auteur": "En attente de l’auteur",
       "fiches": "Fiches à vérifier",
-      "directes": "Publié sans relecture"
+      "directes": "Publié sans relecture",
+      "plats": "Recettes demandées"
     },
     "septJours": "7 jours",
     "avancement": "{n} sur {total} {n, plural, one {vérifiée} other {vérifiées}}",
@@ -1455,7 +1541,41 @@
       "aideAuteur": "{auteur} recevrait ce message et pourrait contester.",
       "aideClasser": "La personne lirait ce message et pourrait contester.",
       "corrige": "Corrigé. La personne recevrait un merci.",
-      "demandee": "Question posée, pour de faux."
+      "demandee": "Question posée, pour de faux.",
+      "aidePersonne": "La personne lirait ce message dans « Ma participation »."
+    },
+    "plat": {
+      "phrase": "On demande « {nom} ».",
+      "personnes": "{n, plural, one {# personne} other {# personnes}}",
+      "sansPays": "pays non précisé",
+      "ressembleDemande": "Ressemble à « {nom} », déjà à l’ardoise.",
+      "ressembleRecette": "Ressemble à « {nom} », déjà sur le site.",
+      "afficher": "Afficher",
+      "afficherAPart": "Afficher à part",
+      "reunir": "Réunir avec {nom}",
+      "cEst": "C’est « {nom} »",
+      "ecarter": "Écarter",
+      "ecarterParce": "Écarter, parce que…",
+      "affichee": "« {nom} » est à l’ardoise.",
+      "reunie": "Réunie avec « {nom} ».",
+      "reliee": "Reliée à la recette « {nom} ».",
+      "ecartee": "Écartée : {raison}.",
+      "raisons": {
+        "plat": "Pas un plat",
+        "vague": "Pas assez précis",
+        "deja": "Déjà sur le site",
+        "spam": "Spam ou hors sujet"
+      },
+      "raisonsTextes": {
+        "plat": "Nous n’avons pas reconnu de recette dans ce nom.",
+        "vague": "Pouvez-vous redemander avec le nom exact du plat ?",
+        "deja": "Cette recette existe déjà, sous un autre nom.",
+        "spam": "Cette demande n’a pas de rapport avec la cuisine."
+      },
+      "ardoise": "À l’ardoise : {n, plural, one {# recette demandée} other {# recettes demandées}}",
+      "jeLEcris": "Je l’écris",
+      "retirer": "Retirer",
+      "retirerNom": "Retirer « {nom} »"
     }
   },
   "Decider": {
@@ -1631,5 +1751,96 @@
     "modifier": "Modifier la fiche d’essai",
     "quitter": "Quitter le bac à sable",
     "retour": "‹ Retour au bac à sable"
+  },
+  "Ardoise": {
+    "titre": "À l’ardoise",
+    "description": "Les recettes que vous demandez, avec le nombre de voix. Les plus demandées sont écrites en premier. Sans compte.",
+    "intro": "Les recettes que vous demandez. Les premières de la liste sont écrites en premier.",
+    "retour": "Toutes les recettes",
+    "vide": "Rien n’est encore demandé. À vous de commencer !",
+    "fermee": "L’ardoise n’est pas encore accrochée. Revenez dans quelques jours.",
+    "moiAussi": "Moi aussi",
+    "jeLaVeux": "Je la veux",
+    "enTrain": "En train d’être écrite",
+    "demanderPremiere": "Demander une recette",
+    "demanderAutre": "Demander une autre recette",
+    "suivre": "Suivre mes demandes",
+    "noteeTitre": "C’est noté : {nom}.",
+    "noteeTexte": "Un relecteur l’affichera ici après l’avoir lue.",
+    "dejaTitre": "« {nom} » est déjà à l’ardoise.",
+    "dejaTexte": "Votre voix est comptée.",
+    "enLigneTitre": "« {nom} » est déjà sur le site.",
+    "enLigneLien": "Voir la recette",
+    "attenteTitre": "Pas de réseau.",
+    "attenteTexte": "Votre demande est gardée ici : {nom}.",
+    "attenteSuite": "Elle partira au retour de la connexion.",
+    "form": {
+      "titre": "Je veux cette recette",
+      "nom": "Nom du plat",
+      "pays": "Pays ou région (facultatif)",
+      "info": "Sans compte. Un relecteur lit chaque demande avant de l’afficher.",
+      "envoyer": "Envoyer ma demande",
+      "envoi": "Envoi…",
+      "fermer": "Fermer",
+      "nomRequis": "Écrivez le nom du plat.",
+      "dejaEnLigne": "Cette recette est déjà sur le site.",
+      "dejaDemandee": "{n, plural, one {# personne la demande déjà.} other {# personnes la demandent déjà.}}"
+    },
+    "tropTitre": "Vous avez de l’appétit !",
+    "tropTexte": "Dix demandes aujourd’hui, c’est le maximum. Revenez demain, ou votez pour celles des autres.",
+    "voirArdoise": "Voir l’ardoise",
+    "echecs": {
+      "trop": "Vous avez beaucoup voté aujourd’hui. Réessayez demain.",
+      "robot": "Vérification anti-robot ratée. Réessayez ; si ça bloque encore, désactivez un bloqueur de publicités pour ce site.",
+      "format": "Vérifiez le nom du plat.",
+      "introuvable": "Cette demande n’est plus à l’ardoise. Rechargez la page.",
+      "indisponible": "Le serveur ne répond pas. Réessayez dans un moment.",
+      "horsLigne": "Pas de réseau. Réessayez quand la connexion revient."
+    },
+    "appelTitre": "Votre plat n’y est pas ?",
+    "appelTexte": "Demandez-le. Les plus demandés sont écrits en premier.",
+    "appelBouton": "Je veux une recette",
+    "recherche": {
+      "bientot": "« {q} » arrive peut-être bientôt",
+      "demandent": "{n, plural, one {personne demande déjà} other {personnes demandent déjà}} <b>{nom}</b>.",
+      "demandentPays": "{n, plural, one {personne demande déjà} other {personnes demandent déjà}} <b>{nom}</b> ({pays}).",
+      "jeLaVeuxAussi": "Je la veux aussi",
+      "pasCePlat": "Ce n’est pas ce plat",
+      "comptee": "Votre voix est comptée",
+      "veulent": "{n, plural, one {# personne veut} other {# personnes veulent}} {nom}.",
+      "ecrite": "Quelqu’un écrit <b>{nom}</b> en ce moment.",
+      "texte": "Vérifiez l’orthographe, ou demandez cette recette.",
+      "bouton": "Je veux cette recette"
+    }
+  },
+  "Photo": {
+    "credit": "Photo : {auteur}, {licence}",
+    "en_plus": "Sur la photo, en plus de la recette : {quoi}.",
+    "titre": "Crédit de la photo",
+    "fermer": "Fermer",
+    "oeuvre": "« {titre} », sur Wikimedia Commons. Licence {licence}. Photo recadrée et allégée.",
+    "allergie": "Ce plat a été cuisiné par quelqu’un d’autre. Pour les allergies, fiez-vous à la liste d’ingrédients, pas à l’image.",
+    "origine": "Voir la photo d’origine",
+    "licence": "Lire la licence"
+  },
+  "Sauver": {
+    "titre": "Sauver mon plat",
+    "question": "Qu’est-ce qui cloche ?",
+    "description": "Trop salé, trop liquide, brûlé au fond, riz collant : douze soucis de cuisine et quoi faire tout de suite, conseils vérifiés et sourcés.",
+    "autre": "Un autre souci",
+    "maintenant": "Maintenant",
+    "sinon": "Si ça ne suffit pas",
+    "ensuite": "La prochaine fois",
+    "aSavoir": "Bon à savoir",
+    "recettes": "Dans nos recettes",
+    "plus": "{n, plural, one {Voir # autre recette} other {Voir # autres recettes}}",
+    "allergie": "Quelqu’un est allergique à table ? Vérifiez aussi ce que vous ajoutez.",
+    "sources": "D’où viennent ces conseils",
+    "tourneMal": "Ça tourne mal ?",
+    "avec": "Avec cette recette",
+    "cloche": "Qu’est-ce qui cloche ?",
+    "fermer": "Fermer",
+    "raccourci": "Trop salé, trop liquide, brûlé : quoi faire tout de suite.",
+    "voir": "{nom} ? Voir quoi faire"
   }
 }

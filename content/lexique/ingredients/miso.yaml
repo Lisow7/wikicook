@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "miso"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Miso"
+autres_noms:
+  - texte: "miso blanc"
+    precision: "doux"
+  - texte: "miso rouge"
+    precision: "fort"
+definition: "Pâte de soja fermentée avec du sel et du riz ou de l’orge. Salée et profonde, elle fait la soupe japonaise de tous les jours."
+wikidata: "Q235169"
+regions: [asie-de-l-est]
+allergenes:
+  contient: [soja]
+  peut_contenir: [gluten]
+  note: "Contient du soja, et du gluten quand il est à l’orge."
+vegetarien: true
+vegan: true
+choisir: "Au rayon frais, il a gardé ses ferments. Le blanc est plus doux, le rouge plus salé."
+conservation: "1 an au réfrigérateur, dans une boîte bien fermée."
+bon_a_savoir: "Ne le faites pas bouillir : son parfum s’en va."
+remplacer:
+  - par: []
+    texte: "Doenjang (Corée)"
+    pour: "4 c. à soupe"
+    ratio: "3 c. à soupe"
+    effet: "Plus fort, plus rustique. Contient du soja."
+voir_aussi: [dashi, tofu, wakame]

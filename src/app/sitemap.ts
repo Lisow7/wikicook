@@ -6,6 +6,7 @@ import { PAGES_FIXES } from "@/lib/contenu/pagesFixes";
 import { regionParId, REGIONS, type Langue } from "@/lib/contenu/regions";
 import { leLexique } from "@/lib/data/lexique";
 import { toutesLesFiches } from "@/lib/data/recettes";
+import { lesSoucis } from "@/lib/data/soucis";
 import { ligneOriginale, lignesTraduites, type HrefPage } from "@/lib/referencement/adresses";
 
 /** Fiche ou mot, lu dans sa version anglaise : encore en français, il n'a que son adresse. */
@@ -23,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...lignesTraduites("/"),
     ...lignesTraduites("/avec-ce-que-j-ai"),
+    ...lignesTraduites("/recettes"),
     ...REGIONS.flatMap((r) =>
       lignesTraduites((l) => ({ pathname: "/recettes/[region]", params: { region: r[l].slug } })),
     ),
@@ -37,6 +39,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         f.langue,
       );
     }),
+    ...lignesTraduites("/sauver"),
+    ...lesSoucis().flatMap(({ adresse }) =>
+      lignesTraduites((l) => ({ pathname: "/sauver/[souci]", params: { souci: adresse[l] } })),
+    ),
     ...lignesTraduites("/lexique"),
     ...CATEGORIES.flatMap((c) =>
       lignesTraduites({ pathname: "/lexique/[slug]", params: { slug: c } }),

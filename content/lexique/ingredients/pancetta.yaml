@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pancetta"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pancetta"
+autres_noms: []
+definition: "Poitrine de porc italienne, salée et séchée, rarement fumée. Elle fond en douceur dans les sauces et les ragoûts."
+wikidata: "Q538296"
+regions: [mediterranee]
+vegetarien: false
+vegan: false
+conservation: "Au réfrigérateur, emballée ; ouverte, 4 jours."
+remplacer:
+  - par: [lardons]
+    texte: "Lardons non fumés"
+    pour: "100 g"
+    ratio: "100 g"
+    effet: "Un peu plus salés, moins parfumés."
+voir_aussi: [guanciale, lardons]

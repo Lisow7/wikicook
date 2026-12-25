@@ -207,6 +207,17 @@
   cursor: pointer;
 }
 
+/* ——— Recettes demandées, déjà à l'ardoise ——— */
+
+.ardoise {
+  margin-top: var(--e-5);
+}
+
+.ardoise summary {
+  display: list-item;
+  padding: 10px 0;
+}
+
 /* ——— Fiches à vérifier, publié sans relecture ——— */
 
 .avancement {

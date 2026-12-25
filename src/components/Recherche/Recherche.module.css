@@ -111,6 +111,22 @@
   text-decoration: none;
 }
 
+/* Une recette : son dessin à gauche, tout le texte aligné à droite. */
+.resultat:has(> img) {
+  position: relative;
+  align-content: center;
+  min-height: 72px;
+  padding-left: 76px;
+}
+
+.resultat > img {
+  position: absolute;
+  top: var(--e-2);
+  left: 0;
+  width: 64px;
+  height: 64px;
+}
+
 .resultat:hover .titre {
   text-decoration: underline;
 }
@@ -354,6 +370,14 @@
   background: var(--surface-2);
   color: var(--encre);
   text-decoration: none;
+}
+
+/* « Sauver mon plat » : sa casserole à la place de l'icône. */
+.raccourci > img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-left: -4px;
 }
 
 .raccourci > span:first-child {

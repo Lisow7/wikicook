@@ -1,0 +1,32 @@
+# Entrée du lexique (format : content/README.md).
+slug: "paneer"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Paneer"
+autres_noms:
+  - texte: "panir"
+    precision: "autre écriture"
+definition: "Fromage frais indien, ferme et doux, caillé au citron. Il ne fond pas : il se dore à la poêle."
+wikidata: "Q1139546"
+regions: [asie-du-sud]
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+  note: "Contient du lait."
+vegetarien: true
+vegan: false
+conservation: "3 jours au réfrigérateur une fois ouvert, dans l’eau froide."
+bon_a_savoir: "Trempez les dés dorés 10 min dans l’eau chaude : ils redeviennent tendres."
+remplacer:
+  - par: [tofu]
+    texte: "Tofu ferme"
+    pour: "250 g"
+    ratio: "250 g"
+    effet: "Sans lait. Plus neutre : salez-le. Contient du soja."
+  - par: []
+    texte: "Halloumi"
+    pour: "250 g"
+    ratio: "200 g"
+    effet: "Beaucoup plus salé, plus élastique. Contient du lait."
+voir_aussi: [epinard, ghee]

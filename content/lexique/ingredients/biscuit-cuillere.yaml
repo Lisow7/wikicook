@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "biscuit-cuillere"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Biscuit à la cuillère"
+autres_noms:
+  - texte: "boudoir"
+    precision: "proche"
+  - texte: "savoiardi"
+    precision: "italien"
+  - texte: "biscuit à la cuiller"
+definition: "Biscuit long et léger, à l’œuf et au blé, qui boit bien les sirops et le café."
+regions: []
+allergenes:
+  contient: [gluten, oeufs]
+  peut_contenir: [lait, fruits-a-coque]
+  note: "Contient du blé et de l’œuf. Certains contiennent du lait ou des traces de fruits à coque."
+vegetarien: true
+vegan: false
+conservation: "Au placard, paquet bien fermé."
+remplacer:
+  - par: []
+    texte: "Génoise en tranches"
+    pour: "250 g"
+    ratio: "250 g"
+    effet: "Plus moelleuse : trempez-la à peine."
+voir_aussi: []

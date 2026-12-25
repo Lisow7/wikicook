@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "gelatine"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Gélatine"
+autres_noms:
+  - texte: "feuille de gélatine"
+definition: "Protéine animale, souvent de porc, qui fait prendre les crèmes froides. Une feuille pèse 2 g."
+wikidata: "Q179254"
+regions: []
+allergenes:
+  contient: []
+  peut_contenir: [poissons]
+  note: "Certaines gélatines sont faites avec du poisson, un allergène majeur : lisez l’étiquette."
+vegetarien: false
+vegan: false
+conservation: "2 ans dans une boîte fermée, au sec."
+bon_a_savoir: "Trempez-la dans l’eau froide, puis fondez-la dans un liquide chaud, sans bouillir."
+remplacer:
+  - par: []
+    texte: "Agar-agar"
+    pour: "6 g"
+    ratio: "1,5 g"
+    effet: "Végétal. À faire bouillir 2 min ; texture plus cassante."
+voir_aussi: [creme]

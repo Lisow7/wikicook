@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pain-a-burger"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pain à burger"
+autres_noms:
+  - texte: "bun"
+  - texte: "pain à hamburger"
+  - texte: "pain brioché"
+definition: "Petit pain rond et moelleux, souvent enrichi de lait, de beurre ou d’œuf, parfois couvert de sésame."
+regions: [ameriques]
+allergenes:
+  contient: [gluten]
+  peut_contenir: [lait, oeufs, sesame, soja]
+  note: "Contient du blé. Le lait, les œufs et le sésame sont très fréquents : lisez l’étiquette."
+vegetarien: true
+vegan: false
+conservation: "3 jours dans son sachet ; 2 mois au congélateur."
+remplacer:
+  - par: [pain]
+    texte: "Pain de campagne grillé"
+    pour: "4 pains"
+    ratio: "8 tranches"
+    effet: "Plus ferme, à couper fin."
+voir_aussi: [pain]

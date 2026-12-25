@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "farine-de-mais-precuite"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Farine de maïs précuite"
+autres_noms:
+  - texte: "harina P.A.N."
+    precision: "marque"
+  - texte: "masarepa"
+    precision: "Colombie"
+definition: "Maïs cuit, séché puis moulu. Elle boit l’eau tiède et devient une pâte en cinq minutes : c’est la base des arepas."
+regions: [ameriques]
+allergenes:
+  contient: []
+  peut_contenir: [gluten]
+  note: "Le maïs n’a pas de gluten, mais des traces sont possibles : lisez l’étiquette."
+vegetarien: true
+vegan: true
+choisir: "« Harina de maíz precocida » sur le paquet. Ni polenta, ni fécule, ni farine à tortillas."
+conservation: "1 an dans une boîte fermée, au sec."
+remplacer:
+  - par: []
+    texte: "Polenta instantanée mixée fin"
+    pour: "250 g"
+    ratio: "250 g"
+    effet: "Dépannage : pâte plus fragile."
+voir_aussi: [mais, tortilla-de-mais]

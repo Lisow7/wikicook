@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pate-feuilletee"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pâte feuilletée"
+autres_noms:
+  - texte: "feuilletage"
+definition: "Pâte pliée avec du beurre en dizaines de couches. Au four, la vapeur les sépare et la pâte gonfle."
+wikidata: "Q29221"
+regions: [europe, mediterranee]
+allergenes:
+  contient: [gluten, lait]
+  peut_contenir: [oeufs, soja]
+  note: "Contient du blé, et du lait quand elle est au beurre."
+vegetarien: true
+vegan: false
+choisir: "Pur beurre : meilleur goût, et elle lève mieux."
+conservation: "2 mois au congélateur ; crue, 2 jours au réfrigérateur."
+bon_a_savoir: "Gardez-la froide jusqu’au four."
+remplacer:
+  - par: [pate-filo]
+    texte: "Pâte filo beurrée"
+    pour: "230 g"
+    ratio: "100 g"
+    effet: "Plus légère, très croustillante. Contient du gluten."
+voir_aussi: [beurre]

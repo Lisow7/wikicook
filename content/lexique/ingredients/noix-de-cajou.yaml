@@ -1,0 +1,31 @@
+# Entrée du lexique (format : content/README.md).
+slug: "noix-de-cajou"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Noix de cajou"
+autres_noms:
+  - texte: "anacarde"
+definition: "Graine douce et tendre. Mixée, elle épaissit les sauces indiennes et les rend veloutées."
+wikidata: "Q7885904"
+regions: [asie-du-sud, asie-du-sud-est]
+allergenes:
+  contient: [fruits-a-coque]
+  peut_contenir: [arachides]
+  note: "Contient des fruits à coque. Traces d’arachide possibles."
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, au sec, 3 mois."
+bon_a_savoir: "Les noix de cajou peuvent provoquer des allergies graves, même en petite quantité."
+remplacer:
+  - par: []
+    texte: "Poudre d’amande"
+    pour: "50 g"
+    ratio: "50 g"
+    effet: "Un peu moins lisse. Contient des fruits à coque."
+  - par: [creme]
+    texte: "Crème"
+    pour: "50 g"
+    ratio: "5 cl"
+    effet: "Sans fruits à coque, sauce moins épaisse. Contient du lait."
+voir_aussi: []

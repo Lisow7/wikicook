@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "lapin"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Lapin"
+autres_noms: []
+definition: "Viande blanche et maigre, au goût délicat. Le râble sèche vite, les cuisses aiment mijoter."
+wikidata: "Q3556748"
+regions: [europe, mediterranee]
+vegetarien: false
+vegan: false
+conservation: "Cru, 2 jours au réfrigérateur dans la partie la plus froide."
+remplacer:
+  - par: [poulet]
+    texte: "Poulet"
+    pour: "500 g"
+    ratio: "500 g"
+    effet: "Plus gras et plus doux, même temps de cuisson."
+voir_aussi: [poulet]

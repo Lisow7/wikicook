@@ -1,0 +1,31 @@
+# Entrée du lexique (format : content/README.md).
+slug: "wakame"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Wakamé"
+autres_noms:
+  - texte: "fougère de mer"
+definition: "Algue vert sombre, vendue séchée. Dans l’eau, elle gonfle de dix fois et devient soyeuse."
+wikidata: "Q864682"
+regions: [asie-de-l-est]
+allergenes:
+  contient: []
+  peut_contenir: [crustaces, mollusques, poissons]
+  note: "Ramassée en mer, elle peut contenir des traces de crustacés, de mollusques ou de poissons."
+vegetarien: true
+vegan: true
+conservation: "1 an dans un bocal fermé, au sec."
+bon_a_savoir: "Une cuillère à soupe sèche suffit pour quatre bols."
+remplacer:
+  - par: [nori]
+    texte: "Nori en lanières, au moment de servir"
+    pour: "5 g"
+    ratio: "3 g"
+    effet: "Goût plus grillé, moins de mâche."
+  - par: [epinard]
+    texte: "Jeunes pousses d’épinard"
+    pour: "5 g"
+    ratio: "50 g"
+    effet: "Sans le goût de mer."
+voir_aussi: [miso, dashi]

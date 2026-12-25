@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "concombre"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Concombre"
+autres_noms: []
+definition: "Légume très frais, plein d’eau. Salé 20 min puis pressé, il ne détrempe pas les sauces."
+wikidata: "Q2735883"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Ferme d’un bout à l’autre, sans partie molle."
+saison: "De mai à septembre."
+conservation: "5 jours au réfrigérateur."
+remplacer:
+  - par: [courgette]
+    texte: "Petite courgette crue"
+    pour: "1 concombre"
+    ratio: "1 courgette"
+    effet: "Moins juteuse, goût plus neutre."
+voir_aussi: []

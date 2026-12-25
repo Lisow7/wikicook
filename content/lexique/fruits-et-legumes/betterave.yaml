@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "betterave"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Betterave"
+autres_noms:
+  - texte: "betterave rouge"
+definition: "Racine rouge sombre, sucrée, avec un goût de terre. Crue, elle colore tout le bouillon ; cuite, elle se coupe comme du beurre."
+wikidata: "Q165437"
+regions: [europe]
+vegetarien: true
+vegan: true
+choisir: "Petite, ferme, avec une peau lisse."
+saison: "De juin à mars."
+conservation: "2 semaines au réfrigérateur, sans les fanes."
+bon_a_savoir: "Frottez vos doigts avec du citron pour enlever la couleur."
+remplacer:
+  - par: []
+    texte: "Betterave cuite sous vide"
+    pour: "400 g"
+    ratio: "400 g"
+    effet: "À ajouter en fin de cuisson. Couleur plus pâle."
+voir_aussi: [vinaigre, creme-aigre]

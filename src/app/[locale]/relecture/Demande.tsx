@@ -5,8 +5,9 @@ import { useFormatter, useTranslations } from "next-intl";
 import styles from "../modifier/[region]/[slug]/editeur.module.css";
 import r from "./a-faire.module.css";
 import { Changements, DeuxTextes, useLibelle } from "./Difference";
+import { DemandeDePlat } from "./DemandeDePlat";
 import { Raisons, type Raison } from "./Raisons";
-import type { Contestation, Proposition, Signalement } from "./types";
+import type { Contestation, DemandeDeRecette, Proposition, Signalement } from "./types";
 import type { Decision } from "./useDecisions";
 import { useEnvoi } from "./useEnvoi";
 
@@ -17,10 +18,15 @@ import { useEnvoi } from "./useEnvoi";
 
 export type Ligne =
   | { genre: "proposition"; id: string; p: Proposition }
-  | { genre: "signalement"; id: string; s: Signalement };
+  | { genre: "signalement"; id: string; s: Signalement }
+  | { genre: "plat"; id: string; d: DemandeDeRecette };
 
 export const contestationDe = (l: Ligne): Contestation | undefined =>
-  l.genre === "signalement" ? l.s.contestation : l.p.contestation;
+  l.genre === "signalement"
+    ? l.s.contestation
+    : l.genre === "proposition"
+      ? l.p.contestation
+      : undefined;
 
 const REFUS = ["erreur", "source", "sante", "copie", "spam"] as const;
 const CLASSER = ["juste", "deja", "flou", "spam"] as const;
@@ -31,6 +37,7 @@ const TRAITER_ILLICITE = ["retire", "modifie"] as const;
 export function usePhrase() {
   const t = useTranslations("Relecture");
   return (l: Ligne): string => {
+    if (l.genre === "plat") return t("plat.phrase", { nom: l.d.nom });
     if (l.genre === "signalement") {
       const { s } = l;
       const quoi = t(`${s.genre === "illegal" ? "illicites" : "erreurs"}.${s.type}`);
@@ -82,6 +89,12 @@ export function useReperes(maintenant: Date) {
   const reperes = (l: Ligne): string => {
     const contestation = contestationDe(l);
     if (contestation) return [age(contestation.conteste_le), refuse(contestation)].join(" · ");
+    if (l.genre === "plat") {
+      const { cree_le, pays, voix } = l.d;
+      return [age(cree_le), t("plat.personnes", { n: voix }), pays ?? t("plat.sansPays")].join(
+        " · ",
+      );
+    }
     return (
       l.genre === "signalement"
         ? [age(l.s.cree_le), ou(l.s.cible), l.s.statut === "in_progress" ? t("priseEnCharge") : ""]
@@ -260,6 +273,14 @@ export function Demande({
       </>
     );
   }
+
+  if (ligne.genre === "plat")
+    return (
+      <>
+        {meta}
+        <DemandeDePlat d={ligne.d} touches={touches} decider={decider} />
+      </>
+    );
 
   const { p } = ligne;
   const envoi = (decision: string, texte: string, motif?: string) =>

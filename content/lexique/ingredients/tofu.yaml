@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "tofu"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Tofu"
+autres_noms:
+  - texte: "tofu ferme"
+  - texte: "doufu"
+    precision: "chinois"
+definition: "Lait de soja caillé et pressé. Le ferme se dore et garde sa forme ; le soyeux fond dans les soupes."
+wikidata: "Q177378"
+regions: [asie-de-l-est, asie-du-sud-est]
+allergenes:
+  contient: [soja]
+  peut_contenir: []
+  note: "Contient du soja."
+vegetarien: true
+vegan: true
+conservation: "Ouvert, 3 jours au réfrigérateur, dans de l’eau changée chaque jour."
+bon_a_savoir: "Pressez-le 15 min entre deux torchons : il dorera mieux."
+remplacer:
+  - par: [pois-chiche]
+    texte: "Pois chiches cuits"
+    pour: "100 g"
+    ratio: "120 g"
+    effet: "Sans soja, plus farineux."
+voir_aussi: []

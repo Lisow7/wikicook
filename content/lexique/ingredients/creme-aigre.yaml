@@ -1,0 +1,34 @@
+# Entrée du lexique (format : content/README.md).
+slug: "creme-aigre"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Crème aigre"
+autres_noms:
+  - texte: "smetana"
+    precision: "russe et ukrainien"
+  - texte: "sour cream"
+    precision: "anglais"
+definition: "Crème épaissie par des ferments, plus acide que la crème fraîche. Elle adoucit les soupes et les plats épicés."
+wikidata: "Q840171"
+regions: [europe]
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+  note: "Contient du lait."
+vegetarien: true
+vegan: false
+conservation: "Au réfrigérateur ; ouverte, 5 jours."
+bon_a_savoir: "Ajoutez-la dans l’assiette : elle tourne quand elle bout."
+remplacer:
+  - par: [creme]
+    texte: "Crème fraîche épaisse et un filet de citron"
+    pour: "20 cl"
+    ratio: "20 cl"
+    effet: "Plus ronde, presque pareille."
+  - par: [yaourt]
+    texte: "Yaourt grec"
+    pour: "20 cl"
+    ratio: "20 cl"
+    effet: "Plus légère."
+voir_aussi: [creme, yaourt]

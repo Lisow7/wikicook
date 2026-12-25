@@ -16,13 +16,17 @@ import { textesAnglais } from "./traductions";
  * La construction échoue si un ingrédient d'une fiche du dépôt n'a pas son entrée (CA5.4 : chacun
  * est un lien). Une fiche modifiée dans le site peut citer un ingrédient hors lexique : la
  * relecture le signale (alerte « ingrédient non relié ») et la fiche l'affiche sans lien.
+ * Lu une seule fois, comme les fiches du dépôt.
  */
-const original = cache((): Lexique => {
+let duDepot: Lexique | undefined;
+
+function original(): Lexique {
+  if (duDepot) return duDepot;
   const lexique = lireLexique(join(process.cwd(), "content", "lexique"));
   const manques = ingredientsSansEntree(fichesDuDepot(), lexique.entrees);
   if (manques.length) throw new Error(manques.join("\n"));
-  return lexique;
-});
+  return (duDepot = lexique);
+}
 
 /** Le lexique dans la langue demandée ; un mot pas encore traduit reste en français. */
 export const leLexique = cache((langue: Langue): Lexique => {

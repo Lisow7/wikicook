@@ -1,0 +1,32 @@
+# Entrée du lexique (format : content/README.md).
+slug: "crevette"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Crevette"
+autres_noms:
+  - texte: "gambas"
+    precision: "grosse"
+  - texte: "crevette rose"
+definition: "Petit crustacé vendu cru (gris) ou cuit (rose). Crue, elle cuit en deux minutes ; au-delà, elle durcit."
+wikidata: "Q1517781"
+regions: []
+allergenes:
+  contient: [crustaces]
+  peut_contenir: []
+  note: "Les crevettes sont des crustacés, un allergène majeur."
+vegetarien: false
+vegan: false
+conservation: "Crue, 24 h au réfrigérateur ; surgelée, plusieurs mois."
+remplacer:
+  - par: [tofu]
+    texte: "Tofu ferme"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Version végétarienne. Contient du soja."
+  - par: [poulet]
+    texte: "Blanc de poulet en lamelles"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Cuisson un peu plus longue, à cœur."
+voir_aussi: [pate-de-crevettes]

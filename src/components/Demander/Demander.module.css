@@ -1,0 +1,312 @@
+/* « Je veux cette recette » et l'ardoise (planche « Toutes les recettes »). */
+
+/* --- La feuille, et ses boutons repris dans la recherche --- */
+.feuille {
+  position: fixed;
+  width: min(560px, 100vw);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  padding: var(--e-5) var(--e-5) calc(var(--e-5) + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-radius: var(--arrondi-feuille) var(--arrondi-feuille) 0 0;
+  background: var(--fond);
+  color: var(--encre);
+}
+
+.feuille::backdrop {
+  background: rgb(18 20 23 / 0.5);
+}
+
+.feuille h2 {
+  margin: 0;
+  padding-right: var(--zone-tactile);
+  font-size: 26px;
+}
+
+.feuille form > div {
+  margin-top: var(--e-4);
+}
+
+.feuille form > div:empty {
+  display: none;
+}
+
+.fermer {
+  position: absolute;
+  top: var(--e-3);
+  right: var(--e-3);
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 26px/1 var(--police-chiffres);
+  cursor: pointer;
+}
+
+.deja {
+  margin: 0;
+  padding: var(--e-3) 0;
+  border-block: 1.5px solid var(--encre);
+}
+
+.deja strong,
+.deja a {
+  color: inherit;
+  font: 650 20px/1.2 var(--police-titre);
+}
+
+.info {
+  margin: var(--e-3) 0 0;
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.erreur {
+  margin: var(--e-3) 0 0;
+  color: var(--etat-urgent);
+  font-weight: 650;
+}
+
+.go,
+.plein {
+  display: inline-grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 0 var(--e-5);
+  border: 0;
+  font: 700 17px var(--police-texte);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.go {
+  width: 100%;
+  margin-top: var(--e-5);
+  border-radius: var(--arrondi-principal);
+  background: var(--safran);
+  color: var(--sur-safran);
+}
+
+.plein {
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+}
+
+.trop {
+  padding: var(--e-4) 0;
+  text-align: center;
+}
+
+.trop h2 {
+  padding: 0 var(--e-8);
+}
+
+/* --- L'ardoise : la même de jour et de nuit, un tableau noir dans un cadre de bois. --- */
+.ardoise {
+  --encre: #f3f0e6;
+  --galet: #cfcbbf;
+  --fond: #1b1e1c;
+  --filet: #f3f0e64d;
+  --safran-texte: #f2b544;
+  --sur-safran: #121417;
+
+  min-height: 70dvh;
+  padding: var(--e-3) var(--e-5) var(--e-8);
+  border: 9px solid #8a5a2b;
+  border-width: 0 9px;
+  background: var(--fond);
+  color: var(--encre);
+  color-scheme: dark;
+}
+
+.ardoise > p {
+  color: var(--galet);
+}
+
+.ardoise h1 {
+  margin: var(--e-2) 0 0;
+  font-size: 38px;
+}
+
+.ardoise .intro {
+  margin: var(--e-2) 0 var(--e-4);
+}
+
+.retour {
+  display: inline-flex;
+  gap: var(--e-1);
+  align-items: center;
+  min-height: var(--zone-tactile);
+  color: var(--encre);
+  font-weight: 700;
+}
+
+.note {
+  margin: 0 0 var(--e-4);
+  color: var(--safran-texte);
+}
+
+.note a {
+  color: inherit;
+}
+
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--e-3);
+  align-items: center;
+  min-height: 72px;
+  padding: 11px 0;
+  border-top: 2px dotted var(--filet);
+}
+
+.liste strong {
+  display: block;
+  font: 650 23px/1.1 var(--police-titre);
+  overflow-wrap: anywhere;
+}
+
+.liste small {
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.liste em {
+  max-width: 8em;
+  color: var(--safran-texte);
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  text-align: right;
+}
+
+.liste button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 112px;
+  min-height: 48px;
+  padding: 4px var(--e-2);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: none;
+  color: var(--encre);
+  font: 700 15px/1.15 var(--police-texte);
+  cursor: pointer;
+}
+
+.liste button span {
+  font: 700 17px/1.15 var(--police-chiffres);
+}
+
+.liste button[aria-pressed="true"] {
+  border-color: var(--safran);
+  background: var(--safran);
+  color: var(--sur-safran);
+}
+
+.echec {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--safran-texte);
+}
+
+.suivre {
+  margin: var(--e-3) 0 0;
+  text-align: center;
+}
+
+.suivre a {
+  display: inline-block;
+  padding: 10px;
+  color: var(--encre);
+}
+
+@media (min-width: 600px) {
+  .ardoise {
+    max-width: 640px;
+    min-height: 0;
+    margin: var(--e-6) auto var(--e-8);
+    padding: var(--e-5) 40px 40px;
+    border-width: 14px;
+    border-radius: 6px;
+  }
+
+  .feuille {
+    margin: auto;
+    border-radius: var(--arrondi-feuille);
+  }
+
+  .go {
+    width: auto;
+    min-width: 280px;
+  }
+
+  .feuille .go {
+    width: 100%;
+  }
+}
+
+/* --- « Votre plat n'y est pas ? » : sous la carte et sous les résultats. --- */
+.appel {
+  display: grid;
+  gap: var(--e-4);
+  justify-items: start;
+  margin-top: 40px;
+  padding: var(--e-5) 0;
+  border-block: 2px solid var(--encre);
+}
+
+.appel h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.appel p {
+  margin: var(--e-1) 0 0;
+}
+
+@media (min-width: 600px) {
+  .appel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+/* --- Dans la recherche : « pho » arrive peut-être bientôt. --- */
+.compte {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--e-3);
+  align-items: center;
+  margin: var(--e-3) 0 0;
+  padding: var(--e-3) 0;
+  border-block: 1.5px solid var(--encre);
+}
+
+.compte > b {
+  min-width: 44px;
+  font: 650 34px/1 var(--police-titre);
+  text-align: center;
+}
+
+.compte strong {
+  font-weight: 700;
+}
+
+.lien {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--encre);
+}

@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "poireau"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Poireau"
+autres_noms:
+  - texte: "blanc de poireau"
+definition: "Légume long à la base blanche et tendre. Le vert, plus ferme, parfume les bouillons."
+wikidata: "Q1807269"
+regions: [europe]
+vegetarien: true
+vegan: true
+choisir: "Fût droit et ferme, feuilles bien vertes."
+saison: "De septembre à avril."
+conservation: "1 semaine au réfrigérateur."
+bon_a_savoir: "Fendez-le en long et rincez entre les feuilles : la terre s’y cache."
+remplacer:
+  - par: [oignon]
+    texte: "Oignon"
+    pour: "1 poireau"
+    ratio: "1 oignon"
+    effet: "Plus sucré, moins vert."
+voir_aussi: [oignon, bouquet-garni]

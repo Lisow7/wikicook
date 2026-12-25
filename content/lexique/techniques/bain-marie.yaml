@@ -1,0 +1,13 @@
+# Entrée du lexique (format : content/README.md).
+slug: "bain-marie"
+langue: "fr"
+categorie: "techniques"
+statut: "brouillon"
+nom: "Bain-marie"
+autres_noms:
+  - texte: "cuisson au bain-marie"
+definition: "Chauffer un récipient posé au-dessus ou au milieu d’une eau frémissante. La chaleur douce fait fondre le chocolat et cuire les crèmes sans les brûler."
+wikidata: "Q803889"
+regions: []
+bon_a_savoir: "Le fond du bol ne touche pas l’eau, et aucune goutte ne doit tomber dans le chocolat."
+voir_aussi: [chocolat-noir]

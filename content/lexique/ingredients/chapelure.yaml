@@ -1,0 +1,32 @@
+# Entrée du lexique (format : content/README.md).
+slug: "chapelure"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Chapelure"
+autres_noms:
+  - texte: "panure"
+  - texte: "panko"
+    precision: "japonais"
+definition: "Pain séché puis réduit en miettes. Elle donne une croûte dorée, et garde les boulettes moelleuses."
+wikidata: "Q658413"
+regions: []
+allergenes:
+  contient: [gluten]
+  peut_contenir: [lait, oeufs, soja, sesame]
+  note: "Contient du blé. Certaines chapelures du commerce ajoutent du lait ou des graines : lisez l’étiquette."
+vegetarien: true
+vegan: false
+conservation: "6 mois dans un bocal fermé, au sec."
+remplacer:
+  - par: [pain]
+    texte: "Pain rassis mixé"
+    pour: "100 g"
+    ratio: "100 g"
+    effet: "Miettes plus grosses, croûte plus épaisse."
+  - par: []
+    texte: "Flocons d’avoine mixés"
+    pour: "100 g"
+    ratio: "80 g"
+    effet: "Pour les boulettes surtout. Goût de céréale. Contiennent du gluten."
+voir_aussi: [pain, paner]

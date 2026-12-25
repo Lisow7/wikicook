@@ -32,9 +32,12 @@ const neuf = (tour: number): Essai => {
 
 /** Ce que la base aurait fait de cette décision. */
 function regler(b: Boite, corps: unknown): Boite {
-  const { id, decision } = corps as { id: string; decision?: string };
+  const { id, decision, statut } = corps as { id: string; decision?: string; statut?: string };
   return {
     ...b,
+    demandes: b.demandes.flatMap((d) =>
+      d.id !== id ? [d] : statut === "listed" || statut === "writing" ? [{ ...d, statut }] : [],
+    ),
     signalements: b.signalements.filter((s) => s.id !== id),
     propositions:
       decision === "asked"

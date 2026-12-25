@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "injera"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Injera"
+autres_noms:
+  - texte: "enjera"
+    precision: "autre écriture"
+definition: "Grande crêpe éthiopienne à la farine de teff, fermentée plusieurs jours, souple et pleine de trous. Elle sert d’assiette, de pain et de couverts."
+wikidata: "Q935807"
+regions: [afrique]
+allergenes:
+  contient: []
+  peut_contenir: [gluten]
+  note: "Le teff n’a pas de gluten, mais on y mêle souvent du blé ou de l’orge : demandez."
+vegetarien: true
+vegan: true
+bon_a_savoir: "On déchire un morceau avec la main droite et on attrape la sauce avec."
+remplacer: []
+voir_aussi: [berbere]

@@ -78,7 +78,7 @@ remplacer:
   - de: riz long
     vers: boulgour gros
     ratio: "1:1"
-    effet: Version syrienne et libanaise du Nord, au goût de noisette, un peu plus courte à cuire.
+    effet: Version syrienne et libanaise du Nord, au goût de noisette, un peu plus courte à cuire. Contient du gluten.
   - de: huile d’olive
     vers: huile neutre
     ratio: "1:1"

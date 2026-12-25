@@ -1,36 +1,38 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { EnTete } from "@/components/EnTete/EnTete";
-import { PasPourTable } from "@/components/Etiquette/PasPourTable";
+import { Etiquette } from "@/components/Etiquette/Etiquette";
 import { Picto } from "@/components/Etiquette/pictos";
 import { Icone } from "@/components/Navigation/icones";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
-import { Link } from "@/i18n/navigation";
+import { Plat } from "@/components/Plat/Plat";
+import { getPathname, Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { REGIONS } from "@/lib/contenu/regions";
-import { bilanDe } from "@/lib/data/etiquettes";
-import { toutesLesFiches } from "@/lib/data/recettes";
-import { choixDe, compterParChoix } from "@/lib/domain/choix";
-import { pasPour } from "@/lib/domain/etiquettes";
+import { ALLERGENES } from "@/lib/contenu/lexique";
+import { REGIONS, type Region } from "@/lib/contenu/regions";
+import { lAccueil } from "@/lib/data/accueil";
+import { compterParChoix } from "@/lib/domain/choix";
+import { pasPour, REGIMES } from "@/lib/domain/etiquettes";
 import { alternatesTraduites } from "@/lib/referencement/adresses";
-import { ChoixAccueil } from "./ChoixAccueil";
+import { ChoixAccueil, Trouvees } from "./_accueil/ChoixAccueil";
+import { Plateau } from "./_accueil/Plateau";
+import { SousLaMain } from "./_accueil/SousLaMain";
 import styles from "./page.module.css";
+
+/** Refaite chaque jour : l'ordre du plateau et le mot du jour changent. */
+export const revalidate = 86400;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   return hasLocale(routing.locales, locale) ? { alternates: alternatesTraduites("/", locale) } : {};
 }
 
-/** Au-delà, la région renvoie à sa page ; les suivantes n'apparaissent qu'avec une étiquette. */
-const FICHES_PAR_REGION = 4;
-
 /**
- * Accueil : la recherche et les régions sur téléphone (planche F16, D1) ; dès 600 px, trois portes
- * et les recettes de chaque région (planche F12, A2 et A3). À toutes les largeurs, les étiquettes
- * remplacent les régions par les recettes qui leur vont (`ChoixAccueil`).
+ * Accueil (planche « L'accueil passe à table », version A) : un plateau de plats à faire tourner,
+ * huit nappes pour les régions, les ingrédients qu'on a sous la main et le mot du jour. Une étiquette
+ * choisie ne laisse que ses recettes sur le plateau, et les liste juste dessous.
  */
 export default async function Accueil({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -38,151 +40,158 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
   const t = await getTranslations("Accueil");
   const tr = await getTranslations("Recherche");
-  const fiches = (await toutesLesFiches(locale)).map((f) => {
-    const bilan = bilanDe(f);
-    const minutes = f.preparation_min + f.cuisson_min;
-    return {
-      ...f,
-      bilan,
-      minutes,
-      choix: choixDe({ minutes, prix: f.prix, regime: bilan.regime }),
-    };
-  });
+  const te = await getTranslations("Etiquettes");
+  const tl = await getTranslations("Lexique");
+  const { fiches, ingredients, mot } = await lAccueil(locale);
+
+  const adresse = (f: { region: Region; slug: string }) =>
+    ({
+      pathname: "/recettes/[region]/[slug]",
+      params: { region: f.region[locale].slug, slug: f.slug },
+    }) as const;
+
+  const plats = fiches.map((f) => ({
+    slug: f.slug,
+    titre: f.titre,
+    lieu: f.lieu,
+    minutes: f.minutes,
+    region: f.region.id,
+    href: getPathname({ locale, href: adresse(f) }),
+    choix: f.choix.join(" "),
+    pasPour: pasPour(f.bilan),
+  }));
+  const comptes = compterParChoix(fiches.map((f) => f.choix));
+  // Les 16 étiquettes rouges, écrites une fois pour toutes les recettes.
+  const raisons = Object.fromEntries([
+    ...ALLERGENES.map((a) => [
+      a,
+      <Etiquette key={a} genre="eviter" picto={<Picto nom={a} taille={18} />}>
+        {tl(`allergene.${a}`)}
+      </Etiquette>,
+    ]),
+    ...REGIMES.map((r) => [
+      r,
+      <Etiquette key={r} genre="eviter">
+        {te(`refuseCourt.${r}`)}
+      </Etiquette>,
+    ]),
+  ]);
 
   return (
     <>
       <EnTete actif="accueil" />
       <main className={styles.page}>
-        <div className={styles.bande} aria-hidden="true">
-          {REGIONS.map((r) => (
-            <span key={r.id} style={{ background: `var(--region-${r.id})` }} />
-          ))}
-        </div>
-        <div className={styles.ouverture}>
-          <div>
-            <h1 className={styles.titre}>{t("titre")}</h1>
+        <div className={styles.duo}>
+          <div className={styles.ouverture}>
+            <h1>
+              {t.rich("titre", {
+                // Le moment vient de l'appareil (data-moment) : la page est la même pour tous.
+                moment: () => (
+                  <span
+                    className={styles.moment}
+                    data-midi={t("moment.midi")}
+                    data-soir={t("moment.soir")}
+                  />
+                ),
+              })}
+            </h1>
             <p className={styles.promesse}>{t("promesse")}</p>
+            {/* Téléphone : la recherche ici ; ailleurs, elle est déjà dans la barre ou le rail. */}
+            <Link prefetch={false} href="/recherche" className={styles.chercher}>
+              <Icone nom="chercher" />
+              <span className={styles.lecteur}>{t("chercher")}</span>
+              <span aria-hidden="true">{tr("indication")}</span>
+            </Link>
+            <ChoixAccueil
+              comptes={comptes}
+              pictos={{
+                rapide: <Picto nom="horloge" />,
+                vegetarien: <Picto nom="feuille" />,
+                vegan: <Picto nom="feuille" />,
+                prix: <b aria-hidden="true">€</b>,
+              }}
+            />
           </div>
-          {/* Téléphone (planche F16, D1) : la recherche ici, le reste dans le menu du bas. */}
-          <Link prefetch={false} href="/recherche" className={styles.chercher}>
-            <Icone nom="chercher" />
-            <span className={styles.lecteur}>{t("chercher")}</span>
-            <span aria-hidden="true">{tr("indication")}</span>
-          </Link>
-          <nav aria-label={t("raccourcis")} className={styles.raccourcis}>
-            <ol>
-              <li>
-                <Link prefetch={false} href="/recherche">
-                  <span>01</span>
-                  {t("chercher")}
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href="/avec-ce-que-j-ai">
-                  <span>02</span>
-                  {t("avecCeQueJai")}
-                </Link>
-              </li>
-              <li>
-                <Link prefetch={false} href="/lexique">
-                  <span>03</span>
-                  {t("lexique")}
-                </Link>
-              </li>
-            </ol>
-          </nav>
+          <Plateau plats={plats} />
         </div>
-        <ChoixAccueil
-          comptes={compterParChoix(fiches.map((f) => f.choix))}
-          pictos={{
-            rapide: <Picto nom="horloge" />,
-            vegetarien: <Picto nom="feuille" />,
-            vegan: <Picto nom="feuille" />,
-            prix: <b aria-hidden="true">€</b>,
-          }}
-        />
-        <Link prefetch={false} href="/ma-table" className={styles.maTable}>
+
+        <section aria-label={t("lesRecettes")} className={styles.recettes}>
+          <Trouvees plats={plats} comptes={comptes} raisons={raisons} />
+        </section>
+
+        <Link prefetch={false} href="/recettes" className={styles.suite}>
+          <span>{t("toutes")}</span>
+          <small>{t("recettes", { n: fiches.length })}</small>
+        </Link>
+        <Link prefetch={false} href="/ma-table" className={`${styles.suite} ${styles.maTable}`}>
           <span>{t("maTable")}</span>
           <small>{t("maTableAide")}</small>
         </Link>
-        <section aria-label={t("lesRecettes")} className={styles.regions}>
-          <h2>
-            <span>{t("parRegion")}</span>
-            <span>{t("fiches", { n: fiches.length })}</span>
-          </h2>
+
+        <section aria-labelledby="regions" className={styles.regions}>
+          <h2 id="regions">{t("regions")}</h2>
           <ul>
             {REGIONS.map((r) => {
-              const deLaRegion = fiches
-                .filter((f) => f.region === r.id)
-                .sort((a, b) => a.titre.localeCompare(b.titre, locale));
-              const adresse = {
-                pathname: "/recettes/[region]",
-                params: { region: r[locale].slug },
-              } as const;
+              const deLaRegion = fiches.filter((f) => f.region.id === r.id);
               return (
-                <li
-                  key={r.id}
-                  style={{ "--couleur-region": `var(--region-${r.id})` } as CSSProperties}
-                >
-                  <Link href={adresse} prefetch={false} className={styles.region}>
-                    <span aria-hidden="true" className={styles.couleur} />
-                    <span className={styles.nomRegion}>
-                      {r[locale].nom}
-                      {/* Téléphone : le nom des plats, sans ouvrir chaque région. */}
-                      <span className={styles.plats}>
-                        {deLaRegion.map((f) => f.titre).join(", ") || t("fiches", { n: 0 })}
-                      </span>
-                    </span>
-                    {deLaRegion.length > 0 && (
-                      <small>
-                        <span aria-hidden="true" className={styles.nombre}>
-                          {deLaRegion.length}
+                <li key={r.id}>
+                  <Link
+                    prefetch={false}
+                    href={{ pathname: "/recettes/[region]", params: { region: r[locale].slug } }}
+                    data-nappe={r.id}
+                  >
+                    <b>
+                      {/* « Sud-Est » ne se coupe pas au trait d'union. */}
+                      {r[locale].nom.split(" ").map((m, i) => (
+                        <span key={m}>
+                          {i > 0 && " "}
+                          <span>{m}</span>
                         </span>
-                        <span className={styles.compte}>
-                          {t("fiches", { n: deLaRegion.length })}
-                        </span>
-                      </small>
-                    )}
-                  </Link>
-                  <ul className={styles.recettes} data-liste-table>
-                    {deLaRegion.map((f, i) => (
-                      <li
-                        key={f.slug}
-                        data-pas-pour={pasPour(f.bilan)}
-                        data-choix={f.choix.join(" ")}
-                        data-suite={i >= FICHES_PAR_REGION || undefined}
-                        style={{ "--minutes": f.minutes } as CSSProperties}
-                      >
-                        <Link
-                          href={{
-                            pathname: "/recettes/[region]/[slug]",
-                            params: { region: r[locale].slug, slug: f.slug },
-                          }}
-                          prefetch={false}
-                        >
-                          <span>
-                            {f.titre}
-                            <span className={styles.origine}>{r[locale].nom}</span>
-                            <PasPourTable discret bilan={f.bilan} />
-                          </span>
-                          <small>{t("minutes", { n: f.minutes })}</small>
-                        </Link>
-                      </li>
+                      ))}
+                    </b>
+                    <small>{t("recettes", { n: deLaRegion.length })}</small>
+                    {deLaRegion.slice(0, 2).map((f) => (
+                      <Plat key={f.slug} petit slug={f.slug} />
                     ))}
-                    {deLaRegion.length > FICHES_PAR_REGION && (
-                      <li className={styles.toutVoir}>
-                        <Link href={adresse} prefetch={false}>
-                          {t("toutVoir")}
-                          <span className={styles.lecteur}> : {r[locale].nom}</span>
-                        </Link>
-                      </li>
-                    )}
-                  </ul>
+                  </Link>
                 </li>
               );
             })}
           </ul>
         </section>
+
+        <div className={styles.bas}>
+          <section aria-labelledby="sous-la-main">
+            <h2 id="sous-la-main">{t("main")}</h2>
+            <SousLaMain
+              action={getPathname({ locale, href: "/avec-ce-que-j-ai" })}
+              ingredients={ingredients}
+              recettes={fiches.map(({ slug, avec }) => ({ slug, avec }))}
+            />
+          </section>
+          {mot?.recette && (
+            <section aria-labelledby="mot-du-jour" className={styles.mot}>
+              <div>
+                <p id="mot-du-jour" className={styles.motTitre}>
+                  {t("mot")}
+                </p>
+                <h2>
+                  <Link
+                    prefetch={false}
+                    href={{ pathname: "/lexique/[slug]", params: { slug: mot.slug } }}
+                  >
+                    {mot.nom}
+                  </Link>
+                </h2>
+                <p>{mot.definition}</p>
+              </div>
+              <Link prefetch={false} href={adresse(mot.recette)}>
+                <Plat petit slug={mot.recette.slug} />
+                <span>{mot.recette.titre}</span>
+              </Link>
+            </section>
+          )}
+        </div>
       </main>
       <PiedDePage memePage="/" />
     </>

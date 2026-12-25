@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "mozzarella"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Mozzarella"
+autres_noms:
+  - texte: "fior di latte"
+    precision: "au lait de vache"
+definition: "Fromage frais italien à pâte filée, au lait de vache ou de bufflonne. Il fond en fils et rend de l’eau : égouttez-le bien."
+wikidata: "Q14088"
+regions: [mediterranee]
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+  note: "Contient du lait. Parfois faite avec de la présure animale : si vous êtes végétarien, vérifiez l’étiquette."
+vegetarien: true
+vegan: false
+conservation: "Au réfrigérateur dans son eau ; ouverte, 2 jours."
+remplacer:
+  - par: []
+    texte: "Scamorza"
+    pour: "300 g"
+    ratio: "250 g"
+    effet: "Plus sèche, plus goûteuse, parfois fumée."
+voir_aussi: []

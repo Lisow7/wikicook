@@ -1,0 +1,31 @@
+# Entrée du lexique (format : content/README.md).
+slug: "raisin-sec"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Raisin sec"
+autres_noms:
+  - texte: "sultanine"
+    precision: "blond"
+  - texte: "raisin de Corinthe"
+    precision: "petit et noir"
+definition: "Raisin séché, très sucré. Il adoucit les farces salées, le couscous et les gâteaux."
+wikidata: "Q13186"
+regions: []
+allergenes:
+  contient: []
+  peut_contenir: [sulfites]
+  note: "Les raisins blonds contiennent souvent des sulfites, qui gardent leur couleur."
+vegetarien: true
+vegan: true
+conservation: "1 an dans un bocal fermé, au sec."
+remplacer:
+  - par: []
+    texte: "Abricots secs en petits dés"
+    pour: "30 g"
+    ratio: "30 g"
+    effet: "Plus acides. Contiennent souvent des sulfites."
+  - omettre: true
+    texte: "Sans raisins"
+    effet: "Farce plus salée : beaucoup de familles font ainsi."
+voir_aussi: [couscous]

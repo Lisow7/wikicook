@@ -1,9 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// Les étiquettes de l'accueil (planche validée le 23/12/2026) : elles remplacent les régions par
-// les recettes qui leur vont, sur place et à toutes les largeurs.
+// L'accueil (planche « L'accueil passe à table », version A) : le plateau qu'on fait tourner, les
+// étiquettes qui ne laissent que leurs recettes, les nappes des régions et ce qu'on a sous la main.
 
+const plateau = (page: Page) => page.getByRole("region", { name: "Le plateau des recettes" });
+/** Le plat de devant. */
+const devant = (page: Page) => plateau(page).getByRole("heading", { level: 2 });
+const nappes = (page: Page) => page.getByRole("region", { name: /Où part-on manger/ });
 const choix = (page: Page, nom: RegExp) => page.getByRole("checkbox", { name: nom });
 const recettes = (page: Page) => page.getByRole("region", { name: "Les recettes" });
 /** Les recettes visibles, dans l'ordre où l'œil les lit. */
@@ -29,7 +33,6 @@ test("une étiquette montre ses recettes, les plus rapides d'abord, et deux s'ad
 
   await choix(page, /^30 min max/).check();
   await expect(page.getByRole("heading", { name: `${attendu} recettes` })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Par région/ })).toBeHidden();
   const rapides = await lues(page);
   expect(rapides).toHaveLength(attendu);
   const durees = rapides.map((r) => minutes(r.texte));
@@ -41,13 +44,24 @@ test("une étiquette montre ses recettes, les plus rapides d'abord, et deux s'ad
   expect(deux.length).toBeGreaterThan(0);
   expect(deux.length).toBeLessThan(attendu);
   for (const r of deux) expect(r.choix).toMatch(/rapide.*vegan/);
-  await expect(page.getByRole("status")).toHaveText(
+  await expect(page.getByRole("status").first()).toHaveText(
     `${deux.length} recette${deux.length > 1 ? "s" : ""}`,
   );
 
-  // Retour aux régions : le clavier repart des étiquettes.
-  await page.getByRole("button", { name: "Voir les régions" }).click();
-  await expect(page.getByRole("heading", { name: /Par région/ })).toBeVisible();
+  // Le plateau n'a plus que ces recettes : un tour complet les montre toutes, et elles seules.
+  const vus = new Set<string>();
+  for (let i = 0; i < deux.length; i++) {
+    const titre = (await devant(page).textContent())!;
+    vus.add(titre);
+    await plateau(page).getByRole("button", { name: "Plat suivant" }).click();
+    if (deux.length > 1) await expect(devant(page)).not.toHaveText(titre);
+  }
+  expect([...vus].every((titre) => deux.some((r) => r.texte.startsWith(titre)))).toBe(true);
+  expect(vus.size).toBe(deux.length);
+
+  // Tout effacer : le clavier repart des étiquettes.
+  await page.getByRole("button", { name: "Effacer les choix" }).click();
+  await expect(recettes(page)).toBeHidden();
   await expect(choix(page, /^30 min max/)).toBeFocused();
   await expect(page.getByRole("checkbox", { checked: true })).toHaveCount(0);
 });
@@ -76,7 +90,7 @@ test("en revenant d'une recette, le choix est gardé ; il ne part jamais au serv
     .getByRole("link", { name: /^(Accueil|WikiCook, accueil)$/ })
     .first()
     .click();
-  await expect(page.getByRole("heading", { name: /Par région/ })).toBeVisible();
+  await expect(recettes(page)).toBeHidden();
   await expect(choix(page, /^Végan/)).not.toBeChecked();
 });
 
@@ -110,13 +124,123 @@ test("au clavier et sans défaut d'accessibilité, en clair et en sombre", async
     await page.getByRole("checkbox", { name: /^30 min or less/ }).focus();
     await page.keyboard.press("Space");
     await expect(page.getByRole("heading", { name: /^\d+ recipes$/ })).toBeVisible();
-    for (const c of await page.getByRole("checkbox").all())
+    for (const c of await page
+      .getByRole("group", { name: "Pick a recipe" })
+      .getByRole("checkbox")
+      .all())
       expect((await c.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => `${v.id} : ${v.help}`)).toEqual([]);
 
     // Recharger la page garde le choix : on le retire avant de recommencer.
-    await page.getByRole("button", { name: "See the regions" }).press("Enter");
+    await page.getByRole("button", { name: "Clear choices" }).press("Enter");
     await expect(page.getByRole("checkbox", { checked: true })).toHaveCount(0);
   }
+});
+
+test("le plateau tourne aux boutons, au clavier et au doigt, puis ouvre le plat de devant", async ({
+  page,
+}) => {
+  await page.goto("/fr");
+  const premier = (await devant(page).textContent())!;
+  await plateau(page).getByRole("button", { name: "Plat suivant" }).click();
+  await expect(devant(page)).not.toHaveText(premier);
+  const second = (await devant(page).textContent())!;
+  await page.keyboard.press("ArrowLeft");
+  await expect(devant(page)).toHaveText(premier);
+
+  // Glisser vers la gauche amène le plat de droite.
+  const { x, y, width } = (await plateau(page).boundingBox())!;
+  await page.mouse.move(x + width / 2 + 80, y + 60);
+  await page.mouse.down();
+  await page.mouse.move(x + width / 2 - 90, y + 60, { steps: 8 });
+  await page.waitForTimeout(150);
+  await page.mouse.up();
+  await expect(devant(page)).toHaveText(second);
+
+  // Le plat de devant s'ouvre d'un toucher ; au retour, il est toujours devant.
+  await expect(plateau(page).locator("[aria-live]")).toHaveText(second);
+  await page.mouse.click(x + width / 2, y + 100);
+  await expect(page.getByRole("heading", { level: 1, name: second })).toBeVisible();
+  await page.goBack();
+  await expect(devant(page)).toHaveText(second);
+  await plateau(page)
+    .getByRole("link", { name: `Voir la recette : ${second}` })
+    .click();
+  await expect(page.getByRole("heading", { level: 1, name: second })).toBeVisible();
+});
+
+test("« Au hasard » ne tombe jamais sur un plat que « ma table » évite", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("wk-table", "vegan gluten"));
+  await page.goto("/fr");
+  const hasard = plateau(page).getByRole("button", { name: "Au hasard" });
+  for (let i = 0; i < 12; i++) {
+    const avant = (await devant(page).textContent())!;
+    await hasard.click();
+    await expect(devant(page)).not.toHaveText(avant);
+    await expect(plateau(page).getByText("Pas pour votre table")).toBeHidden();
+  }
+});
+
+test("chaque recette a son dessin, sinon l'assiette vide", async ({ page, request }) => {
+  await page.goto("/fr");
+  const images = await page
+    .locator('main img[src^="/dessins/"]')
+    .evaluateAll((l) => [...new Set(l.map((i) => i.getAttribute("src")!))]);
+  expect(images.length).toBeGreaterThan(28);
+  for (const adresse of [...images, "/dessins/recette-toute-neuve-petit.webp"]) {
+    const r = await request.get(adresse);
+    expect(`${adresse} ${r.status()} ${r.headers()["content-type"]}`).toBe(
+      `${adresse} 200 image/webp`,
+    );
+  }
+});
+
+test("le titre suit l'heure de l'appareil", async ({ page }) => {
+  const fin = () =>
+    page
+      .getByRole("heading", { level: 1 })
+      .locator("span")
+      .evaluate((s) => getComputedStyle(s, "::after").content.replace(/ attr.*/, ""));
+  for (const [heure, attendu] of [
+    ["12:15", /ce midi/],
+    ["20:00", /ce soir/],
+    ["09:00", /^none$/],
+  ] as const) {
+    await page.clock.setFixedTime(new Date(`2027-01-10T${heure}:00`));
+    await page.goto("/fr");
+    expect(await fin()).toMatch(attendu);
+  }
+});
+
+test("sous la main : les recettes qui ont tout ça, puis « Avec ce que j'ai » déjà rempli", async ({
+  page,
+}) => {
+  await page.goto("/fr");
+  const main = page.getByRole("region", { name: /Qu’avez-vous sous la main/ });
+  await main.getByRole("checkbox", { name: "Œuf" }).check();
+  await main.getByRole("checkbox", { name: "Oignon" }).check();
+  await expect(main.getByRole("status")).toHaveText(/^\d+ recettes?avec œuf, oignon$/);
+  for (const aliment of await main.getByRole("checkbox").all()) await aliment.check();
+  await expect(main.getByRole("status")).toContainText("Rien avec tout ça");
+  await main.getByRole("button", { name: "Voir les recettes" }).click();
+  await expect(page).toHaveURL(/avec-ce-que-j-ai\?i=oeuf&i=tomate&(i=[a-z-]+&?){6}$/);
+  await expect(page.getByRole("heading", { name: /^\d+ recettes?/ })).toBeVisible();
+});
+
+test("les nappes mènent aux régions, et le mot du jour au lexique", async ({ page }) => {
+  await page.goto("/fr");
+  await expect(nappes(page).getByRole("link")).toHaveCount(8);
+  await page
+    .getByRole("region", { name: "Le mot du jour" })
+    .getByRole("heading")
+    .getByRole("link")
+    .click();
+  await expect(page).toHaveURL(/\/fr\/lexique\/[a-z-]+$/);
+  await page.goBack();
+  await nappes(page)
+    .getByRole("link", { name: /^Méditerranée/ })
+    .click();
+  await expect(page.getByRole("heading", { level: 1, name: "Méditerranée" })).toBeVisible();
 });

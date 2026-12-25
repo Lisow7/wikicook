@@ -37,6 +37,10 @@
   --region-asie-du-sud-est: #6953a0;
   --region-ameriques: #8f4478;
 
+  /* Nappes : la couleur de la région, avec un motif (nappes.css). Texte blanc, 4,5:1 au moins. */
+  --sur-nappe: #ffffff;
+  --nappe-nuit: 0%;
+
   /* Genres de résultats de recherche (texte, 4,5:1 au moins sur le fond) */
   --genre-recette: var(--safran-texte);
   --genre-ingredient: #00774b;
@@ -77,6 +81,7 @@
     --encre: #ece9e2;
     --galet: #a8a59e;
     --safran-texte: #f2b544;
+    --nappe-nuit: 22%;
     --sur-safran: #131518;
     --plein-fond: #ece9e2;
     --plein-texte: #131518;
@@ -99,6 +104,7 @@
   --encre: #ece9e2;
   --galet: #a8a59e;
   --safran-texte: #f2b544;
+  --nappe-nuit: 22%;
   --sur-safran: #131518;
   --plein-fond: #ece9e2;
   --plein-texte: #131518;

@@ -1,0 +1,14 @@
+# Entrée du lexique (format : content/README.md).
+slug: "mariner"
+langue: "fr"
+categorie: "techniques"
+statut: "brouillon"
+nom: "Mariner"
+autres_noms:
+  - texte: "marinade"
+    precision: "le mélange"
+definition: "Laisser un aliment dans un mélange acide, salé ou épicé, pour le parfumer et l’attendrir avant la cuisson."
+wikidata: "Q725668"
+regions: []
+bon_a_savoir: "Toujours au réfrigérateur. Une marinade qui a touché de la viande crue se jette, ou se fait bouillir avant de servir de sauce."
+voir_aussi: [yaourt, citron]

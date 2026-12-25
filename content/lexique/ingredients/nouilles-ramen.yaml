@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "nouilles-ramen"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Nouilles à ramen"
+autres_noms:
+  - texte: "chūkamen"
+    precision: "japonais"
+definition: "Nouilles de blé jaunes et élastiques. Une eau alcaline, le kansui, leur donne cette tenue dans le bouillon chaud."
+regions: [asie-de-l-est]
+allergenes:
+  contient: [gluten]
+  peut_contenir: [oeufs]
+  note: "Contiennent du blé. Certaines contiennent de l’œuf : lisez l’étiquette."
+vegetarien: true
+vegan: true
+conservation: "Fraîches, au réfrigérateur ; sèches, 1 an au placard."
+remplacer:
+  - par: [spaghetti]
+    texte: "Spaghettis fins cuits avec 1 c. à café de bicarbonate"
+    pour: "500 g"
+    ratio: "400 g"
+    effet: "Étonnamment proche : le bicarbonate les rend élastiques."
+  - par: [nouilles-de-riz]
+    texte: "Nouilles de riz"
+    pour: "500 g"
+    ratio: "350 g"
+    effet: "Plus tendres, sans blé."
+voir_aussi: [sauce-soja, dashi]

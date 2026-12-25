@@ -4,10 +4,10 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { captureException } from "@sentry/nextjs";
 import { EnTete } from "@/components/EnTete/EnTete";
-import { Carre } from "@/components/Etiquette/Carre";
 import { PasPourTable } from "@/components/Etiquette/PasPourTable";
 import { Signes } from "@/components/Etiquette/Signes";
 import { LimiteTable } from "@/components/Etiquette/TableEvite";
+import { Plat } from "@/components/Plat/Plat";
 import { ChoixIngredients, type Choisi } from "@/components/Recherche/ChoixIngredients";
 import styles from "@/components/Recherche/Recherche.module.css";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -147,8 +147,8 @@ export default async function PageAvec({
                         }}
                         className={styles.resultat}
                       >
+                        <Plat petit slug={r.slug} />
                         <span className={styles.ligne}>
-                          <Carre region={r.region_id} />
                           <span className={styles.titre}>{r.titre}</span>
                           {bilan && <Signes bilan={bilan} dessous />}
                         </span>

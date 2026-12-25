@@ -6,6 +6,7 @@
  * - pages publiques (/fr/…, /en/…, /images/…) : le réseau d'abord, la copie gardée si pas de réseau.
  *   Une mise à jour du site est donc vue dès qu'il y a du réseau ;
  * - fichiers de /_next/static/ et /icones/ : leur nom change à chaque version, la copie suffit ;
+ * - dessins et photos des plats (/dessins/, /photos/) : la copie tout de suite, remplacée en arrière-plan ;
  * - jamais de copie de /api/, des requêtes autres que GET, des autres sites, ni d'une réponse
  *   « no-store » ou privée (CA11.6 : compte, carnet et relecture ne seront jamais gardés).
  */
@@ -31,6 +32,8 @@ self.addEventListener("activate", (evenement) => {
 function estFichier(url) {
   return url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icones/");
 }
+
+const estImageDePlat = (url) => /^\/(dessins|photos)\//.test(url.pathname);
 
 function estPagePublique(url) {
   return /^\/(fr|en)(\/|$)/.test(url.pathname) || url.pathname.startsWith("/images/");
@@ -72,12 +75,25 @@ async function copieDAbord(requete) {
   return reponse;
 }
 
+async function copiePuisReseau(requete) {
+  const cache = await caches.open(FICHIERS);
+  const copie = await cache.match(requete);
+  const frais = fetch(requete).then(async (reponse) => {
+    if (gardable(reponse)) await cache.put(requete, reponse.clone());
+    return reponse;
+  });
+  if (!copie) return frais;
+  frais.catch(() => {}); // Pas de réseau : la copie suffit.
+  return copie;
+}
+
 self.addEventListener("fetch", (evenement) => {
   const requete = evenement.request;
   if (requete.method !== "GET") return;
   const url = new URL(requete.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
   if (estFichier(url)) evenement.respondWith(copieDAbord(requete));
+  else if (estImageDePlat(url)) evenement.respondWith(copiePuisReseau(requete));
   else if (estPagePublique(url)) evenement.respondWith(reseauDAbord(requete));
 });
 
@@ -91,7 +107,7 @@ self.addEventListener("message", (evenement) => {
         try {
           const url = new URL(String(brute), self.location.origin);
           if (url.origin !== self.location.origin) return;
-          if (estFichier(url)) {
+          if (estFichier(url) || estImageDePlat(url)) {
             const cache = await caches.open(FICHIERS);
             if (await cache.match(url)) return;
             const reponse = await fetch(url);

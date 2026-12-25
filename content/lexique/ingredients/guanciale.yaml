@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "guanciale"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Guanciale"
+autres_noms:
+  - texte: "joue de porc séchée"
+definition: "Joue de porc italienne, salée, poivrée et séchée. Son gras fond vite et parfume la carbonara."
+wikidata: "Q194632"
+regions: [mediterranee]
+vegetarien: false
+vegan: false
+conservation: "Au réfrigérateur, emballé dans un papier, 2 semaines."
+remplacer:
+  - par: [pancetta]
+    texte: "Pancetta"
+    pour: "150 g"
+    ratio: "150 g"
+    effet: "Un peu moins grasse et moins parfumée."
+  - par: [lardons]
+    texte: "Lardons non fumés"
+    pour: "150 g"
+    ratio: "150 g"
+    effet: "Plus fermes et plus salés."
+voir_aussi: [pancetta, pecorino]

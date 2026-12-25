@@ -1,0 +1,13 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pocher"
+langue: "fr"
+categorie: "techniques"
+statut: "brouillon"
+nom: "Pocher"
+autres_noms:
+  - texte: "cuire dans un liquide frémissant"
+definition: "Cuire doucement dans un liquide qui frémit sans bouillir. Bon pour les œufs, le poisson, le tofu et les fruits."
+wikidata: "Q263588"
+regions: []
+bon_a_savoir: "De petites bulles au fond, pas de gros bouillons."
+voir_aussi: [oeuf, poisson-blanc]

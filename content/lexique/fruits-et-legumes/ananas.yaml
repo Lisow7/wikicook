@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "ananas"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Ananas"
+autres_noms: []
+definition: "Fruit sucré et acide. Son jus frais attendrit la viande, mais la rend pâteuse au-delà d’une nuit."
+wikidata: "Q10817602"
+regions: [ameriques, asie-du-sud-est]
+vegetarien: true
+vegan: true
+choisir: "Lourd, parfumé à la base, feuilles vertes."
+conservation: "Entier, 3 jours à température ambiante ; coupé, 3 jours au réfrigérateur."
+remplacer:
+  - par: []
+    texte: "Ananas en boîte, au jus"
+    pour: "300 g"
+    ratio: "300 g"
+    effet: "Plus doux, et il n’attendrit plus la viande."
+voir_aussi: []

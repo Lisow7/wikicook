@@ -64,7 +64,7 @@ export function pageLisible(
     lignes(c?.carnet).map((l) => [texte(l.cle), { v: l.v, t: Number(l.t) }]),
   );
   const carnet = fusionner(carnetValide(d.appareil.carnet), carnetValide(duCompte));
-  const statut = (genre: "contributionsStatuts" | "statuts", v: unknown) =>
+  const statut = (genre: "contributionsStatuts" | "statuts" | "demandesStatuts", v: unknown) =>
     texte(v) ? traduire(`Participation.${genre}.${texte(v)}`) : "";
 
   const corps = [
@@ -133,6 +133,12 @@ export function pageLisible(
       "notes",
       lignes(c?.notes).map((l) =>
         phrase(l.slug, mots("etoiles", { n: Number(l.etoiles) }), jour(l.modifiee_le)),
+      ),
+    ),
+    puces(
+      "demandes",
+      lignes(c?.demandes).map((l) =>
+        phrase(l.nom, statut("demandesStatuts", l.statut), jour(l.cree_le), l.reponse),
       ),
     ),
     definitions("appareil", [

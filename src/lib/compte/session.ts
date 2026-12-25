@@ -1,0 +1,21 @@
+import "server-only";
+import type { clientSupabase } from "./serveur";
+
+type Client = Awaited<ReturnType<typeof clientSupabase>>;
+
+/**
+ * Noter, demander une recette, voter : la session de la personne, ou une session anonyme ouverte
+ * ici si elle n'a pas de compte (le jeton Turnstile est vérifié par Supabase). Rend la raison d'un
+ * refus, sinon null.
+ */
+export async function ouvrirSession(
+  client: Client,
+  jeton: string,
+): Promise<null | "robot" | "trop"> {
+  const { data } = await client.auth.getUser();
+  if (data.user) return null;
+  if (!jeton) return "robot";
+  const { error } = await client.auth.signInAnonymously({ options: { captchaToken: jeton } });
+  if (!error) return null;
+  return error.status === 429 ? "trop" : "robot";
+}

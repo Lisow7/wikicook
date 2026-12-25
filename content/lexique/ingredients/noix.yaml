@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "noix"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Noix"
+autres_noms:
+  - texte: "cerneaux de noix"
+  - texte: "noix de Grenoble"
+definition: "Fruit à coque au goût légèrement amer. Grillées 8 min au four, elles sont plus croquantes."
+wikidata: "Q208021"
+regions: [europe]
+allergenes:
+  contient: [fruits-a-coque]
+  peut_contenir: [arachides]
+vegetarien: true
+vegan: true
+conservation: "Cerneaux, 6 mois au réfrigérateur : leur gras rancit vite."
+remplacer:
+  - par: [noix-de-cajou]
+    texte: "Noix de cajou"
+    pour: "100 g"
+    ratio: "100 g"
+    effet: "Plus douces et plus tendres."
+  - omettre: true
+    texte: "Ne rien mettre"
+    effet: "Moins de croquant, et plus de fruits à coque."
+voir_aussi: [noix-de-cajou]

@@ -1,0 +1,29 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pate-filo"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pâte filo"
+autres_noms:
+  - texte: "phyllo"
+    precision: "grec"
+  - texte: "yufka"
+    precision: "turc, proche"
+definition: "Feuilles de pâte de blé aussi fines que du papier. Beurrées et empilées, elles deviennent dorées et très croustillantes."
+wikidata: "Q1866347"
+regions: [mediterranee, moyen-orient]
+allergenes:
+  contient: [gluten]
+  peut_contenir: []
+  note: "Contient du blé."
+vegetarien: true
+vegan: true
+conservation: "1 semaine au réfrigérateur, emballée ; 2 mois au congélateur."
+bon_a_savoir: "Couvrez la pile d’un torchon humide pendant le travail : elle sèche en quelques minutes."
+remplacer:
+  - par: []
+    texte: "Feuilles de brick"
+    pour: "250 g"
+    ratio: "200 g"
+    effet: "Un peu plus épaisses. Contiennent du gluten."
+voir_aussi: [ghee, pistache]

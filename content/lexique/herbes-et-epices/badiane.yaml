@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "badiane"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Badiane"
+autres_noms:
+  - texte: "anis étoilé"
+definition: "Fruit séché en forme d’étoile, au goût d’anis et de réglisse. C’est le parfum du phở."
+wikidata: "Q1760637"
+regions: [asie-de-l-est, asie-du-sud-est]
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, à l’abri de la lumière, 1 an."
+remplacer:
+  - par: []
+    texte: "Graines d’anis ou de fenouil"
+    pour: "2 étoiles"
+    ratio: "1 c. à café"
+    effet: "Parfum proche, moins profond. À mettre dans une boule à thé."
+voir_aussi: []

@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "champignon-de-paris"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Champignon de Paris"
+autres_noms:
+  - texte: "champignon blanc"
+  - texte: "champignon brun"
+definition: "Champignon de culture, blanc ou brun. Il rend beaucoup d’eau : à feu vif, il dore au lieu de bouillir."
+wikidata: "Q227690"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Ferme, chapeau fermé sur le pied."
+saison: "Toute l’année."
+conservation: "4 jours au réfrigérateur, dans un sac en papier."
+remplacer:
+  - par: []
+    texte: "Pleurotes"
+    pour: "300 g"
+    ratio: "300 g"
+    effet: "Plus parfumés et plus fermes."
+voir_aussi: []

@@ -4,22 +4,44 @@ import { lireFiches } from "@/lib/contenu/lire";
 import { ALLERGENES } from "@/lib/contenu/lexique";
 import { lireLexique } from "@/lib/contenu/lireLexique";
 import { entreeDe } from "@/lib/contenu/schema";
-import { CHOIX, choixDe, combien, compterParChoix, lireChoix } from "./choix";
+import { CHOIX, choixDe, combien, compterParChoix, dureesDe, lireChoix } from "./choix";
 import { bilanEtiquettes } from "./etiquettes";
+
+describe("dureesDe", () => {
+  it("compte l'attente à part : un tiramisu se monte en 30 min, mais attend au frais", () => {
+    const tiramisu = { preparation_min: 30, cuisson_min: 0, temps: [{ duree_min: 270 }] };
+    expect(dureesDe(tiramisu)).toEqual({ minutes: 30, attente: 240 });
+    expect(choixDe({ ...dureesDe(tiramisu), prix: 2, regime: null })).toEqual([]);
+  });
+
+  it("n'invente pas d'attente quand deux gestes se font en même temps", () => {
+    const poelee = {
+      preparation_min: 10,
+      cuisson_min: 15,
+      temps: [{ duree_min: 8 }, { duree_min: 12 }],
+    };
+    expect(dureesDe(poelee)).toEqual({ minutes: 25, attente: 0 });
+  });
+});
 
 describe("choixDe", () => {
   it("30 min max compte la préparation et la cuisson, 30 compris", () => {
-    expect(choixDe({ minutes: 30, prix: 2, regime: null })).toEqual(["rapide"]);
-    expect(choixDe({ minutes: 31, prix: 2, regime: null })).toEqual([]);
+    expect(choixDe({ minutes: 30, attente: 0, prix: 2, regime: null })).toEqual(["rapide"]);
+    expect(choixDe({ minutes: 31, attente: 0, prix: 2, regime: null })).toEqual([]);
   });
 
   it("une recette végane est aussi végétarienne, pas l'inverse", () => {
-    expect(choixDe({ minutes: 60, prix: 3, regime: "vegan" })).toEqual(["vegetarien", "vegan"]);
-    expect(choixDe({ minutes: 60, prix: 3, regime: "vegetarien" })).toEqual(["vegetarien"]);
+    expect(choixDe({ minutes: 60, attente: 0, prix: 3, regime: "vegan" })).toEqual([
+      "vegetarien",
+      "vegan",
+    ]);
+    expect(choixDe({ minutes: 60, attente: 0, prix: 3, regime: "vegetarien" })).toEqual([
+      "vegetarien",
+    ]);
   });
 
   it("petit prix : seulement « bon marché »", () => {
-    expect(choixDe({ minutes: 60, prix: 1, regime: null })).toEqual(["prix"]);
+    expect(choixDe({ minutes: 60, attente: 0, prix: 1, regime: null })).toEqual(["prix"]);
   });
 });
 
@@ -44,7 +66,7 @@ describe("combien", () => {
     const vrais = compterParChoix(
       fiches.map((f) =>
         choixDe({
-          minutes: f.preparation_min + f.cuisson_min,
+          ...dureesDe(f),
           prix: f.prix,
           regime: bilanEtiquettes(
             f.ingredients.flatMap((g) => g.liste.map((i) => ({ id: i.id, entree: entreeDe(i) }))),

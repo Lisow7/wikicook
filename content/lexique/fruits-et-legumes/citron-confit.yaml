@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "citron-confit"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Citron confit au sel"
+autres_noms:
+  - texte: "citron beldi"
+    precision: "Maroc"
+  - texte: "hamad mrakad"
+    precision: "arabe"
+definition: "Citron conservé un mois ou plus dans le sel et son jus. On utilise surtout l’écorce, fondante et très parfumée."
+regions: [afrique]
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, au réfrigérateur, 6 mois."
+bon_a_savoir: "Rincez-le et ne salez le plat qu’à la fin."
+remplacer:
+  - par: [citron]
+    texte: "Zeste et jus de citron, avec une pincée de sel"
+    pour: "1 citron confit"
+    ratio: "½ citron"
+    effet: "Plus vif, moins profond."
+voir_aussi: [citron, olive-verte]

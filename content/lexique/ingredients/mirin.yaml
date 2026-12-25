@@ -12,9 +12,9 @@ vegetarien: true
 vegan: true
 conservation: "Ouvert, au réfrigérateur, plusieurs mois."
 remplacer:
-  - par: [sucre]
+  - par: [sucre, vin-blanc]
     texte: "Sucre et un trait de vin blanc sec"
     pour: "2 c. à soupe"
     ratio: "1 c. à café de sucre"
-    effet: "Goût proche, moins rond."
+    effet: "Goût proche, moins rond. Le vin contient des sulfites."
 voir_aussi: []

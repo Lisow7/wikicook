@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "galanga"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Galanga"
+autres_noms:
+  - texte: "kha"
+    precision: "thaï"
+  - texte: "lengkuas"
+    precision: "indonésien, malais"
+definition: "Racine proche du gingembre, plus dure, au goût de poivre et de pin."
+wikidata: "Q734727"
+regions: [asie-du-sud-est]
+vegetarien: true
+vegan: true
+conservation: "2 semaines au réfrigérateur ; congelé en tranches, 6 mois."
+bon_a_savoir: "Coupez-le fin et laissez-le au bord du bol : il reste dur."
+remplacer:
+  - par: [gingembre]
+    texte: "Gingembre frais"
+    pour: "20 g"
+    ratio: "15 g"
+    effet: "Plus piquant, moins camphré."
+voir_aussi: [gingembre, citronnelle]

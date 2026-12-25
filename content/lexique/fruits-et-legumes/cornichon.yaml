@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "cornichon"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Cornichon"
+autres_noms:
+  - texte: "cornichon au vinaigre"
+  - texte: "pickle"
+definition: "Petit concombre conservé dans le vinaigre ou la saumure. Croquant et acide, il coupe le gras."
+wikidata: "Q1365891"
+regions: [europe]
+allergenes:
+  contient: []
+  peut_contenir: [moutarde, sulfites]
+vegetarien: true
+vegan: true
+conservation: "Ouvert, 2 mois au réfrigérateur, dans son jus."
+remplacer:
+  - par: [capres]
+    texte: "Câpres"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à soupe"
+    effet: "Plus salées, sans croquant."
+voir_aussi: [concombre, vinaigre]

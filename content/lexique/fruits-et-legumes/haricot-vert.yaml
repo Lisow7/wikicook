@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "haricot-vert"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Haricot vert"
+autres_noms:
+  - texte: "haricot plat"
+  - texte: "ferradura"
+    precision: "variété de Valence"
+definition: "Gousse mangée entière, avant que les graines ne grossissent."
+wikidata: "Q2987371"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Cassant, sans fil, vert vif."
+saison: "De juin à octobre."
+conservation: "3 jours au réfrigérateur."
+bon_a_savoir: "Toujours bien cuit : cru, il contient une substance toxique que la cuisson détruit."
+remplacer:
+  - par: []
+    texte: "Pois gourmands"
+    pour: "250 g"
+    ratio: "250 g"
+    effet: "Plus sucrés, 5 min de cuisson en moins."
+voir_aussi: []

@@ -9,7 +9,9 @@ import { routing, type Locale } from "@/i18n/routing";
 import { regionParId } from "@/lib/contenu/regions";
 import type { Fiche } from "@/lib/contenu/schema";
 import { entreeDe } from "@/lib/contenu/schema";
+import { adresseDePhoto } from "@/lib/contenu/photos";
 import { entreeParSlug } from "@/lib/data/lexique";
+import { photoDe } from "@/lib/data/photos";
 import {
   estTraduite,
   ficheParAdresse,
@@ -28,6 +30,8 @@ import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { Picto } from "@/components/Etiquette/pictos";
 import { Verifiee } from "@/components/Etiquette/Verifiee";
+import { Photo } from "@/components/Photo/Photo";
+import { Plat } from "@/components/Plat/Plat";
 import type { IngredientCourses, Rayon } from "@/lib/appareil/carnet";
 import { ActionsFiche } from "./ActionsFiche";
 import { avecArticle } from "@/lib/domain/article";
@@ -78,7 +82,7 @@ function hrefFiche(fiche: Fiche) {
 }
 
 /** Lien vers le lexique, remplacements et allergènes de chaque ingrédient (CA5.4, CA6.2). */
-async function liensLexique(fiche: Fiche): Promise<LiensLexique> {
+async function liensLexique(fiche: Fiche, locale: Locale): Promise<LiensLexique> {
   const t = await getTranslations("Etiquettes");
   const tl = await getTranslations("Lexique");
   const t2 = await getTranslations("Recette");
@@ -88,7 +92,10 @@ async function liensLexique(fiche: Fiche): Promise<LiensLexique> {
     if (!e) continue;
     const contient = e.allergenes?.contient ?? [];
     liens[i.id] = {
-      slug: e.slug,
+      adresse: getPathname({
+        locale,
+        href: { pathname: "/lexique/[slug]", params: { slug: e.slug } },
+      }),
       nom: e.nom,
       titre: t2("remplacerNom", { nom: avecArticle(e.nom, e.langue) }),
       pour: e.remplacer[0]?.pour,
@@ -216,7 +223,12 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
   const traduite = fiche.langue === locale;
 
   const url = adresseAbsolue(hrefFiche(fiche), locale);
-  const jsonLd = serialiserJsonLd(recetteJsonLd(fiche, url, [image(fiche)], NOM_DU_SITE));
+  const photo = photoDe(fiche.slug);
+  const images = [
+    ...(photo ? [`${URL_DU_SITE}${adresseDePhoto(fiche.slug, "secours")}`] : []),
+    image(fiche),
+  ];
+  const jsonLd = serialiserJsonLd(recetteJsonLd(fiche, url, images, NOM_DU_SITE));
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
   const te = await getTranslations("Etiquettes");
   const bilan = bilanDe(fiche);
@@ -270,6 +282,15 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
         >
           <Vivante portions={fiche.portions}>
             <div className={styles.tete}>
+              {photo ? (
+                <div className={styles.photo}>
+                  <Photo photo={photo} langue={locale} />
+                </div>
+              ) : (
+                <div className={styles.nappe} data-nappe={fiche.region}>
+                  <Plat slug={fiche.slug} premier />
+                </div>
+              )}
               <div className={styles.intro}>
                 {alerteAllergene ? (
                   <p className={styles.alerteAllergene} role="note">
@@ -372,6 +393,10 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
                     langue={fiche.langue}
                     portions={fiche.portions}
                     ingredients={ingredientsCourses(fiche)}
+                    courses={getPathname({
+                      locale,
+                      href: { pathname: "/carnet", query: { onglet: "courses" } },
+                    })}
                   >
                     <li>
                       <a href={adresse("/modifier/[region]/[slug]")}>
@@ -426,7 +451,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
             </div>
 
             <CorpsRecette
-              lexique={await liensLexique(fiche)}
+              lexique={await liensLexique(fiche, locale)}
               fiche={{
                 id: `${fiche.region}/${fiche.slug}`,
                 langue: fiche.langue,

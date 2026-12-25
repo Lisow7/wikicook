@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "fromage-en-grains"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Fromage en grains"
+autres_noms:
+  - texte: "crottes de fromage"
+    precision: "Québec"
+  - texte: "cheddar en grains"
+definition: "Morceaux de cheddar tout frais, avant pressage. Ils couinent sous la dent et tiennent dans la sauce chaude."
+wikidata: "Q3088324"
+regions: [ameriques]
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+  note: "Contient du lait."
+vegetarien: false
+vegan: false
+conservation: "3 jours au réfrigérateur ; après, il ne couine plus."
+bon_a_savoir: "Sortez-le 30 min avant : il fondra mieux au contact des frites."
+remplacer:
+  - par: [mozzarella]
+    texte: "Mozzarella en bloc, bien égouttée, en dés"
+    pour: "300 g"
+    ratio: "300 g"
+    effet: "Fond plus vite, plus douce. Contient du lait."
+voir_aussi: [cheddar, pomme-de-terre]

@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "chocolat-noir"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Chocolat noir"
+autres_noms:
+  - texte: "chocolat pâtissier"
+  - texte: "pépites de chocolat"
+definition: "Pâte de cacao, beurre de cacao et sucre. Pour la pâtisserie, 60 à 70 % de cacao donnent un goût franc sans trop d’amertume."
+wikidata: "Q277628"
+regions: []
+allergenes:
+  contient: []
+  peut_contenir: [lait, soja, fruits-a-coque, gluten]
+  note: "Beaucoup contiennent de la lécithine de soja, et des traces de lait, de fruits à coque ou de gluten : lisez l’étiquette."
+vegetarien: true
+vegan: true
+conservation: "Au placard, bien emballé, plusieurs mois."
+bon_a_savoir: "Il fond vers 35 °C et brûle vite : bain-marie, ou micro-ondes par petites étapes."
+remplacer:
+  - par: []
+    texte: "Chocolat au lait"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Plus sucré et plus mou : réduisez le sucre. Contient du lait."
+voir_aussi: [cacao, bain-marie]

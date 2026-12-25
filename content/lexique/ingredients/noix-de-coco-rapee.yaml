@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "noix-de-coco-rapee"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Noix de coco râpée"
+autres_noms:
+  - texte: "coco râpé"
+  - texte: "kerisik"
+    precision: "grillée et pilée"
+definition: "Chair de coco séchée et râpée. Grillée puis pilée, elle épaissit le rendang et lui donne un goût de noisette."
+wikidata: "Q11117594"
+regions: [asie-du-sud-est, asie-du-sud, ameriques]
+allergenes:
+  contient: []
+  peut_contenir: [sulfites, fruits-a-coque]
+  note: "La noix de coco ne fait pas partie des fruits à coque à déclarer. Certaines marques ajoutent des sulfites."
+vegetarien: true
+vegan: true
+conservation: "6 mois dans un bocal fermé, au sec."
+bon_a_savoir: "Grillez-la à sec en remuant sans arrêt : elle brûle d’un coup."
+remplacer:
+  - par: []
+    texte: "Coco fraîche râpée"
+    pour: "50 g"
+    ratio: "100 g"
+    effet: "Plus parfumée ; 10 min de plus à griller."
+voir_aussi: [lait-de-coco]

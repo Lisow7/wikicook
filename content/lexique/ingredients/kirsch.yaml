@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "kirsch"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Kirsch"
+autres_noms:
+  - texte: "eau-de-vie de cerise"
+definition: "Eau-de-vie de cerise, transparente et sèche. Une cuillère relève la fondue, la forêt-noire ou une salade de fruits."
+wikidata: "Q279034"
+regions: [europe]
+vegetarien: true
+vegan: true
+conservation: "Plusieurs années au placard, bouteille fermée."
+bon_a_savoir: "Il reste de l’alcool dans le plat : laissez-le de côté pour les enfants et les femmes enceintes."
+remplacer:
+  - par: []
+    texte: "Jus de citron"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à café"
+    effet: "Sans alcool. Aide aussi le fromage à fondre."
+voir_aussi: [gruyere]

@@ -1,0 +1,13 @@
+# Entrée du lexique (format : content/README.md).
+slug: "paner"
+langue: "fr"
+categorie: "vocabulaire-et-gestes"
+statut: "brouillon"
+nom: "Paner"
+autres_noms:
+  - texte: "panure à l’anglaise"
+    precision: "farine, œuf, chapelure"
+definition: "Enrober un aliment de farine, puis d’œuf battu, puis de chapelure, avant de le cuire dans une matière grasse chaude."
+regions: []
+bon_a_savoir: "Une main pour le sec, l’autre pour l’œuf : les doigts restent propres."
+voir_aussi: [chapelure]
