@@ -7,7 +7,7 @@ nom_origine:
   texte: risotto alla milanese
   langue: it
 region: mediterranee
-origine: [Milan, Italie]
+origine: [Italie, Milan]
 type: plat
 statut: brouillon
 accroche: Un riz crémeux et doré au safran, lié au beurre et au parmesan.

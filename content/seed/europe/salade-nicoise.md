@@ -7,7 +7,7 @@ nom_origine:
   texte: Salada nissarda
   langue: oc
 region: europe
-origine: [Nice, France]
+origine: [France, Nice]
 type: entree
 statut: brouillon
 accroche: Des tomates, des légumes crus, des œufs durs, du thon et des anchois, avec de l’huile d’olive.

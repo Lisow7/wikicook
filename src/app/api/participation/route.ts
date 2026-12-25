@@ -1,9 +1,10 @@
 /**
- * « Ma participation » (planche J5, B2) : GET des signalements de la personne, avec ou sans
- * compte (session anonyme créée au premier signalement). Jamais mis en cache.
+ * « Ma participation » (planche J5, B2) : GET des signalements et des recettes demandées par la
+ * personne, avec ou sans compte (session anonyme créée au premier envoi). Jamais mis en cache.
  */
 import { captureException } from "@sentry/nextjs";
 import { clientSupabase, CompteIndisponible, reponse } from "@/lib/compte/serveur";
+import type { MaDemande } from "@/lib/domain/demandes";
 
 interface Ligne {
   numero: number;
@@ -51,6 +52,9 @@ export async function GET() {
     if (panne && panne.code !== PAS_ENCORE_EN_BASE)
       captureException(new Error(`recours : ${panne.code ?? ""} ${panne.message}`));
     const recours = (refus ?? []) as Recours[];
+    const { data: demandes, error: sansDemandes } = await client.rpc("mes_demandes");
+    if (sansDemandes && sansDemandes.code !== PAS_ENCORE_EN_BASE)
+      captureException(new Error(`demandes : ${sansDemandes.code ?? ""} ${sansDemandes.message}`));
     const suite = (trouve: (r: Recours) => boolean) => {
       const r = recours.find(trouve);
       return r
@@ -65,6 +69,7 @@ export async function GET() {
         ...p,
         ...suite((r) => r.genre === "proposition" && r.id === p.id),
       })),
+      demandes: (demandes ?? []) as MaDemande[],
       signalements: lignes.map((l) => {
         const { code, ...reste } = l;
         void code;

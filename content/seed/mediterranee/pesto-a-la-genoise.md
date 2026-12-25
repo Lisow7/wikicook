@@ -7,7 +7,7 @@ nom_origine:
   texte: Pesto alla genovese
   langue: it
 region: mediterranee
-origine: [Gênes, Italie]
+origine: [Italie, Gênes]
 type: base
 statut: brouillon
 accroche: Une sauce crue au basilic, aux pignons et au fromage, prête en un quart d’heure.

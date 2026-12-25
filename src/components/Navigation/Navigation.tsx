@@ -10,7 +10,8 @@ import { Icone, type NomIcone } from "./icones";
 import { LiensCompte } from "./LiensCompte";
 import styles from "./Navigation.module.css";
 
-export type Rubrique = "accueil" | "chercher" | "regions" | "avec" | "lexique" | "carnet";
+export type Rubrique =
+  "accueil" | "chercher" | "recettes" | "regions" | "avec" | "lexique" | "carnet";
 type Adresse = ComponentProps<typeof Link>["href"];
 
 /**
@@ -48,6 +49,8 @@ export async function Navigation({
       href={href}
       className={styles.entree}
       aria-current={courant(rubrique)}
+      // « Toutes les recettes » n'a pas d'entrée ici : on y arrive par « Chercher ».
+      data-actif={(rubrique === "chercher" && actif === "recettes") || undefined}
       aria-label={rubrique === "carnet" ? t("monCarnet") : undefined}
     >
       <span className={styles.icone}>
@@ -102,6 +105,14 @@ export async function Navigation({
           <Link prefetch={false} href="/" className={styles.marque} aria-label={t("marque")}>
             {NOM_DU_SITE}
             <span aria-hidden="true">.</span>
+          </Link>
+          <Link
+            prefetch={false}
+            href="/recettes"
+            className={styles.lien}
+            aria-current={courant("recettes")}
+          >
+            {t("recettes")}
           </Link>
           <button
             type="button"

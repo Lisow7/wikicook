@@ -8,7 +8,7 @@ nom_origine:
   transcription: haidarābādī biryānī
   langue: hi
 region: asie-du-sud
-origine: [Hyderabad, Inde]
+origine: [Inde, Hyderabad]
 type: plat
 statut: brouillon
 accroche: Du poulet mariné au yaourt et du riz basmati au safran, cuits ensemble à l’étouffée.

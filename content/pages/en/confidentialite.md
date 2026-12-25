@@ -20,12 +20,12 @@ The site’s publisher, a private individual (see the [legal notice](/en/legal-n
 
 Your favourites, collections, shopping lists, your table (people, diets, allergies), the recipe in progress, the theme and the text size are kept **on your device only**. We do not receive them. You erase them in [Settings › My data](/en/settings/data), or by clearing the site’s data in your browser.
 
-### Reporting or rating without an account
+### Reporting, rating or requesting a recipe without an account
 
-To send a report or a rating without an account, we open an anonymous session: a randomly drawn identifier, kept in a cookie. We keep your report or rating, and a counter that limits submissions (5 reports per hour, 20 ratings per day).
+To send a report, a rating, a recipe request or a vote without an account, we open an anonymous session: a randomly drawn identifier, kept in a cookie. We keep what you send, and a counter that limits submissions (5 reports per hour, 20 ratings and 10 requests per day). A requested recipe may be shown on the chalkboard after review: it shows the dish and the number of votes, never who asked for it.
 
-- **Why**: to handle the report and prevent abuse (legitimate interest).
-- **For how long**: the session is erased 30 days after it was last used. The report and rating then remain, linked to no one.
+- **Why**: to handle the report, choose the next recipes and prevent abuse (legitimate interest).
+- **For how long**: the session is erased 30 days after it was last used. The report, rating, request and vote then remain, linked to no one.
 
 ### With an account
 
@@ -34,7 +34,7 @@ To send a report or a rating without an account, we open an anonymous session: a
 - The date you ticked “I am 15 or over”, and the date you accepted the community rules. Never your date of birth.
 - Your **synced notebook** (favourites, collections, shopping, number of people, recipe in progress). Your diet and allergies are not part of it: they **stay on your device**.
 - The **initial** of your display name, kept **on your device only**, to show at the top of the pages that you are signed in. It is erased when you sign out.
-- Your **contributions** (suggested changes, with their reason), your reports and your ratings.
+- Your **contributions** (suggested changes, with their reason), your reports, your ratings, the recipes you asked for and your votes.
 - The **day of your last visit**, to know when an account is no longer used. Not the time, nor the pages you read.
 
 **Why**: to provide the account and sync you ask for (performance of the service). **For how long**: until the account is deleted, which is immediate. An account with **no visit for two years** is deleted: we email you 30 days before, and one visit while signed in is enough to keep it. A sign-in that was started but never finished (“15 or over” box not ticked) is erased after 24 hours.

@@ -4,7 +4,7 @@ slug: croque-monsieur
 langue: fr
 titre: Croque-monsieur
 region: europe
-origine: [Paris, France]
+origine: [France, Paris]
 type: plat
 statut: brouillon
 accroche: Pain de mie, jambon et gruyère, sous une béchamel gratinée au four.

@@ -3,18 +3,13 @@
     "description": "World recipes, checked and adapted to your table."
   },
   "Accueil": {
-    "titre": "What are we cooking?",
+    "titre": "What are we cooking<moment></moment>?",
+    "moment": {
+      "midi": "for lunch",
+      "soir": "tonight"
+    },
     "promesse": "Recipes from around the world, sourced and adapted to your table.",
-    "raccourcis": "Where to start",
     "chercher": "Search a recipe or an ingredient",
-    "avecCeQueJai": "Cook with what I have",
-    "lexique": "Browse the glossary",
-    "parRegion": "By region",
-    "fiches": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
-    "toutVoir": "See all",
-    "minutes": "{n} min",
-    "recettes": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
-    "lesRecettes": "Recipes",
     "choisir": "Pick a recipe",
     "choix": {
       "rapide": "30 min or less",
@@ -22,9 +17,27 @@
       "vegan": "Vegan",
       "prix": "Budget"
     },
-    "voirRegions": "See the regions",
+    "effacerChoix": "Clear choices",
+    "lesRecettes": "Recipes",
+    "recettes": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
+    "minutes": "{n} min",
+    "plateau": "The recipe carousel",
+    "precedent": "Previous dish",
+    "suivant": "Next dish",
+    "voirRecette": "See the recipe",
+    "auHasard": "Surprise me",
+    "pasPourTable": "Not for your table",
+    "toutes": "All recipes",
     "maTable": "My table",
-    "maTableAide": "diet, allergies"
+    "maTableAide": "diet, allergies",
+    "regions": "Where shall we eat?",
+    "main": "What have you got to hand?",
+    "mainVide": "Tap an ingredient.",
+    "mainAvec": "with {liste}",
+    "mainRien": "Nothing with all of that",
+    "mainProches": "Some recipes come close.",
+    "mainVoir": "See the recipes",
+    "mot": "Word of the day"
   },
   "Navigation": {
     "principale": "Main navigation",
@@ -43,7 +56,8 @@
     "compteCourt": "Account",
     "retour": "Back to",
     "cuisiner": "Cook",
-    "fiches": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}"
+    "fiches": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
+    "recettes": "Recipes"
   },
   "Introuvable": {
     "titre": "Page not found",
@@ -391,7 +405,9 @@
     "eviterBouton": "Set my table",
     "eviterPrudence": "Your choices stay on this device. If you have an allergy, always read product labels.",
     "eviterRemplacer": "What you can swap",
-    "memeQuantite": "same amount"
+    "memeQuantite": "same amount",
+    "toutesTitre": "All the recipes",
+    "toutesTexte": "The whole menu: starters, mains, desserts, sorted your way."
   },
   "Avec": {
     "titre": "With what I have",
@@ -497,6 +513,60 @@
     "ingredients": "Cooked with",
     "gestes": "Words to know",
     "suite": "more"
+  },
+  "Toutes": {
+    "titre": "All the recipes",
+    "description": "Starters, mains, sides and desserts from around the world, sorted by time, diet, difficulty or country.",
+    "type": "Type of dish",
+    "tout": "All",
+    "types": {
+      "entree": "Starters",
+      "plat": "Mains",
+      "accompagnement": "Sides",
+      "dessert": "Desserts",
+      "boisson": "Drinks",
+      "base": "Basics"
+    },
+    "filtrer": "Filter",
+    "fermer": "Close",
+    "filtresPoses": "{n, plural, one {# filter on} other {# filters on}}",
+    "filtres": {
+      "temps": "Total time",
+      "regime": "Diet",
+      "niveau": "Difficulty",
+      "pays": "Country"
+    },
+    "choix": {
+      "temps": {
+        "30": "30 min or less",
+        "60": "1 h or less"
+      },
+      "regime": {
+        "vegetarien": "Vegetarian",
+        "vegan": "Vegan"
+      },
+      "niveau": {
+        "facile": "Easy",
+        "moyen": "Medium",
+        "difficile": "Hard"
+      }
+    },
+    "trier": "Sort",
+    "tris": {
+      "rapide": "Quickest first",
+      "nom": "A to Z",
+      "pays": "By country"
+    },
+    "enlever": "Remove the filter {nom}",
+    "effacer": "Clear",
+    "voir": "{n, plural, =0 {No recipes} one {See # recipe} other {See # recipes}}",
+    "recettes": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
+    "minutes": "{n} min",
+    "heures": "{h} h{m, plural, =0 {} other { {m, number, ::00}}}",
+    "repos": "+ resting",
+    "rienTitre": "Nothing matches all that",
+    "rienTexte": "Remove a filter to see recipes again.",
+    "toutEnlever": "Remove the filters"
   },
   "Carnet": {
     "partoutTitre": "Find this notebook everywhere",
@@ -633,7 +703,7 @@
     "surCompte": "On your account",
     "compte1": "Display name, email address, sign-in methods",
     "compte2": "Notebook: favourites, collections, shopping, number of people",
-    "compte3": "Edits, reports and ratings",
+    "compte3": "Edits, reports, ratings and requested recipes",
     "compte4": "Email choices, dates of your agreements and last visit",
     "appareilSeul": "On this device only",
     "appareil": "On this device",
@@ -847,7 +917,7 @@
       "reste": "Stays on the wiki",
       "reste1": "Your published edits, signed “former member” (CC BY-SA licence)",
       "restePubliees": "{n, plural, one {Your published edit, signed} other {Your # published edits, signed}} “former member” (CC BY-SA licence)",
-      "reste2": "Your reports and ratings, without your name",
+      "reste2": "Your reports, ratings and requested recipes, without your name",
       "sauvegardes": "An encrypted copy stays in the backups for up to 90 days. If you reported illegal content, your name and email are kept for one year after the decision.",
       "avant": "Download my data first",
       "vider": "Erase this device too",
@@ -898,6 +968,7 @@
     "signalements": "My reports",
     "numero": "no. {n}",
     "notes": "My ratings",
+    "demandes": "My requested recipes",
     "etoiles": "{n, plural, one {# star} other {# stars}}",
     "appareil": "On this device only",
     "personnes": "People at the table",
@@ -1011,7 +1082,7 @@
   },
   "Participation": {
     "titre": "My activity",
-    "description": "Your reports and their follow-up.",
+    "description": "Your reports, the recipes you asked for, and where they stand.",
     "retour": "Notebook",
     "signalements": "Reports",
     "contributions": "Contributions",
@@ -1063,7 +1134,19 @@
     "contesterFini": "This decision can no longer be challenged.",
     "contesterTrop": "You have already challenged 5 times today. Try again tomorrow.",
     "contesterPanne": "Not sent: the server isn’t answering. Your text is kept here.",
-    "votreContestation": "Your challenge"
+    "votreContestation": "Your challenge",
+    "demandes": "Requested recipes",
+    "videDemandes": "No recipe requested. If a dish is missing, say so on the chalkboard.",
+    "voix": "{n, plural, one {# vote} other {# votes}}",
+    "demandesStatuts": {
+      "pending": "To be read soon",
+      "listed": "On the chalkboard",
+      "writing": "Being written",
+      "published": "Online",
+      "refused": "Turned down"
+    },
+    "voirRecette": "See the recipe",
+    "voirArdoise": "See the chalkboard"
   },
   "Modifier": {
     "titre": "Edit",
@@ -1265,7 +1348,8 @@
       "attend": "Someone is waiting",
       "auteur": "Waiting for the author",
       "fiches": "Recipes to check",
-      "directes": "Published without review"
+      "directes": "Published without review",
+      "plats": "Requested recipes"
     },
     "septJours": "7 days",
     "avancement": "{n} of {total} checked",
@@ -1456,7 +1540,41 @@
       "aideAuteur": "{auteur} would get this message and could challenge it.",
       "aideClasser": "The person would read this message and could challenge it.",
       "corrige": "Fixed. The person would get a thank-you.",
-      "demandee": "Question asked, just for practice."
+      "demandee": "Question asked, just for practice.",
+      "aidePersonne": "The person would read this message in “My contributions”."
+    },
+    "plat": {
+      "phrase": "Someone asks for “{nom}”.",
+      "personnes": "{n, plural, one {# person} other {# people}}",
+      "sansPays": "no country given",
+      "ressembleDemande": "Looks like “{nom}”, already on the chalkboard.",
+      "ressembleRecette": "Looks like “{nom}”, already on the site.",
+      "afficher": "Show",
+      "afficherAPart": "Show separately",
+      "reunir": "Merge with {nom}",
+      "cEst": "It’s “{nom}”",
+      "ecarter": "Turn down",
+      "ecarterParce": "Turn down, because…",
+      "affichee": "“{nom}” is on the chalkboard.",
+      "reunie": "Merged with “{nom}”.",
+      "reliee": "Linked to the recipe “{nom}”.",
+      "ecartee": "Turned down: {raison}.",
+      "raisons": {
+        "plat": "Not a dish",
+        "vague": "Not precise enough",
+        "deja": "Already on the site",
+        "spam": "Spam or off topic"
+      },
+      "raisonsTextes": {
+        "plat": "We did not recognise a recipe in this name.",
+        "vague": "Can you ask again with the exact name of the dish?",
+        "deja": "This recipe already exists, under another name.",
+        "spam": "This request is not about cooking."
+      },
+      "ardoise": "On the chalkboard: {n, plural, one {# requested recipe} other {# requested recipes}}",
+      "jeLEcris": "I’m writing it",
+      "retirer": "Remove",
+      "retirerNom": "Remove “{nom}”"
     }
   },
   "Decider": {
@@ -1632,5 +1750,66 @@
     "modifier": "Edit the practice recipe",
     "quitter": "Leave the sandbox",
     "retour": "‹ Back to the sandbox"
+  },
+  "Ardoise": {
+    "titre": "On the chalkboard",
+    "description": "The recipes you ask for, with the number of votes. The most wanted are written first. No account needed.",
+    "intro": "The recipes you ask for. The ones at the top are written first.",
+    "retour": "All recipes",
+    "vide": "Nothing has been requested yet. Be the first!",
+    "fermee": "The chalkboard is not up yet. Come back in a few days.",
+    "moiAussi": "Me too",
+    "jeLaVeux": "I want it",
+    "enTrain": "Being written",
+    "demanderPremiere": "Request a recipe",
+    "demanderAutre": "Request another recipe",
+    "suivre": "Follow my requests",
+    "noteeTitre": "Got it: {nom}.",
+    "noteeTexte": "A reviewer will add it here after reading it.",
+    "dejaTitre": "“{nom}” is already on the chalkboard.",
+    "dejaTexte": "Your vote counts.",
+    "enLigneTitre": "“{nom}” is already on the site.",
+    "enLigneLien": "See the recipe",
+    "attenteTitre": "No connection.",
+    "attenteTexte": "Your request is kept here: {nom}.",
+    "attenteSuite": "It will be sent when the connection is back.",
+    "form": {
+      "titre": "I want this recipe",
+      "nom": "Name of the dish",
+      "pays": "Country or region (optional)",
+      "info": "No account needed. A reviewer reads every request before showing it.",
+      "envoyer": "Send my request",
+      "envoi": "Sending…",
+      "fermer": "Close",
+      "nomRequis": "Write the name of the dish.",
+      "dejaEnLigne": "This recipe is already on the site.",
+      "dejaDemandee": "{n, plural, one {# person already wants it.} other {# people already want it.}}"
+    },
+    "tropTitre": "You have quite an appetite!",
+    "tropTexte": "Ten requests a day is the limit. Come back tomorrow, or vote for the ones already here.",
+    "voirArdoise": "See the chalkboard",
+    "echecs": {
+      "trop": "You have voted a lot today. Try again tomorrow.",
+      "robot": "The anti-robot check failed. Try again; if it still blocks, turn off any ad blocker for this site.",
+      "format": "Check the name of the dish.",
+      "introuvable": "This request is no longer on the chalkboard. Reload the page.",
+      "indisponible": "The server is not responding. Try again in a moment.",
+      "horsLigne": "No connection. Try again when it is back."
+    },
+    "appelTitre": "Can’t find your dish?",
+    "appelTexte": "Ask for it. The most wanted are written first.",
+    "appelBouton": "I want a recipe",
+    "recherche": {
+      "bientot": "“{q}” may be coming soon",
+      "demandent": "{n, plural, one {person already wants} other {people already want}} <b>{nom}</b>.",
+      "demandentPays": "{n, plural, one {person already wants} other {people already want}} <b>{nom}</b> ({pays}).",
+      "jeLaVeuxAussi": "I want it too",
+      "pasCePlat": "That’s not the dish",
+      "comptee": "Your vote counts",
+      "veulent": "{n, plural, one {# person wants} other {# people want}} {nom}.",
+      "ecrite": "Someone is writing <b>{nom}</b> right now.",
+      "texte": "Check the spelling, or ask for this recipe.",
+      "bouton": "I want this recipe"
+    }
   }
 }

@@ -8,7 +8,7 @@ nom_origine:
   transcription: pālak panīr
   langue: hi
 region: asie-du-sud
-origine: [Pendjab, Inde]
+origine: [Inde, Pendjab]
 type: plat
 statut: brouillon
 accroche: Des dés de fromage frais dans une sauce d’épinards lisse, verte et doucement épicée.

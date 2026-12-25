@@ -7,7 +7,7 @@ nom_origine:
   texte: Rendang daging
   langue: id
 region: asie-du-sud-est
-origine: [Sumatra, Indonésie, Malaisie]
+origine: [Indonésie, Sumatra, Malaisie]
 type: plat
 statut: brouillon
 accroche: Du bœuf mijoté dans le lait de coco et les épices, jusqu’à ce que la sauce brunisse et enrobe la viande.

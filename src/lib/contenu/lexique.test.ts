@@ -1,7 +1,8 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { normaliser } from "../domain/normaliser";
 import { lireFiches } from "./lire";
-import { incoherencesEntree, incoherencesLexique, normaliser, schemaEntree } from "./lexique";
+import { incoherencesEntree, incoherencesLexique, schemaEntree } from "./lexique";
 import { autresLangues, lireLexique, nomsDeRecherche } from "./lireLexique";
 import { documents, ingredientsDeFiche, ingredientsSansEntree } from "./indexRecherche";
 

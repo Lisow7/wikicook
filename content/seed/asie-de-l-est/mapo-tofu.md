@@ -8,7 +8,7 @@ nom_origine:
   transcription: mápó dòufu
   langue: zh
 region: asie-de-l-est
-origine: [Chengdu, Sichuan, Chine]
+origine: [Chine, Sichuan, Chengdu]
 type: plat
 statut: brouillon
 accroche: Du tofu tendre dans une sauce rouge et brillante, qui pique et qui picote.

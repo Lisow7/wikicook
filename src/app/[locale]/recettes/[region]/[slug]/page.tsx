@@ -28,6 +28,7 @@ import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { Picto } from "@/components/Etiquette/pictos";
 import { Verifiee } from "@/components/Etiquette/Verifiee";
+import { Plat } from "@/components/Plat/Plat";
 import type { IngredientCourses, Rayon } from "@/lib/appareil/carnet";
 import { ActionsFiche } from "./ActionsFiche";
 import { avecArticle } from "@/lib/domain/article";
@@ -270,6 +271,9 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
         >
           <Vivante portions={fiche.portions}>
             <div className={styles.tete}>
+              <div className={styles.nappe} data-nappe={fiche.region}>
+                <Plat slug={fiche.slug} premier />
+              </div>
               <div className={styles.intro}>
                 {alerteAllergene ? (
                   <p className={styles.alerteAllergene} role="note">

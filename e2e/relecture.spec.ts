@@ -123,6 +123,7 @@ async function serveur(page: Page, boite: Record<string, unknown>) {
       fiches: [],
       total: 20,
       directes: [],
+      demandes: [],
       ...boite,
     }),
   );
@@ -130,6 +131,7 @@ async function serveur(page: Page, boite: Record<string, unknown>) {
     "relecture/proposition",
     "relecture/signalement",
     "relecture/fiches",
+    "relecture/demande",
     "fiches/restaurer",
   ])
     await page.route(`**/api/${route}`, (r) => {
@@ -508,6 +510,79 @@ test("restaurer depuis la boîte : une fiche, et une correction publiée sans re
   expect(envois[1]!.corps).toMatchObject({ version: V_AVANT });
 });
 
+test("les recettes demandées : réunir, afficher, écarter, dire qu'on l'écrit", async ({
+  page,
+  isMobile,
+}) => {
+  const demande = (n: number, nom: string, plus = {}) => ({
+    id: `00000000-0000-4000-8000-00000000d00${n}`,
+    nom,
+    pays: null,
+    langue: "fr",
+    statut: "pending",
+    voix: n,
+    cree_le: "2026-12-17T08:00:00Z",
+    proche: null,
+    proche_nom: null,
+    recette: null,
+    recette_nom: null,
+    ...plus,
+  });
+  const pho = demande(1, "Phở bò", { statut: "listed", voix: 38, pays: "Viêt Nam" });
+  const { envois } = await serveur(page, {
+    demandes: [
+      demande(4, "pho", { proche: pho.id, proche_nom: "Phở bò" }),
+      demande(2, "gâteau au yaourt de mamie"),
+      demande(3, "mon chat"),
+      pho,
+    ],
+  });
+  await page.goto(RELECTURE);
+  await expect(page.getByRole("heading", { name: /Recettes demandées 3/ })).toBeVisible();
+  const ouvrir = async (phrase: string) => {
+    if (!isMobile) await page.getByRole("button", { name: dit(phrase) }).click();
+  };
+  const bouton = (nom: string) => page.getByRole("button", { name: new RegExp(`^${nom}`) }).first();
+  await sansViolation(page, "demandes");
+
+  await ouvrir("On demande « pho ».");
+  await expect(page.getByText(/Ressemble à «\sPhở bò\s», déjà à l’ardoise/)).toBeVisible();
+  await bouton("Réunir avec Phở bò").click();
+  await dixSecondes(page);
+  await ouvrir("On demande « gâteau au yaourt de mamie ».");
+  await bouton("Afficher").click();
+  await dixSecondes(page);
+  await ouvrir("On demande « mon chat ».");
+  // Les réponses simulées ne règlent rien : la ligne visée est la dernière des trois.
+  await page
+    .getByRole("button", { name: /^Écarter/ })
+    .last()
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: /Pas un plat/ })
+    .click();
+  await dixSecondes(page);
+  await page.getByText(/À l’ardoise\s: 1 recette demandée/).click();
+  await page.getByRole("button", { name: /^Je l’écris/ }).click();
+  await expect(page.getByRole("button", { name: /^Je l’écris/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect
+    .poll(() => envois.map((e) => e.corps))
+    .toEqual([
+      { id: demande(4, "").id, statut: "merged", vers: pho.id },
+      { id: demande(2, "").id, statut: "listed" },
+      {
+        id: demande(3, "").id,
+        statut: "refused",
+        reponse: "Pas un plat. Nous n’avons pas reconnu de recette dans ce nom.",
+      },
+      { id: pho.id, statut: "writing" },
+    ]);
+});
+
 test("au clavier : J et K changent de ligne, A accepte, R refuse", async ({ page, isMobile }) => {
   test.skip(isMobile, "clavier d'ordinateur");
   await serveur(page, { propositions: PROPOSITIONS, fiches: FICHES });
@@ -551,7 +626,14 @@ test("tout est fait, et la panne se rattrape", async ({ page }) => {
   await page.route("**/api/relecture", (r) =>
     panne
       ? json(r, { erreur: "indisponible" }, 503)
-      : json(r, { propositions: [], signalements: [], fiches: [], total: 20, directes: [] }),
+      : json(r, {
+          propositions: [],
+          signalements: [],
+          fiches: [],
+          total: 20,
+          directes: [],
+          demandes: [],
+        }),
   );
   await page.goto(RELECTURE);
   await expect(page.locator("main").getByRole("alert")).toContainText("La boîte ne se charge pas");

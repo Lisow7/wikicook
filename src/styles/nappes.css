@@ -1,0 +1,84 @@
+/*
+ * Les nappes : chaque région a sa couleur et son motif, les mêmes partout (accueil, page de la région,
+ * fiche). `data-nappe="europe"` suffit. Les motifs sont géométriques et presque ton sur ton : le texte
+ * blanc posé dessus garde 4,5:1.
+ */
+[data-nappe] {
+  background-color: color-mix(in oklab, var(--nappe), #101214 var(--nappe-nuit));
+  color: var(--sur-nappe);
+}
+
+/* Vichy */
+[data-nappe="europe"] {
+  --nappe: var(--region-europe);
+  background-image:
+    linear-gradient(90deg, #00000024 50%, transparent 0),
+    linear-gradient(#00000024 50%, transparent 0);
+  background-size: 32px 32px;
+}
+
+/* Rayures de torchon */
+[data-nappe="mediterranee"] {
+  --nappe: var(--region-mediterranee);
+  background-image: linear-gradient(
+    90deg,
+    #ffffff1c 0 22px,
+    transparent 0 32px,
+    #ffffff1c 0 35px,
+    transparent 0
+  );
+  background-size: 48px 48px;
+}
+
+/* Carrelage à étoiles */
+[data-nappe="moyen-orient"] {
+  --nappe: var(--region-moyen-orient);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%23fff' stroke-opacity='.24' stroke-width='1.6'%3E%3Cpath d='M12 12h20v20H12zM22 7.9 36.1 22 22 36.1 7.9 22zM0 22h7.9M36.1 22H44M22 0v7.9M22 36.1V44'/%3E%3C/svg%3E");
+}
+
+/* Chevrons */
+[data-nappe="afrique"] {
+  --nappe: var(--region-afrique);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='30' fill='none' stroke='%23fff' stroke-opacity='.2'%3E%3Cpath stroke-width='5' d='M-2 14 10 2l10 12L30 2l12 12'/%3E%3Cpath stroke-width='2' d='M-2 25 10 13l10 12 10-12 12 12'/%3E%3C/svg%3E");
+}
+
+/* Fleurs au tampon */
+[data-nappe="asie-du-sud"] {
+  --nappe: var(--region-asie-du-sud);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='%23fff' fill-opacity='.2'%3E%3Cg id='a'%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Cellipse cx='12' cy='5' rx='2.3' ry='3.5'/%3E%3Cellipse cx='12' cy='19' rx='2.3' ry='3.5'/%3E%3Cellipse cx='5' cy='12' rx='3.5' ry='2.3'/%3E%3Cellipse cx='19' cy='12' rx='3.5' ry='2.3'/%3E%3C/g%3E%3Cuse href='%23a' x='24' y='24'/%3E%3Ccircle cx='36' cy='12' r='1.5'/%3E%3Ccircle cx='12' cy='36' r='1.5'/%3E%3C/svg%3E");
+}
+
+/* Vagues */
+[data-nappe="asie-de-l-est"] {
+  --nappe: var(--region-asie-de-l-est);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' fill='none' stroke='%23fff' stroke-opacity='.23' stroke-width='1.6'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0M-8 12a8 8 0 0 1 16 0M-16 12a16 16 0 0 1 32 0M40 12a8 8 0 0 1 16 0M32 12a16 16 0 0 1 32 0'/%3E%3C/svg%3E");
+}
+
+/* Croisillons */
+[data-nappe="asie-du-sud-est"] {
+  --nappe: var(--region-asie-du-sud-est);
+  background-image:
+    repeating-linear-gradient(45deg, #ffffff17 0 10px, transparent 0 20px),
+    repeating-linear-gradient(-45deg, #ffffff0f 0 10px, transparent 0 20px);
+}
+
+/* Rayures tissées */
+[data-nappe="ameriques"] {
+  --nappe: var(--region-ameriques);
+  background-image: linear-gradient(
+    #ffffff1c 0 10px,
+    transparent 0 16px,
+    #ffffff1c 0 18px,
+    transparent 0 24px,
+    #ffffff14 0 34px,
+    transparent 0
+  );
+  background-size: 44px 44px;
+}
+
+@media print {
+  [data-nappe] {
+    background: none;
+    color: inherit;
+  }
+}

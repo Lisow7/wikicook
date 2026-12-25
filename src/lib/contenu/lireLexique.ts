@@ -7,13 +7,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
-import {
-  incoherencesEntree,
-  incoherencesLexique,
-  normaliser,
-  schemaEntree,
-  type Entree,
-} from "./lexique.ts";
+import { normaliser } from "../domain/normaliser.ts";
+import { incoherencesEntree, incoherencesLexique, schemaEntree, type Entree } from "./lexique.ts";
 
 /** Langues copiées depuis Wikidata pour la partie « Autres langues » d'une fiche. */
 export const LANGUES_WIKIDATA = [

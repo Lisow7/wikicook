@@ -7,7 +7,7 @@ nom_origine:
   texte: Panna cotta
   langue: it
 region: mediterranee
-origine: [Piémont, Italie]
+origine: [Italie, Piémont]
 type: dessert
 statut: brouillon
 accroche: Une crème à la vanille qui tremble à peine, avec un coulis de fraises acidulé.

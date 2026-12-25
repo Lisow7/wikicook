@@ -7,7 +7,7 @@ nom_origine:
   texte: Ceebu jën
   langue: wo
 region: afrique
-origine: [Saint-Louis du Sénégal, Sénégal]
+origine: [Sénégal, Saint-Louis]
 type: plat
 statut: brouillon
 accroche: "Le riz au poisson du Sénégal : un poisson farci d’herbes, des légumes et un riz rouge à la tomate."

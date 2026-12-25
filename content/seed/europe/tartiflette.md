@@ -4,7 +4,7 @@ slug: tartiflette
 langue: fr
 titre: Tartiflette
 region: europe
-origine: [Savoie, France]
+origine: [France, Savoie]
 type: plat
 statut: brouillon
 accroche: Des pommes de terre fondantes, des lardons et un reblochon entier qui coule et gratine.

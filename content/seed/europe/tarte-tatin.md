@@ -4,7 +4,7 @@ slug: tarte-tatin
 langue: fr
 titre: Tarte Tatin
 region: europe
-origine: [Lamotte-Beuvron, France]
+origine: [France, Lamotte-Beuvron]
 type: dessert
 statut: brouillon
 accroche: Des pommes confites dans le caramel, cuites sous la pâte, puis retournées.

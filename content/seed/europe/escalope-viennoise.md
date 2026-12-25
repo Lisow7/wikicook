@@ -7,7 +7,7 @@ nom_origine:
   texte: Wiener Schnitzel
   langue: de
 region: europe
-origine: [Vienne, Autriche]
+origine: [Autriche, Vienne]
 type: plat
 statut: brouillon
 accroche: De fines escalopes de veau dans une croûte dorée et soufflée, avec un quartier de citron.

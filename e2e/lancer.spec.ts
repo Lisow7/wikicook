@@ -82,19 +82,14 @@ test("pied de page : liens légaux, don inactif, autre langue", async ({ page })
   await expect(page).toHaveURL(/\/en\/legal-notice$/);
 });
 
-test("accueil de lancement : plus de « en construction », les régions avec leurs fiches", async ({
+test("accueil de lancement : plus de « en construction », les régions et leurs fiches", async ({
   page,
-  isMobile,
 }) => {
   await page.goto("/fr");
   await expect(page.getByText("Le site est en construction.")).toHaveCount(0);
-  const regions = page.getByRole("region", { name: "Les recettes" });
-  // Téléphone : les 8 régions. Dès 600 px (planche F12) : leurs recettes en plus.
-  const liens = regions.getByRole("link");
-  if (isMobile) await expect(liens).toHaveCount(8);
-  else await expect.poll(() => liens.count()).toBeGreaterThan(8);
-  await expect(regions.getByRole("link", { name: /^Dal tadka/ })).toHaveCount(isMobile ? 0 : 1);
-  await regions.getByRole("link", { name: /^Asie du Sud\b(?!-Est)/ }).click();
+  const regions = page.getByRole("region", { name: /Où part-on manger/ });
+  await expect(regions.getByRole("link")).toHaveCount(8);
+  await regions.getByRole("link", { name: /Asie du Sud\b(?!-Est)/ }).click();
   await expect(page).toHaveURL(/\/fr\/recettes\/asie-du-sud$/);
   await expect(page.getByRole("link", { name: /Dal tadka/ })).toBeVisible();
 });

@@ -4,7 +4,7 @@ slug: coq-au-vin
 langue: fr
 titre: Coq au vin
 region: europe
-origine: [Bourgogne, France]
+origine: [France, Bourgogne]
 type: plat
 statut: brouillon
 accroche: De la volaille mijotée au vin rouge, avec des lardons, des champignons et des petits oignons.

@@ -4,7 +4,7 @@ slug: fondue-moitie-moitie
 langue: fr
 titre: Fondue moitié-moitié
 region: europe
-origine: [Fribourg, Suisse]
+origine: [Suisse, Fribourg]
 type: plat
 statut: brouillon
 accroche: "Gruyère et vacherin fribourgeois fondus au vin blanc : lisse, crémeuse, à partager."

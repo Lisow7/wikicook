@@ -7,7 +7,7 @@ nom_origine:
   texte: paella valenciana
   langue: es
 region: mediterranee
-origine: [Valence, Espagne]
+origine: [Espagne, Valence]
 type: plat
 statut: brouillon
 accroche: Le riz de Valence au poulet, au lapin et aux haricots, avec sa croûte dorée au fond.

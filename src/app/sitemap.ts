@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...lignesTraduites("/"),
     ...lignesTraduites("/avec-ce-que-j-ai"),
+    ...lignesTraduites("/recettes"),
     ...REGIONS.flatMap((r) =>
       lignesTraduites((l) => ({ pathname: "/recettes/[region]", params: { region: r[l].slug } })),
     ),

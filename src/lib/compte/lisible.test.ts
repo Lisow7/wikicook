@@ -34,6 +34,7 @@ describe("mes données, à lire", () => {
         modifications: [{ titre: "Dal tadka", statut: "pending", cree_le: "2026-12-24T00:00:00Z" }],
         signalements: [{ numero: 12, slug: "dal-tadka", statut: "received", ecrit: "2 oignons" }],
         notes: [{ slug: "dal-tadka", etoiles: 4 }],
+        demandes: [{ nom: "Pierogi", statut: "listed", cree_le: "2026-12-25T00:00:00Z" }],
       },
     });
     expect(html).toContain("<dd>Lina</dd>");
@@ -42,6 +43,7 @@ describe("mes données, à lire", () => {
     expect(html).toContain("<li>Dal tadka, 1 janvier 1970</li>");
     expect(html).toContain("24 décembre 2026");
     expect(html).toContain("2 oignons");
+    expect(html).toContain("<li>Pierogi, À l’ardoise, 25 décembre 2026</li>");
     // Une clé de traduction oubliée se verrait dans la page.
     expect(html).not.toMatch(/Lisible\.|Participation\./);
     expect(html).not.toContain("undefined");

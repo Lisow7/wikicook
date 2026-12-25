@@ -60,9 +60,23 @@ const nextConfig: NextConfig = {
   async redirects() {
     return redirectionsDomaine(process.env);
   },
+  async rewrites() {
+    // Une recette pas encore dessinée montre l'assiette vide, partout où son dessin est attendu.
+    return [
+      { source: "/dessins/:plat(.*)-petit.webp", destination: "/dessins/assiette-petit.webp" },
+      { source: "/dessins/:plat(.*).webp", destination: "/dessins/assiette.webp" },
+    ];
+  },
   async headers() {
     return [
       { source: "/(.*)", headers: entetesDeSecurite },
+      // Les dessins changent rarement : gardés un jour, puis revus en arrière-plan.
+      {
+        source: "/dessins/(.*)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
       // Le service worker doit toujours être relu : une ancienne version ne reste jamais en place.
       {
         source: "/sw.js",

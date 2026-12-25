@@ -3,8 +3,17 @@ import { ABSENTE, avecCompte, erreurBase, reponse } from "@/lib/compte/serveur";
 
 export function GET(requete: Request) {
   return avecCompte(requete, async (client, moi) => {
-    const { data, error } = await client.rpc("mes_donnees");
-    if (!error) return reponse(data);
+    const [{ data, error }, demandes] = await Promise.all([
+      client.rpc("mes_donnees"),
+      client.rpc("mes_demandes"),
+    ]);
+    if (demandes.error && demandes.error.code !== ABSENTE)
+      throw erreurBase("mes données", demandes.error);
+    if (!error)
+      return reponse({
+        ...(data as Record<string, unknown>),
+        ...(demandes.error ? { incomplet: true } : { demandes: demandes.data }),
+      });
     if (error.code !== ABSENTE) throw erreurBase("mes données", error);
     // Base pas encore à jour : l'essentiel, et le fichier dit qu'il n'est pas complet.
     const [profil, carnet] = await Promise.all([

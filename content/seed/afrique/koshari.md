@@ -8,7 +8,7 @@ nom_origine:
   transcription: kušarī
   langue: ar
 region: afrique
-origine: [Le Caire, Égypte]
+origine: [Égypte, Le Caire]
 type: plat
 statut: brouillon
 accroche: Riz, lentilles, macaronis et pois chiches, sous une sauce tomate au vinaigre et des oignons croustillants.

@@ -7,7 +7,7 @@ nom_origine:
   texte: Brusselse wafels
   langue: nl
 region: europe
-origine: [Bruxelles, Belgique]
+origine: [Belgique, Bruxelles]
 type: dessert
 statut: brouillon
 accroche: Des gaufres hautes et légères, croustillantes dehors, à saupoudrer de sucre.

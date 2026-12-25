@@ -186,6 +186,8 @@ export interface Resume {
   propositions: number;
   signalements: number;
   contestations: number;
+  /** Absent tant que la base ne connaît pas les recettes demandées. */
+  demandes?: number;
   depuis: string | null;
 }
 
@@ -195,7 +197,8 @@ export function messageResume(
   boite: string,
   maintenant: Date,
 ): { titre: string; contenu: string } | null {
-  const total = r.propositions + r.signalements + r.contestations;
+  const demandes = r.demandes ?? 0;
+  const total = r.propositions + r.signalements + r.contestations + demandes;
   if (total === 0) return null;
   const compte = (n: number, mot: string) => (n > 0 ? [`${n} ${mot}${n > 1 ? "s" : ""}`] : []);
   const jours = r.depuis
@@ -208,6 +211,9 @@ export function messageResume(
         ...compte(r.propositions, "modification"),
         ...compte(r.signalements, "signalement"),
         ...compte(r.contestations, "refus contesté"),
+        ...(demandes > 0
+          ? [`${demandes} recette${demandes > 1 ? "s" : ""} demandée${demandes > 1 ? "s" : ""}`]
+          : []),
       ].join(" · "),
       jours > 0 ? `La plus ancienne attend depuis ${jours} jour${jours > 1 ? "s" : ""}.` : null,
       `À faire : <${boite}>`,

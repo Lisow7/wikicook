@@ -7,7 +7,7 @@ nom_origine:
   texte: Baklava
   langue: tr
 region: moyen-orient
-origine: [Gaziantep, Turquie]
+origine: [Turquie, Gaziantep]
 type: dessert
 statut: brouillon
 accroche: Des couches de pâte filo croustillantes, des pistaches et un sirop léger au citron.

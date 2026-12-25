@@ -4,7 +4,7 @@ slug: brownies
 langue: fr
 titre: Brownies
 region: ameriques
-origine: [Chicago, États-Unis]
+origine: [États-Unis, Chicago]
 type: dessert
 statut: brouillon
 accroche: Un gâteau dense et fondant au chocolat noir et aux noix, à la croûte fine et craquelée.

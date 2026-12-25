@@ -1,7 +1,8 @@
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import { lireFiches } from "./lire";
-import { normaliser, type Entree } from "./lexique";
+import { normaliser } from "../domain/normaliser";
+import type { Entree } from "./lexique";
 import { lireLexique } from "./lireLexique";
 
 /**

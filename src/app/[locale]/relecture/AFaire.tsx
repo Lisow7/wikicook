@@ -12,6 +12,7 @@ import { Annonce } from "./Annonce";
 import { contestationDe, Demande, usePhrase, useReperes, type Ligne } from "./Demande";
 import { useNommer } from "./Difference";
 import { restauration, Restaurer } from "./Restaurer";
+import { SurLArdoise } from "./SurLArdoise";
 import type { Boite, Directe, FicheARestaurer, Signalement } from "./types";
 import { useDecisions, type Decision } from "./useDecisions";
 import { useEnvoi } from "./useEnvoi";
@@ -35,12 +36,13 @@ type Vue =
   | { v: "verifier"; version: string }
   | { v: "restaurer"; fiche: FicheARestaurer; depart?: string; retour: Vue };
 
-type Groupe = "sante" | "illicite" | "attend" | "auteur";
+type Groupe = "sante" | "illicite" | "attend" | "plats" | "auteur";
 
 /** Combien de fiches à vérifier montrer avant « Voir les autres ». */
 const PREMIERES = 3;
 
 function groupeDe(l: Ligne): Groupe {
+  if (l.genre === "plat") return "plats";
   if (l.genre === "signalement")
     return l.s.genre === "illegal"
       ? "illicite"
@@ -53,7 +55,8 @@ function groupeDe(l: Ligne): Groupe {
 
 /** Depuis quand la personne attend. */
 const creeLe = (l: Ligne) =>
-  contestationDe(l)?.conteste_le ?? (l.genre === "signalement" ? l.s.cree_le : l.p.cree_le);
+  contestationDe(l)?.conteste_le ??
+  (l.genre === "signalement" ? l.s : l.genre === "proposition" ? l.p : l.d).cree_le;
 
 function adresses(langue: "fr" | "en", region: string | null, slug: string | null) {
   const reg = region ? regionParId(region) : undefined;
@@ -197,12 +200,15 @@ export function Liste({
     const toutesLignes: Ligne[] = [
       ...boite.signalements.map((s) => ({ genre: "signalement" as const, id: s.id, s })),
       ...boite.propositions.map((p) => ({ genre: "proposition" as const, id: p.id, p })),
+      ...boite.demandes
+        .filter((d) => d.statut === "pending")
+        .map((d) => ({ genre: "plat" as const, id: d.id, d })),
     ];
     return toutesLignes
       .filter((l) => !caches.has(l.id))
       .sort((a, b) => creeLe(a).localeCompare(creeLe(b)));
   }, [boite, caches]);
-  const groupes = (["illicite", "sante", "attend", "auteur"] as const)
+  const groupes = (["illicite", "sante", "attend", "plats", "auteur"] as const)
     .map((g) => ({ g, liste: lignes.filter((l) => groupeDe(l) === g) }))
     .filter((x) => x.liste.length > 0);
   const ordre = groupes.flatMap((x) => x.liste);
@@ -210,6 +216,7 @@ export function Liste({
   const directes = boite.directes.filter(
     (d) => !caches.has(d.id) && !caches.has(`restaurer:${d.version_avant}`),
   );
+  const affichees = boite.demandes.filter((d) => d.statut !== "pending" && !caches.has(d.id));
   const verifiees = boite.total - fiches.length;
   // Ce qui attend l'auteur n'attend pas le relecteur : pas compté.
   const nombre = ordre.filter((l) => groupeDe(l) !== "auteur").length;
@@ -304,7 +311,12 @@ export function Liste({
   });
 
   const demande = (l: Ligne) => {
-    const { region, slug } = l.genre === "signalement" ? l.s : l.p;
+    const { region, slug } =
+      l.genre === "signalement"
+        ? l.s
+        : l.genre === "proposition"
+          ? l.p
+          : { region: null, slug: null };
     return (
       <Demande
         key={l.id}
@@ -456,6 +468,18 @@ export function Liste({
           </ul>
         </section>
       ) : null}
+      {affichees.length > 0 ? (
+        <SurLArdoise
+          demandes={affichees}
+          changer={(id, statut) =>
+            changer((b) => ({
+              ...b,
+              demandes: b.demandes.map((d) => (d.id === id ? { ...d, statut } : d)),
+            }))
+          }
+          decider={decider}
+        />
+      ) : null}
       {pied}
       {touches && grand ? <p className={r.touches}>{t("touches")}</p> : null}
     </>
@@ -482,7 +506,9 @@ export function Liste({
       />
     ) : ligne && grand ? (
       <>
-        <p className={r.meta}>{(ligne.genre === "signalement" ? ligne.s : ligne.p).titre}</p>
+        {ligne.genre === "plat" ? null : (
+          <p className={r.meta}>{(ligne.genre === "signalement" ? ligne.s : ligne.p).titre}</p>
+        )}
         <h2 className={r.titre} data-ligne={ligne.id} data-tete tabIndex={-1}>
           {phrase(ligne)}
         </h2>

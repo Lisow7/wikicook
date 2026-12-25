@@ -8,7 +8,7 @@ nom_origine:
   transcription: gōngbǎo jīdīng
   langue: zh
 region: asie-de-l-est
-origine: [Sichuan, Chine]
+origine: [Chine, Sichuan]
 type: plat
 statut: brouillon
 accroche: Du poulet sauté au wok, des cacahuètes, du piment séché et une sauce aigre-douce.

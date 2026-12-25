@@ -7,7 +7,7 @@ nom_origine:
   texte: Pastéis de nata
   langue: pt
 region: mediterranee
-origine: [Lisbonne, Portugal]
+origine: [Portugal, Lisbonne]
 type: dessert
 statut: brouillon
 accroche: Douze petites tartes feuilletées, à la crème tremblante et tachée de brun.

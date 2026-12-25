@@ -1,36 +1,48 @@
+/*
+ * Accueil (planche « L'accueil passe à table ») : le plateau et les nappes vont d'un bord à l'autre
+ * de l'écran, le reste garde la marge de la page.
+ */
 .page {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: var(--e-4) var(--e-5) var(--e-8);
+  --marge: var(--e-5);
+
+  padding-bottom: var(--e-8);
 }
 
-.bande {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 3px;
-  margin-top: var(--e-2);
+.page :is(h1, h2, p) {
+  text-wrap: balance;
 }
 
-.bande span {
-  height: 6px;
+.ouverture {
+  min-width: 0;
+  padding: var(--e-4) var(--marge) var(--e-3);
 }
 
-.titre {
-  margin: 0 0 var(--e-3);
-  font-size: clamp(40px, 11vw, 64px);
+.ouverture h1 {
+  margin: 0;
+  font-size: clamp(36px, 10.4vw, 60px);
+  line-height: 1;
+}
+
+/* « ce midi », « ce soir » : l'heure de l'appareil, posée avant l'affichage. */
+:global(html[data-moment="midi"]) .moment::after {
+  content: " " attr(data-midi);
+}
+
+:global(html[data-moment="soir"]) .moment::after {
+  content: " " attr(data-soir);
 }
 
 .promesse {
+  display: none;
   margin: 0;
-  font-size: 19px;
 }
 
 .chercher {
   display: flex;
   gap: 10px;
   align-items: center;
-  min-height: 54px;
-  margin-top: var(--e-5);
+  min-height: 52px;
+  margin-top: var(--e-4);
   padding: 0 var(--e-4);
   border: 1.5px solid var(--encre);
   border-radius: var(--arrondi-champ);
@@ -44,172 +56,219 @@
   color: var(--encre);
 }
 
-/* Les étiquettes de l'accueil : 36 px à l'œil, 44 px au doigt, toute la surface coche la case. */
-.choix {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--e-2);
-  min-width: 0;
-  margin: var(--e-2) 0 0;
-  padding: 0;
-  border: 0;
-}
-
-.choix label {
-  position: relative;
-}
-
-.choix input {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: inherit;
-}
-
-.choix input + span[data-genre] {
-  border: 1.5px solid var(--encre);
-}
-
-.choix input:checked + span[data-genre] {
-  border-color: var(--plein-fond);
-  background: var(--plein-fond);
-  color: var(--plein-texte);
-  font-weight: 700;
-}
-
-/* Aucune recette ne répondrait à ce choix de plus : grisé, on n'arrive jamais sur une liste vide. */
-.choix input:disabled + span[data-genre] {
-  border-color: var(--filet);
-  background: transparent;
-  color: var(--galet);
-}
-
-.choix label:has(input:disabled) {
-  cursor: default;
-}
-
-.choix input:focus-visible + span[data-genre] {
-  outline: 3px solid var(--safran);
-  outline-offset: 2px;
-}
-
-.choix small {
-  color: var(--galet);
-  font: 400 13px var(--police-chiffres);
-}
-
-.choix input:checked + span small {
-  color: inherit;
-}
-
-.trouvees {
+/* Les recettes choisies : cachées tant qu'aucune étiquette n'est cochée. */
+.recettes {
   display: none;
-  align-items: center;
-  justify-content: space-between;
-  box-sizing: border-box;
-  min-height: 46px;
-  margin-top: var(--e-2);
-  border-bottom: 1.5px solid var(--encre);
+  padding: var(--e-4) var(--marge) 0;
 }
 
-.trouvees h2 {
-  margin: 0;
-  font: 650 20px var(--police-titre);
-}
-
-.trouvees button {
-  min-height: var(--zone-tactile);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--encre);
-  font: 400 15px var(--police-texte);
-  text-decoration: underline;
-  text-decoration-color: var(--safran-texte);
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.regions {
-  margin-top: var(--e-2);
-}
-
-/* Même hauteur que « 7 recettes » : la liste ne bouge pas quand on touche une étiquette. */
-.regions h2 {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  box-sizing: border-box;
-  min-height: 46px;
-  margin: 0;
-  padding-bottom: var(--e-1);
-  border-bottom: 1.5px solid var(--encre);
-  color: var(--galet);
-  font: 400 12px var(--police-chiffres);
-}
-
+.recettes ul,
 .regions ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.region {
-  display: flex;
+.recettes a {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
   gap: var(--e-3);
   align-items: center;
-  min-height: var(--zone-tactile);
+  box-sizing: border-box;
+  height: 100%;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--filet);
+  color: var(--encre);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.recettes img {
+  width: 64px;
+  height: 64px;
+}
+
+.recettes a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--safran-texte);
+  text-underline-offset: 3px;
+}
+
+.recettes small {
+  display: block;
+  color: var(--galet);
+  font: 400 15px/1.35 var(--police-texte);
+}
+
+.recettes .minutes {
+  font: 400 13px var(--police-chiffres);
+}
+
+.suite {
+  display: flex;
+  gap: var(--e-2);
+  align-items: center;
+  min-height: 56px;
+  margin: 0 var(--marge);
   border-bottom: 1px solid var(--filet);
   color: var(--encre);
   font-weight: 700;
   text-decoration: none;
 }
 
-.couleur {
-  flex: none;
-  width: 6px;
-  height: 22px;
-  background: var(--couleur-region);
-}
-
-.nomRegion {
-  min-width: 0;
-}
-
-.plats {
-  display: block;
+.suite small {
   color: var(--galet);
-  font: 400 14px/1.35 var(--police-texte);
+  font: 400 16px var(--police-texte);
 }
 
-.maTable {
-  display: flex;
-  gap: var(--e-2);
-  align-items: center;
-  min-height: var(--zone-tactile);
-  margin-top: var(--e-2);
-  color: var(--encre);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.maTable small {
-  color: var(--galet);
-  font: 400 14px var(--police-texte);
-}
-
-.maTable::after {
+.suite::after {
   margin-left: auto;
   content: "›" / "";
 }
 
-.recettes,
-.origine {
-  display: none;
+.page section > h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.regions > h2 {
+  padding: 34px var(--marge) 14px;
+}
+
+/* La place d'une nappe décide de ses plats : le nom de la région n'est jamais couvert. */
+.regions li {
+  container-type: inline-size;
+}
+
+.regions a {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  height: 108px;
+  padding: var(--e-5) var(--marge) 0;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+/* Le bas d'une nappe finit en franges. */
+.regions a::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--fond) 0 3px, transparent 0 7px);
+  content: "";
+}
+
+.regions b,
+.regions small {
+  position: relative;
+  z-index: 1;
+}
+
+.regions b {
+  display: block;
+  max-width: 150px;
+  font: 650 25px/1 var(--police-titre);
+}
+
+.regions b > span > span {
+  white-space: nowrap;
+}
+
+.regions small {
+  font-size: 15px;
+}
+
+.regions img {
+  position: absolute;
+  top: -9px;
+  right: -22px;
+  width: 128px;
+  max-width: none;
+  height: 128px;
+  transition: transform 0.3s;
+}
+
+.regions img:nth-of-type(2) {
+  top: 8px;
+  right: 88px;
+  width: 112px;
+  height: 112px;
+}
+
+@container (width < 385px) {
+  .regions img:nth-of-type(2) {
+    display: none;
+  }
+}
+
+@container (width < 300px) {
+  .regions img {
+    right: -36px;
+    width: 116px;
+    height: 116px;
+  }
+}
+
+.regions a:hover img {
+  transform: rotate(14deg);
+}
+
+.regions a:focus-visible {
+  z-index: 1;
+  outline-offset: -5px;
+  outline-color: var(--sur-nappe);
+}
+
+.bas {
+  display: grid;
+  gap: 36px;
+  padding: 34px var(--marge) 0;
+}
+
+.mot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 14px;
+  align-items: center;
+  padding: 18px 0;
+  border-block: 1.5px solid var(--encre);
+}
+
+.mot h2 {
+  margin: 2px 0 0;
+  font-size: 30px;
+}
+
+.mot p {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.mot .motTitre {
+  margin: 0;
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.mot a {
+  color: inherit;
+}
+
+.mot > a {
+  display: grid;
+  gap: 2px;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.mot img {
+  width: 104px;
+  height: 104px;
 }
 
 .lecteur {
@@ -221,302 +280,171 @@
   white-space: nowrap;
 }
 
-.regions small {
-  margin-left: auto;
-  color: var(--galet);
-  font: 400 12px var(--police-chiffres);
-}
-
-.raccourcis ol {
-  margin: var(--e-6) 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1.5px solid var(--encre);
-}
-
-.raccourcis a {
-  display: flex;
-  gap: var(--e-3);
-  align-items: baseline;
-  min-height: var(--zone-tactile);
-  padding: var(--e-3) 0;
-  border-bottom: 1px solid var(--filet);
-  color: var(--encre);
-  font-family: var(--police-titre);
-  font-size: 22px;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.raccourcis a:hover {
-  color: var(--safran-texte);
-}
-
-.raccourcis span {
-  color: var(--galet);
-  font-family: var(--police-chiffres);
-  font-size: 13px;
-  font-weight: 400;
-}
-
-@media (max-width: 599.98px) {
-  .region {
-    padding: var(--e-2) 0;
-  }
-
-  .couleur {
-    align-self: stretch;
-    height: auto;
-  }
-
-  /* À l'œil, le nombre seul ; « 3 recettes » pour les lecteurs d'écran. */
-  .compte {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .bande,
-  .promesse,
-  .raccourcis {
-    display: none;
-  }
-}
-
-/* Tablette (planche F12, A2) : deux colonnes de régions, avec leurs recettes. */
 @media (min-width: 600px) {
   .page {
-    max-width: 1360px;
-    padding: 36px 40px var(--e-4);
+    --marge: 40px;
   }
 
-  .chercher {
-    display: none;
+  .ouverture {
+    padding: 36px var(--marge) var(--e-5);
   }
 
-  .titre {
-    margin-top: var(--e-8);
-    font-size: clamp(40px, 6.4vw, 60px);
+  .promesse {
+    display: block;
+    margin-top: var(--e-3);
+    font-size: 19px;
   }
 
-  .raccourcis a {
-    font-size: 24px;
-  }
-
-  .raccourcis a::after {
-    margin-left: auto;
-    font-size: 20px;
-    content: "→" / "";
-  }
-
-  .choix,
-  .trouvees,
-  .regions {
-    margin-top: var(--e-6);
-  }
-
-  .regions h2 {
-    align-items: baseline;
-    min-height: 0;
-    padding-bottom: 0;
-    border-bottom: 0;
-    color: var(--encre);
-    font: 650 26px/1.1 var(--police-titre);
-  }
-
-  .regions h2 span + span {
-    color: var(--galet);
-    font: 400 13px var(--police-chiffres);
-  }
-
-  .regions > ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px var(--e-8);
-    margin-top: var(--e-4);
-  }
-
-  .regions > ul > li {
-    border-top: 6px solid var(--couleur-region);
-  }
-
-  .region {
-    align-items: baseline;
-    padding-top: var(--e-2);
-    border-bottom: 0;
-    font: 650 22px/1.15 var(--police-titre);
-  }
-
-  .couleur,
-  .plats,
-  .nombre,
+  .chercher,
   .maTable {
     display: none;
   }
 
-  .recettes {
-    display: block;
+  .page section > h2 {
+    font-size: 32px;
   }
 
-  .toutVoir {
-    order: 2;
+  .regions > h2 {
+    padding-top: 44px;
   }
 
-  .recettes a {
-    display: flex;
-    gap: var(--e-2);
-    align-items: center;
-    justify-content: space-between;
-    min-height: var(--zone-tactile);
-    padding: 5px 0;
-    border-bottom: 1px solid var(--filet);
-    color: var(--encre);
-    font-size: 16px;
-    line-height: 1.2;
-    text-decoration: none;
+  .regions ul {
+    display: grid;
+    gap: var(--e-3);
+    padding: 0 var(--marge);
   }
 
-  .region:hover,
-  .recettes a:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--safran-texte);
-    text-underline-offset: 3px;
+  .regions a {
+    height: 130px;
+    padding-inline: var(--e-5);
+  }
+
+  .bas {
+    padding-top: 44px;
   }
 }
 
-/* Ordinateur (planche F12, A3) : titre à gauche, portes à droite, quatre régions par ligne. */
-@media (min-width: 1200px) {
-  .page {
-    padding-top: 52px;
+@media (min-width: 720px) {
+  .regions ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Les 8 couleurs sont déjà sous la barre. */
-  .bande {
-    display: none;
+  @container (width >= 310px) {
+    .regions img {
+      top: -14px;
+      right: -30px;
+      width: 172px;
+      height: 172px;
+    }
+
+    .regions img:nth-of-type(2) {
+      right: 118px;
+      width: 140px;
+      height: 140px;
+    }
+  }
+}
+
+/* Ordinateur : le plateau à droite du titre, jusqu'au bord ; les nappes par quatre. */
+@media (min-width: 1200px) {
+  .page {
+    --marge: max(40px, calc(50% - 640px));
+  }
+
+  .duo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 55%);
+    align-items: center;
   }
 
   .ouverture {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
-    gap: 80px;
-    align-items: end;
+    /* La marge se compte sur la page entière, pas sur la colonne. */
+    padding: 0 40px 0 max(40px, calc(50vw - 640px));
   }
 
-  .titre {
-    margin-top: 0;
-    font-size: clamp(66px, 5.6vw, 84px);
+  .ouverture h1 {
+    font-size: clamp(60px, 5.2vw, 76px);
   }
 
   .promesse {
-    font-size: 21px;
+    margin: var(--e-4) 0 var(--e-5);
+    font-size: 20px;
   }
 
-  .raccourcis ol {
-    margin-top: 0;
-  }
-
-  .regions {
-    margin-top: 48px;
-  }
-
-  .regions h2 {
-    font-size: 30px;
-  }
-
-  .regions > ul {
+  .regions ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .regions a {
+    height: 230px;
+  }
+
+  .regions b {
+    max-width: none;
+  }
+
+  .regions img {
+    top: 84px;
+    right: -14px;
+    width: 170px;
+    height: 170px;
+  }
+
+  .regions img:nth-of-type(2) {
+    display: block;
+    top: 98px;
+    right: 140px;
+    width: 140px;
+    height: 140px;
+  }
+
+  .bas {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 56px;
+    align-items: end;
   }
 }
 
 /*
- * Une étiquette choisie, à toutes les largeurs : les régions laissent la place aux recettes qui
- * répondent à tous les choix, les plus rapides d'abord ; celles que « ma table » évite descendent.
+ * Une étiquette choisie : les recettes qui répondent à tous les choix apparaissent sous le plateau,
+ * les plus rapides d'abord ; celles que « ma table » évite descendent.
  */
-.page:has(.choix input:checked) .trouvees {
-  display: flex;
+.page:has(:global(#etiquettes-accueil) :checked) .recettes {
+  display: block;
 }
 
-.page:has(.choix input:checked) .regions {
-  margin-top: 0;
-}
-
-.page:has(.choix input:checked) :is(.regions h2, .region, .toutVoir) {
-  display: none;
-}
-
-.page:has(.choix input:checked) .regions > ul {
+.recettes ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0 var(--e-8);
-  margin-top: 0;
   reading-flow: grid-order;
 }
 
-.page:has(.choix input:checked) :is(.regions > ul > li, .recettes) {
-  display: contents;
-}
-
-.page:has(.choix input:checked) .recettes > li {
+.recettes li[data-choix] {
   order: calc(var(--evite-ordre) * 1000 + var(--minutes));
 }
 
-.page:not(:has(.choix input:checked)) .recettes > [data-suite],
-.page:has(.choix [value="rapide"]:checked) .recettes > li:not([data-choix~="rapide"]),
-.page:has(.choix [value="vegetarien"]:checked) .recettes > li:not([data-choix~="vegetarien"]),
-.page:has(.choix [value="vegan"]:checked) .recettes > li:not([data-choix~="vegan"]),
-.page:has(.choix [value="prix"]:checked) .recettes > li:not([data-choix~="prix"]) {
+.page:has([value="rapide"]:checked) .recettes li:not([data-choix~="rapide"]),
+.page:has([value="vegetarien"]:checked) .recettes li:not([data-choix~="vegetarien"]),
+.page:has([value="vegan"]:checked) .recettes li:not([data-choix~="vegan"]),
+.page:has([value="prix"]:checked) .recettes li:not([data-choix~="prix"]) {
   display: none;
 }
 
-.page:has(.choix input:checked) .recettes a {
-  display: flex;
-  gap: var(--e-3);
-  align-items: center;
-  box-sizing: border-box;
-  height: 100%;
-  min-height: 56px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--filet);
-  color: var(--encre);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.25;
-  text-decoration: none;
-}
-
-.page:has(.choix input:checked) .recettes a::before {
-  flex: none;
-  align-self: stretch;
-  width: 6px;
-  margin: 3px 0;
-  background: var(--couleur-region);
-  content: "";
-}
-
-.page:has(.choix input:checked) .origine {
-  display: block;
-  color: var(--galet);
-  font: 400 14px/1.3 var(--police-texte);
-}
-
 @media (min-width: 600px) {
-  .page:has(.choix input:checked) .regions > ul {
+  .recettes ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1200px) {
-  .page:has(.choix input:checked) .regions > ul {
+  .recettes ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* Sans couleurs du site (contraste élevé), un trait épais dit ce qui est choisi. */
 @media (forced-colors: active) {
-  .choix input:checked + span[data-genre] {
-    border-width: 4px;
+  .regions a {
+    border: 1px solid;
   }
 }

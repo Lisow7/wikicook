@@ -7,7 +7,7 @@ nom_origine:
   texte: Tacos al pastor
   langue: es
 region: ameriques
-origine: [Mexico, Mexique]
+origine: [Mexique, Mexico]
 type: plat
 statut: brouillon
 accroche: Du porc mariné au piment et à l’achiote, grillé avec de l’ananas, dans des tortillas de maïs.

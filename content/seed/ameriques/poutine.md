@@ -4,7 +4,7 @@ slug: poutine
 langue: fr
 titre: Poutine
 region: ameriques
-origine: [Québec, Canada]
+origine: [Canada, Québec]
 type: plat
 statut: brouillon
 accroche: Des frites croustillantes, du fromage en grains qui couine et une sauce brune bien chaude.

@@ -1,0 +1,111 @@
+/* Une seule ligne qui défile sur téléphone : le plateau reste dans le premier écran.
+   36 px à l'œil, 44 px au doigt, toute la surface coche la case. */
+.choix {
+  display: flex;
+  gap: 0 var(--e-2);
+  min-width: 0;
+  margin: var(--e-2) calc(-1 * var(--e-5)) 0;
+  padding: 0 var(--e-5);
+  overflow-x: auto;
+  scroll-padding-inline: var(--e-5);
+  scrollbar-width: none;
+  border: 0;
+}
+
+.choix label {
+  position: relative;
+  flex: none;
+}
+
+.choix input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choix input + span[data-genre] {
+  border: 1.5px solid var(--encre);
+}
+
+.choix input:checked + span[data-genre] {
+  border-color: var(--plein-fond);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-weight: 700;
+}
+
+/* Aucune recette ne répondrait à ce choix de plus : grisé, on n'arrive jamais sur une liste vide. */
+.choix input:disabled + span[data-genre] {
+  border-color: var(--filet);
+  background: transparent;
+  color: var(--galet);
+}
+
+.choix label:has(input:disabled) {
+  cursor: default;
+}
+
+/* À l'intérieur du bord : la ligne qui défile couperait un contour extérieur. */
+.choix input:focus-visible + span[data-genre] {
+  outline: 3px solid var(--safran);
+  outline-offset: 0;
+}
+
+.choix small {
+  color: var(--galet);
+  font: 400 13px var(--police-chiffres);
+}
+
+.choix input:checked + span small {
+  color: inherit;
+}
+
+.trouvees {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid var(--encre);
+}
+
+.trouvees h2 {
+  margin: 0;
+  font: 650 25px/1.1 var(--police-titre);
+}
+
+.trouvees button {
+  min-height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 400 15px var(--police-texte);
+  text-decoration: underline;
+  text-decoration-color: var(--safran-texte);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (min-width: 600px) {
+  .choix {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .trouvees h2 {
+    font-size: 32px;
+  }
+}
+
+/* Sans couleurs du site (contraste élevé), un trait épais dit ce qui est choisi. */
+@media (forced-colors: active) {
+  .choix input:checked + span[data-genre] {
+    border-width: 4px;
+  }
+}

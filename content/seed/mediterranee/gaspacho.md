@@ -7,7 +7,7 @@ nom_origine:
   texte: gazpacho andaluz
   langue: es
 region: mediterranee
-origine: [Andalousie, Espagne]
+origine: [Espagne, Andalousie]
 type: entree
 statut: brouillon
 accroche: Une soupe froide de tomates mûres, de concombre et de poivron, à boire bien glacée.

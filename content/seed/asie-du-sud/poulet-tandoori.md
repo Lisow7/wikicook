@@ -8,7 +8,7 @@ nom_origine:
   transcription: tandūrī cikan
   langue: hi
 region: asie-du-sud
-origine: [Pendjab, Inde, Pakistan]
+origine: [Inde, Pendjab, Pakistan]
 type: plat
 statut: brouillon
 accroche: Du poulet mariné au yaourt et aux épices, rouge et un peu brûlé au bord, cuit au four très chaud.
