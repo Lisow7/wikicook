@@ -28,12 +28,20 @@ export default async function PageCarnet({ params }: PageProps<"/[locale]/carnet
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const tr = await getTranslations("Reglages");
+  const ts = await getTranslations("Semaine");
   const tp = await getTranslations("Participation");
   const moi = (
     <section aria-labelledby="carnet-moi" className={styles.moi}>
       <h2 id="carnet-moi" className={styles.rubrique}>
         {tr("moi")}
       </h2>
+      <Link prefetch={false} href="/ma-semaine" className={reglages.lien}>
+        <span className={reglages.avecIcone}>
+          <Icone nom="semaine" />
+          {ts("titre")}
+        </span>
+        <span className={reglages.valeur}>{ts("entree")}</span>
+      </Link>
       <LienMaTable icone={<Icone nom="marmite" />} />
       <Link prefetch={false} href="/participation" className={reglages.lien}>
         <span className={reglages.avecIcone}>

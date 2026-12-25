@@ -160,4 +160,33 @@ describe("table et recette en cours (synchronisées avec le compte)", () => {
     expect(c["encours:moi"]?.v).toMatchObject({ ecran: 2 });
     expect(c["encours:ailleurs"]).toBeUndefined();
   });
+
+  it("la semaine : sept soirs, sans rien d'inconnu", () => {
+    const soirs = [
+      { fiche: "afrique/mafe", autre: 1 },
+      null,
+      { fiche: "afrique/mafe", reste: true },
+      { fiche: "https://exemple.com" },
+      "x",
+      {},
+      null,
+    ];
+    const lue = carnetValide({
+      "semaine:moi": { v: { soirs, courses: ["afrique/mafe", 3] }, t: 1 },
+      "semaine:courte": { v: { soirs: [null] }, t: 1 },
+    });
+    expect(lue["semaine:moi"]?.v).toEqual({
+      soirs: [
+        { fiche: "afrique/mafe" },
+        null,
+        { fiche: "afrique/mafe", reste: true },
+        null,
+        null,
+        null,
+        null,
+      ],
+      courses: ["afrique/mafe"],
+    });
+    expect(lue["semaine:courte"]).toBeUndefined();
+  });
 });

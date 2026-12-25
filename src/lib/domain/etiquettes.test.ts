@@ -6,6 +6,7 @@ import { lireLexique } from "@/lib/contenu/lireLexique";
 import {
   attentionDe,
   bilanEtiquettes,
+  joursDeGarde,
   lireConservation,
   notePour,
   pasPour,
@@ -97,6 +98,26 @@ describe("notePour", () => {
     expect(notePour(trouver("sauce-soja")!, "soja")).toBeUndefined();
     expect(notePour(trouver("garam-masala")!, "moutarde")).toMatch(/étiquette/);
     expect(notePour(trouver("beurre")!, "lait")).toBeUndefined();
+  });
+});
+
+describe("joursDeGarde", () => {
+  it.each([
+    [
+      ["3 jours au réfrigérateur, meilleur le lendemain.", "3 mois au congélateur, sans le riz."],
+      3,
+    ],
+    [["1 mois au congélateur, crus.", "2 jours au réfrigérateur, cuits."], 2],
+    // Une partie du plat seulement.
+    [["3 jours au réfrigérateur, sans le riz."], 0],
+    [["3 jours au réfrigérateur pour la sauce seule."], 0],
+    [["2 jours au réfrigérateur pour la pâte crue."], 0],
+    // Pas de second soir, même si un reste se garde.
+    [["À manger tout de suite.", "1 jour au réfrigérateur pour les restes."], 0],
+    [["2 jours au réfrigérateur.", "Il ne se réchauffe pas bien : faites-en une galette."], 0],
+    [[], 0],
+  ])("%j : %i", (conservation, jours) => {
+    expect(joursDeGarde(conservation)).toBe(jours);
   });
 });
 

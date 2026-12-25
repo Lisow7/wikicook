@@ -23,6 +23,8 @@ export const routing = defineRouting({
       fr: "/recettes/[region]/[slug]",
       en: "/recipes/[region]/[slug]",
     },
+    "/surprends-moi": { fr: "/surprends-moi", en: "/surprise-me" },
+    "/ma-semaine": { fr: "/ma-semaine", en: "/my-week" },
     "/carnet": { fr: "/carnet", en: "/notebook" },
     "/ma-table": { fr: "/ma-table", en: "/my-table" },
     "/reglages": { fr: "/reglages", en: "/settings" },

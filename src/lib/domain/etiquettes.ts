@@ -168,6 +168,26 @@ export function lireConservation(texte: string): { durees: Duree[]; reste: strin
   return { durees, reste: reste.charAt(0).toLocaleUpperCase("fr") + reste.slice(1) };
 }
 
+/**
+ * Jours où les restes du plat entier sont encore bons, au réfrigérateur. 0 s'il se mange tout de
+ * suite, s'il se réchauffe mal, ou si le conseil ne vaut que pour une partie (« sans les œufs », « la sauce seule »).
+ * Se lit dans la version française.
+ */
+export function joursDeGarde(conservation: readonly string[]): number {
+  if (
+    conservation.some((c) =>
+      /tout de suite|dans l’heure|ne se garde pas|ne se réchauffe pas|utilisez le reste/i.test(c),
+    )
+  )
+    return 0;
+  for (const c of conservation) {
+    const [, n, suite = ""] = /^(\d+)\sjours?\sau\sréfrigérateur([^.;:]*)/.exec(c) ?? [];
+    if (n && !/\b(sans|seule?s?|crue?s?|pour l[ae]s?|à part)(?![a-zà-ÿ])/i.test(suite))
+      return Number(n);
+  }
+  return 0;
+}
+
 export type Attention = "oeuf" | "cru" | "riz" | "piment" | "cuire";
 
 /**

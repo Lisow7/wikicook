@@ -8,6 +8,7 @@ import { PasPourTable } from "@/components/Etiquette/PasPourTable";
 import { TableEvite } from "@/components/Etiquette/TableEvite";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { Plat } from "@/components/Plat/Plat";
+import { ecrireDuree } from "@/i18n/duree";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { TextesDePage } from "@/i18n/TextesDePage";
@@ -47,10 +48,7 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
   setRequestLocale(locale);
   const t = await getTranslations("Toutes");
   const te = await getTranslations("Etiquettes");
-  const duree = (minutes: number) =>
-    minutes < 60
-      ? t("minutes", { n: minutes })
-      : t("heures", { h: Math.floor(minutes / 60), m: minutes % 60 });
+  const duree = await ecrireDuree();
 
   const fiches = await toutesLesFiches(locale);
   const plats = fiches

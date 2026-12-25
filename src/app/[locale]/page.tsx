@@ -40,6 +40,7 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
   const t = await getTranslations("Accueil");
   const tr = await getTranslations("Recherche");
+  const ts = await getTranslations("Surprise");
   const te = await getTranslations("Etiquettes");
   const tl = await getTranslations("Lexique");
   const { fiches, ingredients, mot } = await lAccueil(locale);
@@ -119,6 +120,14 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
           <Trouvees plats={plats} comptes={comptes} raisons={raisons} />
         </section>
 
+        <Link prefetch={false} href="/surprends-moi" className={styles.surprise}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- dessin vectoriel, sans taille à choisir. */}
+          <img src="/dessins/cloche.svg" alt="" width={72} height={72} loading="lazy" />
+          <span>
+            <b>{ts("titre")}</b>
+            <small>{ts("entree")}</small>
+          </span>
+        </Link>
         <Link prefetch={false} href="/recettes" className={styles.suite}>
           <span>{t("toutes")}</span>
           <small>{t("recettes", { n: fiches.length })}</small>

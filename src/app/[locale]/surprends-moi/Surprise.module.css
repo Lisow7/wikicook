@@ -1,0 +1,269 @@
+/*
+ * Une scène safran et une cloche ; elle se lève sur la nappe de la région du plat. Tout tient sur
+ * l'écran du téléphone : `--cote` suit sa hauteur.
+ */
+.scene {
+  --cote: clamp(200px, min(78vw, 100svh - 470px), 312px);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: calc(100svh - 60px - var(--menu-bas, 0px) + 28px);
+  padding: var(--e-4) var(--e-5) 40px;
+  overflow: hidden;
+  background: var(--safran);
+  color: var(--sur-safran);
+  text-align: center;
+  transition: color 0.4s;
+}
+
+.nappe {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.scene[data-levee] {
+  color: var(--sur-nappe);
+}
+
+.scene[data-levee] .nappe {
+  opacity: 1;
+}
+
+.scene > :not(.nappe) {
+  position: relative;
+}
+
+.scene h1 {
+  margin: 0;
+  font-size: clamp(34px, 10vw, 40px);
+  line-height: 1;
+}
+
+.scene button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.scene :focus-visible {
+  outline-color: currentColor;
+}
+
+.envies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  justify-content: center;
+  margin-top: var(--e-2);
+}
+
+.envies button {
+  min-height: var(--zone-tactile);
+}
+
+.envies span {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding: 0 13px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--arrondi-champ);
+}
+
+.envies [aria-pressed="true"] span {
+  border-color: var(--sur-safran);
+  background: var(--sur-safran);
+  color: var(--safran);
+  font-weight: 700;
+}
+
+/* Le plat et, dessus, la cloche. */
+.dessous {
+  flex: none;
+  width: var(--cote);
+  height: var(--cote);
+  margin: auto 0;
+}
+
+.dessous > * {
+  position: absolute;
+  inset: 0;
+}
+
+.dessous img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.dessous > img {
+  opacity: 0;
+  transform: scale(0.86);
+  transition:
+    transform 0.5s 0.12s,
+    opacity 0.2s 0.12s;
+}
+
+.scene[data-levee] .dessous > img {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.dessous > button {
+  border-radius: 50%;
+  transition:
+    transform 0.55s cubic-bezier(0.3, 0.1, 0.3, 1),
+    opacity 0.45s 0.1s,
+    visibility 0s;
+}
+
+.dessous > button:hover img {
+  transform: scale(1.015);
+}
+
+.scene[data-levee] .dessous > button {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(34%, -74%) rotate(24deg) scale(1.12);
+  transition-delay: 0s, 0.1s, 0.55s;
+}
+
+.annonce {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* La place des boutons et des plats déjà vus est gardée : la cloche ne bouge pas en se levant. */
+.annonce [role="status"] {
+  display: grid;
+  align-content: end;
+  min-height: 92px;
+}
+
+.annonce [role="status"]:has(+ .vus) {
+  align-content: center;
+  min-height: 162px;
+}
+
+.annonce h2 {
+  margin: 0;
+  font-size: clamp(27px, 8.4vw, 34px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.annonce p {
+  margin: 6px 0 0;
+  text-wrap: balance;
+}
+
+.actions {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 10px;
+  margin-top: var(--e-4);
+}
+
+.actions :is(a, button) {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 54px;
+  padding: var(--e-1) var(--e-2);
+  border: 1.5px solid currentColor;
+  border-radius: 14px;
+  color: inherit;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+/* Le bouton plein : encre sur le safran, safran sur la nappe. */
+.actions [data-plein] {
+  border-color: var(--sur-safran);
+  background: var(--sur-safran);
+  color: var(--safran);
+}
+
+.scene[data-levee] .actions [data-plein] {
+  border-color: var(--safran);
+  background: var(--safran);
+  color: var(--sur-safran);
+}
+
+.vus {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  margin-top: var(--e-2);
+  font-size: 15px;
+}
+
+.vus span {
+  margin-right: 6px;
+}
+
+.vus :is(button, img) {
+  display: block;
+  width: 54px;
+  height: 54px;
+}
+
+.lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 600px) {
+  .scene {
+    --cote: clamp(200px, 100svh - 440px, 420px);
+
+    min-height: 100svh;
+    padding: var(--e-8) 40px;
+  }
+
+  .scene h1 {
+    font-size: 52px;
+  }
+
+  .envies {
+    margin-top: var(--e-3);
+  }
+
+  .annonce h2 {
+    font-size: 42px;
+  }
+}
+
+/* La barre du haut garde sa place. */
+@media (min-width: 1200px) {
+  .scene {
+    min-height: calc(100svh - 68px);
+  }
+}
+
+@media (forced-colors: active) {
+  .envies [aria-pressed="true"] span {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
