@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pate-de-piment-grille"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pâte de piment grillé"
+autres_noms:
+  - texte: "nam prik pao"
+    precision: "thaï"
+  - texte: "confiture de piment thaïe"
+definition: "Confiture sombre de piments, d’ail et d’échalotes grillés, à la fois sucrée, fumée et piquante."
+wikidata: "Q28458380"
+regions: [asie-du-sud-est]
+allergenes:
+  contient: [crustaces]
+  peut_contenir: [poissons, soja]
+  note: "Presque toutes contiennent des crevettes séchées ; certaines ajoutent de la sauce poisson ou du soja."
+vegetarien: false
+vegan: false
+conservation: "Ouvert, 6 mois au réfrigérateur."
+remplacer:
+  - par: [sambal-oelek]
+    texte: "Sambal oelek et un peu de sucre"
+    pour: "2 c. à soupe"
+    ratio: "2 c. à soupe"
+    effet: "Le piquant, sans le fumé."
+voir_aussi: [sauce-poisson, crevette]

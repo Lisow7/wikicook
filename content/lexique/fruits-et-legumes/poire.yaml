@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "poire"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Poire"
+autres_noms:
+  - texte: "nashi"
+    precision: "poire asiatique, ronde et croquante"
+  - texte: "bae"
+    precision: "coréen"
+definition: "Fruit juteux et sucré. En Corée, on la râpe dans la marinade : elle attendrit la viande."
+wikidata: "Q13099586"
+regions: [europe, asie-de-l-est]
+vegetarien: true
+vegan: true
+saison: "D’août à mars."
+conservation: "Mûre, 3 jours au réfrigérateur."
+remplacer:
+  - par: [pomme]
+    texte: "Pomme"
+    pour: "½ poire"
+    ratio: "½ pomme"
+    effet: "Attendrit moins, même douceur."
+  - par: [ananas]
+    texte: "Jus d’ananas"
+    pour: "½ poire"
+    ratio: "4 c. à soupe"
+    effet: "Attendrit vite : 4 h de marinade au plus."
+voir_aussi: [pomme]

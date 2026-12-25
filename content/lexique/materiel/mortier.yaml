@@ -1,0 +1,16 @@
+# Entrée du lexique (format : content/README.md).
+slug: "mortier"
+langue: "fr"
+categorie: "materiel"
+statut: "brouillon"
+nom: "Mortier"
+autres_noms:
+  - texte: "pilon"
+    precision: "l’autre moitié"
+  - texte: "molcajete"
+    precision: "Mexique"
+definition: "Bol lourd en pierre ou en bois, avec un pilon. Il écrase l’ail, les herbes et les épices sans les chauffer."
+wikidata: "Q18341850"
+regions: []
+bon_a_savoir: "Un mixeur le remplace : donnez de petites impulsions."
+voir_aussi: [basilic]

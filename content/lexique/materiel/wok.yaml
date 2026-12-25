@@ -1,0 +1,16 @@
+# Entrée du lexique (format : content/README.md).
+slug: "wok"
+langue: "fr"
+categorie: "materiel"
+statut: "brouillon"
+nom: "Wok"
+autres_noms:
+  - texte: "kuali"
+    precision: "malais"
+  - texte: "karahi"
+    precision: "Inde, proche"
+definition: "Grande poêle ronde et creuse. Le fond brûle, les bords gardent au chaud : on y saisit très vite."
+wikidata: "Q208364"
+regions: [asie-de-l-est, asie-du-sud-est]
+bon_a_savoir: "À la maison, cuisez par petites quantités, sinon les aliments bouillent."
+voir_aussi: [sauteuse]

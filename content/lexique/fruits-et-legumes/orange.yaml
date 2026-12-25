@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "orange"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Orange"
+autres_noms:
+  - texte: "orange douce"
+  - texte: "orange sanguine"
+    precision: "rouge"
+definition: "Agrume juteux et sucré. Ses tranches fraîches allègent les plats riches, comme la feijoada."
+wikidata: "Q13191"
+regions: [mediterranee, ameriques]
+vegetarien: true
+vegan: true
+saison: "De novembre à avril."
+conservation: "2 semaines au réfrigérateur."
+remplacer:
+  - par: []
+    texte: "Clémentines"
+    pour: "1 orange"
+    ratio: "2 clémentines"
+    effet: "Plus douces, faciles à peler."
+voir_aussi: [citron]

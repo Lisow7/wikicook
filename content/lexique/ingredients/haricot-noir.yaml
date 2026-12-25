@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "haricot-noir"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Haricot noir"
+autres_noms:
+  - texte: "feijão preto"
+    precision: "portugais"
+  - texte: "frijol negro"
+    precision: "espagnol"
+definition: "Petit haricot sec à peau noire, au goût presque sucré. Il donne une sauce épaisse et sombre."
+wikidata: "Q15062992"
+regions: [ameriques]
+vegetarien: true
+vegan: true
+conservation: "1 an dans un bocal fermé, au sec."
+bon_a_savoir: "Trempez-le 8 h, jetez l’eau, puis faites-le bouillir 10 min à gros bouillons avant de baisser le feu : cru ou mal cuit, il est toxique."
+remplacer:
+  - par: [haricots-rouges]
+    texte: "Haricots rouges"
+    pour: "500 g"
+    ratio: "500 g"
+    effet: "Plus gros, sauce plus claire."
+voir_aussi: [haricots-rouges, mijoter]

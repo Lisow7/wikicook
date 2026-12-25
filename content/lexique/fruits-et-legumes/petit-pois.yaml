@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "petit-pois"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Petit pois"
+autres_noms:
+  - texte: "matar"
+    precision: "hindi"
+definition: "Graine ronde, verte et sucrée. Surgelés, les petits pois gardent leur couleur et leur goût toute l’année."
+wikidata: "Q3377275"
+regions: [europe, asie-du-sud]
+vegetarien: true
+vegan: true
+saison: "De mai à juillet."
+conservation: "Dans leur cosse, 2 jours au réfrigérateur ; surgelés, 1 an."
+remplacer:
+  - par: [haricot-vert]
+    texte: "Haricots verts en petits morceaux"
+    pour: "100 g"
+    ratio: "100 g"
+    effet: "Moins sucrés."
+voir_aussi: [haricot-vert]

@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pignon-de-pin"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pignon de pin"
+autres_noms:
+  - texte: "pignon doux"
+definition: "Petite graine ivoire de la pomme de pin, tendre et résineuse. Elle lie le pesto et décore les plats du Levant."
+wikidata: "Q212933"
+regions: [mediterranee, moyen-orient]
+allergenes:
+  contient: []
+  peut_contenir: [fruits-a-coque, arachides]
+  note: "Il ne fait pas partie des 14 allergènes à déclarer, mais des allergies existent, et il passe souvent sur les mêmes machines que les fruits à coque et les arachides."
+vegetarien: true
+vegan: true
+conservation: "3 mois au réfrigérateur, dans un bocal fermé : il rancit vite."
+remplacer:
+  - par: [noix-de-cajou]
+    texte: "Noix de cajou"
+    pour: "30 g"
+    ratio: "30 g"
+    effet: "Aussi crémeuses, moins chères. Contiennent des fruits à coque."
+  - par: []
+    texte: "Graines de tournesol"
+    pour: "30 g"
+    ratio: "30 g"
+    effet: "Goût plus rustique."
+voir_aussi: [basilic, parmesan]

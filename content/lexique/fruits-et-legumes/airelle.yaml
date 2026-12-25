@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "airelle"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Airelle"
+autres_noms:
+  - texte: "airelle rouge"
+  - texte: "lingon"
+    precision: "suédois"
+definition: "Petite baie rouge des forêts du Nord, très acide. En confiture, elle accompagne les viandes en Suède, en Autriche et en Allemagne."
+wikidata: "Q93235"
+regions: [europe]
+vegetarien: true
+vegan: true
+conservation: "Confiture ouverte, 1 mois au réfrigérateur."
+remplacer:
+  - par: []
+    texte: "Canneberges"
+    pour: "100 g"
+    ratio: "100 g"
+    effet: "Plus grosses, même acidité."
+  - par: []
+    texte: "Gelée de groseilles"
+    pour: "4 c. à soupe"
+    ratio: "4 c. à soupe"
+    effet: "Plus sucrée."
+voir_aussi: [boeuf-hache]

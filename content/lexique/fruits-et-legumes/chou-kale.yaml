@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "chou-kale"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Chou kale"
+autres_noms:
+  - texte: "chou frisé"
+  - texte: "couve"
+    precision: "portugais, proche"
+definition: "Chou vert sans pomme, aux feuilles fermes. Ciselé très fin et poêlé, il devient tendre en trois minutes."
+wikidata: "Q45989"
+regions: [europe, ameriques]
+vegetarien: true
+vegan: true
+saison: "De septembre à mars."
+conservation: "5 jours au réfrigérateur dans un linge humide."
+bon_a_savoir: "Retirez la côte centrale, trop dure."
+remplacer:
+  - par: [epinard]
+    texte: "Épinards"
+    pour: "400 g"
+    ratio: "600 g"
+    effet: "Plus tendres : 1 min suffit."
+  - par: [chou-blanc]
+    texte: "Chou vert ou blanc"
+    pour: "400 g"
+    ratio: "400 g"
+    effet: "Plus sucré, plus ferme."
+voir_aussi: [chou-blanc]

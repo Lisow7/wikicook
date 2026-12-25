@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "radis"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Radis"
+autres_noms:
+  - texte: "radis rose"
+  - texte: "daïkon"
+    precision: "japonais, long et blanc"
+definition: "Petite racine croquante et piquante, à manger crue. Les fanes se cuisinent en soupe."
+wikidata: "Q7224565"
+regions: [europe]
+vegetarien: true
+vegan: true
+choisir: "Ferme, avec des fanes bien vertes."
+saison: "De mars à octobre."
+conservation: "3 jours au réfrigérateur, sans les fanes."
+remplacer:
+  - par: [concombre]
+    texte: "Concombre"
+    pour: "8 radis"
+    ratio: "½ concombre"
+    effet: "Aussi frais, sans le piquant."
+voir_aussi: [concombre]
