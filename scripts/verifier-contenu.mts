@@ -1,14 +1,23 @@
 /**
  * Vérifie les fiches d'amorçage et le lexique (SPEC § 10.2, « Contenu ») :
  * format et cohérence (schéma Zod), typographie française de chaque texte, et chaque ingrédient
- * de fiche relié à un mot du lexique.
+ * de fiche relié à un mot du lexique, chaque photo avec sa recette, son crédit et ses deux images.
  * Lancé en CI : `npm run check:contenu`.
  */
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ingredientsSansEntree } from "../src/lib/contenu/indexRecherche.ts";
 import { lireFiches } from "../src/lib/contenu/lire.ts";
 import type { Entree } from "../src/lib/contenu/lexique.ts";
 import { lireLexique } from "../src/lib/contenu/lireLexique.ts";
+import {
+  adresseDePhoto,
+  IMAGES_PHOTO,
+  lirePhotos,
+  type ImagePhoto,
+  type Photo,
+} from "../src/lib/contenu/photos.ts";
 import type { Fiche } from "../src/lib/contenu/schema.ts";
 import { fautes } from "./verifier-typo.mts";
 
@@ -56,13 +65,41 @@ export function verifierEntree(entree: Entree): string[] {
   );
 }
 
+/** `publics` : le dossier des images du site. */
+export function verifierPhotos(photos: Photo[], recettes: string[], publics: string): string[] {
+  const attendues = new Set<string>();
+  const fautesPhotos = photos.flatMap(({ slug, alt, en_plus }) => {
+    const textes = { alt: alt.fr, en_plus: en_plus?.fr ?? "" };
+    const liste = [...fautes(textes), ...unitesSeparees(textes)];
+    if (!recettes.includes(slug)) liste.push("aucune recette à cette adresse");
+    for (const [image, { poids }] of Object.entries(IMAGES_PHOTO)) {
+      const adresse = adresseDePhoto(slug, image as ImagePhoto);
+      const fichier = join(publics, adresse);
+      attendues.add(adresse);
+      if (!existsSync(fichier)) liste.push(`${adresse} manque : npm run photos`);
+      else if (statSync(fichier).size > poids * 1024) liste.push(`${adresse} dépasse ${poids} Ko`);
+    }
+    return liste.map((f) => `photos › ${slug} › ${f}`);
+  });
+  const dossier = join(publics, "photos");
+  // Une image sans entrée serait en ligne sans son auteur ni sa licence.
+  const orphelines = (existsSync(dossier) ? readdirSync(dossier) : [])
+    .filter((f) => !attendues.has(`/photos/${f}`))
+    .map((f) => `photos › /photos/${f} n’a pas de crédit dans photos.yaml`);
+  return [...fautesPhotos, ...orphelines];
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const dossier = fileURLToPath(new URL("../content/seed", import.meta.url));
   let fiches: Fiche[];
   let entrees: Entree[];
+  let photos: Photo[];
   try {
     fiches = lireFiches(dossier);
     entrees = lireLexique(fileURLToPath(new URL("../content/lexique", import.meta.url))).entrees;
+    photos = lirePhotos(
+      readFileSync(fileURLToPath(new URL("../content/photos.yaml", import.meta.url)), "utf8"),
+    );
   } catch (e) {
     console.error((e as Error).message);
     process.exit(1);
@@ -71,10 +108,17 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     ...fiches.flatMap(verifierFiche),
     ...entrees.flatMap(verifierEntree),
     ...ingredientsSansEntree(fiches, entrees).map((m) => `lexique › ${m}`),
+    ...verifierPhotos(
+      photos,
+      fiches.map((f) => f.slug),
+      fileURLToPath(new URL("../public", import.meta.url)),
+    ),
   ];
   if (liste.length) {
     console.error(liste.join("\n"));
     process.exit(1);
   }
-  console.warn(`Contenu : ${fiches.length} fiche(s) et ${entrees.length} mot(s) valides.`);
+  console.warn(
+    `Contenu : ${fiches.length} fiche(s), ${entrees.length} mot(s) et ${photos.length} photo(s) valides.`,
+  );
 }

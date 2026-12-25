@@ -9,7 +9,9 @@ import { routing, type Locale } from "@/i18n/routing";
 import { regionParId } from "@/lib/contenu/regions";
 import type { Fiche } from "@/lib/contenu/schema";
 import { entreeDe } from "@/lib/contenu/schema";
+import { adresseDePhoto } from "@/lib/contenu/photos";
 import { entreeParSlug } from "@/lib/data/lexique";
+import { photoDe } from "@/lib/data/photos";
 import {
   estTraduite,
   ficheParAdresse,
@@ -28,6 +30,7 @@ import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { Picto } from "@/components/Etiquette/pictos";
 import { Verifiee } from "@/components/Etiquette/Verifiee";
+import { Photo } from "@/components/Photo/Photo";
 import { Plat } from "@/components/Plat/Plat";
 import type { IngredientCourses, Rayon } from "@/lib/appareil/carnet";
 import { ActionsFiche } from "./ActionsFiche";
@@ -217,7 +220,12 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
   const traduite = fiche.langue === locale;
 
   const url = adresseAbsolue(hrefFiche(fiche), locale);
-  const jsonLd = serialiserJsonLd(recetteJsonLd(fiche, url, [image(fiche)], NOM_DU_SITE));
+  const photo = photoDe(fiche.slug);
+  const images = [
+    ...(photo ? [`${URL_DU_SITE}${adresseDePhoto(fiche.slug, "secours")}`] : []),
+    image(fiche),
+  ];
+  const jsonLd = serialiserJsonLd(recetteJsonLd(fiche, url, images, NOM_DU_SITE));
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
   const te = await getTranslations("Etiquettes");
   const bilan = bilanDe(fiche);
@@ -271,9 +279,15 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
         >
           <Vivante portions={fiche.portions}>
             <div className={styles.tete}>
-              <div className={styles.nappe} data-nappe={fiche.region}>
-                <Plat slug={fiche.slug} premier />
-              </div>
+              {photo ? (
+                <div className={styles.photo}>
+                  <Photo photo={photo} langue={locale} />
+                </div>
+              ) : (
+                <div className={styles.nappe} data-nappe={fiche.region}>
+                  <Plat slug={fiche.slug} premier />
+                </div>
+              )}
               <div className={styles.intro}>
                 {alerteAllergene ? (
                   <p className={styles.alerteAllergene} role="note">

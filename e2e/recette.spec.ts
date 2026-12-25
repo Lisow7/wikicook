@@ -127,9 +127,14 @@ test("les données structurées Recipe sont complètes", async ({ page, request 
   expect(ld.name).toBe("Dal tadka");
   expect(ld.recipeIngredient).toHaveLength(19);
   expect(ld.recipeInstructions).toHaveLength(3);
-  const image = await request.get(new URL(ld.image[0]).pathname);
-  expect(image.status()).toBe(200);
-  expect(image.headers()["content-type"]).toBe("image/png");
+  // La photo du plat d'abord, puis l'image fabriquée pour le partage.
+  const types = [];
+  for (const adresse of ld.image) {
+    const image = await request.get(new URL(adresse).pathname);
+    expect(image.status()).toBe(200);
+    types.push(image.headers()["content-type"]);
+  }
+  expect(types).toEqual(["image/webp", "image/png"]);
 });
 
 test("aucune violation d'accessibilité, en clair et en sombre, onglets ouverts", async ({
