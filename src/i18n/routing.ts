@@ -14,6 +14,8 @@ export const routing = defineRouting({
     "/avec-ce-que-j-ai": { fr: "/avec-ce-que-j-ai", en: "/what-i-have" },
     "/lexique": { fr: "/lexique", en: "/glossary" },
     "/lexique/[slug]": { fr: "/lexique/[slug]", en: "/glossary/[slug]" },
+    "/sauver": { fr: "/sauver-mon-plat", en: "/rescue-my-dish" },
+    "/sauver/[souci]": { fr: "/sauver-mon-plat/[souci]", en: "/rescue-my-dish/[souci]" },
     "/ardoise": { fr: "/ardoise", en: "/chalkboard" },
     "/recettes": { fr: "/recettes", en: "/recipes" },
     "/recettes/[region]": { fr: "/recettes/[region]", en: "/recipes/[region]" },

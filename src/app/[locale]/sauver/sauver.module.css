@@ -1,0 +1,161 @@
+/* « Sauver mon plat » : la page des douze casseroles et la page de chaque souci. */
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--e-3) var(--e-5) var(--e-8);
+}
+
+.page h1 {
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.05;
+}
+
+.question {
+  margin: 6px 0 0;
+  font-size: 17px;
+}
+
+/* Sur téléphone, le retour est dans l'en-tête. */
+.autre {
+  display: none;
+}
+
+.page h2 {
+  margin: var(--e-6) 0 0;
+  font-size: 26px;
+}
+
+/* --- Dans nos recettes : toute la ligne ouvre la recette --- */
+.recettes {
+  margin: var(--e-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recettes > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--e-3);
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.recettes img {
+  width: 64px;
+  height: 64px;
+}
+
+.recettes h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.recettes h3 a {
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.recettes h3 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.recettes h3 a:hover {
+  text-decoration: underline;
+}
+
+.recettes p {
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.recettes p > span {
+  color: var(--galet);
+}
+
+.pli {
+  margin-top: var(--e-3);
+}
+
+.pli summary {
+  min-height: var(--zone-tactile);
+  font-weight: 700;
+  line-height: var(--zone-tactile);
+  cursor: pointer;
+}
+
+.sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sources a {
+  display: inline-block;
+  padding: 11px 0;
+  color: var(--safran-texte);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (min-width: 600px) {
+  .page {
+    max-width: 48rem;
+    padding: var(--e-5) 40px var(--e-8);
+  }
+
+  .autre {
+    display: inline-flex;
+    gap: var(--e-2);
+    align-items: center;
+    min-height: var(--zone-tactile);
+    color: var(--encre);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .casseroles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--e-4) var(--e-2);
+  }
+
+  .casseroles img {
+    width: 130px;
+    height: 130px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page {
+    max-width: 1200px;
+    padding-block: var(--e-6) var(--e-8);
+  }
+
+  .page h1 {
+    font-size: 56px;
+  }
+
+  .casseroles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-top: var(--e-5);
+  }
+
+  .casseroles a {
+    font-size: 18px;
+  }
+
+  .colonnes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 72px;
+  }
+
+  .colonnes h2 {
+    margin-top: var(--e-5);
+  }
+}

@@ -1,10 +1,11 @@
 "use client";
 
+import NextLink from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Bouton, Onglets } from "@/components";
+import { Bouton } from "@/components/Bouton/Bouton";
 import { Guet } from "@/components/Guet/Guet";
-import { Link } from "@/i18n/navigation";
+import { Onglets } from "@/components/Onglets/Onglets";
 import {
   choisirPersonnes,
   choixPersonnes,
@@ -30,7 +31,8 @@ export type DonneesCorps = Pick<Fiche, "portions" | "ingredients" | "temps"> & {
 export type LiensLexique = Record<
   string,
   {
-    slug: string;
+    /** Calculée par le serveur : la table des adresses du site n'a pas à venir jusqu'ici. */
+    adresse: string;
     nom: string;
     /** « Remplacer l’ail ». */
     titre: string;
@@ -163,15 +165,13 @@ export function CorpsRecette({
                   <span className={styles.quantite}>{d.quantite}</span>
                   <span>
                     {lexique[i.id] ? (
-                      <Link
-                        href={{
-                          pathname: "/lexique/[slug]",
-                          params: { slug: lexique[i.id]?.slug ?? "" },
-                        }}
+                      <NextLink
+                        href={lexique[i.id]!.adresse}
+                        prefetch={false}
                         className={styles.lienMot}
                       >
                         {d.nom}
-                      </Link>
+                      </NextLink>
                     ) : (
                       d.nom
                     )}
@@ -313,9 +313,9 @@ function FeuilleRemplacer({ id, mot }: { id: string; mot: LiensLexique[string] }
         </ul>
         <p className={styles.feuilleNote}>
           {t("dosesInchangees")}{" "}
-          <Link href={{ pathname: "/lexique/[slug]", params: { slug: mot.slug } }}>
+          <NextLink href={mot.adresse} prefetch={false}>
             {t("ficheMot", { nom: mot.nom })}
-          </Link>
+          </NextLink>
         </p>
         <button
           type="button"

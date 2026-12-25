@@ -7,6 +7,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { regionParId } from "@/lib/contenu/regions";
 import { ficheParAdresse, fichesOriginales } from "@/lib/data/recettes";
 import { TextesDePage } from "@/i18n/TextesDePage";
+import { Secours } from "@/components/Sauver/Secours";
 import { cleSiteTurnstile } from "@/lib/contribuer/turnstile";
 import { ModeCuisine } from "./ModeCuisine";
 import { NoterALaFin } from "./NoterALaFin";
@@ -70,6 +71,7 @@ export default async function PageCuisiner({ params }: { params: Promise<Params>
           href: { pathname: "/cuisiner/[region]/[slug]", params: chemins },
         }),
       }}
+      secours={<Secours fiche={fiche} langue={locale} />}
       noter={
         <TextesDePage espaces={["Noter"]}>
           <NoterALaFin

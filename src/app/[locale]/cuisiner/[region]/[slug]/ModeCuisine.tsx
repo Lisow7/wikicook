@@ -90,7 +90,15 @@ const GESTE_DISTANCE = 12;
 const GESTE_DUREE = 600;
 const INTERACTIF = "a, button, input, label, select, textarea, summary, dialog";
 
-export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter?: ReactNode }) {
+export function ModeCuisine({
+  recette,
+  secours,
+  noter,
+}: {
+  recette: RecetteCuisine;
+  secours?: ReactNode;
+  noter?: ReactNode;
+}) {
   const t = useTranslations("Cuisine");
   const etapes = useMemo(() => deroule(recette.temps), [recette.temps]);
   const total = etapes.length;
@@ -340,7 +348,7 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
     if (!pret) return; // l'écran enregistré n'est pas encore relu
     const touche = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || feuille.current?.open) return;
-      if ((e.target as Element | null)?.closest("input, textarea, select")) return;
+      if ((e.target as Element | null)?.closest("input, textarea, select, [popover]")) return;
       if (e.key === "ArrowRight") aller(1);
       if (e.key === "ArrowLeft") aller(-1);
     };
@@ -697,6 +705,8 @@ export function ModeCuisine({ recette, noter }: { recette: RecetteCuisine; noter
           </>
         )}
       </main>
+
+      <div hidden={ecran === 0}>{secours}</div>
 
       <nav className={fin ? styles.navFin : styles.nav} aria-label={t("navEtapes")}>
         {fin ? (

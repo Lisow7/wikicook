@@ -36,6 +36,18 @@ Les premières fiches du site (SPEC § 6.4). Une fiche = un fichier
 - **Dessin du plat** : une recette de `scripts/dessins/plats/<région>.mts`, d’après ses vrais ingrédients, puis
   `npm run dessins`. Sans dessin, la recette montre l’assiette vide et passe en dernier sur le plateau.
 
+## Les soucis
+
+`soucis.yaml` : les douze soucis de « Sauver mon plat », en français et en anglais. Chacun a sa page et
+sert aussi dans le mode cuisine (« Ça tourne mal ? »).
+
+- **Trois phrases** : `maintenant` (le geste à faire la casserole à la main), `sinon`, `ensuite`. Courtes,
+  un verbe en tête. `a_savoir` seulement pour une idée reçue ou un danger.
+- **Un conseil général a sa source**, relue avant d’être écrite ; on ne copie pas sa phrase.
+- `recettes` : les mots qui rangent ici un « Si ça rate » de recette, écrits sans accent ni apostrophe
+  (« s effondre »). `recherche` : ce que l’on tape pour arriver ici, dans les deux langues.
+- La casserole est dans `scripts/dessins/soucis.mts`, puis `npm run dessins`.
+
 ## Traductions anglaises
 
 `traductions/en/recettes/<région>/<adresse>.yaml` et `traductions/en/lexique/<adresse>.yaml` : chaque
