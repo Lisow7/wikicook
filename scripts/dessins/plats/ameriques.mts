@@ -1,8 +1,10 @@
 import {
   OMBRE,
   assiette,
+  baton,
   bol,
   cercle,
+  ciboule,
   coriandre,
   des,
   entre,
@@ -15,6 +17,7 @@ import {
   ovale,
   parmi,
   pave,
+  pilon,
   poser,
   poulet,
   quartierDeCitron,
@@ -497,5 +500,143 @@ export const DESSINS: Dessins = {
         entre(0, 90),
         pave(-1.7, -1.4, entre(2.6, 4), 2.8, 0.8, parmi(["#b9702a", "#dba14e", "#8f4f1c"])),
       ),
+    ),
+  arepas: () => {
+    const galette = (x: number, y: number, r: number) =>
+      cercle(x + 2, y + 5, r, "rgba(40,15,0,.32)") +
+      cercle(x, y, r, "#d9a54a") +
+      forme(tache(r * 0.93, 0.02, 14, x - 0.6, y - 0.8), "#f6e0a2") +
+      semer(
+        9,
+        r * 0.72,
+        r * 0.36,
+        (u, v) =>
+          forme(
+            tache(entre(r * 0.1, r * 0.2), 0.3, 8, u, v),
+            parmi(["#c98a34", "#b0702a", "#e3b860"]),
+            'opacity=".8"',
+          ),
+        { x, y },
+      );
+    const garnie = (x: number, y: number, angle: number) =>
+      poser(
+        x,
+        y,
+        angle,
+        galette(5, 9, 30) +
+          // Avocat, poulet effiloché, oignon rouge et coriandre dépassent.
+          [-20, 0, 20]
+            .map((u) =>
+              poser(
+                6 + u,
+                27 - Math.abs(u) * 0.35,
+                90 - u,
+                forme(
+                  "M-13 0C-11 -9 11 -9 13 0C8 5 -8 5 -13 0Z",
+                  "rgba(20,40,0,.35)",
+                  'transform="translate(2 1)"',
+                ) +
+                  forme("M-13 0C-11 -9 11 -9 13 0C8 5 -8 5 -13 0Z", "#5f8f2f") +
+                  forme("M-11 0C-9 -7 9 -7 11 0C7 3 -7 3 -11 0Z", "#d3e08a"),
+              ),
+            )
+            .join("") +
+          semer(17, 25, 6, (u, v) =>
+            v < 2
+              ? ""
+              : poser(
+                  u + 5,
+                  v + 9,
+                  entre(-50, 50),
+                  trait(
+                    "M-8 1Q0 -4 8 0",
+                    "rgba(60,25,0,.35)",
+                    4.4,
+                    'transform="translate(.8 1.8)"',
+                  ) + trait("M-8 1Q0 -4 8 0", parmi(["#f3dfbd", "#e6c99c", "#fbeed6"]), 3.8),
+                ),
+          ) +
+          oignons(5, 18, ["#a8336b", "#c75a8b"], { x: 6, y: 27 }) +
+          galette(-2, -6, 30),
+      );
+    return (
+      assiette("#e6ecea", "#c6d3cf", "#8f4478") +
+      garnie(-32, -28, 14) +
+      garnie(34, -16, -20) +
+      garnie(-10, 34, -6) +
+      coriandre(-30, 4, 0.85) +
+      coriandre(24, 20, 0.85) +
+      coriandre(8, 66, 0.8) +
+      quartierDeCitron(48, 48, -24, ["#6ea52f", "#dcecae"], 1.15)
+    );
+  },
+  "poulet-jerk": () => {
+    const grille = ["#5a2a14", "#94512a", "#2c1109"] as const;
+    const brule = (x: number, y: number, angle: number) =>
+      poser(
+        x,
+        y,
+        angle,
+        trait("M-16 -11L-10 13M-6 -14L0 14M5 -11L10 9", "#1a0a05", 4, 'opacity=".8"'),
+      );
+    return (
+      assiette("#e9b949", "#c99426", "#8f4478") +
+      pilon(-20, -36, -16, grille, 1.18) +
+      brule(-28, -34, -16) +
+      pilon(26, -2, 158, grille, 1.2) +
+      brule(34, -6, 158) +
+      pilon(-20, 36, 14, grille, 1.18) +
+      brule(-28, 34, 14) +
+      semer(30, 58, 8, (x, y) =>
+        ovale(x, y, 2.2, 1.1, parmi(["#6d8a45", "#8aa84a", "#45602a"]), entre(0, 180)),
+      ) +
+      ciboule(9, 56) +
+      poser(
+        48,
+        -48,
+        24,
+        forme(tache(11, 0.14, 8, 1.5, 3), "rgba(40,15,0,.28)") +
+          forme(tache(11, 0.14, 8), "#d9361c") +
+          trait("M-5 -5Q0 -2 -1 6M4 -6Q3 0 5 5", "#a8240f", 1.6) +
+          trait("M0 -8Q1 -13 6 -14", "#5d7a2c", 3.2),
+      ) +
+      quartierDeCitron(42, 48, -26, ["#6ea52f", "#dcecae"], 1.2) +
+      quartierDeCitron(66, 24, -70, ["#6ea52f", "#dcecae"], 1.05)
+    );
+  },
+  poutine: () =>
+    bol("#5d6b78", "#434e59", "#7a4217") +
+    semer(62, 62, 10, (x, y) =>
+      baton(
+        x,
+        y,
+        entre(0, 180),
+        [parmi(["#eeb84c", "#e3a63a", "#f3c662"]), "#fbe3a4"],
+        entre(32, 44),
+        9.5,
+      ),
+    ) +
+    // La sauce brune nappe les frites sans les cacher.
+    forme(tache(44, 0.2, 13, -2, 0), "#6d3414", 'opacity=".9"') +
+    forme(tache(38, 0.2, 13, -3, -2), "#8a4a1f", 'opacity=".9"') +
+    semer(
+      9,
+      58,
+      22,
+      (x, y) => forme(tache(entre(7, 12), 0.25, 9, x, y), "#7a3f18", 'opacity=".88"'),
+      { vide: 34 },
+    ) +
+    trait("M-30 -14C-24 -30 0 -34 18 -24", "#c98a52", 4, 'opacity=".7"') +
+    semer(13, 36, 17, (x, y) =>
+      baton(x, y, entre(0, 180), ["#e3a63a", "#fbe3a4"], entre(24, 32), 9),
+    ) +
+    semer(
+      17,
+      56,
+      20,
+      (x, y) =>
+        forme(tache(9, 0.16, 8, x + 1.5, y + 3), "rgba(40,10,0,.4)") +
+        forme(tache(9, 0.16, 8, x, y), "#efe0bd") +
+        forme(tache(7.4, 0.16, 8, x - 0.8, y - 1), "#fffbee"),
     ),
 };

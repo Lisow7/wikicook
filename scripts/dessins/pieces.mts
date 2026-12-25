@@ -633,5 +633,72 @@ export const grelot = (x: number, y: number) =>
   trait(`M${x + 1} ${y - 7}Q${x + 7} ${y} ${x + 1} ${y + 7}`, "#d4b077", 1.4) +
   ovale(x - 3, y - 4, 2.6, 1.5, "#fff", -30, 'opacity=".8"');
 
+/** Un quartier de tomate et ses pépins. */
+export const quartierDeTomate = (x: number, y: number, angle: number) =>
+  poser(
+    x,
+    y,
+    angle,
+    forme(
+      "M-19 6C-16 -14 16 -14 19 6C10 13 -10 13 -19 6Z",
+      "rgba(40,10,0,.28)",
+      'transform="translate(1.5 3)"',
+    ) +
+      forme("M-19 6C-16 -14 16 -14 19 6C10 13 -10 13 -19 6Z", "#c92f1f") +
+      forme("M-15 5C-12 -9 12 -9 15 5C8 9 -8 9 -15 5Z", "#ee6148") +
+      ovale(-6, 2, 4.4, 2.8, "#f9a986", -20) +
+      ovale(6, 2, 4.4, 2.8, "#f9a986", 20),
+  );
+
+/** Une fraise coupée en deux. */
+export const fraise = (x: number, y: number, angle: number, echelle = 1) => {
+  const chair = "M0 17C-13 9 -17 -4 -11 -10C-6 -14 6 -14 11 -10C17 -4 13 9 0 17Z";
+  return poser(
+    x,
+    y,
+    angle,
+    forme(chair, "rgba(50,0,0,.3)", 'transform="translate(1.5 3)"') +
+      forme(chair, "#c81f2d") +
+      forme(chair, "#ee5a55", 'transform="translate(0 -.4) scale(.78)"') +
+      forme("M0 8C-5 4 -6 -3 0 -7C6 -3 5 4 0 8Z", "#fbd0c4") +
+      forme("M-10 -10L-4 -15L0 -11L4 -15L10 -10L0 -7Z", "#4f9a3c"),
+    echelle,
+  );
+};
+
+/** Un bâton de cannelle roulé. */
+export const cannelle = (x: number, y: number, angle: number, l = 40) =>
+  poser(
+    x,
+    y,
+    angle,
+    pave(-l / 2 + 1, -2, l, 10, 4, "rgba(30,10,0,.3)") +
+      pave(-l / 2, -5, l, 10, 4, "#8a4f27") +
+      pave(-l / 2, -5, l, 4.4, 2.2, "#b5733f") +
+      trait(`M${-l / 2 + 2} 0H${l / 2 - 2}`, "#5a2f14", 1.2),
+  );
+
+/** Un ravioli rond, plissé sur le dessus. */
+export const momo = (x: number, y: number, r: number, angle = 0) =>
+  poser(
+    x,
+    y,
+    angle,
+    cercle(1.5, 4, r, "rgba(40,20,0,.32)") +
+      cercle(0, 0, r, "#dcc79c") +
+      cercle(-0.5, -0.8, r * 0.94, "#f8ecd0") +
+      Array.from({ length: 11 }, (_, i) => {
+        const a = (i / 11) * 2 * Math.PI;
+        const [u, v] = [Math.cos(a), Math.sin(a)];
+        const [s, t] = [Math.cos(a + 0.5), Math.sin(a + 0.5)];
+        return trait(
+          `M${n(r * 0.16 * u)} ${n(r * 0.16 * v)}Q${n(r * 0.5 * u)} ${n(r * 0.5 * v)} ${n(r * 0.78 * s)} ${n(r * 0.78 * t)}`,
+          "#cdb381",
+          1.8,
+        );
+      }).join("") +
+      cercle(0, 0, r * 0.15, "#b99c68"),
+  );
+
 /** Les dessins d'une région : l'adresse de la recette, et de quoi la dessiner. */
 export type Dessins = Record<string, () => string>;

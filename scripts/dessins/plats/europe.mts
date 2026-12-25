@@ -26,6 +26,7 @@ import {
   poser,
   poulet,
   quartierDeCitron,
+  quartierDeTomate,
   rondelle,
   semer,
   tache,
@@ -635,28 +636,13 @@ export const DESSINS: Dessins = {
     oignons(13, 66, ["#e9c9d6", "#f6e6ec", "#d9a9bd"]) +
     herbesHachees(44, 70),
   "salade-nicoise": () => {
-    const tomate = (x: number, y: number, angle: number) =>
-      poser(
-        x,
-        y,
-        angle,
-        forme(
-          "M-19 6C-16 -14 16 -14 19 6C10 13 -10 13 -19 6Z",
-          "rgba(40,10,0,.28)",
-          'transform="translate(1.5 3)"',
-        ) +
-          forme("M-19 6C-16 -14 16 -14 19 6C10 13 -10 13 -19 6Z", "#c92f1f") +
-          forme("M-15 5C-12 -9 12 -9 15 5C8 9 -8 9 -15 5Z", "#ee6148") +
-          ovale(-6, 2, 4.4, 2.8, "#f9a986", -20) +
-          ovale(6, 2, 4.4, 2.8, "#f9a986", 20),
-      );
     return (
       assiette("#f4f0e4", "#dbd2bb", "#9b4251") +
-      tomate(-46, -26, -50) +
-      tomate(-20, -52, -20) +
-      tomate(48, 24, 120) +
-      tomate(22, 52, 160) +
-      tomate(-50, 14, 260) +
+      quartierDeTomate(-46, -26, -50) +
+      quartierDeTomate(-20, -52, -20) +
+      quartierDeTomate(48, 24, 120) +
+      quartierDeTomate(22, 52, 160) +
+      quartierDeTomate(-50, 14, 260) +
       demiOeuf(32, -44, 30, "#f6bf3a", 1.1) +
       demiOeuf(55, -12, 80, "#f6bf3a", 1.1) +
       demiOeuf(-34, 42, -30, "#f6bf3a", 1.1) +
@@ -712,4 +698,171 @@ export const DESSINS: Dessins = {
       basilic(36, 38, 100, 0.7)
     );
   },
+  "creme-brulee": () =>
+    assiette("#dfe8ee", "#b9cad6", "#9b4251") +
+    cercle(3, 7, 69, "rgba(40,15,0,.28)") +
+    cercle(0, 0, 67, "#dcd3c2") +
+    Array.from({ length: 40 }, (_, i) => {
+      const a = (i / 40) * 2 * Math.PI;
+      return trait(
+        `M${(61 * Math.cos(a)).toFixed(1)} ${(61 * Math.sin(a)).toFixed(1)}L${(66 * Math.cos(a)).toFixed(1)} ${(66 * Math.sin(a)).toFixed(1)}`,
+        "#fffdf8",
+        5.6,
+      );
+    }).join("") +
+    cercle(0, 0, 62, "#fdfbf6") +
+    cercle(0, 0, 58, "#cfc5b5") +
+    cercle(1, 1.5, 56, "#8a4210") +
+    forme(tache(54, 0.02), "#c9701c") +
+    forme(tache(44, 0.1, 12, -4, -4), "#dd8f2e") +
+    semer(20, 46, 15, (x, y) =>
+      forme(
+        tache(entre(5, 10), 0.25, 8, x, y),
+        parmi(["#8f4510", "#a3541a", "#f0b552"]),
+        'opacity=".6"',
+      ),
+    ) +
+    // La cuillère vient de casser le caramel.
+    forme("M7 5L20 -5L34 -1L47 12L42 28L27 37L12 31L1 19Z", "#7a3a0e") +
+    forme("M10 9Q21 -1 33 3L43 14Q42 24 38 27L27 33Q16 31 13 28L5 19Z", "#f8e6ae") +
+    trait("M14 16C20 8 32 10 36 18", "#fffaea", 3.4) +
+    trait("M8 6L-14 -2L-32 -20M22 -4L18 -26L30 -44M2 20L-22 30L-34 26M14 32L8 48", "#6d320a", 2) +
+    trait("M8 4L-14 -4L-32 -22M20 -5L16 -27L28 -45M1 18L-22 28L-34 24", "#f9cf7c", 1.1) +
+    trait("M-40 -18C-34 -34 -18 -44 -2 -44", "#fff", 4, 'opacity=".6"'),
+  "fondue-moitie-moitie": () => {
+    // Un dé de pain au bout de sa longue fourchette.
+    const fourchette = (x: number, y: number, angle: number, manche: string) =>
+      poser(
+        x,
+        y,
+        angle,
+        pave(8, 0, 76, 5, 2.5, "rgba(40,15,0,.2)") +
+          pave(4, -2, 52, 4, 2, "#b9c0c6") +
+          pave(52, -3.6, 32, 7.2, 3.6, manche) +
+          pave(-15.5, -14.5, 28, 28, 5, "rgba(90,50,0,.28)") +
+          pave(-14, -13, 25, 25, 4, "#a8662a") +
+          pave(-12, -11, 21, 20, 3, "#f0d199") +
+          semer(6, 9, 5, (u, v) => cercle(u - 2, v - 1, entre(0.9, 1.8), "#cf9f5c")) +
+          forme("M-14 7C-9 3 -4 9 1 6C6 3 8 8 11 7V12H-14Z", "#fbe192"),
+        1.25,
+      );
+    return (
+      poser(
+        0,
+        0,
+        40,
+        pave(76, -8, 62, 24, 11, OMBRE) +
+          pave(74, -13, 62, 24, 11, "#8a2f22") +
+          pave(78, -10, 52, 5, 2.5, "#c9604c"),
+      ) +
+      cercle(4, 8, 89, OMBRE) +
+      cercle(0, 0, 88, "#b5402f") +
+      cercle(0, 0, 80, "#7d2a1e") +
+      cercle(1.5, 2.5, 76, "#e0a83a") +
+      forme(tache(73, 0.02), "#f6d77e") +
+      forme(tache(54, 0.08), "#fae49c", 'opacity=".85"') +
+      trait(
+        "M-50 -10C-48 -46 6 -58 38 -36C60 -18 48 26 14 32C-12 34 -26 14 -12 0",
+        "#e9bd55",
+        5,
+        'opacity=".8"',
+      ) +
+      trait("M-52 -13C-50 -48 6 -61 38 -39", "#fff6d3", 3.4, 'opacity=".9"') +
+      semer(
+        16,
+        64,
+        16,
+        (x, y) =>
+          `<circle cx="${Math.round(x)}" cy="${Math.round(y)}" r="${entre(2, 5).toFixed(1)}" fill="#fdf0bf" stroke="#e3b550" stroke-width="1"/>`,
+      ) +
+      semer(24, 62, 11, (x, y) => cercle(x, y, 1, "#5a3414")) +
+      fourchette(-20, 24, 152, "#2f5aa0") +
+      fourchette(4, -22, -112, "#2f7a3a") +
+      fourchette(30, 24, 78, "#e9a21b") +
+      trait("M-60 -57A83 83 0 0 1 14 -82", "#fff", 3, 'opacity=".4"')
+    );
+  },
+  "pierogi-ruskie": () => {
+    const chausson = "M-29 8C-31 -19 31 -19 29 8C22 14 -22 14 -29 8Z";
+    const pierogi = (x: number, y: number, angle: number) =>
+      poser(
+        x,
+        y,
+        angle,
+        forme(chausson, "rgba(40,20,0,.3)", 'transform="translate(2 4.5)"') +
+          forme(chausson, "#d9c08c") +
+          forme(chausson, "#fbeecb", 'transform="translate(-.4 -1.4) scale(.95)"') +
+          // Le bord pincé.
+          Array.from({ length: 9 }, (_, i) =>
+            trait(
+              `M${-24 + i * 6} ${11.5 - Math.abs(i - 4) * 0.4}V${6 - Math.abs(i - 4) * 0.3}`,
+              "#cbae74",
+              1.8,
+            ),
+          ).join("") +
+          trait("M-26 5C-16 2 16 2 26 5", "#e3cd9c", 1.8) +
+          forme(tache(7, 0.25, 8, 6, -5), "#dca75a", 'opacity=".55"') +
+          trait("M-20 -5C-13 -11 0 -13 8 -12", "#fff", 2.4, 'opacity=".9"'),
+        1.06,
+      );
+    return (
+      assiette("#7c93ab", "#5d738a", "#f3e6c8") +
+      pierogi(-30, -44, -14) +
+      pierogi(30, -38, 12) +
+      pierogi(-38, -10, 4) +
+      pierogi(24, -4, -8) +
+      pierogi(-32, 26, 12) +
+      pierogi(8, 46, -12) +
+      oignons(30, 50, ["#d99a3c", "#e8b75c", "#b9742a", "#f3d08a"], { x: -6, y: -2 }) +
+      gouttesDHuile(12, 58, "#f3cf6a", [1.6, 3.6]) +
+      coupelle(49, 40, 23, ["#f6f1e6", "#d9cfbd", "#fffdf6"]) +
+      trait("M39 41C38 31 57 29 59 40C60 47 49 49 48 43", "#e6dfd0", 2.4) +
+      semer(12, 56, 16, (x, y) => cercle(x, y, 1, "#33241a"))
+    );
+  },
+  tartiflette: () =>
+    pave(-108, -15, 30, 30, 10, "#4d5f45") +
+    pave(78, -15, 30, 30, 10, "#4d5f45") +
+    bol("#6d8262", "#4d5f45", "#d9a24a") +
+    forme(tache(75, 0.02), "#f0cf86") +
+    semer(30, 66, 18, (x, y) =>
+      rondelle(x, y, entre(12, 14.5), parmi(["#f7dd94", "#f3d27e", "#fae6ab"]), "#d9a84e"),
+    ) +
+    lardons(22, 66, 19) +
+    oignons(9, 64, ["#f3d08a", "#e0a94e"]) +
+    // Le reblochon a fondu, croûte vers le haut.
+    [
+      [-20, -14, -30],
+      [24, 20, 150],
+    ]
+      .map(([x, y, angle]) =>
+        poser(
+          x!,
+          y!,
+          angle!,
+          forme(tache(47, 0.12, 14, 0, -4, 0.74), "#fbedbd", 'opacity=".95"') +
+            forme(
+              "M-40 8A41 41 0 0 1 40 8C24 14 -24 14 -40 8Z",
+              "rgba(60,25,0,.35)",
+              'transform="translate(1.5 4)"',
+            ) +
+            forme("M-40 8A41 41 0 0 1 40 8C24 14 -24 14 -40 8Z", "#c9762a") +
+            forme("M-36 5A37 37 0 0 1 36 5C22 10 -22 10 -36 5Z", "#e39a42") +
+            semer(17, 30, 8, (u, v) =>
+              v > 2 || u * u + v * v > 900
+                ? ""
+                : forme(
+                    tache(entre(2.6, 6), 0.3, 8, u, v),
+                    parmi(["#f6cf86", "#b9611f", "#f9dea6"]),
+                    'opacity=".75"',
+                  ),
+            ) +
+            forme(
+              "M-40 8C-24 13 24 13 40 8C34 24 20 16 12 24C4 30 -8 18 -18 24C-28 28 -36 18 -40 8Z",
+              "#fdf0c4",
+            ),
+        ),
+      )
+      .join("") +
+    semer(26, 68, 10, (x, y) => cercle(x, y, 1.1, "#4a2a14")),
 };

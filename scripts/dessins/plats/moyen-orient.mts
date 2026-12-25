@@ -9,6 +9,7 @@ import {
   forme,
   gouttesDHuile,
   grainsDeRiz,
+  haricot,
   herbesHachees,
   laitue,
   ovale,
@@ -212,4 +213,83 @@ export const DESSINS: Dessins = {
     coriandre(-2, 0, 1.25) +
     coriandre(-22, 40, 0.9) +
     quartierDeCitron(44, 48, -24, undefined, 1.15),
+  baklava: () => {
+    const losange = "M0 -27L23 0L0 27L-23 0Z";
+    const part = (x: number, y: number) =>
+      forme(losange, "rgba(40,20,0,.32)", `transform="translate(${x + 2} ${y + 9})"`) +
+      forme("M-23 0L0 27L23 0V8L0 35L-23 8Z", "#a8662a", `transform="translate(${x} ${y})"`) +
+      forme("M-23 3L0 30L23 3V5L0 32L-23 5Z", "#7fa03c", `transform="translate(${x} ${y})"`) +
+      forme(losange, "#c98436", `transform="translate(${x} ${y})"`) +
+      forme(losange, "#eab75e", `transform="translate(${x} ${y - 1}) scale(.9)"`) +
+      trait(
+        `M${x - 14} ${y - 1}L${x} ${y - 17}M${x - 8} ${y + 6}L${x + 8} ${y - 12}M${x} ${y + 14}L${x + 14} ${y - 1}`,
+        "#c98436",
+        1.3,
+      ) +
+      trait(`M${x - 17} ${y - 2}L${x - 1} ${y - 21}`, "#fff3cc", 2.2, 'opacity=".9"') +
+      semer(
+        15,
+        9,
+        3,
+        (u, v) =>
+          forme(tache(entre(1.5, 2.8), 0.3, 6, u, v), parmi(["#7fa03c", "#a5bf58", "#5f8030"])),
+        { x, y },
+      );
+    return (
+      assiette("#2f6f78", "#1f525a", "#e9c46a") +
+      forme(tache(60, 0.05), "#e9b34a", 'opacity=".35"') +
+      [
+        [0, -48],
+        [-27, -17],
+        [27, -17],
+        [-54, 14],
+        [0, 14],
+        [54, 14],
+        [-27, 45],
+        [27, 45],
+      ]
+        .map(([x, y]) => part(x!, y!))
+        .join("") +
+      semer(
+        40,
+        70,
+        9,
+        (x, y) => forme(tache(entre(1.2, 2.4), 0.3, 6, x, y), parmi(["#8fae48", "#a5bf58"])),
+        { vide: 58 },
+      )
+    );
+  },
+  "ghormeh-sabzi": () =>
+    bol("#3f8fa3", "#2c6b7c", "#22380f") +
+    `<circle r="88" fill="none" stroke="#e9f0ea" stroke-width="2.6" stroke-dasharray="10 5"/>` +
+    forme(tache(75, 0.02), "#34521a") +
+    gouttesDHuile(16, 72, "#6f8a2a", [2, 5]) +
+    semer(170, 71, 5, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 180),
+        pave(-3, -1.6, entre(4, 7), 3.2, 1.2, parmi(["#2c4a16", "#4a6d24", "#3c5c1c", "#5f8030"])),
+      ),
+    ) +
+    semer(8, 54, 32, (x, y) => poulet(x, y, parmi(["#7a4a2a", "#6a3d20"]), 1.4)) +
+    semer(26, 64, 15, (x, y) => haricot(x, y, parmi(["#8f1f1a", "#7a1814", "#a32c22"]), 1.2)) +
+    // Les citrons noirs séchés, percés avant de mijoter.
+    [
+      [-40, 8],
+      [22, -34],
+      [18, 40],
+    ]
+      .map(
+        ([x, y]) =>
+          cercle(x! + 1.5, y! + 3.5, 13, "rgba(10,15,0,.4)") +
+          forme(tache(13, 0.05, 11, x!, y!), "#3a2a1a") +
+          forme(tache(10.5, 0.08, 11, x! - 1, y! - 1.4), "#5a4430") +
+          trait(`M${x! - 6} ${y! + 5}Q${x! - 1} ${y! - 2} ${x! + 6} ${y! - 6}`, "#2a1c10", 1.6) +
+          ovale(x! - 4, y! - 5, 3.6, 1.8, "#a38a68", -30, 'opacity=".8"') +
+          cercle(x! + 3, y! + 3, 1.6, "#1c120a"),
+      )
+      .join("") +
+    coriandre(-2, -2, 1) +
+    herbesHachees(20, 60),
 };

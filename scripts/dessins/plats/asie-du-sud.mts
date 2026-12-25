@@ -1,13 +1,16 @@
 import {
+  OMBRE,
   assiette,
   basilic,
   bol,
   cercle,
   coriandre,
+  coupelle,
   entre,
   feuille,
   forme,
   gouttesDHuile,
+  momo,
   ovale,
   parmi,
   pave,
@@ -240,4 +243,54 @@ export const DESSINS: Dessins = {
       coriandre(0, 56, 0.85)
     );
   },
+  momos: () =>
+    // Le panier vapeur en bambou.
+    cercle(4, 8, 95, OMBRE) +
+    cercle(0, 0, 94, "#b5823f") +
+    cercle(0, 0, 90, "#d9ab62") +
+    trait("M-86 -20A88 88 0 0 1 -20 -86M86 20A88 88 0 0 1 20 86", "#f0cd8e", 3) +
+    cercle(0, 0, 80, "#a87434") +
+    cercle(1, 2, 77, "#e6c384") +
+    Array.from({ length: 13 }, (_, i) => {
+      const x = -66 + i * 11;
+      const h = Math.sqrt(Math.max(0, 75 ** 2 - x ** 2));
+      return trait(`M${x} ${(2 - h).toFixed(1)}V${(2 + h).toFixed(1)}`, "#c99a55", 1.6);
+    }).join("") +
+    Array.from({ length: 7 }, (_, i) => {
+      const a = ((i / 7) * 360 - 90) * (Math.PI / 180);
+      return momo(51 * Math.cos(a), 51 * Math.sin(a), 21, i * 40);
+    }).join("") +
+    coupelle(0, 1, 26, ["#f4ecdb", "#d9caa8", "#c8371c"]) +
+    semer(9, 16, 8, (x, y) => forme(tache(entre(2, 4), 0.3, 7, x, y), "#e5653c")) +
+    semer(13, 17, 5, (x, y) => ovale(x, y, 2.3, 1.3, "#fbeccb", entre(0, 180))) +
+    coriandre(26, -28, 0.7) +
+    coriandre(-28, 28, 0.7),
+  "palak-paneer": () =>
+    bol("#c98a4b", "#96602b", "#2c5a1f") +
+    forme(tache(75, 0.02), "#3f7a2c") +
+    forme(tache(56, 0.08), "#4f8f36", 'opacity=".8"') +
+    semer(50, 70, 7, (x, y) =>
+      forme(tache(entre(1.6, 3.4), 0.35, 6, x, y), parmi(["#2f6424", "#6da84a", "#356f28"])),
+    ) +
+    semer(14, 56, 27, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 90),
+        pave(-9, -7, 21, 21, 3, "rgba(15,35,0,.45)") +
+          pave(-11, -11, 21, 21, 3, "#dcb676") +
+          pave(-11, -11, 21, 18, 3, "#fdf3dc") +
+          forme(tache(5.4, 0.3, 8, 0, -2), "#d99a4a", 'opacity=".75"') +
+          forme(tache(3, 0.3, 8, 5, 3), "#c5823a", 'opacity=".7"'),
+      ),
+    ) +
+    trait(
+      "M-44 -34C-14 -60 40 -46 46 -8C50 26 12 46 -16 32C-36 20 -30 -8 -8 -10C8 -10 16 4 6 12",
+      "#fff6e2",
+      4.6,
+      'opacity=".92"',
+    ) +
+    semer(18, 60, 11, (x, y) =>
+      poser(x, y, entre(0, 180), pave(-2.6, -1.1, 5.2, 2.2, 1, "#b9742e")),
+    ),
 };

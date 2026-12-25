@@ -29,6 +29,8 @@ const CADRE: Record<string, number> = {
   "coq-au-vin": 112,
   "moules-marinieres": 112,
   "macaroni-and-cheese": 112,
+  tartiflette: 112,
+  "fondue-moitie-moitie": 126,
   "paella-valenciana": 114,
 };
 
