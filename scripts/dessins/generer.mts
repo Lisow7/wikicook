@@ -1,0 +1,54 @@
+/**
+ * Dessine les plats et les ingrédients et écrit `public/dessins/` : `npm run dessins`.
+ * Les images sont dans le dépôt (la construction du site n'a rien à dessiner) et chaque plat existe
+ * en deux tailles. Une recette sans dessin montre l'assiette vide (`rewrites` de next.config.ts).
+ */
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+// Installé avec Next.js, qui s'en sert pour ses propres images.
+import sharp from "sharp";
+import { INGREDIENTS } from "./ingredients.mts";
+import { assiette } from "./pieces.mts";
+import { PLATS } from "./plats.mts";
+
+const SORTIE = fileURLToPath(new URL("../../public/dessins/", import.meta.url));
+const LISTE = fileURLToPath(new URL("../../src/lib/contenu/dessins.ts", import.meta.url));
+const GRAND = 520;
+const PETIT = 320;
+/** Les manches et les poignées dépassent : ces plats sont vus d'un peu plus loin. */
+const CADRE: Record<string, number> = {
+  chakchouka: 150,
+  "gratin-dauphinois": 112,
+  "soupe-a-l-oignon": 112,
+};
+
+async function ecrire(fichier: string, svg: string, cote: number, cadre = 104) {
+  const boite = `${-cadre} ${-cadre} ${2 * cadre} ${2 * cadre}`;
+  const image = `<svg xmlns="http://www.w3.org/2000/svg" width="${cote}" height="${cote}" viewBox="${boite}">${svg}</svg>`;
+  await sharp(Buffer.from(image)).webp({ quality: 82, effort: 6 }).toFile(`${SORTIE}${fichier}`);
+}
+
+rmSync(SORTIE, { recursive: true, force: true });
+mkdirSync(`${SORTIE}ingredients`, { recursive: true });
+for (const { slug, svg } of [
+  ...PLATS,
+  { slug: "assiette", svg: assiette(undefined, undefined, "#e9a21b") },
+]) {
+  await ecrire(`${slug}.webp`, svg, GRAND, CADRE[slug]);
+  await ecrire(`${slug}-petit.webp`, svg, PETIT, CADRE[slug]);
+}
+for (const { slug, svg } of INGREDIENTS) await ecrire(`ingredients/${slug}.webp`, svg, 220);
+
+const mots = (liste: readonly { slug: string }[]) =>
+  liste.map((d) => `  ${JSON.stringify(d.slug)},\n`).join("");
+writeFileSync(
+  LISTE,
+  `/** Écrit par \`npm run dessins\` : ne pas modifier à la main. */
+export const PLATS_DESSINES: readonly string[] = [
+${mots(PLATS)}];
+
+/** Mots du lexique proposés sur l'accueil (« Qu'avez-vous sous la main ? »). */
+export const INGREDIENTS_DESSINES = [
+${mots(INGREDIENTS)}] as const;
+`,
+);

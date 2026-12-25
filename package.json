@@ -26,7 +26,8 @@
     "check:contenu": "node --experimental-strip-types scripts/verifier-contenu.mts",
     "check:verrou": "node --experimental-strip-types scripts/verifier-verrou.mts",
     "contenu:sql": "node --experimental-strip-types scripts/contenu/importer-sql.mts",
-    "contenu:wikidata": "node --experimental-strip-types scripts/contenu/wikidata.mts"
+    "contenu:wikidata": "node --experimental-strip-types scripts/contenu/wikidata.mts",
+    "dessins": "node --experimental-strip-types scripts/dessins/generer.mts"
   },
   "dependencies": {
     "@sentry/nextjs": "11.27.0",

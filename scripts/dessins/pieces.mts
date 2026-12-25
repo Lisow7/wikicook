@@ -1,0 +1,287 @@
+/**
+ * Les pièces des dessins de plats : une vaisselle, un fond et des garnitures vus de dessus, à plat,
+ * lumière en haut à gauche. Tout est en coordonnées de -100 à 100, centré sur l'assiette.
+ */
+
+/** Hasard répétable : le même plat donne toujours le même dessin. */
+let etat = 1;
+export function graine(mot: string): void {
+  etat = [...mot].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+}
+const hasard = () => (etat = (etat * 1664525 + 1013904223) >>> 0) / 4294967296;
+export const entre = (a: number, b: number) => a + (b - a) * hasard();
+export const parmi = (liste: readonly string[]) => liste[Math.floor(hasard() * liste.length)]!;
+
+const n = (x: number) => Math.round(x * 10) / 10;
+
+// Formes de base
+export const cercle = (x: number, y: number, r: number, couleur: string, attributs = "") =>
+  `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${couleur}" ${attributs}/>`;
+export const ovale = (
+  x: number,
+  y: number,
+  rx: number,
+  ry: number,
+  couleur: string,
+  angle = 0,
+  attributs = "",
+) =>
+  `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${couleur}" transform="rotate(${n(angle)} ${n(x)} ${n(y)})" ${attributs}/>`;
+export const forme = (trace: string, couleur: string, attributs = "") =>
+  `<path d="${trace}" fill="${couleur}" ${attributs}/>`;
+export const trait = (trace: string, couleur: string, epaisseur: number, attributs = "") =>
+  `<path d="${trace}" fill="none" stroke="${couleur}" stroke-width="${epaisseur}" stroke-linecap="round" stroke-linejoin="round" ${attributs}/>`;
+export const pave = (
+  x: number,
+  y: number,
+  l: number,
+  h: number,
+  rayon: number,
+  couleur: string,
+  attributs = "",
+) =>
+  `<rect x="${n(x)}" y="${n(y)}" width="${n(l)}" height="${n(h)}" rx="${rayon}" fill="${couleur}" ${attributs}/>`;
+/** Pose un dessin à un endroit, tourné et mis à l'échelle. */
+export const poser = (x: number, y: number, angle: number, dessin: string, echelle = 1) =>
+  `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(angle)}) scale(${echelle})">${dessin}</g>`;
+
+type Zone = { x?: number; y?: number; vide?: number };
+
+/** Répartit `nombre` éléments dans un disque sans qu'ils se touchent ; `vide` : rayon du trou. */
+export function semer(
+  nombre: number,
+  rayon: number,
+  ecart: number,
+  dessin: (x: number, y: number) => string,
+  { x: x0 = 0, y: y0 = 0, vide = 0 }: Zone = {},
+): string {
+  const places: [number, number][] = [];
+  let rendu = "";
+  for (let essai = 0; essai < nombre * 40 && places.length < nombre; essai++) {
+    const angle = entre(0, 2 * Math.PI);
+    const r = vide + (rayon - vide) * Math.sqrt(hasard());
+    const x = x0 + r * Math.cos(angle);
+    const y = y0 + r * Math.sin(angle);
+    if (places.every(([u, v]) => (u - x) ** 2 + (v - y) ** 2 > ecart ** 2)) {
+      places.push([x, y]);
+      rendu += dessin(x, y);
+    }
+  }
+  return rendu;
+}
+
+/** Contour d'une tache aux bords souples (sauce, riz, œuf…). */
+export function tache(rayon: number, irregulier = 0.06, points = 12, x = 0, y = 0, aplati = 1) {
+  const bord = Array.from({ length: points }, (_, i) => {
+    const angle = (i / points) * 2 * Math.PI;
+    const r = rayon * entre(1 - irregulier, 1 + irregulier);
+    return [x + r * Math.cos(angle), y + r * aplati * Math.sin(angle)] as const;
+  });
+  const milieu = (i: number) => {
+    const a = bord[i % points]!;
+    const b = bord[(i + 1) % points]!;
+    return `${n((a[0] + b[0]) / 2)} ${n((a[1] + b[1]) / 2)}`;
+  };
+  const courbes = bord.map((_, i) => {
+    const p = bord[(i + 1) % points]!;
+    return `Q${n(p[0])} ${n(p[1])} ${milieu(i + 1)}`;
+  });
+  return `M${milieu(0)}${courbes.join("")}Z`;
+}
+
+// Vaisselle
+export const OMBRE = "rgba(20,15,5,.2)";
+export const bol = (bord: string, paroi: string, fond: string) =>
+  cercle(4, 8, 93, OMBRE) +
+  cercle(0, 0, 92, bord) +
+  cercle(0, 0, 84, paroi) +
+  cercle(2, 3, 79, fond) +
+  trait("M-62 -61A87 87 0 0 1 20 -85", "#fff", 3.5, 'opacity=".45"');
+export const assiette = (couleur = "#fbf8f1", creux = "#ece5d6", lisere?: string) =>
+  cercle(4, 8, 95, OMBRE) +
+  cercle(0, 0, 94, couleur) +
+  (lisere ? `<circle r="88" fill="none" stroke="${lisere}" stroke-width="3"/>` : "") +
+  cercle(0, 0, 70, creux) +
+  cercle(1.5, 2.5, 68, couleur);
+export const poele = (fond: string) =>
+  poser(
+    0,
+    0,
+    38,
+    pave(70, -8, 86, 22, 10, OMBRE) +
+      pave(70, -12, 84, 21, 10, "#33373c") +
+      cercle(142, -1.5, 4.5, "#5b6067"),
+  ) +
+  cercle(4, 8, 89, OMBRE) +
+  cercle(0, 0, 88, "#33373c") +
+  cercle(0, 0, 80, "#1f2226") +
+  cercle(1, 2, 77, fond) +
+  trait("M-60 -57A83 83 0 0 1 14 -82", "#fff", 3, 'opacity=".3"');
+
+// Garnitures
+export const feuille = (couleur: string, nervure: string, l = 11) =>
+  forme(
+    `M0 0C${l * 0.3} ${-l * 0.5} ${l * 0.8} ${-l * 0.45} ${l} 0C${l * 0.8} ${l * 0.45} ${l * 0.3} ${l * 0.5} 0 0Z`,
+    couleur,
+  ) + trait(`M1 0H${l * 0.8}`, nervure, 0.8);
+
+export const coriandre = (x: number, y: number, echelle = 1) => {
+  const lobe = "M0 0C2 -5 6 -8 9 -6C11 -8 14 -5 12 -3C16 -2 16 2 12 3C14 5 11 8 9 6C6 8 2 5 0 0Z";
+  const folioles = [0, 72, -72].map((a) =>
+    poser(0, 0, a, forme(lobe, "#3f8a3c") + trait("M0 0H9", "#2c6a2f", 0.9)),
+  );
+  return poser(x, y, entre(0, 360), folioles.join(""), echelle);
+};
+
+export const herbesHachees = (nombre: number, rayon: number, zone?: Zone) =>
+  semer(
+    nombre,
+    rayon,
+    5,
+    (x, y) =>
+      poser(x, y, entre(0, 360), pave(-2.6, -1.6, 5.2, 3.2, 1, parmi(["#4d9a3f", "#357a31"]))),
+    zone,
+  );
+
+export const ciboule = (nombre: number, rayon: number, zone?: Zone) =>
+  semer(
+    nombre,
+    rayon,
+    10,
+    (x, y) => {
+      const r = entre(3.2, 4.6);
+      return (
+        cercle(x + 0.8, y + 1.2, r, "rgba(0,0,0,.18)") +
+        cercle(x, y, r, parmi(["#5ba648", "#86bf5c"])) +
+        cercle(x, y, r * 0.5, "#d9ecb9")
+      );
+    },
+    zone,
+  );
+
+export const grainsDeRiz = (
+  nombre: number,
+  rayon: number,
+  couleurs: readonly string[],
+  ecart = 5.5,
+  zone?: Zone,
+) =>
+  semer(
+    nombre,
+    rayon,
+    ecart,
+    (x, y) => ovale(x, y, 3.9, 1.5, parmi(couleurs), entre(0, 180)),
+    zone,
+  );
+
+export const oeuf = (x: number, y: number, r = 24, jaune = "#f6a81c") =>
+  forme(tache(r * 1.02, 0.09, 9, x + 1, y + 2.5), "rgba(0,0,0,.18)") +
+  forme(tache(r, 0.09, 9, x, y), "#fffdf6") +
+  cercle(x + 1, y + 1.5, r * 0.44, "#d98911") +
+  cercle(x, y, r * 0.43, jaune) +
+  ovale(x - r * 0.14, y - r * 0.17, r * 0.13, r * 0.08, "#fff", -35, 'opacity=".85"');
+
+export const poisChiche = (x: number, y: number, couleur = "#e3b765") =>
+  cercle(x + 1.2, y + 2, 8, "rgba(60,20,0,.28)") +
+  poser(
+    x,
+    y,
+    entre(0, 360),
+    cercle(0, 0, 8, couleur) +
+      forme("M6.4 -4.4Q10.4 0 6.4 4.4Z", couleur) +
+      trait("M-1 -5Q3 0 -1 5", "#c08f3e", 1.2),
+  ) +
+  ovale(x - 2.4, y - 3, 2.3, 1.4, "#fff", -35, 'opacity=".5"');
+
+export const piment = (x: number, y: number, angle: number, echelle = 1) =>
+  poser(
+    x,
+    y,
+    angle,
+    forme("M-22 3C-16 -4 6 -5 24 6C8 9 -12 12 -22 5Z", "rgba(0,0,0,.2)") +
+      forme("M-22 0C-16 -8 6 -9 24 2C8 4 -12 8 -22 0Z", "#b3261e") +
+      trait("M-14 -3C-6 -5 4 -4 10 -1.5", "#fff", 1.6, 'opacity=".45"') +
+      trait("M-21 0Q-26 -1 -29 -5", "#6c7a2c", 3),
+    echelle,
+  );
+
+export const quartierDeCitron = (
+  x: number,
+  y: number,
+  angle: number,
+  [ecorce, pulpe]: readonly [string, string] = ["#f3cf3a", "#fff3b0"],
+  echelle = 1,
+) => {
+  const cloisons = [30, 60, 90, 120, 150].map((a) => {
+    const rad = (a * Math.PI) / 180;
+    return trait(`M0 -1L${n(14 * Math.cos(rad))} ${n(-1 - 14 * Math.sin(rad))}`, ecorce, 1.3);
+  });
+  return poser(
+    x,
+    y,
+    angle,
+    forme("M-16 3A18 18 0 0 1 20 3Z", "rgba(0,0,0,.2)") +
+      forme("M-18 0A18 18 0 0 1 18 0Z", ecorce) +
+      forme("M-15.5 -1A15.5 15.5 0 0 1 15.5 -1Z", pulpe) +
+      cloisons.join(""),
+    echelle,
+  );
+};
+
+/** Légumes ou viande coupés en dés. */
+export const des = (
+  nombre: number,
+  rayon: number,
+  couleurs: readonly string[],
+  cote = 9,
+  ecart = 12,
+) =>
+  semer(nombre, rayon, ecart, (x, y) => {
+    const couleur = parmi(couleurs);
+    const c = cote * entre(0.85, 1.15);
+    return poser(
+      x,
+      y,
+      entre(0, 90),
+      pave(-c / 2 + 1, -c / 2 + 2, c, c, 2, "rgba(40,15,0,.25)") +
+        pave(-c / 2, -c / 2, c, c, 2, couleur) +
+        pave(-c / 2 + 1.4, -c / 2 + 1.4, c * 0.5, 1.7, 0.8, "#fff", 'opacity=".4"'),
+    );
+  });
+
+export const poulet = (x: number, y: number, couleur: string, echelle = 1) => {
+  const angle = entre(0, 360);
+  const morceau =
+    "M-14 0C-14 -11 -4 -10.5 0 -8.7C8.4 -12.6 15.4 -4.2 14 2.8C11.2 11.2 2.8 8.4 -2.8 9.8C-11.2 11.2 -14 7 -14 0Z";
+  return (
+    poser(x + 1.5, y + 3, angle, forme(morceau, "rgba(40,15,0,.3)"), echelle) +
+    poser(
+      x,
+      y,
+      angle,
+      forme(morceau, couleur) +
+        trait("M-7 -3Q0 -8 7 -4", "#fff", 1.8, 'opacity=".35"') +
+        trait("M-6 4Q0 1 6 5", "#a8662a", 1.6, 'opacity=".6"'),
+      echelle,
+    )
+  );
+};
+
+/** Rondelle avec sa peau (carotte, concombre, tomate, aubergine). */
+export const rondelle = (
+  x: number,
+  y: number,
+  r: number,
+  chair: string,
+  peau: string,
+  coeur = "",
+) =>
+  cercle(x + 1, y + 2, r, "rgba(0,0,0,.18)") +
+  cercle(x, y, r, peau) +
+  cercle(x, y, r * 0.84, chair) +
+  coeur;
+
+export const gouttesDHuile = (nombre: number, rayon: number, couleur: string, taille = [2, 5]) =>
+  semer(nombre, rayon, 11, (x, y) =>
+    cercle(x, y, entre(taille[0]!, taille[1]!), couleur, 'opacity=".75"'),
+  );
