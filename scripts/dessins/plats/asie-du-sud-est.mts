@@ -1,0 +1,119 @@
+import {
+  assiette,
+  basilic,
+  bol,
+  cercle,
+  ciboule,
+  crevette,
+  des,
+  entre,
+  feuille,
+  forme,
+  germes,
+  gouttesDHuile,
+  grainsDeRiz,
+  nouilles,
+  oeuf,
+  ovale,
+  parmi,
+  pave,
+  piment,
+  poser,
+  poulet,
+  quartierDeCitron,
+  rondelle,
+  semer,
+  tache,
+  trait,
+  type Dessins,
+} from "../pieces.mts";
+
+export const DESSINS: Dessins = {
+  "curry-vert": () =>
+    bol("#8a5fa8", "#6a4487", "#a9b765") +
+    forme(tache(68, 0.06), "#bccb7c") +
+    trait("M-50 -10C-30 -44 24 -50 44 -14", "#e9efc6", 6, 'opacity=".8"') +
+    trait("M-34 38C-6 54 34 42 46 18", "#e9efc6", 5, 'opacity=".8"') +
+    gouttesDHuile(12, 68, "#7f9a35", [1.5, 4]) +
+    poulet(-26, -18, "#ecd6ad", 1.1) +
+    poulet(22, -26, "#e6cc9f") +
+    poulet(28, 20, "#ecd6ad", 1.1) +
+    poulet(-22, 30, "#e6cc9f") +
+    rondelle(0, 2, 11, "#eef0d2", "#7a9a3e", cercle(0, 2, 4, "#c9d29a")) +
+    rondelle(-50, 8, 10, "#eef0d2", "#7a9a3e", cercle(-50, 8, 3.6, "#c9d29a")) +
+    rondelle(4, 46, 10, "#eef0d2", "#7a9a3e", cercle(4, 46, 3.6, "#c9d29a")) +
+    poser(46, -6, 70, trait("M-12 0Q0 -9 12 0", "#c92a1e", 6)) +
+    poser(-6, -46, 10, trait("M-12 0Q0 -9 12 0", "#c92a1e", 6)) +
+    poser(-12, -4, -140, feuille("#2f7a3a", "#1c5426", 27)) +
+    poser(-10, -2, -80, feuille("#3a8c45", "#1c5426", 24)) +
+    poser(-8, 0, -190, feuille("#2f7a3a", "#1c5426", 20)),
+  "nasi-goreng": () =>
+    assiette("#3d6b4a", "#2c5238", "#e9c46a") +
+    forme(tache(63, 0.06), "#8a4a1c") +
+    forme(tache(57, 0.07), "#a65f27") +
+    grainsDeRiz(150, 58, ["#c98444", "#b86f30", "#dba266", "#8f4f20"], 6) +
+    des(7, 52, ["#e3b27c"], 9, 26) +
+    oeuf(6, -4, 34, "#f59a14") +
+    ciboule(12, 58, { vide: 40 }) +
+    rondelle(-46, 30, 13, "#e3f0c8", "#4f9448", cercle(-46, 30, 5, "#cfe3a8")) +
+    rondelle(-34, 44, 13, "#e3f0c8", "#4f9448", cercle(-34, 44, 5, "#cfe3a8")) +
+    rondelle(-18, 54, 13, "#e3f0c8", "#4f9448", cercle(-18, 54, 5, "#cfe3a8")) +
+    piment(42, 38, -40, 0.8),
+  "pad-thai": () =>
+    assiette("#e9f0ea", "#c5d6c9", "#6953a0") +
+    forme(tache(62, 0.06), "#cf8f4a") +
+    nouilles(34, ["#eebd7d", "#e2a761", "#f5cf98"], "#a4622a") +
+    semer(6, 44, 26, (x, y) =>
+      forme(tache(entre(7, 10), 0.25, 7, x, y), parmi(["#f7cf4a", "#fbdc77"])),
+    ) +
+    des(6, 50, ["#f3dfb2", "#ebd09a"], 13, 27) +
+    germes(16, 56) +
+    crevette(-26, -22, 10, 1.15) +
+    crevette(24, -30, 70, 1.1) +
+    crevette(30, 20, 150, 1.15) +
+    crevette(-16, 26, 250, 1.1) +
+    semer(13, 56, 13, (x, y) =>
+      poser(x, y, entre(0, 180), pave(-5.5, -1.8, 11, 3.6, 1.6, parmi(["#4c9a44", "#74b558"]))),
+    ) +
+    semer(26, 40, 6, (x, y) =>
+      forme(tache(entre(1.8, 3.2), 0.3, 5, x, y), parmi(["#d9a35a", "#c98b41"])),
+    ) +
+    quartierDeCitron(54, -44, 44, ["#6ea52f", "#dcecae"], 1.1),
+  "pho-bo": () =>
+    bol("#f5f3ec", "#cfd5da", "#a8662a") +
+    `<circle r="88" fill="none" stroke="#2f5aa0" stroke-width="2.6"/>` +
+    forme(tache(74, 0.03), "#c98a42") +
+    poser(
+      -6,
+      6,
+      0,
+      forme(tache(56, 0.05), "#e3cda4") + nouilles(36, ["#fffaf0", "#f6ecd8", "#fff"], "#cdb083"),
+      0.9,
+    ) +
+    gouttesDHuile(22, 72, "#e2ab63", [1.5, 4]) +
+    (
+      [
+        [-28, -28, -30, "#8a5138"],
+        [-4, -40, 5, "#96593e"],
+        [22, -34, 35, "#8a5138"],
+        [38, -8, 70, "#c9716a"],
+        [34, 20, 100, "#d07d74"],
+      ] as const
+    )
+      .map(([x, y, angle, viande]) =>
+        poser(
+          x,
+          y,
+          angle,
+          ovale(1.5, 3, 21, 13, "rgba(40,15,0,.3)") +
+            ovale(0, 0, 21, 13, viande) +
+            trait("M-13 -3Q0 -9 13 -4M-11 4Q0 -1 12 4", "#f0c9b6", 1.8, 'opacity=".75"'),
+        ),
+      )
+      .join("") +
+    germes(12, 24, { x: -40, y: 26 }) +
+    ciboule(16, 56) +
+    basilic(2, 26, 40, 1.1) +
+    basilic(-50, -4, 160, 0.8) +
+    quartierDeCitron(20, 54, 170, ["#6ea52f", "#dcecae"]),
+};

@@ -285,3 +285,156 @@ export const gouttesDHuile = (nombre: number, rayon: number, couleur: string, ta
   semer(nombre, rayon, 11, (x, y) =>
     cercle(x, y, entre(taille[0]!, taille[1]!), couleur, 'opacity=".75"'),
   );
+
+/** Un nid de pâtes : des arcs de cercle, chacun avec son bord plus foncé. */
+export const spaghettis = (
+  nombre: number,
+  couleurs: readonly string[] = ["#f6d27c", "#efc263", "#fbe09a"],
+  bord = "#b97c22",
+  largeur = 3.8,
+) =>
+  Array.from({ length: nombre }, (_, i) => {
+    const r = 10 + (i % 10) * 5;
+    const angle = entre(0, 360);
+    const fin = entre(1.6, 3.2);
+    const arc = `M${r} 0A${r} ${r} 0 0 1 ${(r * Math.cos(fin)).toFixed(1)} ${(r * Math.sin(fin)).toFixed(1)}`;
+    return poser(
+      entre(-5, 5),
+      entre(-5, 5),
+      angle,
+      trait(arc, bord, largeur + 1.6) + trait(arc, parmi(couleurs), largeur),
+    );
+  }).join("");
+/** Des nouilles de riz, plates et larges. */
+export const nouilles = (nombre: number, couleurs: readonly string[], bord: string) =>
+  spaghettis(nombre, couleurs, bord, 6.4);
+
+// Pièces des recettes de base
+/** Filaments d'oignon fondu ou cru. */
+export const oignons = (nombre: number, rayon: number, couleurs: readonly string[], zone?: Zone) =>
+  semer(
+    nombre,
+    rayon,
+    7,
+    (x, y) => {
+      const l = entre(8, 13);
+      const arc = `M${n(-l)} 1C${n(-l * 0.6)} ${n(-l * 0.7)} ${n(l * 0.6)} ${n(-l * 0.7)} ${n(l)} 1`;
+      return poser(
+        x,
+        y,
+        entre(0, 360),
+        trait(arc, "rgba(60,30,0,.2)", 4, 'transform="translate(1 2)"') +
+          trait(arc, parmi(couleurs), 3.4),
+      );
+    },
+    zone,
+  );
+
+export const olive = (x: number, y: number) =>
+  poser(
+    x,
+    y,
+    entre(0, 360),
+    ovale(1, 2.5, 9, 7, "rgba(40,20,0,.28)") +
+      ovale(0, 0, 9, 7, parmi(["#8d9a3a", "#7c8a30"])) +
+      cercle(5.5, 0, 2, "#4d5a1c") +
+      ovale(-3, -3, 3, 1.4, "#fff", -20, 'opacity=".5"'),
+  );
+
+export const champignon = (x: number, y: number, echelle = 1) => {
+  const lame = "M-10 1C-11 -9 11 -9 10 1C10 4 5 4 4 2L4 9Q0 11 -4 9L-4 2C-5 4 -10 4 -10 1Z";
+  const angle = entre(0, 360);
+  return (
+    poser(x + 1, y + 2.5, angle, forme(lame, "rgba(40,15,0,.3)"), echelle) +
+    poser(
+      x,
+      y,
+      angle,
+      forme(lame, "#e9d3b0") + trait("M-9 -1C-9 -7.5 9 -7.5 9 -1", "#a9794a", 2),
+      echelle,
+    )
+  );
+};
+
+export const lardons = (nombre: number, rayon: number, ecart = 14, zone?: Zone) =>
+  semer(
+    nombre,
+    rayon,
+    ecart,
+    (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 180),
+        pave(-6, -1.5, 13, 7, 2, "rgba(40,15,0,.28)") +
+          pave(-7, -3.5, 13, 7, 2, parmi(["#c4604a", "#b5523c"])) +
+          pave(-7, -1.2, 13, 2, 1, "#f0c0a0"),
+      ),
+    zone,
+  );
+
+export const crevette = (x: number, y: number, angle: number, echelle = 1) => {
+  const corps = "M-15 7C-19 -9 0 -18 13 -8C17 -4 15 2 10 1C3 -5 -5 -3 -6 6C-7 12 -14 13 -15 7Z";
+  return poser(
+    x,
+    y,
+    angle,
+    forme(corps, "rgba(40,15,0,.28)", 'transform="translate(1.5 3)"') +
+      forme(corps, "#f0855a") +
+      trait("M-12 -1L-6 1M-7 -8L-3 -3M1 -11L2 -5M9 -9L8 -4", "#fbc7a8", 2) +
+      forme("M-12 9L-19 15L-11 17L-6 12Z", "#d95f3a"),
+    echelle,
+  );
+};
+
+/** Germes de haricot mungo : une tige blanche, une tête jaune. */
+export const germes = (nombre: number, rayon: number, zone?: Zone) =>
+  semer(
+    nombre,
+    rayon,
+    7,
+    (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 360),
+        trait("M-9 2Q0 -6 8 0", "rgba(50,30,0,.2)", 3.4, 'transform="translate(1 2)"') +
+          trait("M-9 2Q0 -6 8 0", "#fbf6e4", 2.8) +
+          ovale(9, 0.5, 3.2, 2.3, "#e6cc62", 20),
+      ),
+    zone,
+  );
+
+export const basilic = (x: number, y: number, angle = 0, echelle = 1) =>
+  poser(
+    x,
+    y,
+    angle,
+    [
+      [0, 27],
+      [168, 23],
+      [82, 13],
+      [258, 11],
+    ]
+      .map(([a, longueur]) =>
+        poser(0, 0, a!, feuille(longueur! > 20 ? "#2f7a3a" : "#58a552", "#1c5426", longueur)),
+      )
+      .join(""),
+    echelle,
+  );
+
+/** Un plat à four rectangulaire avec ses deux poignées ; l'intérieur va de -78 à 78 et de -56 à 56. */
+export const platAFour = (email: string, paroi: string, fond: string) =>
+  pave(-92, -62, 192, 142, 18, OMBRE) +
+  pave(-108, -20, 24, 40, 10, paroi) +
+  pave(84, -20, 24, 40, 10, paroi) +
+  pave(-94, -70, 188, 140, 18, email) +
+  pave(-84, -61, 168, 122, 12, paroi) +
+  pave(-80, -57, 160, 114, 10, fond);
+
+/** Une surface gratinée aux bords souples, dans un plat à four. */
+export const contour = (l: number, h: number) =>
+  `M${-l + 8} ${-h}Q0 ${-h + 2} ${l - 8} ${-h}Q${l} ${-h} ${l} ${-h + 8}Q${l - 2} 0 ${l} ${h - 8}Q${l} ${h} ${l - 8} ${h}Q0 ${h - 2} ${-l + 8} ${h}Q${-l} ${h} ${-l} ${h - 8}Q${-l + 2} 0 ${-l} ${-h + 8}Q${-l} ${-h} ${-l + 8} ${-h}Z`;
+
+/** Les dessins d'une région : l'adresse de la recette, et de quoi la dessiner. */
+export type Dessins = Record<string, () => string>;

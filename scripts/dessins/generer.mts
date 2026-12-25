@@ -20,6 +20,9 @@ const CADRE: Record<string, number> = {
   chakchouka: 150,
   "gratin-dauphinois": 112,
   "soupe-a-l-oignon": 112,
+  "boeuf-bourguignon": 112,
+  "lasagnes-bolognaise": 112,
+  moussaka: 112,
 };
 
 async function ecrire(fichier: string, svg: string, cote: number, cadre = 104) {
@@ -30,14 +33,12 @@ async function ecrire(fichier: string, svg: string, cote: number, cadre = 104) {
 
 rmSync(SORTIE, { recursive: true, force: true });
 mkdirSync(`${SORTIE}ingredients`, { recursive: true });
-for (const { slug, svg } of [
-  ...PLATS,
-  { slug: "assiette", svg: assiette(undefined, undefined, "#e9a21b") },
-]) {
-  await ecrire(`${slug}.webp`, svg, GRAND, CADRE[slug]);
-  await ecrire(`${slug}-petit.webp`, svg, PETIT, CADRE[slug]);
-}
-for (const { slug, svg } of INGREDIENTS) await ecrire(`ingredients/${slug}.webp`, svg, 220);
+const plats = [...PLATS, { slug: "assiette", svg: assiette(undefined, undefined, "#e9a21b") }];
+await Promise.all([
+  ...plats.map(({ slug, svg }) => ecrire(`${slug}.webp`, svg, GRAND, CADRE[slug])),
+  ...plats.map(({ slug, svg }) => ecrire(`${slug}-petit.webp`, svg, PETIT, CADRE[slug])),
+  ...INGREDIENTS.map(({ slug, svg }) => ecrire(`ingredients/${slug}.webp`, svg, 220)),
+]);
 
 const mots = (liste: readonly { slug: string }[]) =>
   liste.map((d) => `  ${JSON.stringify(d.slug)},\n`).join("");

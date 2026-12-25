@@ -33,7 +33,7 @@ Les premières fiches du site (SPEC § 6.4). Une fiche = un fichier
 - **Lien vers le lexique** : chaque ingrédient renvoie vers un mot de `lexique/`. Par défaut, son `id` ;
   sinon le champ `lexique` (`ghee-tadka` → `lexique: ghee`). La CI refuse un ingrédient sans mot.
 - **Jamais de texte copié** : on réécrit et on cite.
-- **Dessin du plat** : une recette de `scripts/dessins/plats.mts`, d’après ses vrais ingrédients, puis
+- **Dessin du plat** : une recette de `scripts/dessins/plats/<région>.mts`, d’après ses vrais ingrédients, puis
   `npm run dessins`. Sans dessin, la recette montre l’assiette vide et passe en dernier sur le plateau.
 
 ## Traductions anglaises
