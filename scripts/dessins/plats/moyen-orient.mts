@@ -5,6 +5,7 @@ import {
   coriandre,
   coupelle,
   des,
+  type Dessins,
   entre,
   forme,
   gouttesDHuile,
@@ -23,7 +24,6 @@ import {
   semer,
   tache,
   trait,
-  type Dessins,
 } from "../pieces.mts";
 
 export const DESSINS: Dessins = {
@@ -292,4 +292,89 @@ export const DESSINS: Dessins = {
       .join("") +
     coriandre(-2, -2, 1) +
     herbesHachees(20, 60),
+
+  kofte: () => {
+    const galette = (x: number, y: number, angle: number) =>
+      poser(
+        x,
+        y,
+        angle,
+        ovale(2, 5, 31, 15.5, "rgba(30,10,0,.35)") +
+          ovale(0, 0, 31, 15.5, "#5f2c14") +
+          ovale(-0.8, -1.2, 29, 13.6, "#87451f") +
+          trait(
+            "M-18 -9L-13 10M-7 -12L-2 12M5 -12L10 11M16 -10L20 8",
+            "#32140a",
+            4,
+            'opacity=".85"',
+          ) +
+          semer(9, 24, 8, (u, v) =>
+            cercle(u, v * 0.45, entre(1, 1.8), parmi(["#4d9a3f", "#c97a45"])),
+          ) +
+          trait("M-22 -5C-14 -11 -2 -12 6 -11", "#d99a6c", 2, 'opacity=".8"'),
+      );
+    return (
+      assiette("#f6efe0", "#ddd0b4", "#994920") +
+      // Le pain pita, en dessous.
+      poser(
+        -34,
+        30,
+        -20,
+        ovale(2, 4, 40, 34, "rgba(40,15,0,.25)") +
+          ovale(0, 0, 40, 34, "#d9a860") +
+          ovale(-0.8, -1, 37, 31, "#f3d9a4") +
+          semer(10, 28, 11, (u, v) =>
+            forme(tache(entre(2.4, 5), 0.25, 8, u, v * 0.85), "#b9732e", 'opacity=".55"'),
+          ),
+      ) +
+      galette(-24, -46, -14) +
+      galette(24, -30, -10) +
+      galette(-28, -14, -12) +
+      galette(20, 2, -12) +
+      galette(-16, 20, -8) +
+      coupelle(38, 44, 25, ["#3f7f8c", "#2c5f6a", "#fbf7ec"]) +
+      trait("M27 44C27 34 46 32 48 43C49 50 38 52 37 46", "#e4dcc8", 2.4) +
+      semer(9, 13, 6, (x, y) => cercle(x, y, 1.3, "#c4391f"), { x: 38, y: 44 }) +
+      coriandre(-52, 42, 0.95) +
+      coriandre(4, 52, 0.85)
+    );
+  },
+
+  koshari: () =>
+    bol("#e9eef0", "#bccad0", "#cdb48a") +
+    forme(tache(75, 0.02), "#ecdcb6") +
+    grainsDeRiz(150, 73, ["#fff6df", "#f3e4bf", "#fffdf5"], 6) +
+    semer(80, 72, 7, (x, y) =>
+      ovale(x, y, 3.6, 2.6, parmi(["#7a4a22", "#8f5a2b", "#5f3a1a"]), entre(0, 180)),
+    ) +
+    semer(
+      38,
+      65,
+      13,
+      (x, y) =>
+        poser(
+          x,
+          y,
+          entre(0, 360),
+          trait("M-8 3C-6 -6 6 -6 8 3", "#b98a3c", 8) +
+            trait("M-8 3C-6 -6 6 -6 8 3", parmi(["#f6dc98", "#f0d084"]), 6) +
+            trait("M-6 0C-4 -5 3 -6 5 -3", "#fffaea", 1.4),
+        ),
+      { vide: 26 },
+    ) +
+    forme(tache(37, 0.12, 13, 1, 3), "rgba(60,10,0,.35)") +
+    forme(tache(37, 0.12, 13), "#a82a14") +
+    forme(tache(31, 0.12, 12), "#cc4122") +
+    semer(8, 27, 12, (x, y) => forme(tache(entre(2.5, 5), 0.3, 7, x, y), "#e5653c")) +
+    semer(13, 64, 19, (x, y) => poisChiche(x, y), { vide: 36 }) +
+    // Les oignons croustillants se posent en dernier.
+    semer(30, 27, 6.5, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 360),
+        trait("M-9 1C-5 -7 5 -7 9 1", "rgba(40,10,0,.4)", 3.8, 'transform="translate(1 2.4)"') +
+          trait("M-9 1C-5 -7 5 -7 9 1", parmi(["#7a3d16", "#a35c22", "#8f4a1a"]), 3.4),
+      ),
+    ),
 };
