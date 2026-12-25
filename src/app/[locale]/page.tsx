@@ -121,7 +121,11 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
           </ul>
         </section>
 
-        <Link prefetch={false} href="/ma-table" className={styles.maTable}>
+        <Link prefetch={false} href="/recettes" className={styles.suite}>
+          <span>{t("toutes")}</span>
+          <small>{t("recettes", { n: fiches.length })}</small>
+        </Link>
+        <Link prefetch={false} href="/ma-table" className={`${styles.suite} ${styles.maTable}`}>
           <span>{t("maTable")}</span>
           <small>{t("maTableAide")}</small>
         </Link>

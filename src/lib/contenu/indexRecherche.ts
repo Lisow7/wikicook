@@ -3,7 +3,8 @@
  * Calculé à partir des fiches et du lexique, puis importé par `scripts/contenu/importer-sql.mts`.
  * Tout est pur : aucun accès disque ni réseau, pour être testé simplement.
  */
-import { estIngredient, normaliser, type Entree } from "./lexique.ts";
+import { normaliser } from "../domain/normaliser.ts";
+import { estIngredient, type Entree } from "./lexique.ts";
 import { nomsDeRecherche, type CopieWikidata } from "./lireLexique.ts";
 import { REGIONS } from "./regions.ts";
 import { entreeDe, type Fiche } from "./schema.ts";

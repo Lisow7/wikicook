@@ -49,6 +49,21 @@ export interface Signalement {
   contestation?: Contestation;
 }
 
+/** Une recette demandée par des visiteurs : à lire (`pending`), ou déjà à l'ardoise. */
+export interface DemandeDeRecette {
+  id: string;
+  nom: string;
+  pays: string | null;
+  statut: "pending" | "listed" | "writing";
+  voix: number;
+  cree_le: string;
+  /** La demande de l'ardoise, et la recette en ligne, qui lui ressemblent le plus. */
+  proche: string | null;
+  proche_nom: string | null;
+  recette: string | null;
+  recette_nom: string | null;
+}
+
 export interface FicheAVerifier {
   version: string;
   region: string;
@@ -78,6 +93,7 @@ export interface Boite {
   fiches: FicheAVerifier[];
   total: number;
   directes: Directe[];
+  demandes: DemandeDeRecette[];
 }
 
 /** Une fiche dont on choisit la version à remettre en ligne. */

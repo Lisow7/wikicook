@@ -13,6 +13,8 @@ const TEXTES_A_PART = [
   "Navigation",
   "Lexique",
   "Region",
+  "Toutes",
+  "Ardoise",
   "Etiquettes",
   "MaTable",
   "Signaler",

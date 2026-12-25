@@ -11,7 +11,7 @@ select ok(
   'RLS activée sur les quatre tables'
 );
 
--- Même résultat que normaliser() de src/lib/contenu/lexique.ts (lexique.test.ts).
+-- Même résultat que normaliser() de src/lib/domain/normaliser.ts (lexique.test.ts).
 select is(public.normaliser('Asa-Fœtida, l’ÉTÉ !'), 'asa foetida l ete', 'normaliser : accents, ligatures, ponctuation');
 
 -- Données d'essai : une fiche, trois entrées, un remplacement.

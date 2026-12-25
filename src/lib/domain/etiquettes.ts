@@ -3,7 +3,7 @@
  * rien n'est saisi à la main (CA2.4). On ne dit jamais qu'un plat est « sans » un allergène.
  */
 import type { ALLERGENES, Entree } from "../contenu/lexique.ts";
-import { normaliser } from "../contenu/lexique.ts";
+import { normaliser } from "./normaliser.ts";
 
 export type Allergene = (typeof ALLERGENES)[number];
 export const REGIMES = ["vegetarien", "vegan"] as const;

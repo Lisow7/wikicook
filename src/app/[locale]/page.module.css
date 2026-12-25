@@ -105,7 +105,7 @@
   font: 400 13px var(--police-chiffres);
 }
 
-.maTable {
+.suite {
   display: flex;
   gap: var(--e-2);
   align-items: center;
@@ -117,12 +117,12 @@
   text-decoration: none;
 }
 
-.maTable small {
+.suite small {
   color: var(--galet);
   font: 400 16px var(--police-texte);
 }
 
-.maTable::after {
+.suite::after {
   margin-left: auto;
   content: "›" / "";
 }

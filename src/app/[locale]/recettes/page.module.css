@@ -1,0 +1,388 @@
+/* Toutes les recettes (planche du même nom, version A) : la carte d'un restaurant. */
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--e-3) var(--e-5) var(--e-8);
+}
+
+.page h1 {
+  margin: 0;
+  font-size: 38px;
+}
+
+/* --- Types, « Filtrer » et tri --- */
+/* `relative` : le texte pour lecteurs d'écran reste dans la rangée qui défile. */
+.types {
+  position: relative;
+  display: flex;
+  gap: var(--e-2);
+  margin: var(--e-2) calc(-1 * var(--e-5)) 0;
+  padding: 0 var(--e-5);
+  overflow-x: auto;
+  scroll-padding-inline: var(--e-5);
+  scrollbar-width: none;
+}
+
+.choix {
+  flex: none;
+}
+
+.choix > span[data-genre] {
+  border: 1.5px solid var(--encre);
+  font-size: 16px;
+}
+
+.choix small {
+  color: var(--galet);
+  font: 400 13px var(--police-chiffres);
+}
+
+.choix[aria-pressed="true"] small {
+  color: inherit;
+}
+
+/* Aucune recette ne répondrait à ce choix : grisé, on n'arrive jamais sur une carte vide. */
+.choix:disabled {
+  cursor: default;
+}
+
+.choix:disabled > span[data-genre] {
+  border-color: var(--filet);
+  background: none;
+  color: var(--galet);
+}
+
+.barre {
+  display: flex;
+  gap: var(--e-2);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--e-2);
+}
+
+.filtrer,
+.effacer,
+.tri select {
+  min-height: var(--zone-tactile);
+  padding: 0 14px;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: none;
+  color: var(--encre);
+  font: 700 16px var(--police-texte);
+  cursor: pointer;
+}
+
+.filtrer {
+  display: inline-flex;
+  gap: var(--e-2);
+  align-items: center;
+}
+
+.filtrer b {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: var(--arrondi-pilule);
+  background: var(--safran);
+  color: var(--sur-safran);
+  font: 700 14px var(--police-chiffres);
+}
+
+.tri {
+  min-width: 0;
+}
+
+.tri select {
+  max-width: 100%;
+  padding-inline: 10px;
+  background: var(--fond);
+  font-weight: 400;
+}
+
+.poses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e-2);
+  margin-top: var(--e-1);
+}
+
+/* --- La carte --- */
+.section h2 {
+  display: flex;
+  gap: var(--e-3);
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 26px 0 var(--e-1);
+  padding-top: var(--e-3);
+  border-top: 2px solid var(--encre);
+  font-size: 30px;
+}
+
+.section h2 small {
+  color: var(--galet);
+  font: 400 14px var(--police-chiffres);
+}
+
+.plats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plat {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  min-height: 76px;
+  padding: 6px 0;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+/* « Dal tadka ........ 55 min » */
+.nom {
+  display: flex;
+  gap: var(--e-2);
+  align-items: baseline;
+}
+
+.nom b {
+  font: 650 20px/1.15 var(--police-titre);
+}
+
+.nom::after {
+  flex: 1;
+  order: 1;
+  min-width: 14px;
+  border-bottom: 2px dotted var(--galet);
+  opacity: 0.6;
+  transform: translateY(-4px);
+  content: "";
+}
+
+.nom > span {
+  flex: none;
+  order: 2;
+  font: 400 15px var(--police-chiffres);
+}
+
+.plat img {
+  width: 64px;
+  height: 64px;
+}
+
+.plat small {
+  display: block;
+  margin-top: 2px;
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.plat:hover b {
+  text-decoration: underline;
+  text-decoration-color: var(--safran-texte);
+  text-underline-offset: 3px;
+}
+
+.rien {
+  margin-top: var(--e-8);
+  text-align: center;
+}
+
+.rien h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.rien p {
+  margin: var(--e-2) 0 var(--e-4);
+}
+
+/* --- Les filtres : une feuille en bas ; ne jamais poser `display` ici hors de :popover-open. --- */
+.panneau {
+  position: fixed;
+  inset: auto 0 0;
+  /* Déjà au-dessus de tout dans un navigateur ; pour les outils qui ignorent les popovers. */
+  z-index: 20;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88dvh;
+  margin: 0 auto;
+  padding: var(--e-5) var(--e-5) 0;
+  overflow-y: auto;
+  border: 0;
+  border-top: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-feuille) var(--arrondi-feuille) 0 0;
+  background: var(--fond);
+  color: var(--encre);
+}
+
+.panneau::backdrop {
+  background: rgb(18 20 23 / 0.5);
+}
+
+.panneau h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.fermer {
+  position: absolute;
+  top: var(--e-3);
+  right: var(--e-3);
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 26px/1 var(--police-chiffres);
+  cursor: pointer;
+}
+
+.panneau h3 {
+  margin: var(--e-4) 0 0;
+  font: 700 16px var(--police-texte);
+}
+
+.fin {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 10px;
+  margin: var(--e-4) calc(-1 * var(--e-5)) 0;
+  padding: var(--e-3) var(--e-5) calc(var(--e-5) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--filet);
+  background: var(--fond);
+}
+
+.effacer:disabled {
+  border-color: var(--filet);
+  color: var(--galet);
+  cursor: default;
+}
+
+.voir {
+  min-height: 50px;
+  padding: 0 var(--e-5);
+  border: 0;
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font: 700 17px var(--police-texte);
+  cursor: pointer;
+}
+
+.fin .voir {
+  flex: 1;
+  border-radius: var(--arrondi-principal);
+  background: var(--safran);
+  color: var(--sur-safran);
+}
+
+@media (min-width: 600px) {
+  .page {
+    max-width: 48rem;
+    padding: var(--e-5) 40px var(--e-8);
+  }
+
+  .types {
+    flex-wrap: wrap;
+    gap: 0 var(--e-2);
+    margin-inline: 0;
+    padding: 0;
+  }
+}
+
+/* Ordinateur : les filtres restent ouverts à gauche, la carte passe sur deux colonnes. */
+@media (min-width: 1200px) {
+  .page {
+    max-width: 1360px;
+    padding-block: 34px var(--e-8);
+  }
+
+  .page h1 {
+    font-size: 60px;
+  }
+
+  .corps {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+    margin-top: var(--e-6);
+  }
+
+  .panneau {
+    position: static;
+    display: block;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .panneau h2 {
+    padding-bottom: var(--e-1);
+    border-bottom: 1.5px solid var(--encre);
+    font-size: 20px;
+    line-height: 35px;
+  }
+
+  .fin {
+    position: static;
+    margin: var(--e-4) 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .effacer:disabled,
+  .fin .voir,
+  .fermer,
+  .filtrer {
+    display: none;
+  }
+
+  .outils {
+    display: flex;
+    gap: var(--e-4);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .types {
+    margin: 0;
+  }
+
+  .barre {
+    flex: none;
+    margin: 0;
+  }
+
+  /* Les filtres posés se voient déjà à gauche. */
+  .poses > button {
+    display: none;
+  }
+
+  .section h2 {
+    margin-top: var(--e-6);
+  }
+
+  .plats[data-liste-table] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 44px;
+    reading-flow: grid-rows;
+  }
+
+  .plats > li[aria-hidden] {
+    grid-column: 1 / -1;
+  }
+}
