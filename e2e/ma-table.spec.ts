@@ -50,8 +50,13 @@ test("régler ma table : la fiche avertit, explique et propose un remplacement",
 test("dans une liste, une recette qui ne va pas descend et porte une étiquette rouge", async ({
   page,
 }) => {
+  const limite = page.locator("[data-liste-table] > li").first();
+  await page.goto("/fr/recettes/europe");
+  await expect(limite).toBeHidden();
+
   await poserTable(page, "gluten");
   await page.goto("/fr/recettes/europe");
+  await expect(limite).toBeVisible();
   const lignes = page.locator("[data-liste-table] > li");
   const ordre = await lignes.evaluateAll((l) =>
     l

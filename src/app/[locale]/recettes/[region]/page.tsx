@@ -84,7 +84,7 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
               {fiches.map((f) => {
                 const bilan = bilanDe(f);
                 return (
-                  <li key={f.slug} data-pas-pour={pasPour(bilan)}>
+                  <li key={f.slug} className={styles.recette} data-pas-pour={pasPour(bilan)}>
                     <h2>
                       <Link
                         prefetch={false}
