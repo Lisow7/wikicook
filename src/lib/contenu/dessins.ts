@@ -9,7 +9,6 @@ export const PLATS_DESSINES: readonly string[] = [
   "thieboudienne",
   "harira",
   "doro-wat",
-  "koshari",
   "chili-con-carne",
   "guacamole",
   "ceviche",
@@ -86,7 +85,6 @@ export const PLATS_DESSINES: readonly string[] = [
   "gaspacho",
   "paella-valenciana",
   "risotto-a-la-milanaise",
-  "kofte",
   "pesto-a-la-genoise",
   "tzatziki",
   "panna-cotta",
@@ -100,6 +98,8 @@ export const PLATS_DESSINES: readonly string[] = [
   "baba-ganoush",
   "baklava",
   "ghormeh-sabzi",
+  "kofte",
+  "koshari",
 ];
 
 /** Mots du lexique proposés sur l'accueil (« Qu'avez-vous sous la main ? »). */
