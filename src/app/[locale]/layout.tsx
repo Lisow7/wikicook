@@ -21,6 +21,9 @@ const TEXTES_A_PART = [
   "Relecture",
   "Historique",
   "Noter",
+  "MonCompte",
+  "Donnees",
+  "Lisible",
 ];
 
 export function generateStaticParams() {

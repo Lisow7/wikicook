@@ -31,15 +31,27 @@ export async function lireCompte(): Promise<EtatCompte | null> {
   }
 }
 
+/** Ce que nos routes peuvent répondre : chacune ne remplit que ce qui la concerne. */
+export interface Reponse {
+  statut: number;
+  erreur?: string;
+  /** Adresse changée : l'e-mail à l'ancienne adresse est parti. */
+  prevenue?: boolean;
+  /** Ajouter une connexion : la page de Google ou de Discord où aller. */
+  aller?: string;
+  /** Compte supprimé : l'e-mail de confirmation est parti. */
+  courriel?: boolean;
+}
+
 /**
- * POST JSON vers une route du compte ; renvoie le statut HTTP (0 hors connexion) et le corps.
+ * POST JSON vers une route du compte ; renvoie le corps et le statut HTTP (0 hors connexion).
  * `survit` : l'envoi va au bout même si la page se ferme juste après.
  */
 export async function envoyer(
   route: string,
   corps: unknown = {},
   survit = false,
-): Promise<{ statut: number; erreur?: string }> {
+): Promise<Reponse> {
   try {
     const r = await fetch(route, {
       method: "POST",
@@ -48,8 +60,8 @@ export async function envoyer(
       credentials: "same-origin",
       keepalive: survit,
     });
-    const lu = (await r.json().catch(() => ({}))) as { erreur?: string };
-    return { statut: r.status, erreur: lu.erreur };
+    const lu = (await r.json().catch(() => ({}))) as Reponse;
+    return { ...lu, statut: r.status };
   } catch {
     return { statut: 0 };
   }

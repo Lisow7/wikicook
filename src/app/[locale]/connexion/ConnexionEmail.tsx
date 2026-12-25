@@ -54,7 +54,7 @@ export function ConnexionEmail({ langue, cleSite }: { langue: "fr" | "en"; cleSi
   const router = useRouter();
   useEffect(() => {
     void lireCompte().then((c) => {
-      if (c?.connecte && !suite()) router.replace("/reglages");
+      if (c?.connecte && !suite()) router.replace("/compte");
     });
   }, [router]);
 
