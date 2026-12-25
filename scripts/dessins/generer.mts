@@ -21,8 +21,11 @@ const CADRE: Record<string, number> = {
   "gratin-dauphinois": 112,
   "soupe-a-l-oignon": 112,
   "boeuf-bourguignon": 112,
+  "blanquette-de-veau": 112,
+  "hachis-parmentier": 112,
   "lasagnes-bolognaise": 112,
   moussaka: 112,
+  "paella-valenciana": 114,
 };
 
 async function ecrire(fichier: string, svg: string, cote: number, cadre = 104) {

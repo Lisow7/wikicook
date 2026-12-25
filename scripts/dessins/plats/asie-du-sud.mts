@@ -1,9 +1,11 @@
 import {
-  cercle,
   assiette,
+  basilic,
   bol,
+  cercle,
   coriandre,
   entre,
+  feuille,
   forme,
   gouttesDHuile,
   ovale,
@@ -108,4 +110,52 @@ export const DESSINS: Dessins = {
         .join("")
     );
   },
+  "biryani-de-poulet": () =>
+    bol("#c98a4b", "#96602b", "#f3dfae") +
+    forme(tache(76, 0.02), "#f8ecca") +
+    semer(230, 74, 5, (x, y) => {
+      // Le safran ne colore qu'une partie du riz.
+      const dore = Math.sin(x / 17) + Math.cos(y / 14 + x / 40) > 0.1;
+      return ovale(
+        x,
+        y,
+        5,
+        1.4,
+        parmi(dore ? ["#f3b52c", "#e79a1c", "#f8cc58"] : ["#fffdf5", "#efe2c2", "#fff"]),
+        entre(0, 180),
+      );
+    }) +
+    poulet(-24, -20, "#b45a22", 2) +
+    poulet(26, -12, "#a34e1c", 1.85) +
+    poulet(2, 28, "#b45a22", 2) +
+    semer(22, 60, 11, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 360),
+        trait("M-8 1C-5 -6 5 -6 8 1", "rgba(40,15,0,.3)", 3.4, 'transform="translate(1 2)"') +
+          trait("M-8 1C-5 -6 5 -6 8 1", parmi(["#7a3d16", "#93501f", "#5f2c0e"]), 3),
+      ),
+    ) +
+    [
+      [-52, 14],
+      [44, 34],
+      [2, -52],
+    ]
+      .map(([x, y]) =>
+        poser(
+          x!,
+          y!,
+          entre(0, 180),
+          ovale(1, 2, 7, 4, "rgba(40,15,0,.3)") +
+            ovale(0, 0, 7, 4, "#8ea457") +
+            trait("M-5 0H5M-4 -2H4", "#647a35", 0.9),
+        ),
+      )
+      .join("") +
+    poser(44, -44, 140, feuille("#6d8a45", "#45602a", 24)) +
+    basilic(-34, 36, 20, 0.75) +
+    basilic(6, -4, 130, 0.8) +
+    coriandre(50, 8, 0.8) +
+    coriandre(-34, -48, 0.8),
 };
