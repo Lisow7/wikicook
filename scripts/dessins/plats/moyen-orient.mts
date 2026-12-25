@@ -3,16 +3,21 @@ import {
   bol,
   cercle,
   coriandre,
+  coupelle,
   des,
   entre,
   forme,
   grainsDeRiz,
   herbesHachees,
+  laitue,
   ovale,
   parmi,
+  pave,
   poisChiche,
   poser,
+  poulet,
   quartierDeCitron,
+  rondelle,
   semer,
   tache,
   trait,
@@ -138,4 +143,51 @@ export const DESSINS: Dessins = {
     coriandre(-28, 12, 0.9) +
     coriandre(26, 26, 0.8) +
     quartierDeCitron(48, 54, 150, undefined, 1),
+  "chawarma-de-poulet": () => {
+    const rouleau = (x: number, y: number, angle: number) =>
+      poser(
+        x,
+        y,
+        angle,
+        pave(-50, -13, 92, 40, 16, "rgba(40,15,0,.3)") +
+          pave(-54, -20, 92, 40, 16, "#d9a860") +
+          pave(-54, -19, 90, 34, 15, "#f3d9a4") +
+          semer(13, 40, 11, (u, v) =>
+            Math.abs(v) > 32
+              ? ""
+              : forme(
+                  tache(entre(2.5, 5), 0.25, 8, u - 10, v * 0.42 - 2),
+                  "#b9732e",
+                  'opacity=".6"',
+                ),
+          ) +
+          trait("M-46 9C-20 15 10 14 28 10", "#c99650", 1.8) +
+          // Le bout coupé montre la garniture.
+          ovale(38, 0, 14, 21, "#e6bf80") +
+          ovale(39, 0, 11.5, 18, "#6fae45") +
+          semer(6, 14, 7, (u, v) =>
+            poulet(38.5 + u * 0.5, v, parmi(["#b8662a", "#a5531f"]), 0.48),
+          ) +
+          ovale(41, -9, 4.5, 3.6, "#dd4a30", 20) +
+          ovale(37, 10, 4.5, 3.4, "#dd4a30", -20) +
+          cercle(43, 3, 3.4, "#a9ba4a") +
+          trait("M33 -4Q38 1 36 7", "#fffaf0", 3),
+      );
+    return (
+      assiette("#f4ecdb", "#dccfb4", "#626a00") +
+      laitue(-32, 38, 26, 40) +
+      rouleau(-8, -26, -10) +
+      rouleau(-4, 20, 6) +
+      coupelle(44, 52, 20, ["#4d5422", "#6b7434", "#fbf5e6"]) +
+      semer(5, 12, 8, (x, y) => cercle(x, y, 1.3, "#b3452a"), { x: 44, y: 52 }) +
+      [
+        [-2, 58],
+        [12, 64],
+      ]
+        .map(([x, y]) =>
+          rondelle(x!, y!, 8.5, "#b5c45a", "#5f7a2a", cercle(x!, y!, 3.4, "#d5dd92")),
+        )
+        .join("")
+    );
+  },
 };
