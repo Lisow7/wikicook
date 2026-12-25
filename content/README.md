@@ -34,7 +34,7 @@ Les premières fiches du site (SPEC § 6.4). Une fiche = un fichier
   sinon le champ `lexique` (`ghee-tadka` → `lexique: ghee`). La CI refuse un ingrédient sans mot.
 - **Jamais de texte copié** : on réécrit et on cite.
 - **Dessin du plat** : une recette de `scripts/dessins/plats/<région>.mts`, d’après ses vrais ingrédients, puis
-  `npm run dessins`. Sans dessin, la recette montre l’assiette vide et passe en dernier sur le plateau.
+  `npm run dessins -- <adresse>`. Sans dessin, la recette montre l’assiette vide et passe en dernier sur le plateau.
 
 ## Les photos
 

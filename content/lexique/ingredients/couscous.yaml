@@ -1,0 +1,34 @@
+# Entrée du lexique (format : content/README.md).
+slug: "couscous"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Semoule de couscous"
+autres_noms:
+  - texte: "graine de couscous"
+  - texte: "seksu"
+    precision: "berbère"
+  - texte: "kuskusu"
+    precision: "arabe"
+definition: "Grains de semoule de blé dur roulés à la main ou à la machine. Cuits à la vapeur, ils triplent presque de volume."
+wikidata: "Q76605"
+regions: [afrique, mediterranee]
+allergenes:
+  contient: [gluten]
+  peut_contenir: []
+  note: "Fait de blé dur : contient du gluten."
+vegetarien: true
+vegan: true
+conservation: "1 an dans un bocal fermé, au sec."
+remplacer:
+  - par: [boulgour]
+    texte: "Boulgour"
+    pour: "500 g"
+    ratio: "500 g"
+    effet: "Grain plus ferme, goût de noisette. Contient aussi du gluten."
+  - par: [riz]
+    texte: "Riz"
+    pour: "500 g"
+    ratio: "400 g"
+    effet: "Un autre plat, mais il boit aussi bien le bouillon."
+voir_aussi: [boulgour]

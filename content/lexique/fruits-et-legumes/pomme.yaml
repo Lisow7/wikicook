@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pomme"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Pomme"
+autres_noms:
+  - texte: "pomme à cuire"
+definition: "Fruit croquant, sucré ou acide. Pour une tarte, choisissez une pomme qui garde sa forme à la cuisson."
+wikidata: "Q89"
+regions: [europe]
+vegetarien: true
+vegan: true
+choisir: "Golden, reine des reinettes ou boskoop pour cuire ; fermes et sans choc."
+saison: "D’août à mars."
+conservation: "Au frais, 3 semaines, loin des autres fruits."
+remplacer:
+  - par: []
+    texte: "Poires encore fermes"
+    pour: "1 kg"
+    ratio: "1 kg"
+    effet: "Plus juteuses : comptez 10 min de cuisson en plus."
+voir_aussi: []

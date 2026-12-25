@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "macaroni"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Macaroni"
+autres_noms:
+  - texte: "coquillettes"
+    precision: "plus petites"
+definition: "Petites pâtes creuses. La sauce entre dedans : parfait pour les gratins."
+wikidata: "Q20019"
+regions: [mediterranee, ameriques]
+allergenes:
+  contient: [gluten]
+  peut_contenir: [oeufs]
+  note: "Contiennent du blé. Les pâtes fraîches contiennent souvent de l’œuf."
+vegetarien: true
+vegan: true
+conservation: "1 an au placard, paquet fermé."
+remplacer:
+  - par: [spaghetti]
+    texte: "Penne, coquillettes ou spaghettis cassés"
+    pour: "400 g"
+    ratio: "400 g"
+    effet: "Toutes les pâtes courtes conviennent."
+voir_aussi: [al-dente, cheddar]

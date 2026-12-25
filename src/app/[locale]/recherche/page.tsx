@@ -24,6 +24,7 @@ import { TextesDePage } from "@/i18n/TextesDePage";
 import { routing, type Locale } from "@/i18n/routing";
 import { GENRES, type Genre } from "@/lib/contenu/indexRecherche";
 import { REGIONS } from "@/lib/contenu/regions";
+import { entreeDe } from "@/lib/contenu/schema";
 import { souciCherche, type Souci } from "@/lib/contenu/soucis";
 import { cleSiteTurnstile } from "@/lib/contribuer/turnstile";
 import { ardoise } from "@/lib/data/ardoise";
@@ -34,6 +35,7 @@ import { entreeParSlug, leLexique } from "@/lib/data/lexique";
 import { toutesLesFiches } from "@/lib/data/recettes";
 import { lesSoucis } from "@/lib/data/soucis";
 import { ALLERGENES, type Entree } from "@/lib/contenu/lexique";
+import { dureesDe, estRapide } from "@/lib/domain/choix";
 import { pasPour, remplacementPour, type Bilan } from "@/lib/domain/etiquettes";
 import { avecArticle } from "@/lib/domain/article";
 import { demandeVisee, type DemandeAffichee } from "@/lib/domain/demandes";
@@ -515,8 +517,14 @@ async function Eviter({
   const allergene = ALLERGENES.find((a) => a === evite);
   const concerne = (e: Entree) =>
     allergene ? e.allergenes?.contient.includes(allergene) : e[evite as "vegetarien"] === false;
+  // Les plus cuisinés d'abord : la sauce soja aide plus de monde que l'asa-fœtida.
+  const emplois = new Map<string, number>();
+  for (const f of await toutesLesFiches("fr"))
+    for (const slug of new Set(f.ingredients.flatMap((g) => g.liste.map(entreeDe))))
+      emplois.set(slug, (emplois.get(slug) ?? 0) + 1);
   const remplacables = leLexique("fr")
     .entrees.filter(concerne)
+    .sort((x, y) => (emplois.get(y.slug) ?? 0) - (emplois.get(x.slug) ?? 0))
     .flatMap((e) => {
       const connu = remplacementPour(e, evite, (slug) => entreeParSlug(slug, "fr"));
       // `par` vide : le lexique ne connaît pas ce remplaçant, on ne se fie qu'à ce qu'il en dit.
@@ -576,7 +584,8 @@ async function AucunResultat({ q, action, locale }: { q: string; action: string;
   const t = await getTranslations("Recherche");
   const mots = [...new Set(q.split(" "))].filter((m) => m.length >= 3);
   const rapides = (await toutesLesFiches(locale))
-    .map((f) => ({ ...f, minutes: f.preparation_min + f.cuisson_min, bilan: bilanDe(f) }))
+    .map((f) => ({ ...f, ...dureesDe(f), bilan: bilanDe(f) }))
+    .filter(estRapide)
     .sort((a, b) => a.minutes - b.minutes)
     .slice(0, RAPIDES);
   const demandes = await ardoise();

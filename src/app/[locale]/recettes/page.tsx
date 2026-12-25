@@ -15,6 +15,7 @@ import { regionParId } from "@/lib/contenu/regions";
 import { ardoiseOuverte } from "@/lib/data/ardoise";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { toutesLesFiches } from "@/lib/data/recettes";
+import { ATTENTE_MAX, dureesDe } from "@/lib/domain/choix";
 import { pasPour } from "@/lib/domain/etiquettes";
 import { paysDe } from "@/lib/domain/pays";
 import { adresseAbsolue, alternatesTraduites } from "@/lib/referencement/adresses";
@@ -57,7 +58,8 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
       const region = regionParId(f.region)?.[locale];
       if (!region) return [];
       const bilan = bilanDe(f);
-      const minutes = f.preparation_min + f.cuisson_min;
+      const { minutes, attente } = dureesDe(f);
+      const longue = attente > ATTENTE_MAX ? attente : 0;
       const pays = paysDe(f.origine, f.langue);
       return [
         {
@@ -65,6 +67,7 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
           titre: f.titre,
           type: f.type,
           minutes,
+          attente: longue,
           niveau: f.niveau,
           regime: bilan.regime,
           pays,
@@ -75,7 +78,10 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
               <span>
                 <span className={styles.nom}>
                   <b lang={f.langue === locale ? undefined : f.langue}>{f.titre}</b>
-                  <span>{duree(minutes)}</span>
+                  <span>
+                    {duree(minutes)}
+                    {longue > 0 && ` ${t("repos")}`}
+                  </span>
                 </span>
                 <small>{pays.join(", ") || f.origine[0]}</small>
                 <PasPourTable discret bilan={bilan} />

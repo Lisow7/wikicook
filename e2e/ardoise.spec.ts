@@ -42,12 +42,12 @@ test("chercher un plat absent, puis le demander", async ({ page }) => {
     envois.push(r.request().postDataJSON());
     return json(r, { id: "00000000-0000-4000-8000-00000000b001", statut: "pending", voix: 1 });
   });
-  await page.goto("/fr/recherche?q=pierogi");
-  await expect(page.getByRole("heading", { name: /Pas encore de «\spierogi\s»/ })).toBeVisible();
+  await page.goto("/fr/recherche?q=zapiekanka");
+  await expect(page.getByRole("heading", { name: /Pas encore de «\szapiekanka\s»/ })).toBeVisible();
   await page.getByRole("link", { name: "Je veux cette recette" }).click();
 
   const nom = page.getByLabel("Nom du plat");
-  await expect(nom).toHaveValue("pierogi");
+  await expect(nom).toHaveValue("zapiekanka");
   await expect(page).toHaveURL(/\/fr\/ardoise$/);
   await sansViolation(page, "feuille");
 
@@ -57,7 +57,7 @@ test("chercher un plat absent, puis le demander", async ({ page }) => {
     "href",
     "/fr/recettes/moyen-orient/houmous",
   );
-  await nom.fill("feijoada");
+  await nom.fill("acaraje");
   await expect(feuille(page).getByText(/27 personnes la demandent déjà/)).toBeVisible();
   await nom.fill("");
   await page.getByRole("button", { name: "Envoyer ma demande" }).click();
@@ -65,14 +65,16 @@ test("chercher un plat absent, puis le demander", async ({ page }) => {
   await expect(nom).toBeFocused();
   expect(envois).toEqual([]);
 
-  await nom.fill("Pierogi");
+  await nom.fill("Zapiekanka");
   await page.getByLabel(/Pays ou région/).fill("Pologne");
   await page.getByRole("button", { name: "Envoyer ma demande" }).click();
   await expect(feuille(page)).toBeHidden();
-  await expect(page.getByRole("status")).toContainText(/C’est noté\s: Pierogi\./);
-  expect(envois).toEqual([{ nom: "Pierogi", pays: "Pologne", langue: "fr", site: "", jeton: "" }]);
+  await expect(page.getByRole("status")).toContainText(/C’est noté\s: Zapiekanka\./);
+  expect(envois).toEqual([
+    { nom: "Zapiekanka", pays: "Pologne", langue: "fr", site: "", jeton: "" },
+  ]);
   // Rien n'est affiché avant l'accord d'un relecteur.
-  await expect(page.getByRole("listitem").filter({ hasText: "Pierogi" })).toHaveCount(0);
+  await expect(page.getByRole("listitem").filter({ hasText: "Zapiekanka" })).toHaveCount(0);
 });
 
 test("voter à l'ardoise, retirer sa voix, et une panne qui ne compte pas", async ({ page }) => {
@@ -85,30 +87,30 @@ test("voter à l'ardoise, retirer sa voix, et une panne qui ne compte pas", asyn
   });
   await page.goto("/fr/ardoise");
   const lignes = page.locator("ol > li");
-  await expect(lignes.first()).toContainText("Phở bò");
-  const pho = lignes.filter({ hasText: "Phở bò" }).getByRole("button");
-  await expect(pho).toHaveText("38 Moi aussi");
+  await expect(lignes.first()).toContainText("Bún chả");
+  const bunCha = lignes.filter({ hasText: "Bún chả" }).getByRole("button");
+  await expect(bunCha).toHaveText("38 Moi aussi");
   // Une recette en cours d'écriture ne se vote plus.
-  await expect(lignes.filter({ hasText: "Ceviche" })).toContainText("En train d’être écrite");
-  await expect(lignes.filter({ hasText: "Ceviche" }).getByRole("button")).toHaveCount(0);
+  await expect(lignes.filter({ hasText: "Causa limeña" })).toContainText("En train d’être écrite");
+  await expect(lignes.filter({ hasText: "Causa limeña" }).getByRole("button")).toHaveCount(0);
 
-  await pho.click();
-  await expect(pho).toHaveText("39 Je la veux");
-  await expect(pho).toHaveAttribute("aria-pressed", "true");
+  await bunCha.click();
+  await expect(bunCha).toHaveText("39 Je la veux");
+  await expect(bunCha).toHaveAttribute("aria-pressed", "true");
   await sansViolation(page, "ardoise");
   await page.reload();
-  await expect(pho).toHaveText("39 Je la veux");
-  await pho.click();
-  await expect(pho).toHaveText("38 Moi aussi");
+  await expect(bunCha).toHaveText("39 Je la veux");
+  await bunCha.click();
+  await expect(bunCha).toHaveText("38 Moi aussi");
   await expect.poll(() => envois).toHaveLength(2);
 
   statut = 503;
-  await pho.click();
+  await bunCha.click();
   await expect(
     page.getByRole("alert").filter({ hasText: "Le serveur ne répond pas" }),
   ).toBeVisible();
-  await expect(pho).toHaveText("38 Moi aussi");
-  await expect(pho).toHaveAttribute("aria-pressed", "false");
+  await expect(bunCha).toHaveText("38 Moi aussi");
+  await expect(bunCha).toHaveAttribute("aria-pressed", "false");
 });
 
 test("la recherche connaît l'ardoise : « Je la veux aussi »", async ({ page }) => {
@@ -120,21 +122,21 @@ test("la recherche connaît l'ardoise : « Je la veux aussi »", async ({ page }
     // Première visite : le serveur demande d'abord l'anti-robot.
     return jeton ? json(r, { voix: 39 }) : json(r, { erreur: "robot" }, 403);
   });
-  await page.goto("/fr/recherche?q=pho");
+  await page.goto("/fr/recherche?q=bun+cha");
   await expect(page.getByRole("heading", { name: /arrive peut-être bientôt/ })).toBeVisible();
-  await expect(page.getByText(/personnes demandent déjà Phở bò \(Viêt Nam\)/)).toBeVisible();
+  await expect(page.getByText(/personnes demandent déjà Bún chả \(Viêt Nam\)/)).toBeVisible();
   await sansViolation(page, "recherche");
   await expect(page.getByRole("link", { name: "Ce n’est pas ce plat" })).toHaveAttribute(
     "href",
-    "/fr/ardoise?plat=pho",
+    "/fr/ardoise?plat=bun+cha",
   );
   await page.getByRole("button", { name: "Je la veux aussi" }).click();
   await expect(page.getByRole("heading", { name: "Votre voix est comptée" })).toBeVisible();
   await expect.poll(() => jetons).toEqual(["", "XXXX.DUMMY.TOKEN.XXXX"]);
-  await expect(page.getByText("39 personnes veulent Phở bò.")).toBeVisible();
+  await expect(page.getByText("39 personnes veulent Bún chả.")).toBeVisible();
 
-  await page.goto("/fr/recherche?q=ceviche");
-  await expect(page.getByText(/Quelqu’un écrit Ceviche en ce moment/)).toBeVisible();
+  await page.goto("/fr/recherche?q=causa");
+  await expect(page.getByText(/Quelqu’un écrit Causa limeña en ce moment/)).toBeVisible();
 });
 
 test("trop de demandes, puis une demande écrite sans réseau", async ({ page, context }) => {
@@ -154,21 +156,21 @@ test("trop de demandes, puis une demande écrite sans réseau", async ({ page, c
     await page.getByLabel("Nom du plat").fill(nom);
     await page.getByRole("button", { name: "Envoyer ma demande" }).click();
   };
-  await demander("Pierogi");
+  await demander("Zapiekanka");
   await expect(page.getByRole("heading", { name: /Vous avez de l’appétit/ })).toBeVisible();
   await sansViolation(page, "trop");
   await page.getByRole("button", { name: "Voir l’ardoise" }).click();
 
   statut = 200;
   await context.setOffline(true);
-  await demander("Pho bo");
-  await expect(page.getByRole("status")).toContainText(/Votre demande est gardée ici\s: Pho bo\./);
+  await demander("Bun cha");
+  await expect(page.getByRole("status")).toContainText(/Votre demande est gardée ici\s: Bun cha\./);
   expect(envois).toHaveLength(1);
   await context.setOffline(false);
   // Le réseau revient : elle part toute seule, et rejoint le plat déjà demandé.
-  await expect(page.getByRole("status")).toContainText(/«\sPho bo\s» est déjà à l’ardoise/);
+  await expect(page.getByRole("status")).toContainText(/«\sBun cha\s» est déjà à l’ardoise/);
   await expect(page.locator("ol > li").first().getByRole("button")).toHaveText("39 Je la veux");
-  expect(envois.map((e) => e.nom)).toEqual(["Pierogi", "Pho bo"]);
+  expect(envois.map((e) => e.nom)).toEqual(["Zapiekanka", "Bun cha"]);
 });
 
 test("« Ma participation » suit les demandes, jusqu'à la recette", async ({ page }) => {
@@ -191,7 +193,7 @@ test("« Ma participation » suit les demandes, jusqu'à la recette", async ({ p
       signalements: [],
       demandes: [
         demande(1, "Houmous", "published", { region: "moyen-orient", slug: "houmous" }),
-        demande(2, "Pierogi", "pending"),
+        demande(2, "Zapiekanka", "pending"),
         demande(3, "Mon chat", "refused", { reponse: "Pas un plat." }),
       ],
     }),
@@ -204,7 +206,7 @@ test("« Ma participation » suit les demandes, jusqu'à la recette", async ({ p
     "href",
     "/fr/recettes/moyen-orient/houmous",
   );
-  await expect(ligne("Pierogi")).toContainText("Bientôt lue");
+  await expect(ligne("Zapiekanka")).toContainText("Bientôt lue");
   await expect(ligne("Mon chat")).toContainText("Pas un plat.");
   await sansViolation(page, "participation");
 });

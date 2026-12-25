@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "levure-chimique"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Levure chimique"
+autres_noms:
+  - texte: "poudre à lever"
+  - texte: "poudre à pâte"
+    precision: "Québec"
+definition: "Poudre blanche qui fait gonfler gâteaux et pancakes dès qu’elle est mouillée puis chauffée."
+wikidata: "Q29476"
+regions: []
+allergenes:
+  contient: []
+  peut_contenir: [gluten]
+  note: "Certaines contiennent de l’amidon de blé : vérifiez l’étiquette."
+vegetarien: true
+vegan: true
+conservation: "Boîte fermée, au sec, 6 mois."
+remplacer:
+  - par: [bicarbonate, citron]
+    texte: "Bicarbonate et jus de citron"
+    pour: "2 c. à café"
+    ratio: "½ c. à café + 1 c. à café"
+    effet: "Lève aussitôt : enfournez sans attendre."
+voir_aussi: [bicarbonate, levure-de-boulanger]

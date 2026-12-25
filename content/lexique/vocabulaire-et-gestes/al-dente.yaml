@@ -1,0 +1,12 @@
+# Entrée du lexique (format : content/README.md).
+slug: "al-dente"
+langue: "fr"
+categorie: "vocabulaire-et-gestes"
+statut: "brouillon"
+nom: "Al dente"
+autres_noms: []
+definition: "Se dit de pâtes cuites mais encore fermes au centre. En italien, « à la dent »."
+wikidata: "Q181570"
+regions: [mediterranee]
+bon_a_savoir: "Goûtez deux minutes avant la fin du temps du paquet : elles finissent de cuire dans la sauce."
+voir_aussi: [spaghetti]

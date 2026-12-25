@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "poisson-blanc"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Poisson blanc"
+autres_noms:
+  - texte: "bar"
+  - texte: "daurade"
+  - texte: "cabillaud"
+  - texte: "lieu"
+definition: "Poisson maigre à chair claire et ferme. Bar et daurade pour les plats crus, cabillaud et lieu pour la cuisson."
+wikidata: "Q633379"
+regions: []
+allergenes:
+  contient: [poissons]
+  peut_contenir: []
+  note: "Contient du poisson."
+vegetarien: false
+vegan: false
+choisir: "Chair brillante et ferme, odeur de mer, jamais d’ammoniaque."
+conservation: "1 jour au réfrigérateur, dans la partie la plus froide."
+bon_a_savoir: "Pour le manger cru, congelez-le d’abord 7 jours à la maison : cela tue les parasites (anisakis)."
+remplacer:
+  - par: [tofu]
+    texte: "Tofu ferme"
+    pour: "600 g"
+    ratio: "600 g"
+    effet: "Version végétarienne. Contient du soja."
+voir_aussi: []

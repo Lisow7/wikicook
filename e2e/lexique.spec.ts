@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -52,7 +53,12 @@ test("une catégorie : une ligne par mot, les lettres qui existent, l'allergène
 }) => {
   await page.goto("/fr/lexique/herbes-et-epices");
   const lettres = page.getByRole("navigation", { name: "Aller à la lettre" });
-  await expect(lettres.getByRole("link")).toHaveText([..."ABCFGLMNOPT"]);
+  // Une lettre par initiale présente, dans l'ordre : la liste suit les fichiers du lexique.
+  const dossier = "content/lexique/herbes-et-epices";
+  const initiales = readdirSync(dossier).map(
+    (f) => /^nom: "?(.)/m.exec(readFileSync(`${dossier}/${f}`, "utf8"))![1]!,
+  );
+  await expect(lettres.getByRole("link")).toHaveText([...new Set(initiales)].sort());
   await lettres.getByRole("link", { name: "P" }).click();
   await expect(page.getByRole("link", { name: /^Paprika/ })).toBeInViewport();
   await expect(page.getByRole("link", { name: /^Asa-fœtida/ })).toHaveAccessibleName(
@@ -87,8 +93,7 @@ test("une région : étiquettes sous chaque recette, ingrédients repliés aprè
   await page.goto("/fr/recettes/asie-du-sud");
   const dal = page
     .getByRole("listitem")
-    .filter({ has: page.getByRole("heading") })
-    .last();
+    .filter({ has: page.getByRole("heading", { name: /^Dal tadka/ }) });
   await expect(dal.getByRole("listitem").filter({ visible: true })).toHaveText([
     "55 min",
     "Végétarien",
@@ -98,7 +103,7 @@ test("une région : étiquettes sous chaque recette, ingrédients repliés aprè
   const avec = page.getByRole("region", { name: "On y cuisine avec" });
   const toorDal = avec.getByRole("link", { name: "Toor dal" });
   await expect(toorDal).toBeHidden();
-  await avec.getByText("+ 5").click();
+  await avec.getByText(/^\+ \d+/).click();
   await expect(toorDal).toBeVisible();
   await toorDal.click();
   await expect(page).toHaveURL(/\/fr\/lexique\/toor-dal$/);

@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "cannelle"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Cannelle"
+autres_noms:
+  - texte: "cannelle de Ceylan"
+  - texte: "casse"
+    precision: "proche"
+definition: "Écorce séchée, en bâton ou moulue. Elle parfume les desserts, mais aussi les viandes et les bouillons."
+wikidata: "Q28165"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, à l’abri de la lumière, 1 an."
+remplacer:
+  - par: []
+    texte: "Quatre-épices"
+    pour: "1 c. à café"
+    ratio: "½ c. à café"
+    effet: "Plus poivré : moitié moins."
+voir_aussi: []

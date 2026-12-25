@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "champignon-noir"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Champignon noir"
+autres_noms:
+  - texte: "oreille de bois"
+  - texte: "oreille de Judas"
+definition: "Champignon séché, presque sans goût, apprécié pour son croquant. Il gonfle cinq fois dans l’eau."
+wikidata: "Q321342"
+regions: [asie-de-l-est, asie-du-sud-est]
+vegetarien: true
+vegan: true
+conservation: "Séché, 1 an ; réhydraté, 2 jours au réfrigérateur."
+bon_a_savoir: "Trempez-le 30 min au plus au frais, puis cuisez-le : réhydraté trop longtemps à température ambiante, il peut devenir toxique."
+remplacer:
+  - par: [champignon-de-paris]
+    texte: "Champignons de Paris"
+    pour: "10 g séchés"
+    ratio: "80 g"
+    effet: "Plus parfumés, sans croquant."
+voir_aussi: [champignon-de-paris]

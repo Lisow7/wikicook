@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "haricot-blanc"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Haricot blanc"
+autres_noms:
+  - texte: "garrofó"
+    precision: "proche, Valence"
+  - texte: "haricot de Lima"
+    precision: "proche"
+  - texte: "lingot"
+definition: "Graine sèche ou en bocal, à la chair fondante. Le garrofó valencien est un grand haricot de Lima."
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Secs, 1 an au placard ; en bocal ouvert, 3 jours au réfrigérateur."
+bon_a_savoir: "Secs, trempez-les une nuit et faites-les bouillir fort 10 min au moins avant de mijoter."
+remplacer:
+  - par: [pois-chiche]
+    texte: "Pois chiches cuits"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Plus fermes, goût de noisette."
+voir_aussi: [pois-chiche, haricots-rouges]

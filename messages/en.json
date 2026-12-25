@@ -209,6 +209,7 @@
     "vegetarien": "Vegetarian",
     "attentions": {
       "oeuf": "Runny egg",
+      "cru": "Served raw",
       "riz": "Rice: chill quickly",
       "piment": "Very hot chilli",
       "cuire": "Cook thoroughly"
@@ -563,6 +564,7 @@
     "recettes": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
     "minutes": "{n} min",
     "heures": "{h} h{m, plural, =0 {} other { {m, number, ::00}}}",
+    "repos": "+ resting",
     "rienTitre": "Nothing matches all that",
     "rienTexte": "Remove a filter to see recipes again.",
     "toutEnlever": "Remove the filters"

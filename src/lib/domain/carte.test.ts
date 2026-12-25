@@ -16,6 +16,7 @@ const plat = (titre: string, reste: Partial<Plat> = {}): Plat => ({
   titre,
   type: "plat",
   minutes: 60,
+  attente: 0,
   niveau: "facile",
   regime: null,
   pays: ["France"],
@@ -52,6 +53,12 @@ describe("la carte des recettes", () => {
       "Guacamole",
       "Mystère",
     ]);
+  });
+
+  it("compte le repos : un kimchi se prépare vite, mais il attend deux jours", () => {
+    const kimchi = plat("Kimchi", { minutes: 25, attente: 2880, pays: ["Corée"] });
+    expect(titres(choisir([...PLATS, kimchi], { ...DEPART, temps: "30" }))).not.toContain("Kimchi");
+    expect(titres(choisir([...PLATS, kimchi], DEPART)).at(-1)).toBe("Kimchi");
   });
 
   it("additionne les filtres", () => {

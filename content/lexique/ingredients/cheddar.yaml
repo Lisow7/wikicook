@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "cheddar"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Cheddar"
+autres_noms: []
+definition: "Fromage anglais au lait de vache, à pâte pressée. Jeune, il fond bien ; vieux, il devient piquant."
+wikidata: "Q217525"
+regions: [europe, ameriques]
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+vegetarien: true
+vegan: false
+conservation: "Emballé, 3 semaines au réfrigérateur."
+bon_a_savoir: "Certains sont faits avec de la présure animale : lisez l’étiquette si vous êtes végétarien."
+remplacer:
+  - par: [gruyere]
+    texte: "Gruyère ou comté"
+    pour: "100 g"
+    ratio: "100 g"
+    effet: "Plus fruité, fond aussi bien."
+voir_aussi: [gruyere]

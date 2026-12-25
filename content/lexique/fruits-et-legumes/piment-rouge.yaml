@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "piment-rouge"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Piment rouge frais"
+autres_noms:
+  - texte: "piment long"
+  - texte: "piment oiseau"
+    precision: "petit, très fort"
+  - texte: "ají limo"
+    precision: "Pérou"
+definition: "Piment mûr. Les longs sont assez doux, les petits très forts. Les graines et les membranes blanches piquent le plus."
+regions: []
+vegetarien: true
+vegan: true
+conservation: "1 semaine au réfrigérateur ; entier, il se congèle bien."
+bon_a_savoir: "Lavez-vous les mains après l’avoir coupé et ne touchez pas vos yeux."
+remplacer:
+  - par: [piment-vert]
+    texte: "Piment vert"
+    pour: "1 piment"
+    ratio: "1 piment"
+    effet: "Goût plus herbacé."
+  - par: [piment-de-cayenne]
+    texte: "Piment de Cayenne"
+    pour: "1 piment"
+    ratio: "1 pincée"
+    effet: "Du piquant, sans le fruit."
+voir_aussi: [piment-vert]

@@ -2,7 +2,7 @@ import "server-only";
 import { INGREDIENTS_DESSINES, PLATS_DESSINES } from "@/lib/contenu/dessins";
 import { regionParId, type Langue } from "@/lib/contenu/regions";
 import { entreeDe, type Fiche } from "@/lib/contenu/schema";
-import { choixDe } from "@/lib/domain/choix";
+import { choixDe, dureesDe } from "@/lib/domain/choix";
 import { boucler, jourDe, ordreDuJour, premierePhrase } from "@/lib/domain/plateau";
 import { bilanDe } from "./etiquettes";
 import { entreeParSlug, leLexique } from "./lexique";
@@ -12,7 +12,7 @@ const estDessinee = (f: { slug: string }) => PLATS_DESSINES.includes(f.slug);
 
 function resume(f: Fiche) {
   const bilan = bilanDe(f);
-  const minutes = f.preparation_min + f.cuisson_min;
+  const durees = dureesDe(f);
   // Les mots du lexique cités par la fiche : ses ingrédients.
   const mots = new Set(f.ingredients.flatMap((g) => g.liste.flatMap((i) => entreeDe(i) ?? [])));
   return {
@@ -20,9 +20,9 @@ function resume(f: Fiche) {
     titre: f.titre,
     region: regionParId(f.region)!,
     lieu: f.origine.slice(0, 2).join(", "),
-    minutes,
+    minutes: durees.minutes,
     bilan,
-    choix: choixDe({ minutes, prix: f.prix, regime: bilan.regime }),
+    choix: choixDe({ ...durees, prix: f.prix, regime: bilan.regime }),
     avec: INGREDIENTS_DESSINES.filter((i) => mots.has(i)),
     mene: (mot: string) => mots.has(mot) || f.mots_cles.includes(mot),
   };

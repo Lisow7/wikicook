@@ -23,6 +23,8 @@ export type Plat = {
   titre: string;
   type: TypePlat;
   minutes: number;
+  /** Une longue attente (marinade, levée, repos au frais), en minutes ; 0 si on enchaîne. */
+  attente: number;
   niveau: Niveau;
   regime: Regime | null;
   pays: readonly string[];
@@ -41,7 +43,7 @@ export const DEPART: Demande = { type: "", tri: "rapide", ...SANS_FILTRE };
 
 /** Une recette végane est aussi végétarienne. */
 const REPOND: Record<Filtre, (plat: Plat, valeur: string) => boolean> = {
-  temps: (p, v) => p.minutes <= Number(v),
+  temps: (p, v) => p.minutes <= Number(v) && !p.attente,
   regime: (p, v) => p.regime === "vegan" || p.regime === v,
   niveau: (p, v) => p.niveau === v,
   pays: (p, v) => p.pays.includes(v),
@@ -69,7 +71,8 @@ export const nombreDeFiltres = (demande: Demande): number =>
  */
 export function choisir<P extends Plat>(plats: readonly P[], demande: Demande): P[] {
   const gardes = plats.filter((p) => repond(p, demande));
-  if (demande.tri === "rapide") return gardes.sort((a, b) => a.minutes - b.minutes);
+  if (demande.tri === "rapide")
+    return gardes.sort((a, b) => a.minutes + a.attente - b.minutes - b.attente);
   if (demande.tri === "pays") {
     // Sans pays reconnu, une recette passe après les autres.
     const rang = [...new Set(plats.map((p) => p.pays[0] ?? ""))].sort((a, b) =>

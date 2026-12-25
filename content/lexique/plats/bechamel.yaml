@@ -1,0 +1,15 @@
+# Entrée du lexique (format : content/README.md).
+slug: "bechamel"
+langue: "fr"
+categorie: "plats"
+statut: "brouillon"
+nom: "Béchamel"
+autres_noms:
+  - texte: "sauce blanche"
+  - texte: "besciamella"
+    precision: "italien"
+definition: "Sauce de beurre, farine et lait, base des gratins, des lasagnes et de la moussaka. Comptez autant de beurre que de farine."
+wikidata: "Q209974"
+regions: [europe, mediterranee]
+bon_a_savoir: "Des grumeaux ? Fouettez vivement hors du feu, ou donnez un coup de mixeur plongeant."
+voir_aussi: [beurre, lait, farine-de-ble]

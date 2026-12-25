@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "vermicelle-de-soja"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Vermicelles de haricot mungo"
+autres_noms:
+  - texte: "vermicelles de soja"
+  - texte: "nouilles transparentes"
+  - texte: "miến"
+    precision: "vietnamien"
+definition: "Fils transparents faits de fécule de haricot mungo, pas de soja. Ils restent souples et boivent les jus."
+wikidata: "Q840448"
+regions: [asie-de-l-est, asie-du-sud-est]
+vegetarien: true
+vegan: true
+conservation: "1 an au sec."
+remplacer:
+  - par: [nouilles-de-riz]
+    texte: "Vermicelles de riz"
+    pour: "50 g"
+    ratio: "50 g"
+    effet: "Plus blancs, moins élastiques."
+voir_aussi: [nouilles-de-riz]

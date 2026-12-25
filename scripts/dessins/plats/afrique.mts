@@ -8,12 +8,15 @@ import {
   entre,
   feuille,
   forme,
+  gouttesDHuile,
   grainsDeRiz,
+  herbesHachees,
   oeuf,
   oignons,
   olive,
   ovale,
   parmi,
+  pilon,
   poele,
   poisChiche,
   poser,
@@ -237,4 +240,55 @@ export const DESSINS: Dessins = {
       quartierDeCitron(28, 56, 160, ["#6ea52f", "#dcecae"])
     );
   },
+  harira: () =>
+    bol("#f3ead6", "#cfe0d6", "#b8541f") +
+    `<circle r="88" fill="none" stroke="#00774b" stroke-width="2.6" stroke-dasharray="7 6"/>` +
+    forme(tache(74, 0.03), "#cf6a2a") +
+    forme(tache(52, 0.08), "#dc7d38", 'opacity=".7"') +
+    semer(60, 70, 7, (x, y) =>
+      ovale(x, y, 3.6, 2.6, parmi(["#7a4a22", "#8f5a2b", "#67401d"]), entre(0, 180)),
+    ) +
+    grainsDeRiz(26, 68, ["#f7ecd0", "#fff6df"], 10) +
+    semer(7, 50, 28, (x, y) => poulet(x, y, parmi(["#7a4222", "#8a4f2a"]), 0.95)) +
+    semer(15, 62, 18, (x, y) => poisChiche(x, y)) +
+    gouttesDHuile(14, 68, "#f0a050", [1.4, 3.2]) +
+    herbesHachees(16, 60) +
+    coriandre(-4, 0, 1.1) +
+    coriandre(16, -14, 0.85) +
+    quartierDeCitron(48, -46, 34, undefined, 1.1),
+  "doro-wat": () =>
+    assiette("#f3ead6", "#dccba6", "#00774b") +
+    // L'injera sert d'assiette et de cuillère.
+    forme(tache(80, 0.02, 18, 2, 4), "rgba(40,20,0,.25)") +
+    forme(tache(80, 0.02, 18), "#b58a5a") +
+    forme(tache(77, 0.02, 18), "#cfa878") +
+    semer(230, 75, 5, (x, y) =>
+      cercle(x, y, entre(0.8, 1.7), parmi(["#a87c4c", "#b98e5e", "#e2c194"])),
+    ) +
+    forme(tache(54, 0.08), "#4f140c") +
+    forme(tache(49, 0.09), "#7a2010") +
+    semer(30, 44, 9, (x, y) =>
+      forme(tache(entre(3, 6), 0.3, 7, x, y), parmi(["#93301a", "#651a0d", "#a8401f"])),
+    ) +
+    gouttesDHuile(12, 48, "#d9601f", [1.6, 3.4]) +
+    pilon(-16, -20, -18, ["#8f2c14", "#c25a30", "#5a160a"], 0.98) +
+    pilon(14, 22, 160, ["#8f2c14", "#c25a30", "#5a160a"], 0.98) +
+    [
+      [26, -16, 30],
+      [-28, 18, -40],
+      [4, 0, 80],
+    ]
+      .map(([x, y, a]) =>
+        poser(
+          x!,
+          y!,
+          a!,
+          ovale(1.5, 3.5, 15, 11.5, "rgba(30,0,0,.4)") +
+            ovale(0, 0, 15, 11.5, "#efdcc4") +
+            ovale(-1, -1, 13.4, 10, "#fffaf0") +
+            forme("M2 8C8 7 13 3 14 -2C11 3 7 6 2 8Z", "#c25a30", 'opacity=".5"') +
+            ovale(-5, -4, 4, 2, "#fff", -20),
+        ),
+      )
+      .join(""),
 };

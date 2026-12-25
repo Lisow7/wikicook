@@ -74,7 +74,7 @@ remplacer:
   - de: lait entier et crème
     vers: boisson végétale à l’avoine et crème d’avoine
     ratio: "1:1"
-    effet: Version végétale, au léger goût de céréale. Remplacez aussi le beurre par de l’huile d’olive.
+    effet: Version végétale, au léger goût de céréale. Contient du gluten. Remplacez aussi le beurre par de l’huile d’olive.
 
 variantes:
   - nom: Tout à la crème

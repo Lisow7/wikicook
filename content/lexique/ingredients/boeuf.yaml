@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "boeuf"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Bœuf"
+autres_noms:
+  - texte: "viande de bœuf"
+  - texte: "paleron"
+  - texte: "gîte"
+  - texte: "rumsteck"
+definition: "Les morceaux riches en collagène (paleron, gîte, joue) deviennent fondants en mijotant ; les tendres (rumsteck, filet) se saisissent vite."
+wikidata: "Q192628"
+regions: []
+vegetarien: false
+vegan: false
+choisir: "Rouge vif, grain serré, gras blanc et ferme."
+conservation: "Cru, 3 jours au réfrigérateur dans la partie la plus froide."
+remplacer:
+  - par: []
+    texte: "Joue de porc ou épaule d’agneau"
+    pour: "1 kg"
+    ratio: "1 kg"
+    effet: "Mijotent aussi bien, avec un autre goût."
+voir_aussi: [boeuf-hache, bouillon]

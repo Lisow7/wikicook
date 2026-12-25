@@ -1,0 +1,14 @@
+# Entrée du lexique (format : content/README.md).
+slug: "fermenter"
+langue: "fr"
+categorie: "techniques"
+statut: "brouillon"
+nom: "Fermenter"
+autres_noms:
+  - texte: "lactofermentation"
+    precision: "au sel"
+definition: "Laisser de bonnes bactéries transformer un aliment salé. Il devient acide, se garde longtemps et prend du goût."
+wikidata: "Q41760"
+regions: []
+bon_a_savoir: "L’aliment doit rester sous son jus. Des bulles et une odeur acide sont normales ; de la moisissure, non : jetez tout."
+voir_aussi: [chou-chinois]

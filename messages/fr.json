@@ -209,6 +209,7 @@
     "vegetarien": "Végétarien",
     "attentions": {
       "oeuf": "Œuf peu cuit",
+      "cru": "Servi cru",
       "riz": "Riz : vite au frais",
       "piment": "Piment fort",
       "cuire": "À bien cuire"
@@ -563,6 +564,7 @@
     "recettes": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}",
     "minutes": "{n} min",
     "heures": "{h} h{m, plural, =0 {} other { {m, number, ::00}}}",
+    "repos": "+ repos",
     "rienTitre": "Rien avec tout ça",
     "rienTexte": "Enlevez un filtre pour revoir des recettes.",
     "toutEnlever": "Enlever les filtres"

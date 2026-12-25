@@ -1,8 +1,86 @@
 {
   "source": "https://www.wikidata.org",
   "licence": "CC0",
-  "copie_du": "2026-12-17",
+  "copie_du": "2026-12-25",
   "entites": {
+    "Q10210": {
+      "libelles": {
+        "fr": "vin blanc",
+        "en": "white wine",
+        "es": "vino blanco",
+        "it": "vino bianco",
+        "de": "Weißwein",
+        "pt": "vinho branco",
+        "ar": "نبيذ أبيض",
+        "zh": "白葡萄酒",
+        "ja": "白ワイン"
+      },
+      "alias": {
+        "fr": ["vin blanc"],
+        "en": ["white wine"],
+        "es": ["vino blanco"],
+        "it": ["bianco"],
+        "de": ["Weißwein"],
+        "ja": ["白葡萄酒"]
+      }
+    },
+    "Q102240169": {
+      "libelles": {
+        "fr": "Romarin",
+        "en": "Salvia rosmarinus",
+        "es": "Salvia rosmarinus",
+        "it": "Salvia rosmarinus",
+        "de": "Salvia rosmarinus",
+        "pt": "Alecrim",
+        "hi": "गुलमेंहदी",
+        "ar": "إكليل الجبل",
+        "zh": "迷迭香",
+        "ja": "ローズマリー"
+      },
+      "alias": {
+        "fr": ["Rosmarinus officinalis", "Salvia rosmarinus"],
+        "en": ["Rosmarinus officinalis", "rosemary", "Rosemary"],
+        "es": [
+          "Romero",
+          "Romero común",
+          "Romero coronario",
+          "Romero de huerta",
+          "Romero fino",
+          "Romerón",
+          "Romiru",
+          "Rosmarino",
+          "Rosmarinus angustifolius",
+          "Rosmarinus latifolius",
+          "Rosmarinus officinalis",
+          "Rosmarinus prostratus",
+          "Rosmarinus serotinus",
+          "Rosmarinus tenuifolius",
+          "Salvia fasciculata",
+          "romareda",
+          "romeral"
+        ],
+        "it": ["Rosmarino", "Rosmarinus officinalis"],
+        "de": ["Meertau", "Rosmarinus officinalis", "Rosmarin"],
+        "pt": ["romeiro"],
+        "ar": ["حصى البان", "روزماري", "اكليل الجبل", "كليل", "حصا لبان", "إكليل", "حصالبان"],
+        "ja": ["マンネンロウ", "ルテオリン", "迷迭香"]
+      }
+    },
+    "Q10261845": {
+      "libelles": {
+        "fr": "farine de manioc",
+        "en": "cassava flour",
+        "de": "Maniokmehl",
+        "pt": "farinha de mandioca",
+        "hi": "कसावा आटा",
+        "ja": "キャッサバ粉"
+      },
+      "alias": {
+        "en": ["cassava powder"],
+        "pt": ["crueira", "Farinha de pau"],
+        "ja": ["キャッサヴァ粉"]
+      }
+    },
     "Q1045910": {
       "libelles": {
         "fr": "Mirin",
@@ -20,6 +98,47 @@
         "fr": ["Sauce Mirin"],
         "zh": ["味淋", "味霖"],
         "ja": ["味醂", "白味醂", "みりん風調味料", "本みりん"]
+      }
+    },
+    "Q106612": {
+      "libelles": {
+        "fr": "babeurre",
+        "en": "buttermilk",
+        "es": "suero de mantequilla",
+        "it": "latticello",
+        "de": "Buttermilch",
+        "pt": "leitelho",
+        "hi": "छाछ",
+        "ar": "مخيض",
+        "zh": "酪漿",
+        "ja": "バターミルク"
+      },
+      "alias": {
+        "fr": ["lait ribot", "babeure", "lait battu", "lait de beurre"],
+        "es": ["Buttermilch", "mazada", "buttermilk", "suero de manteca"],
+        "de": ["Kærnemælk", "Kaenemaelk", "Kārmelk", "Schlegelmilch"],
+        "pt": ["Buttermilk", "Leite de manteiga"],
+        "hi": ["मट्ठा", "तक्र"],
+        "ar": ["اللبن الرائب", "لبن رائب"],
+        "zh": ["酪乳", "白脫奶", "白脫牛奶"]
+      }
+    },
+    "Q10817602": {
+      "libelles": {
+        "fr": "ananas",
+        "en": "pineapple",
+        "es": "piña",
+        "it": "ananas",
+        "de": "Ananas",
+        "pt": "abacaxi",
+        "ar": "أناناس",
+        "zh": "鳳梨",
+        "ja": "パイナップル"
+      },
+      "alias": {
+        "en": ["ananas", "anana"],
+        "ar": ["فاكهة الأناناس"],
+        "zh": ["菠萝", "菠蘿", "黄梨", "黃梨", "凤梨"]
       }
     },
     "Q1093742": {
@@ -109,6 +228,20 @@
         "ja": ["糖類", "糖分"]
       }
     },
+    "Q11117594": {
+      "libelles": {
+        "en": "grated coconut",
+        "es": "coco rallado",
+        "de": "Kokosraspeln",
+        "pt": "coco ralado",
+        "zh": "椰絲",
+        "ja": "すりおろしココナッツ"
+      },
+      "alias": {
+        "en": ["coconut flakes", "dried coconut", "grated coconut", "desiccated coconut"],
+        "de": ["Kokosflocken"]
+      }
+    },
     "Q11254": {
       "libelles": {
         "fr": "sel alimentaire",
@@ -136,7 +269,7 @@
         "it": ["sale"],
         "de": ["Kochsalz", "Tafelsalz", "Salz"],
         "zh": ["鹽", "食鹽", "盐"],
-        "ja": ["塩"]
+        "ja": ["塩", "ソルト"]
       }
     },
     "Q1127705": {
@@ -158,6 +291,36 @@
         "it": ["pasta di gamberi"],
         "de": ["Bagoong Terong", "Bagoong", "Shrimp-Paste", "Belachan", "Krabbenpaste"],
         "zh": ["蝦糕", "蝦羔", "馬拉盞", "蝦膏", "虾酱"]
+      }
+    },
+    "Q113199286": {
+      "libelles": {
+        "fr": "chou blanc",
+        "en": "white cabbage",
+        "de": "Weißkohl",
+        "ja": "白キャベツ"
+      },
+      "alias": {
+        "ja": ["ホワイト・キャベッジ"]
+      }
+    },
+    "Q1139546": {
+      "libelles": {
+        "fr": "panir",
+        "en": "paneer",
+        "es": "panir",
+        "it": "paneer",
+        "de": "Panir",
+        "pt": "paneer",
+        "hi": "पनीर",
+        "ar": "بنير",
+        "ja": "パニール"
+      },
+      "alias": {
+        "fr": ["paneer"],
+        "es": ["queso panir"],
+        "de": ["Paneer"],
+        "ar": ["بانير"]
       }
     },
     "Q1144935": {
@@ -186,6 +349,29 @@
       },
       "alias": {}
     },
+    "Q1246024": {
+      "libelles": {
+        "fr": "Pecorino Romano AOP",
+        "en": "Pecorino Romano PDO",
+        "es": "Pecorino Romano DOP",
+        "it": "Pecorino Romano DOP",
+        "de": "Pecorino Romano g.U.",
+        "pt": "Pecorino Romano DOP",
+        "ar": "Pecorino Romano DOP",
+        "zh": "Pecorino Romano DOP",
+        "ja": "Pecorino Romano DOP"
+      },
+      "alias": {
+        "fr": ["Pecorino romano DOP", "Pecorino Romano AOP"],
+        "en": ["Pecorino Romano PDO"],
+        "es": ["Pecorino Romano DOP"],
+        "it": ["Pecorino Romano DOP"],
+        "de": ["Pecorino Romano g.U."],
+        "ar": ["Pecorino Romano DOP"],
+        "zh": ["罗马绵羊奶酪", "佩克利诺罗马羊奶酪", "Pecorino Romano DOP"],
+        "ja": ["Pecorino Romano DOP"]
+      }
+    },
     "Q12533094": {
       "libelles": {
         "fr": "aubergine",
@@ -200,6 +386,43 @@
       "alias": {
         "en": ["eggfruit", "mad apple", "aubergine"],
         "ja": ["茄子"]
+      }
+    },
+    "Q13042834": {
+      "libelles": {
+        "fr": "moule",
+        "en": "mussel",
+        "it": "cozza",
+        "de": "Muschel",
+        "pt": "Mexilhão",
+        "hi": "सीप",
+        "ar": "بلح البحر",
+        "zh": "淡菜類",
+        "ja": "マッセル"
+      },
+      "alias": {
+        "it": ["cozze"],
+        "ja": ["ムール貝"]
+      }
+    },
+    "Q13099586": {
+      "libelles": {
+        "fr": "poire",
+        "en": "pear",
+        "es": "pera",
+        "it": "pera",
+        "de": "Birne",
+        "pt": "pêra",
+        "hi": "नाशपाती",
+        "ar": "إجاص",
+        "zh": "梨",
+        "ja": "梨"
+      },
+      "alias": {
+        "fr": ["poire conférence", "poire williams", "poire comice"],
+        "en": ["pears"],
+        "pt": ["pera"],
+        "ar": ["كمثرى"]
       }
     },
     "Q131226": {
@@ -240,6 +463,79 @@
         "ar": ["العدس", "نبات العدس"],
         "zh": ["濱豆", "兵豆", "鸡碗豆", "小金扁豆", "滨豆", "鸡豌豆", "扁豆", "鸡眼豆"],
         "ja": ["レンズ豆", "扁豆", "ヒラマメ"]
+      }
+    },
+    "Q131748": {
+      "libelles": {
+        "fr": "moutarde",
+        "en": "mustard",
+        "es": "mostaza",
+        "it": "senape",
+        "de": "Senf",
+        "pt": "mostarda",
+        "hi": "सरसों ( मसाला )",
+        "ar": "صلصة الخردل",
+        "zh": "芥菜醬",
+        "ja": "マスタード"
+      },
+      "alias": {
+        "en": ["mustard condiment", "culinary mustard"],
+        "es": ["Jenabe"],
+        "de": ["Mostrich", "Senfkörner"],
+        "zh": ["芥末"],
+        "ja": [
+          "洋がらし",
+          "ブラックマスタード",
+          "ホワイトマスタード",
+          "洋からし",
+          "マスタードソース"
+        ]
+      }
+    },
+    "Q13186": {
+      "libelles": {
+        "fr": "raisin sec",
+        "en": "raisin",
+        "es": "pasa",
+        "it": "uva passa",
+        "de": "Rosine",
+        "pt": "passa",
+        "hi": "किशमिश",
+        "ar": "زبيب",
+        "zh": "葡萄乾",
+        "ja": "レーズン"
+      },
+      "alias": {
+        "fr": ["raisin de Corinthe", "sultanine"],
+        "en": ["dried raisin", "raisins"],
+        "es": ["pasas", "uva pasa"],
+        "it": ["uvetta"],
+        "de": ["Korinthe"],
+        "hi": ["रसोईपुस्तक:किशमिश"],
+        "ar": ["الزبيب"],
+        "ja": ["干しブドウ", "干し葡萄", "乾しブドウ", "乾し葡萄", "干しぶどう", "レイズン"]
+      }
+    },
+    "Q13191": {
+      "libelles": {
+        "fr": "orange",
+        "en": "orange",
+        "es": "naranja",
+        "it": "arancia",
+        "de": "Orange",
+        "pt": "laranja",
+        "hi": "संतरा",
+        "ar": "برتقال",
+        "zh": "橙",
+        "ja": "オレンジ"
+      },
+      "alias": {
+        "en": ["orange fruit", "citrus orange"],
+        "de": ["Apfelsine"],
+        "hi": ["नारंगी"],
+        "ar": ["برتقان"],
+        "zh": ["橙子"],
+        "ja": ["オレンジの実"]
       }
     },
     "Q13195": {
@@ -288,6 +584,52 @@
         "ar": ["قشطة"],
         "zh": ["鲜奶油", "奶油", "忌廉"],
         "ja": ["生クリーム"]
+      }
+    },
+    "Q1322949": {
+      "libelles": {
+        "fr": "nouilles de riz",
+        "en": "rice noodle",
+        "es": "fideo de arroz",
+        "it": "spaghetti di riso",
+        "de": "Reisnudeln",
+        "hi": "चावल के नूडल्स",
+        "ar": "نودلز الأرز",
+        "zh": "米粉",
+        "ja": "ライスヌードル"
+      },
+      "alias": {
+        "fr": ["nouille de riz"],
+        "en": ["rice noodles", "Bifun"],
+        "es": ["Fideos de arroz", "Tallarines de arroz"],
+        "de": ["Bihun", "Reisnudel"],
+        "zh": ["粉"],
+        "ja": ["米粉麺", "ビーフン"]
+      }
+    },
+    "Q13241": {
+      "libelles": {
+        "fr": "vanille",
+        "en": "vanilla",
+        "es": "vainilla",
+        "it": "vaniglia",
+        "de": "Vanille",
+        "pt": "baunilha",
+        "hi": "वैनिला",
+        "ar": "فانيليا",
+        "zh": "香草",
+        "ja": "バニラ"
+      },
+      "alias": {
+        "de": [
+          "Gewürzvanille",
+          "Bourbon-Vanille",
+          "Vanilla fragrans",
+          "Vanilla planifolia",
+          "Echte Vanille"
+        ],
+        "zh": ["香荚兰"],
+        "ja": ["バニラビーンズ"]
       }
     },
     "Q132624": {
@@ -347,6 +689,30 @@
         "ja": ["馬芹", "バキン", "ウマゼリ", "ばきん"]
       }
     },
+    "Q13317": {
+      "libelles": {
+        "fr": "yaourt",
+        "en": "yogurt",
+        "es": "yogur",
+        "it": "yogurt",
+        "de": "Joghurt",
+        "pt": "iogurte",
+        "hi": "योगर्ट",
+        "ar": "زبادي",
+        "zh": "優格",
+        "ja": "ヨーグルト"
+      },
+      "alias": {
+        "fr": ["yoghourt", "yogourt"],
+        "en": ["yoghurt", "zabadi", "yaghurt"],
+        "es": ["yogurt", "yogourt", "yoghourt"],
+        "de": ["Jogurt"],
+        "hi": ["दही"],
+        "ar": ["لبن زبادي", "روب", "خاثر", "لبن"],
+        "zh": ["酸奶"],
+        "ja": ["タラグ"]
+      }
+    },
     "Q133205": {
       "libelles": {
         "fr": "Fenugrec",
@@ -404,6 +770,63 @@
           "フェネグリーク",
           "胡廬巴"
         ]
+      }
+    },
+    "Q13360268": {
+      "libelles": {
+        "fr": "chou chinois",
+        "en": "Napa cabbage",
+        "es": "col china",
+        "it": "Cavolo di Pechino",
+        "de": "Chinakohl",
+        "pt": "Brassica rapa subsp. pekinensis",
+        "ar": "برند (ملفوف)",
+        "zh": "大白菜",
+        "ja": "ハクサイ"
+      },
+      "alias": {
+        "fr": ["pe-tsaï"],
+        "en": [
+          "Brassica rapa subsp. pekinensis",
+          "Pe tsay",
+          "petsai",
+          "pe-tsai",
+          "Chinese cabbage",
+          "Chinese leaf",
+          "wombok"
+        ],
+        "es": ["Brassica rapa pekinensis", "pechay"],
+        "it": ["Brassica rapa pekinensis"],
+        "de": [
+          "Brassica rapa subsp. pekinensis",
+          "Brassica rapa subsp. glabra",
+          "Brassica pekinensis (Loureiro) Ruprecht",
+          "Japankohl",
+          "Pekingkohl",
+          "Schantungkohl",
+          "Selleriekohl"
+        ],
+        "zh": ["白菜", "菘", "菘菜", "結球白菜", "包心白菜"],
+        "ja": ["白菜"]
+      }
+    },
+    "Q134152": {
+      "libelles": {
+        "fr": "pain de mie",
+        "en": "pan loaf",
+        "es": "pan de molde",
+        "it": "pancarré",
+        "de": "Backformbrot",
+        "pt": "pão de forma",
+        "hi": "कटा हुआ ब्रेड",
+        "zh": "長條麵包",
+        "ja": "食パン"
+      },
+      "alias": {
+        "it": ["pane in cassetta"],
+        "pt": ["pão-de-forma"],
+        "zh": ["長條吐司"],
+        "ja": ["角食", "パンローフ"]
       }
     },
     "Q134283": {
@@ -503,6 +926,94 @@
         "ja": ["花薄荷", "ハナハッカ"]
       }
     },
+    "Q1365891": {
+      "libelles": {
+        "fr": "cornichon",
+        "en": "pickled cucumber",
+        "es": "pepinillo",
+        "it": "cetrioli sottaceto",
+        "de": "Gewürzgurke",
+        "pt": "Picles",
+        "hi": "ककड़ी अचार",
+        "ar": "خيار مخلل",
+        "zh": "醃黃瓜",
+        "ja": "きゅうりピクルス"
+      },
+      "alias": {
+        "fr": ["condiment"],
+        "en": ["cucumber pickle", "pickle", "cornichon", "gherkin"],
+        "es": ["Pepinillos"],
+        "de": ["Essiggurke", "Essiggurkerl", "Cornichons", "Spreewaldgurke"],
+        "ar": ["قثاء مخلل"],
+        "zh": ["腌黄瓜"],
+        "ja": ["きゅうりの漬物", "コルニッション"]
+      }
+    },
+    "Q14088": {
+      "libelles": {
+        "fr": "mozzarella",
+        "en": "mozzarella",
+        "es": "mozzarella",
+        "it": "mozzarella",
+        "de": "Mozzarella",
+        "pt": "mozarela",
+        "hi": "मोत्सारेल्ला",
+        "ar": "موتزاريلا",
+        "zh": "莫薩里拉芝士",
+        "ja": "モッツァレッラ"
+      },
+      "alias": {
+        "en": ["mozzarella cheese", "Cookbook:Mozzarella Cheese"],
+        "es": [
+          "queso mozzarella",
+          "queso muzzarella",
+          "Artes culinarias/Ingredientes/Queso mozzarella"
+        ],
+        "it": ["Mozzarella Tradizionale STG"],
+        "de": ["Fior di latte"],
+        "pt": ["mozzarella", "muçarela", "mussarela"],
+        "ja": ["モッツァレラ", "モッツァレラ・チーズ"]
+      }
+    },
+    "Q1415859": {
+      "libelles": {
+        "fr": "cuisson à la vapeur",
+        "en": "steaming",
+        "es": "cocción al vapor",
+        "it": "cottura a vapore",
+        "de": "Dämpfen",
+        "hi": "भाप से पकाना",
+        "ar": "تبخير",
+        "zh": "蒸",
+        "ja": "蒸し"
+      },
+      "alias": {
+        "fr": ["cuisson a la vapeur"],
+        "es": ["coccion al vapor", "cocina al vapor", "al vapor", "cocinado al vapor"],
+        "it": ["cucina al vapore", "cotto al vapore"],
+        "zh": ["清蒸"],
+        "ja": ["蒸し物", "蒸し料理"]
+      }
+    },
+    "Q14458220": {
+      "libelles": {
+        "fr": "fraise",
+        "en": "strawberry",
+        "es": "fresa",
+        "it": "fragola",
+        "de": "Erdbeere",
+        "pt": "morango",
+        "ar": "فراولة",
+        "zh": "草莓",
+        "ja": "イチゴ"
+      },
+      "alias": {
+        "en": ["strawberries"],
+        "es": ["frutilla"],
+        "ar": ["فريز"],
+        "ja": ["ストロベリー", "いちご", "苺", "莓", "イチゴの実"]
+      }
+    },
     "Q14624": {
       "libelles": {
         "fr": "garam masala",
@@ -519,6 +1030,28 @@
       "alias": {
         "ar": ["قرم مصالحة", "گرم مصالحه"],
         "ja": ["ガラムマサーラー"]
+      }
+    },
+    "Q14625808": {
+      "libelles": {
+        "fr": "cardamome",
+        "en": "cardamom",
+        "es": "cardamomo",
+        "it": "cardamomo",
+        "de": "Kardamom",
+        "pt": "cardamomo",
+        "hi": "इलायची",
+        "ar": "هيل",
+        "zh": "豆蔻",
+        "ja": "カルダモン"
+      },
+      "alias": {
+        "en": ["cardamom seeds", "cardamon", "cardamum", "ground cadamom"],
+        "es": ["Elettaria cardamomum"],
+        "it": ["Elettaria cardamomum"],
+        "pt": ["Elletaria cardamomum"],
+        "hi": ["इलायची के दाने", "इलायची उपज करने वाले पौधे"],
+        "ar": ["بذور الهيل", "حب الهال"]
       }
     },
     "Q147651": {
@@ -607,6 +1140,22 @@
         "ja": ["タイム"]
       }
     },
+    "Q14959225": {
+      "libelles": {
+        "fr": "pistache",
+        "en": "pistachio nut",
+        "it": "pistacchio",
+        "de": "Pistazie",
+        "zh": "開心果",
+        "ja": "ピスタチオ・ナッツ"
+      },
+      "alias": {
+        "fr": ["noix de pistache"],
+        "en": ["pistacio", "pistachio"],
+        "zh": ["阿月渾子實"],
+        "ja": ["ピスタチオ", "阿月渾子", "あげつこんし"]
+      }
+    },
     "Q1499073": {
       "libelles": {
         "fr": "double concentré de tomates",
@@ -622,6 +1171,56 @@
       "alias": {
         "fr": ["pâte de tomates", "concentré de tomates"],
         "de": ["Tomatenpulpe", "Paradeismark", "Tomatenpüree", "Tomatenpaste"]
+      }
+    },
+    "Q15062992": {
+      "libelles": {
+        "fr": "haricot noir",
+        "en": "black turtle bean",
+        "es": "frijol negro",
+        "it": "fagiolo nero",
+        "pt": "Feijão preto",
+        "ar": "فاصولياء سوداء",
+        "zh": "黑龜豆",
+        "ja": "黒いんげん豆"
+      },
+      "alias": {
+        "fr": ["haricot tortue"],
+        "en": ["black bean", "black beans"],
+        "es": ["caraota"],
+        "zh": ["黑眉豆"],
+        "ja": ["ブラックビーン", "ブラック・タートル・ビーン"]
+      }
+    },
+    "Q1517781": {
+      "libelles": {
+        "fr": "crevette",
+        "en": "shrimp",
+        "es": "gamba",
+        "it": "gamberetto",
+        "de": "Garnele",
+        "pt": "camarão",
+        "ar": "جمبري",
+        "zh": "虾",
+        "ja": "エビ"
+      },
+      "alias": {
+        "fr": ["chevrette"],
+        "en": ["prawn"],
+        "de": [
+          "Shrimp",
+          "Schrimps",
+          "Crevette",
+          "Krevette",
+          "Krevetten",
+          "Garnelen",
+          "Crevetten",
+          "Shrimps",
+          "Schrimp",
+          "Penaeus"
+        ],
+        "zh": ["蝦", "虾头", "海虾", "海蝦"],
+        "ja": ["海老", "蝦", "蛯"]
       }
     },
     "Q1548030": {
@@ -659,10 +1258,79 @@
           "pimenton"
         ],
         "it": ["peperone dolce"],
-        "de": ["Bell Pepper", "Blockpaprika"],
+        "de": ["Blockpaprika", "Süßpaprika"],
         "pt": ["pimentão"],
         "zh": ["甜椒", "柿子椒", "灯笼椒", "青椒"],
         "ja": ["パプリカ"]
+      }
+    },
+    "Q155922": {
+      "libelles": {
+        "fr": "Parmigiano Reggiano",
+        "en": "Parmesan",
+        "es": "queso parmesano",
+        "it": "Parmigiano-Reggiano",
+        "de": "Parmesan",
+        "pt": "Parmesão",
+        "ar": "بارميجانو ريجانو",
+        "zh": "帕馬森乾酪",
+        "ja": "パルミジャーノ・レッジャーノ"
+      },
+      "alias": {
+        "fr": [
+          "parmesan",
+          "Parmiggiano Reggiano DOP",
+          "Parmigiano Reggiano DOP",
+          "parmesan reggien"
+        ],
+        "en": ["Parmesan cheese", "Parmigiano-Reggiano", "Parmigiano Reggiano", "Parmigiano"],
+        "es": ["Parmesano", "Parmigiano Reggiano", "Reggiano"],
+        "it": ["Parmigiano Reggiano", "Parmigiano"],
+        "de": ["Parmesankäse", "Parmigiano Reggiano", "Parmigiano-Reggiano", "Parmigiano"],
+        "pt": ["Parmigiano Reggiano", "Parmigiano-Reggiano", "Queijo parmesão"],
+        "ar": ["بارميجيانو ريجيانو", "بارميجانو", "باراميزان"],
+        "zh": ["巴馬臣芝士", "帕爾梅森乳酪", "巴馬乾酪"],
+        "ja": ["パルメザン"]
+      }
+    },
+    "Q15622897": {
+      "libelles": {
+        "fr": "girofle",
+        "en": "clove",
+        "es": "clavos de olor",
+        "it": "chiodo di garofano",
+        "de": "Nelke",
+        "pt": "cravo",
+        "ar": "قرنفل",
+        "zh": "丁香",
+        "ja": "丁子"
+      },
+      "alias": {
+        "en": ["Caryophylli Flos", "clove flower", "cloves"],
+        "de": ["Nelken"],
+        "pt": ["cravo-da-índia", "cravo-da-índia-aromático"],
+        "ar": ["عويدي", "العويدي", "مسمار عويدي"],
+        "ja": ["チョウジ"]
+      }
+    },
+    "Q15660894": {
+      "libelles": {
+        "fr": "tortilla",
+        "en": "corn tortilla",
+        "es": "Tortilla de maíz",
+        "it": "tortilla",
+        "de": "Tortilla",
+        "pt": "Tortilla",
+        "ar": "تُرتِيَّة الذرة",
+        "zh": "墨西哥玉米薄饼",
+        "ja": "トルティーヤ"
+      },
+      "alias": {
+        "en": ["tortilla de maíz", "tortillas"],
+        "es": ["Tortilla de maiz", "pablo emilio escobar"],
+        "it": ["Tortillas"],
+        "ar": ["تورتيا الذرة", "تورتيا الذرى", "تورتيللا الذرة"],
+        "ja": ["トルティージャ", "コーントルティーヤ"]
       }
     },
     "Q16530385": {
@@ -686,6 +1354,51 @@
         "ja": ["悪魔の糞", "アサフェティダ"]
       }
     },
+    "Q165437": {
+      "libelles": {
+        "fr": "betterave",
+        "en": "beet",
+        "es": "remolacha",
+        "it": "barbabietola",
+        "de": "Rote Bete",
+        "pt": "beterraba",
+        "hi": "चुकंदर",
+        "ar": "شمندر",
+        "zh": "甜菜頭",
+        "ja": "テーブルビート"
+      },
+      "alias": {
+        "fr": ["Beta vulgaris subsp. rapacea var. conditiva"],
+        "en": [
+          "table beet",
+          "garden beet",
+          "red beet",
+          "Beetroot",
+          "beetroot",
+          "Beta vulgaris subsp. vulgaris Conditiva Group"
+        ],
+        "es": ["Beta vulgaris subsp. rapacea var. conditiva"],
+        "it": ["Beta vulgaris subsp. rapacea var. conditiva"],
+        "de": [
+          "Rahne",
+          "Rande",
+          "Rohnen",
+          "Beta vulgaris subsp. rapacea var. conditiva",
+          "Gelbe Bete",
+          "Beete",
+          "Rosa Bete",
+          "Rote Rübe",
+          "Rote Beete",
+          "Beta vulgaris subsp. vulgaris var. conditiva",
+          "Roude Rahna",
+          "Salatrunkel",
+          "Rätech",
+          "Salatrübe"
+        ],
+        "ar": ["بنجر المائدة"],
+        "ja": ["食用ビート", "火焔菜", "スヴョークラ"]
+      }
+    },
     "Q16641308": {
       "libelles": {
         "en": "green chili",
@@ -701,9 +1414,308 @@
         ]
       }
     },
+    "Q170486": {
+      "libelles": {
+        "fr": "jambon",
+        "en": "ham",
+        "es": "jamón",
+        "it": "prosciutto",
+        "de": "Schinken",
+        "pt": "presunto",
+        "hi": "हैम",
+        "ar": "هام",
+        "zh": "火腿",
+        "ja": "ハム"
+      },
+      "alias": {
+        "es": ["Jamon", "Pernil", "Jamones"],
+        "de": [
+          "Hinterschinken",
+          "Schinkenimitat",
+          "Vorderschinken",
+          "Formvorderschinken",
+          "Nussschinken",
+          "gekochter Schinken",
+          "Schweineschinken"
+        ],
+        "pt": ["Jimão", "Fiambre"],
+        "ar": ["Ham", "جمبون", "الجمبون"],
+        "ja": ["シンケン", "臘干", "生ハム", "ボンレスハム"]
+      }
+    },
+    "Q1760637": {
+      "libelles": {
+        "fr": "anis étoilé",
+        "en": "star anise",
+        "it": "anice stellato",
+        "de": "Sternanis",
+        "ar": "يانسون نجمي",
+        "zh": "八角",
+        "ja": "八角"
+      },
+      "alias": {
+        "fr": ["badiane chinoise"],
+        "en": ["staranise", "badiam"],
+        "de": ["Stern-Anis"],
+        "zh": ["大料"],
+        "ja": ["スターアニス"]
+      }
+    },
     "Q1772919": {
       "libelles": {
         "en": "Sambal oelek"
+      },
+      "alias": {}
+    },
+    "Q177378": {
+      "libelles": {
+        "fr": "tofu",
+        "en": "tofu",
+        "es": "tofu",
+        "it": "tofu",
+        "de": "Tofu",
+        "pt": "tofu",
+        "hi": "टोफ़ू",
+        "ar": "توفو",
+        "zh": "豆腐",
+        "ja": "豆腐"
+      },
+      "alias": {
+        "fr": ["Pâte de soja", "Tōfu", "Yudofu", "Doufu", "Tofou", "fromage de soja"],
+        "en": [
+          "bean curd",
+          "beancurd",
+          "doufu",
+          "dòufu",
+          "dubu",
+          "soya curd",
+          "soy bean curd",
+          "awara",
+          "soybean curd",
+          "soybeans",
+          "silken tofu"
+        ],
+        "es": ["toufu", "tōfu", "tofú", "queso de soja", "doufu", "tocua"],
+        "it": ["tōfu"],
+        "de": [
+          "Dofu",
+          "Sojaprodukt",
+          "Sojaquark",
+          "Doufu",
+          "Bohnenquark",
+          "Tōfu",
+          "Schwammtofu",
+          "Dubu",
+          "Bohnenkäse",
+          "Seidentofu"
+        ],
+        "pt": ["Kit para tofu", "Tōfu"],
+        "hi": ["टोफू"],
+        "ar": ["دوفو", "التوفو"],
+        "zh": ["鹵水豆腐", "卤水豆腐", "黑豆腐"],
+        "ja": ["とうふ", "豆富", "豆府", "豆冨"]
+      }
+    },
+    "Q178143": {
+      "libelles": {
+        "fr": "ketchup",
+        "en": "ketchup",
+        "es": "kétchup",
+        "it": "ketchup",
+        "de": "Ketchup",
+        "pt": "ketchup",
+        "hi": "केचप",
+        "ar": "كتشب",
+        "zh": "番茄醬",
+        "ja": "ケチャップ"
+      },
+      "alias": {
+        "fr": ["le ketchup"],
+        "en": ["catsup", "tomato ketchup", "Sos Coch", "Catchup"],
+        "es": ["catsup", "cátsup", "salsa cátsup", "ketchup", "salsa catsup"],
+        "de": ["Ketschup", "Tomatenketchup"],
+        "pt": ["catchupe", "catchup"],
+        "ar": [
+          "كيتشب",
+          "صلصة الطماطم",
+          "الكاتشاب",
+          "كامخ",
+          "الكاتشب",
+          "الكاتيشب",
+          "كاتشب",
+          "صالصة"
+        ],
+        "zh": ["茄醬", "蕃茄醬", "柑仔蜜醬", "柑仔得醬"],
+        "ja": ["トマトケチャップ"]
+      }
+    },
+    "Q179254": {
+      "libelles": {
+        "fr": "gélatine",
+        "en": "gelatin",
+        "es": "gelatina",
+        "it": "gelatina animale",
+        "de": "Gelatine",
+        "pt": "gelatina",
+        "hi": "जिलेटिन",
+        "ar": "جيلاتين",
+        "zh": "明膠",
+        "ja": "ゼラチン"
+      },
+      "alias": {
+        "fr": ["Gelatine", "Gélatine de porc", "E428", "9000-70-8"],
+        "en": ["Gelatine"],
+        "es": ["E 441", "E-441", "Gelatinosa", "Grenetina", "Gelatinoso"],
+        "it": ["gelatina"],
+        "de": ["Speisegelatine", "Gelatinpulver", "Gelatinieren"],
+        "zh": ["明膠粉", "吉利丁", "魚膠片", "魚膠粉", "魚膠", "明膠片", "吉利丁粉"],
+        "ja": ["にかわみず", "ニカワ", "膠", "ゲラチン", "ゼラチンスポンジ", "にかわ"]
+      }
+    },
+    "Q179731": {
+      "libelles": {
+        "fr": "bicarbonate de sodium",
+        "en": "sodium bicarbonate",
+        "es": "bicarbonato de sodio",
+        "it": "bicarbonato di sodio",
+        "de": "Natriumhydrogencarbonat",
+        "pt": "bicarbonato de sódio",
+        "hi": "सोडियम बाईकार्बोनेट",
+        "ar": "بيكربونات الصوديوم",
+        "zh": "碳酸氢钠",
+        "ja": "炭酸水素ナトリウム"
+      },
+      "alias": {
+        "fr": [
+          "Bicarbonate De Soude",
+          "Hydrogénocarbonate de sodium",
+          "Monohydrogénocarbonate de sodium",
+          "Carbonate acide de sodium",
+          "carbonate monosodique",
+          "carbonate acide de sodium",
+          "bicarbonate de soude"
+        ],
+        "en": [
+          "sodium hydrogencarbonate",
+          "baking soda",
+          "monosodium carbonate",
+          "bicarbonate of soda",
+          "carbonic acid monosodium salt",
+          "sodium hydrogen carbonate",
+          "sodium acid carbonate",
+          "soda mint"
+        ],
+        "es": [
+          "Hidrogenotrioxocarbonato (IV) de sodio",
+          "Carbonato acido de sodio",
+          "Carbonato ácido de sodio",
+          "Bicarbonato sodico",
+          "Hidrogenocarbonato de sodio",
+          "Hidrogeno carbonato de sodio",
+          "Bicarbonato sódico"
+        ],
+        "it": ["carbonato acido di sodio", "idrogenocarbonato di sodio"],
+        "de": [
+          "Bullrich-Salz",
+          "Kaiser-Natron",
+          "Kaisernatron",
+          "Speisenatron",
+          "Speisesoda",
+          "Natriumhydrogenkarbonat",
+          "Natriumbicarbonat",
+          "Natriumbikarbonat",
+          "Doppeltkohlensaures Natron",
+          "Bullrichsalz",
+          "Natron",
+          "neter",
+          "nitrum",
+          "Backsoda"
+        ],
+        "hi": [
+          "मीठा सोडा",
+          "क्षारातु द्व्यंगारीय",
+          "सोडियम हाइड्रोजन कार्बोनेट",
+          "बेकिंग सोडा",
+          "खाने का सोडा"
+        ],
+        "ar": ["بيكربونات صوديوم", "كيكة تمر"],
+        "zh": ["蘇打粉", "碳酸氫鈉", "小苏打", "小蘇打", "小蘇打粉"],
+        "ja": ["ビカ", "重炭酸ナトリウム", "重炭酸ソーダ", "ベーキングソーダ", "重曹"]
+      }
+    },
+    "Q1807269": {
+      "libelles": {
+        "fr": "poireau",
+        "en": "leek",
+        "es": "puerro",
+        "it": "porro",
+        "de": "Lauch",
+        "pt": "alho-porro",
+        "hi": "हरा प्याज",
+        "ar": "كراث",
+        "zh": "韭葱",
+        "ja": "リーキ"
+      },
+      "alias": {
+        "fr": ["Allium porrum", "Poireaux", "poireau baguette", "poireau primeur"],
+        "en": ["leeks"],
+        "es": [
+          "Allium porrum",
+          "Alium porrum",
+          "Allium ampeloprasum var porrum",
+          "ajo macho",
+          "ajos porros",
+          "puerros"
+        ],
+        "de": [
+          "Allium porrum",
+          "Porree",
+          "Winterlauch",
+          "Welschzwiebel",
+          "Gemeiner Lauch",
+          "Spanischer Lauch",
+          "Fleischlauch",
+          "Porrei"
+        ],
+        "pt": [
+          "Alho porro",
+          "Alho-francês",
+          "Alho francês",
+          "Allium porrum",
+          "Allium ampeloprasum porrum",
+          "Alho-macho",
+          "Alho macho",
+          "Porro",
+          "Porro-bravo",
+          "Porro bravo",
+          "Porro-hortense",
+          "Porro hortense"
+        ],
+        "ar": ["كرات"],
+        "ja": [
+          "ポロネギ",
+          "セイヨウネギ",
+          "セイヨウニラネギ",
+          "西洋ネギ",
+          "西洋ニラネギ",
+          "ニラネギ",
+          "西洋ねぎ",
+          "ポロねぎ"
+        ]
+      }
+    },
+    "Q181570": {
+      "libelles": {
+        "fr": "al dente",
+        "en": "al dente",
+        "es": "Al dente",
+        "it": "al dente",
+        "de": "Al dente",
+        "pt": "al dente",
+        "hi": "अल देन्ते",
+        "ar": "الدينتي",
+        "zh": "彈牙",
+        "ja": "アルデンテ"
       },
       "alias": {}
     },
@@ -726,6 +1738,93 @@
         "hi": ["किडनी बीन्स", "Phaseolus vulgaris"],
         "ar": ["فاصولياء الكلى"],
         "ja": ["赤インゲン豆", "赤いんげん豆", "金時豆"]
+      }
+    },
+    "Q1827": {
+      "libelles": {
+        "fr": "vin rouge",
+        "en": "red wine",
+        "es": "vino tinto",
+        "it": "vino rosso",
+        "de": "Rotwein",
+        "pt": "vinho tinto",
+        "ar": "نبيذ أحمر",
+        "zh": "红葡萄酒",
+        "ja": "赤ワイン"
+      },
+      "alias": {
+        "fr": ["vin rouge"],
+        "en": ["🍷", "red wine"],
+        "es": ["vino tinto"],
+        "it": ["rosso"],
+        "de": ["Rotwein"],
+        "ar": ["باذق"],
+        "zh": ["紅酒"],
+        "ja": ["赤葡萄酒"]
+      }
+    },
+    "Q18341850": {
+      "libelles": {
+        "fr": "mortier et pilon",
+        "en": "mortar and pestle",
+        "es": "mortero y dornillo",
+        "it": "mortaio e pestello",
+        "de": "Mörser und Stößel",
+        "pt": "almofariz",
+        "hi": "ओखली और मूसल",
+        "ar": "هاون ومدقة",
+        "zh": "研缽和研杵",
+        "ja": "乳棒と乳鉢"
+      },
+      "alias": {
+        "en": ["mortars & pestle"],
+        "es": [
+          "dornajo",
+          "cuenco",
+          "hortera (recipiente)",
+          "escudilla",
+          "batea",
+          "gamella",
+          "gaveta"
+        ],
+        "de": ["Mörser und Pistill"],
+        "ar": ["مهراس"],
+        "zh": ["杵臼"],
+        "ja": ["クロック"]
+      }
+    },
+    "Q1849012": {
+      "libelles": {
+        "fr": "Vinaigre de riz",
+        "en": "rice vinegar",
+        "es": "vinagre de arroz",
+        "it": "aceto di riso",
+        "de": "Reisessig",
+        "zh": "米醋",
+        "ja": "米酢"
+      },
+      "alias": {
+        "es": ["Komezu", "Vinagre negro"],
+        "ja": ["香酢", "香醋"]
+      }
+    },
+    "Q1866347": {
+      "libelles": {
+        "fr": "pâte phyllo",
+        "en": "phyllo",
+        "es": "masa filo",
+        "it": "pasta fillo",
+        "de": "Blätterteig",
+        "pt": "massa filo",
+        "ar": "رقائق عجين",
+        "zh": "菲洛酥皮",
+        "ja": "フィロ生地"
+      },
+      "alias": {
+        "fr": ["pâte filo", "phyllo", "filo"],
+        "en": ["filo", "Phyllo", "phyllo dough"],
+        "zh": ["尤甫卡"],
+        "ja": ["フィロ", "ユフカ"]
       }
     },
     "Q188387": {
@@ -775,6 +1874,76 @@
           "Anchois Européen"
         ],
         "ja": ["欧羅巴片口鰯", "アンチョビー"]
+      }
+    },
+    "Q18966": {
+      "libelles": {
+        "fr": "maïs doux",
+        "en": "Zea mays Saccharata Group",
+        "es": "maíz dulce",
+        "it": "Zea mays Saccharata Group",
+        "de": "Zuckermais",
+        "pt": "Zea mays Saccharata Group",
+        "ar": "ذرة شامية حلوة",
+        "zh": "甜玉米"
+      },
+      "alias": {
+        "fr": ["Mais doux"],
+        "en": ["pole corn", "sugar corn", "sweet corn"],
+        "es": ["Maiz dulce"],
+        "it": ["mais dolce"],
+        "de": ["Süssmais", "Süßmais", "Zea mays saccharata"],
+        "ar": ["الذرة الحلوة", "الذرة الشامية الحلوة", "ذرة حلوة"]
+      }
+    },
+    "Q191768": {
+      "libelles": {
+        "fr": "viande de porc",
+        "en": "pork",
+        "es": "carne de cerdo",
+        "it": "carne di maiale",
+        "de": "Schweinefleisch",
+        "pt": "carne de porco",
+        "hi": "सुअर का मांस",
+        "ar": "لحم خنزير",
+        "zh": "豬肉",
+        "ja": "豚肉"
+      },
+      "alias": {
+        "fr": ["viande de cochon", "porc (viande)"],
+        "en": ["pigmeat", "pig meat", "pork meat"],
+        "es": ["carne de puerco", "carne porcina", "carne de porcino"],
+        "it": ["carne di porco", "carne suina", "suino", "porco", "maiale"],
+        "de": ["Schwein"],
+        "pt": ["Carne suína"],
+        "ar": ["بورك", "لحم الخنزير"],
+        "zh": ["猪肉", "猪前腿肉"],
+        "ja": ["ブタ肉", "ポーク"]
+      }
+    },
+    "Q192628": {
+      "libelles": {
+        "fr": "viande bovine",
+        "en": "beef",
+        "es": "carne de res",
+        "it": "manzo",
+        "de": "Rindfleisch",
+        "pt": "carne bovina",
+        "hi": "गाय का मांस",
+        "ar": "لحم بقري",
+        "zh": "牛肉",
+        "ja": "牛肉"
+      },
+      "alias": {
+        "fr": ["viande de bœuf", "viande de vache", "viande de taureau", "bœuf (viande)"],
+        "en": ["bovine meat", "cow meat", "bull meat", "Bos taurus as food", "cattle meat"],
+        "es": ["carne bovina"],
+        "it": ["carne di manzo"],
+        "de": ["Rind"],
+        "pt": ["carne de boi", "carne de vaca"],
+        "ar": ["لحوم الأبقار"],
+        "zh": ["黄牛肉"],
+        "ja": ["牛食", "みすじ", "国産牛", "ビーフ"]
       }
     },
     "Q193498": {
@@ -830,6 +1999,72 @@
         "ja": ["シャロット"]
       }
     },
+    "Q194632": {
+      "libelles": {
+        "fr": "Guanciale",
+        "en": "guanciale",
+        "es": "Guanciale",
+        "it": "guanciale",
+        "de": "Guanciale",
+        "pt": "Guanciale",
+        "hi": "ग्वांचाले",
+        "ar": "غونجالة",
+        "zh": "風乾豬面頰肉",
+        "ja": "グアンチャーレ"
+      },
+      "alias": {
+        "it": ["guanciale di maiale"]
+      }
+    },
+    "Q1963621": {
+      "libelles": {
+        "fr": "Piment de la Jamaïque",
+        "en": "allspice",
+        "es": "Pimenta dioica",
+        "it": "Pimenta dioica",
+        "de": "Piment",
+        "pt": "Pimenta dioica",
+        "hi": "ऑलस्पाइस",
+        "ja": "オールスパイス"
+      },
+      "alias": {
+        "fr": ["Pimenta dioica"],
+        "en": ["Jamaica pepper"],
+        "it": ["Pimento"],
+        "de": ["Nelkenpfeffer"],
+        "pt": ["Pimenta da jamaica"]
+      }
+    },
+    "Q20019": {
+      "libelles": {
+        "fr": "macaroni",
+        "en": "macaroni",
+        "es": "macarrón",
+        "it": "maccheroni",
+        "de": "Makkaroni",
+        "pt": "macarrão",
+        "hi": "मैकरोनी",
+        "ar": "ماكاروني",
+        "zh": "通心粉",
+        "ja": "マカロニ"
+      },
+      "alias": {
+        "en": ["Macaroni"],
+        "es": ["macarron"],
+        "de": ["Röhrennudeln"],
+        "ar": [
+          "مكرونه",
+          "مكرونة",
+          "المعكرونة",
+          "المكرونة",
+          "مقرونة",
+          "معكرونة الريحان",
+          "معكرونة الجمبري",
+          "اسباجتي الجمبري",
+          "اسباجتي الريحان"
+        ]
+      }
+    },
     "Q20026": {
       "libelles": {
         "fr": "spaghetti",
@@ -848,6 +2083,22 @@
         "de": ["Spa­get­ti"],
         "pt": ["macarronete"],
         "ja": ["スパゲティー", "スパゲッティー", "スパゲティ"]
+      }
+    },
+    "Q201565": {
+      "libelles": {
+        "fr": "nori",
+        "en": "nori",
+        "es": "nori",
+        "it": "nori",
+        "de": "Nori",
+        "pt": "Nori",
+        "ar": "نوري",
+        "zh": "海苔",
+        "ja": "海苔"
+      },
+      "alias": {
+        "zh": ["紫菜"]
       }
     },
     "Q20638126": {
@@ -885,6 +2136,49 @@
         "en": ["ground turmeric", "powdered turmeric", "turmeric powder"]
       }
     },
+    "Q208021": {
+      "libelles": {
+        "fr": "noix",
+        "en": "walnut",
+        "es": "nuez",
+        "it": "noce",
+        "de": "Walnuss",
+        "pt": "noz",
+        "hi": "अखरोट",
+        "ar": "جوز",
+        "zh": "胡桃",
+        "ja": "クルミ"
+      },
+      "alias": {
+        "en": ["Juglans regia"],
+        "de": ["Walnüsse"],
+        "pt": ["nozes"],
+        "ar": ["عين جمل", "الجوز", "عين الجمل"],
+        "zh": ["核桃", "胡桃木"],
+        "ja": ["胡桃"]
+      }
+    },
+    "Q208364": {
+      "libelles": {
+        "fr": "wok",
+        "en": "wok",
+        "es": "wok",
+        "it": "wok",
+        "de": "Wok",
+        "pt": "wok",
+        "hi": "वोक",
+        "ar": "مقلاة صينية",
+        "zh": "炒鍋",
+        "ja": "中華鍋"
+      },
+      "alias": {
+        "fr": ["carrail"],
+        "es": ["Guò", "Guo"],
+        "pt": ["Uoque"],
+        "zh": ["鑊仔", "鑊"],
+        "ja": ["北京鍋", "広東鍋", "ウォックフライパン"]
+      }
+    },
     "Q20856764": {
       "libelles": {
         "fr": "graine de coriandre",
@@ -904,6 +2198,88 @@
         "zh": ["香菜籽"]
       }
     },
+    "Q209889": {
+      "libelles": {
+        "fr": "mascarpone",
+        "en": "mascarpone",
+        "es": "mascarpone",
+        "it": "mascarpone",
+        "de": "Mascarpone",
+        "pt": "mascarpone",
+        "ar": "ماسكربوني",
+        "zh": "马斯卡邦尼奶酪",
+        "ja": "マスカルポーネ"
+      },
+      "alias": {
+        "fr": ["crème mascarpone"],
+        "en": ["Mascarpone cream"],
+        "es": ["qrema mascarpone", "queso mascaone"],
+        "de": ["Mascarino"],
+        "ar": ["ماسكاربوني"],
+        "zh": ["馬斯卡彭"],
+        "ja": [
+          "マスケルポーネチーズ",
+          "マスカポーネチーズ",
+          "マスカポーネ",
+          "マスカルポーネチーズ",
+          "マスケルポーネ"
+        ]
+      }
+    },
+    "Q209974": {
+      "libelles": {
+        "fr": "sauce béchamel",
+        "en": "béchamel",
+        "es": "bechamel",
+        "it": "Besciamella",
+        "de": "Béchamelsauce",
+        "pt": "molho béchamel",
+        "hi": "बेशामेल",
+        "ar": "صلصة البشاميل",
+        "zh": "白汁",
+        "ja": "ベシャメルソース"
+      },
+      "alias": {
+        "fr": ["sauces béchamel", "sauce bechamel", "sauce béchamelle"],
+        "en": ["white sauce", "bechamel sauce", "béchamel"],
+        "es": ["Salsa béchamel", "Salsa bechamel", "Besciamella", "Béchamel", "Besamel"],
+        "it": ["Louis de Bechamel", "Balsamella (Artusi)"],
+        "de": [
+          "Milchsoße",
+          "Béchamelsoße",
+          "Milchsauce",
+          "Sauce Béchamel",
+          "Bechamelsauce",
+          "Bechamel",
+          "Bechàmel",
+          "Bechamelsoße"
+        ],
+        "pt": ["Béchamel"],
+        "zh": ["白醬", "貝夏媚醬"],
+        "ja": ["ソース・ブランシュ"]
+      }
+    },
+    "Q211340": {
+      "libelles": {
+        "fr": "pain pita",
+        "en": "pita",
+        "es": "pita",
+        "it": "Pita",
+        "de": "Pita",
+        "pt": "pita",
+        "hi": "पीता",
+        "ar": "خبز عربي",
+        "zh": "皮塔饼",
+        "ja": "ピタ"
+      },
+      "alias": {
+        "en": ["pita bread", "Syrian bread", "Palestinian bread", "pitta", "Greek bread"],
+        "es": ["Pan pita", "Pan de pita"],
+        "pt": ["Pão pita", "Pão sírio"],
+        "ar": ["خبز البيتة", "خبز البيتا"],
+        "ja": ["ピタパン"]
+      }
+    },
     "Q21156930": {
       "libelles": {
         "fr": "pois chiche",
@@ -921,6 +2297,49 @@
         "es": ["garbanzos", "arvejas"],
         "de": ["Kichererbsen"],
         "ja": ["ヒヨコマメ", "ヒヨコ豆"]
+      }
+    },
+    "Q212317": {
+      "libelles": {
+        "fr": "huile de sésame",
+        "en": "sesame oil",
+        "es": "aceite de sésamo",
+        "it": "olio di semi di sesamo",
+        "de": "Sesamöl",
+        "pt": "Óleo de gergelim",
+        "hi": "तिल का तेल",
+        "ar": "زيت السمسم",
+        "zh": "芝麻油",
+        "ja": "ごま油"
+      },
+      "alias": {
+        "fr": ["8008-74-0", "huile de sesame"],
+        "es": ["aceite de ajónjoli", "aceite de anjolí"],
+        "it": ["olio di sesamo"],
+        "ar": ["السيرج", "الشيرج", "الحل"],
+        "zh": ["蘭膏"],
+        "ja": ["ゴマ油", "胡麻油", "ごまあぶら", "ごまゆ", "セサミ・オイル"]
+      }
+    },
+    "Q212933": {
+      "libelles": {
+        "fr": "pignon de pin",
+        "en": "pine nut",
+        "es": "Piñón",
+        "it": "pinolo",
+        "de": "Pinienkern",
+        "pt": "pinhão",
+        "ar": "حبوب الصنوبر",
+        "zh": "松子",
+        "ja": "松の実"
+      },
+      "alias": {
+        "fr": ["Noix de pin", "Pignons de pin"],
+        "en": ["pignoli", "piñon nut"],
+        "es": ["Piñones", "Pinones", "Piñon", "Pinón", "Pinon"],
+        "de": ["Pignole", "Pinienkerne", "Pinoli"],
+        "pt": ["Pinolis", "Pinhões", "Snubar", "Pinhole"],
+        "zh": ["松仁", "松子仁", "松仁子"]
       }
     },
     "Q21546392": {
@@ -944,6 +2363,29 @@
         "zh": ["蒜"]
       }
     },
+    "Q217525": {
+      "libelles": {
+        "fr": "cheddar",
+        "en": "Cheddar cheese",
+        "es": "queso Cheddar",
+        "it": "cheddar",
+        "de": "Cheddar",
+        "pt": "cheddar",
+        "ar": "جبنة تشيدر",
+        "zh": "車打芝士",
+        "ja": "チェダー・チーズ"
+      },
+      "alias": {
+        "fr": ["Cheddar cheese", "fromage Cheddar"],
+        "en": ["cheddar"],
+        "es": ["Cheddar", "West Country Farmhouse Cheddar"],
+        "it": ["formaggio cheddar"],
+        "de": ["Cheddarkäse"],
+        "ar": ["تشيدر", "التشيدر", "جبن تشدر"],
+        "zh": ["切達乾酪", "切達起司", "切達乳酪"],
+        "ja": ["チェダーチーズ", "チェダー"]
+      }
+    },
     "Q2249305": {
       "libelles": {
         "fr": "farine de blé",
@@ -962,6 +2404,43 @@
         "en": ["refined wheat flour", "white flour"],
         "it": ["farina di frumento"],
         "ja": ["メリケン粉", "うどん粉"]
+      }
+    },
+    "Q227690": {
+      "libelles": {
+        "fr": "Agaricus bisporus",
+        "en": "Agaricus bisporus",
+        "es": "Agaricus bisporus",
+        "it": "Agaricus bisporus",
+        "de": "Zucht-Champignon",
+        "pt": "Champignon",
+        "hi": "श्वेत बटन खुम्ब",
+        "ar": "غاريقون ثنائي البوغ",
+        "zh": "雙孢蘑菇",
+        "ja": "マッシュルーム"
+      },
+      "alias": {
+        "fr": ["champignon de Paris", "agaric bispore", "champignon blanc"],
+        "en": [
+          "champignon",
+          "portobello mushroom",
+          "portabella mushroom",
+          "portobella mushroom",
+          "cremini",
+          "crimini",
+          "cultivated mushroom",
+          "button mushroom",
+          "Mushroom, crimini"
+        ],
+        "es": ["champiñón común", "champiñón de París"],
+        "it": ["champignon"],
+        "de": [
+          "Zweisporiger Champignon",
+          "Agaricus bisporus",
+          "Zuchtchampignon",
+          "Kulturchampignon"
+        ],
+        "zh": ["二孢蘑菇", "双孢蘑菇", "纽扣蘑菇", "口蘑"]
       }
     },
     "Q22915010": {
@@ -1047,6 +2526,78 @@
         ]
       }
     },
+    "Q2346039": {
+      "libelles": {
+        "fr": "thon",
+        "en": "Thunnus",
+        "es": "Thunus",
+        "it": "tonno",
+        "de": "Thunfische",
+        "pt": "Atum",
+        "ar": "تونة",
+        "zh": "金枪鱼属",
+        "ja": "マグロ"
+      },
+      "alias": {
+        "fr": ["Thunnus", "thons"],
+        "en": [
+          "tuna",
+          "tunafish",
+          "tuna fish",
+          "tunas",
+          "tuna fishes",
+          "tunafishes",
+          "tunny",
+          "tunnies"
+        ],
+        "es": ["atunes", "atún"],
+        "it": ["Thunnus"],
+        "ar": [
+          "تونة (طعام)",
+          "سمك التونا",
+          "التونا",
+          "تونة (سمك)",
+          "تونا",
+          "التونة",
+          "التون",
+          "التونة الحمراء",
+          "تن"
+        ],
+        "ja": ["鮪", "黒漫魚", "金鎗魚", "眞黒", "𩻩", "マグロ属"]
+      }
+    },
+    "Q235169": {
+      "libelles": {
+        "fr": "miso",
+        "en": "miso",
+        "es": "Miso",
+        "it": "miso",
+        "de": "Miso",
+        "pt": "missô",
+        "ar": "ميسو",
+        "zh": "味噌",
+        "ja": "味噌"
+      },
+      "alias": {
+        "fr": ["Misso"],
+        "en": ["Soya paste", "Soybean paste"],
+        "pt": ["Missô"],
+        "zh": ["面豉", "麵豉"],
+        "ja": [
+          "麦味噌",
+          "米味噌",
+          "調合みそ",
+          "ミソ",
+          "豆みそ",
+          "調合味噌",
+          "みそ",
+          "米みそ",
+          "液みそ",
+          "豆味噌",
+          "麦みそ"
+        ]
+      }
+    },
     "Q2354397": {
       "libelles": {
         "en": "kecap manis",
@@ -1098,6 +2649,47 @@
         "de": ["Boulghour", "Bulghur", "Burghul", "‏برغل‎", "burġul", "Weizengrütze"],
         "ar": ["بُرْغُل"],
         "ja": ["ブルグール", "ブルグァ"]
+      }
+    },
+    "Q25434": {
+      "libelles": {
+        "fr": "safran",
+        "en": "saffron",
+        "es": "azafrán",
+        "it": "zafferano",
+        "de": "Safran",
+        "pt": "açafrão",
+        "hi": "केसर",
+        "ar": "زعفران",
+        "zh": "番紅花",
+        "ja": "サフラン"
+      },
+      "alias": {
+        "fr": ["Safran cultivé"],
+        "es": ["Azafranal", "Azafranado", "Azafranero", "Azafran", "Azafranar"],
+        "ar": ["الزعفران"],
+        "zh": ["藏红花", "蕃紅花", "西紅花", "西藏红花", "藏紅花", "西红花"],
+        "ja": ["番紅花", "バンコウカ"]
+      }
+    },
+    "Q259642": {
+      "libelles": {
+        "fr": "quark",
+        "en": "quark",
+        "es": "queso quark",
+        "it": "quark",
+        "de": "Quark",
+        "pt": "quark",
+        "hi": "छाना",
+        "ar": "كوارك",
+        "zh": "夸克干酪",
+        "ja": "クワルク"
+      },
+      "alias": {
+        "fr": ["toraq", "tvaroh", "tvoroh", "tvarog", "fromage fermier", "fromage frais"],
+        "en": ["сир", "торак", "тварох"],
+        "de": ["Weißkäse", "Speisequark"],
+        "ja": ["クアルク", "クォーク (チーズ)", "ドイツのチーズ", "白チーズ"]
       }
     },
     "Q26006": {
@@ -1184,6 +2776,129 @@
         "pt": ["vara de arames", "batedor de varas"]
       }
     },
+    "Q263588": {
+      "libelles": {
+        "fr": "pocher",
+        "en": "poaching",
+        "es": "escalfado",
+        "it": "cottura in camicia",
+        "de": "Pochieren",
+        "pt": "escalfamento",
+        "ar": "سلق",
+        "zh": "低温水煮",
+        "ja": "水煮"
+      },
+      "alias": {
+        "pt": ["Escalfamento", "Escalfar"],
+        "ar": ["سمط", "بوتشنج"]
+      }
+    },
+    "Q26686": {
+      "libelles": {
+        "fr": "aneth",
+        "en": "Anethum graveolens",
+        "es": "Anethum graveolens",
+        "it": "Anethum graveolens",
+        "de": "Dill",
+        "pt": "Endro",
+        "hi": "सोआ",
+        "ar": "شبت",
+        "zh": "蒔蘿",
+        "ja": "イノンド"
+      },
+      "alias": {
+        "fr": ["Aneth Odorant", "Anethum graveolens", "Fenouil bâtard"],
+        "en": ["dill"],
+        "es": [
+          "Peucedanum sowa",
+          "Eneldo",
+          "Anetaverón",
+          "Abezon domestico",
+          "Aneldo",
+          "Avezon doméstico",
+          "Avezón doméstico",
+          "Abezon doméstico",
+          "Avezón domestico",
+          "Neeneldo",
+          "Avezon domestico",
+          "Abeson",
+          "Eneldo viscoso",
+          "Abezón domestico",
+          "Anega",
+          "Anetaveron",
+          "Hinojo fétido",
+          "Anella",
+          "Ferula marathrophylla",
+          "Peucedanum graveolens",
+          "Anethum sowa",
+          "Abezón doméstico",
+          "Hinojo hediondo",
+          "Abesón",
+          "Hinojo fetido",
+          "Peucedanum anethum"
+        ],
+        "it": ["aneto"],
+        "de": ["Dille", "Dillöl", "Anethum graveolens", "Gurkenkraut", "Dillkraut"],
+        "pt": ["Aneto", "Anethum graveolens"],
+        "ar": ["الشبت"],
+        "zh": [
+          "蒔蘿屬",
+          "莳萝",
+          "洋茴香",
+          "野茴香",
+          "土茴香",
+          "香叶天竹葵",
+          "莳萝子",
+          "香叶天竺葵",
+          "香叶",
+          "莳萝苗"
+        ],
+        "ja": ["ディル", "蒔蘿"]
+      }
+    },
+    "Q26811": {
+      "libelles": {
+        "fr": "Carvi",
+        "en": "Carum carvi",
+        "es": "Carum carvi",
+        "it": "Carum carvi",
+        "de": "Echter Kümmel",
+        "pt": "Alcaravia",
+        "hi": "शाहजीरा",
+        "ar": "كروياء",
+        "zh": "葛縷子",
+        "ja": "キャラウェイ"
+      },
+      "alias": {
+        "fr": ["Cumin des prés", "Graine de carvi", "Caraway", "Carum carvi", "carvi"],
+        "en": ["caraway plant", "wild caraway", "caraway", "Persian cumin", "meridian fennel"],
+        "es": [
+          "Alcaravea",
+          "Carvía",
+          "Carvi",
+          "Caros",
+          "Carvia",
+          "Carum rosellum",
+          "Carum gracile",
+          "Hinojo de prado",
+          "Alcarravea",
+          "Alcaravia",
+          "Comino de prado",
+          "Alcarovea",
+          "Alcarabaca",
+          "Bunium carvi",
+          "Alcorobea",
+          "Alcarahueya",
+          "Comino de prados"
+        ],
+        "it": ["carvi", "cumino dei prati", "cumino tedesco"],
+        "de": ["Wiesenkümmel", "Wiesen-Kümmel", "Carum carvi"],
+        "pt": ["Alcarávia", "Carum carvi"],
+        "ar": ["كراوية", "كمون أرمني", "كوريا", "كروية"],
+        "zh": ["藏茴香", "细葛缕子", "青海防风", "茴香", "黄蒿"],
+        "ja": ["姫茴香", "ヒメウイキョウ"]
+      }
+    },
     "Q271997": {
       "libelles": {
         "fr": "autocuiseur",
@@ -1217,6 +2932,23 @@
         "ja": ["圧力釜"]
       }
     },
+    "Q2735883": {
+      "libelles": {
+        "fr": "concombre",
+        "en": "cucumber",
+        "es": "pepino",
+        "it": "cetriolo",
+        "de": "Gurke",
+        "ar": "الخيار",
+        "zh": "黄瓜",
+        "ja": "キュウリ"
+      },
+      "alias": {
+        "en": ["cucumbers", "cuke"],
+        "zh": ["拍黄瓜"],
+        "ja": ["きゅうり"]
+      }
+    },
     "Q275068": {
       "libelles": {
         "fr": "bouillon",
@@ -1237,6 +2969,64 @@
         "pt": ["Caldo"],
         "ar": ["بويون", "شربه"],
         "ja": ["だし", "ブロス", "ブロード"]
+      }
+    },
+    "Q2763698": {
+      "libelles": {
+        "fr": "sésame",
+        "en": "Sesamum indicum",
+        "es": "sésamo",
+        "it": "Sesamum indicum",
+        "de": "Sesam",
+        "pt": "Gergelim",
+        "hi": "तिल",
+        "ar": "سمسم",
+        "zh": "芝麻",
+        "ja": "ゴマ"
+      },
+      "alias": {
+        "en": ["sesame plant", "Sim sim", "sesame"],
+        "es": ["Sesamum indicum", "sesamo", "anjolí", "ajonjolí"],
+        "it": ["Sesamo"],
+        "zh": ["脂麻", "油麻", "胡蔴", "脂蔴", "芝蔴", "黑芝麻", "胡麻"],
+        "ja": ["胡麻"]
+      }
+    },
+    "Q277628": {
+      "libelles": {
+        "fr": "chocolat noir",
+        "en": "dark chocolate",
+        "es": "chocolate amargo",
+        "it": "cioccolato fondente",
+        "de": "Bitterschokolade",
+        "pt": "chocolate amargo",
+        "hi": "डार्क चॉकलेट",
+        "ar": "شوكولاتة داكنة",
+        "zh": "黑巧克力",
+        "ja": "ビターチョコレート"
+      },
+      "alias": {
+        "en": ["black chocolate"],
+        "de": ["Schwarze Schokolade", "dunkle Schokolade", "Zartbitterschokolade"],
+        "pt": ["chocolate negro", "chocolate puro"],
+        "ja": ["ダークチョコレート", "高カカオチョコレート"]
+      }
+    },
+    "Q279034": {
+      "libelles": {
+        "fr": "kirsch",
+        "en": "kirsch",
+        "es": "Kirsch",
+        "it": "kirsch",
+        "de": "Kirschwasser",
+        "pt": "Kirsch",
+        "zh": "櫻桃白蘭地",
+        "ja": "キルシュヴァッサー"
+      },
+      "alias": {
+        "en": ["Kirschwasser"],
+        "it": ["kirschwasser", "spirito di ciliegia"],
+        "ja": ["キルシュワッサー"]
       }
     },
     "Q27938": {
@@ -1312,6 +3102,141 @@
         ]
       }
     },
+    "Q28165": {
+      "libelles": {
+        "fr": "cannelle",
+        "en": "cinnamon",
+        "es": "canela",
+        "it": "cannella",
+        "de": "Zimt",
+        "pt": "canela",
+        "hi": "दालचीनी",
+        "ar": "قرفة",
+        "zh": "肉桂",
+        "ja": "シナモン"
+      },
+      "alias": {
+        "en": ["canel", "canella"],
+        "es": [
+          "Te de canela",
+          "Canela",
+          "Té de canela",
+          "Arbol de la canela",
+          "Laurus cinnamomum",
+          "Cinnamomum zeylanicum",
+          "Árbol de la Canela",
+          "Cinamono",
+          "Camphora mauritiana"
+        ],
+        "it": ["Cinnamomum verum", "cinnamomo", "Cinnamomum zeylanicum", "cssia cinese"],
+        "de": ["Kaneel"],
+        "pt": ["Cinnamomum zeylanicum"],
+        "ar": [
+          "الدارصيني على الحقيقة",
+          "القرفه",
+          "القرفة السيلانية",
+          "دارصيني على الحقيقة",
+          "قرفه",
+          "دارصيني الصين",
+          "القرفة",
+          "قرفة سيلانية",
+          "دار صيني",
+          "دارسين",
+          "سليخة"
+        ],
+        "zh": ["香桂", "官桂", "川桂"],
+        "ja": ["ケイヒ", "日桂", "ケイシ", "肉桂", "ニッキ", "桂皮"]
+      }
+    },
+    "Q28458380": {
+      "libelles": {
+        "en": "nam phrik phao",
+        "ja": "ナムプリックパオ"
+      },
+      "alias": {}
+    },
+    "Q29221": {
+      "libelles": {
+        "fr": "pâte feuilletée",
+        "en": "puff pastry",
+        "es": "hojaldre",
+        "it": "pasta sfoglia",
+        "de": "Blätterteig",
+        "pt": "massa folhada",
+        "ar": "عجينة منتفخة",
+        "zh": "酥皮",
+        "ja": "パフパストリー"
+      },
+      "alias": {
+        "fr": ["pate feuilletee", "pâtes feuilletées"],
+        "en": ["puff paste"],
+        "es": ["Artes culinarias/Recetas/Hojaldre", "Hojaldre"],
+        "de": ["Feuilletage"],
+        "pt": ["Massa-folhada"],
+        "ar": ["عجينة مورقة", "باف بيستري"],
+        "ja": [
+          "パフ・ペイストリー",
+          "パート・フィユテ",
+          "パフペストリー",
+          "折パイ生地",
+          "パート・フォイユテ"
+        ]
+      }
+    },
+    "Q29476": {
+      "libelles": {
+        "fr": "levure chimique",
+        "en": "baking powder",
+        "es": "gasificante",
+        "it": "lievito chimico",
+        "de": "Backpulver",
+        "pt": "levedura química",
+        "hi": "बेकिंग पाउडर",
+        "ar": "ذرور الخبز",
+        "zh": "复配膨松剂",
+        "ja": "ベーキングパウダー"
+      },
+      "alias": {
+        "fr": ["Poudre à lever", "Poudre à pâte", "Agent de levuration"],
+        "es": ["Levadura quimica", "Polvo para hornear", "Polvo de hornear"],
+        "de": ["Backin"],
+        "pt": ["Fermento químico"],
+        "ar": ["كيكة تمر"],
+        "zh": ["泡打粉", "发酵粉", "发粉"],
+        "ja": ["脹粉", "ふくらし粉", "膨らし粉"]
+      }
+    },
+    "Q2987371": {
+      "libelles": {
+        "fr": "haricot vert",
+        "en": "green bean",
+        "es": "judía verde",
+        "it": "fagiolino",
+        "de": "grüne Bohne",
+        "pt": "feijão-verde",
+        "hi": "green been",
+        "ar": "الفاصوليا الخضراء",
+        "zh": "豆角",
+        "ja": "サヤインゲン"
+      },
+      "alias": {
+        "en": ["string bean", "snap bean", "filet bean", "fine bean", "french green bean"],
+        "es": [
+          "frijolitos",
+          "frijolitos verdes",
+          "habichuelas",
+          "vainitas",
+          "chauchas",
+          "porotos verdes",
+          "judias verdes",
+          "Sítao",
+          "ejote"
+        ],
+        "it": ["fagiolo mangiatutto", "tegolina", "cornetto", "fagiolini"],
+        "de": ["Stangenbohnen", "Keniabohnen", "Prinzessinnenbohnen"],
+        "pt": ["vagem"]
+      }
+    },
     "Q3073413": {
       "libelles": {
         "fr": "basilic thaï",
@@ -1329,6 +3254,60 @@
         "it": ["Ocimum basilicum var.thyrsiflora"],
         "zh": ["泰國羅勒"],
         "ja": ["タイバジリコ"]
+      }
+    },
+    "Q3088324": {
+      "libelles": {
+        "fr": "fromage en grains",
+        "en": "cheese curds",
+        "es": "queso en grano",
+        "it": "fiocchi di latte",
+        "de": "Cheese curds",
+        "ar": "حبوب الجبنة",
+        "zh": "奶酪凝块",
+        "ja": "チーズカード"
+      },
+      "alias": {
+        "fr": ["Scouic scouic", "Skouic skouic"],
+        "es": ["Fromage en grains", "Cheese curds", "Queso en granos"]
+      }
+    },
+    "Q3089784": {
+      "libelles": {
+        "fr": "pétrissage",
+        "en": "kneading",
+        "es": "amasado",
+        "it": "impastare",
+        "de": "Kneten",
+        "ar": "عجن"
+      },
+      "alias": {
+        "fr": ["petrissage", "pétrir"]
+      }
+    },
+    "Q3094709": {
+      "libelles": {
+        "fr": "galette de riz",
+        "en": "bánh tráng",
+        "es": "bánh tráng",
+        "de": "Bánh tráng",
+        "pt": "Banh trang",
+        "hi": "बान्ह ट्रांग",
+        "ar": "ورق الأرز (غذاء)",
+        "zh": "餅𣴣",
+        "ja": "バインチャン"
+      },
+      "alias": {
+        "fr": ["Galettes de riz"],
+        "en": [
+          "bánh đa nem",
+          "rice paper wrappers",
+          "rice crepes",
+          "rice wafers",
+          "nem wrappers",
+          "banh trang"
+        ],
+        "ja": ["バインダー"]
       }
     },
     "Q3127593": {
@@ -1352,6 +3331,58 @@
         "ar": ["البابريكا", "ببريكة", "الببريكة"],
         "zh": ["烟熏红椒"],
         "ja": ["パプリカパウダー"]
+      }
+    },
+    "Q321342": {
+      "libelles": {
+        "fr": "oreille de Judas",
+        "en": "Auricularia auricula-judae",
+        "es": "Auricularia auricula-judae",
+        "it": "Auricularia auricula-judae",
+        "de": "Judasohr",
+        "pt": "Auricularia auricula-judae",
+        "ar": "أذن يهوذا",
+        "zh": "欧洲黑木耳"
+      },
+      "alias": {
+        "fr": ["Auricularia auricula-judae", "Champignon noir"],
+        "en": [
+          "wood ear",
+          "Jew's ear",
+          "jelly ear",
+          "ear fungus",
+          "common ear fungus",
+          "black wood ear",
+          "Wood Ear"
+        ],
+        "it": ["Auricularia auricula", "cuore profumato", "orecchio di Giuda"],
+        "de": [
+          "Mu Err",
+          "Wolkenohrenpilz",
+          "Holunderschwamm",
+          "Mu-Err-Pilz",
+          "Mu-Err",
+          "Auricularia auricula-judae",
+          "Ohrlappenpilz",
+          "Holzohr",
+          "Mu-Err-Pilze"
+        ],
+        "zh": ["犹大木耳"]
+      }
+    },
+    "Q3217888": {
+      "libelles": {
+        "fr": "lardon",
+        "en": "lardon",
+        "es": "Lardon",
+        "it": "lardello",
+        "de": "Speckwürfel",
+        "zh": "培根丁",
+        "ja": "ラードン"
+      },
+      "alias": {
+        "en": ["lardoon"],
+        "ja": ["ラルドン"]
       }
     },
     "Q3229775": {
@@ -1382,6 +3413,174 @@
         "ja": "ギー"
       },
       "alias": {}
+    },
+    "Q3242685": {
+      "libelles": {
+        "fr": "Soja noir salé",
+        "en": "douchi",
+        "es": "Douchi",
+        "it": "douchi",
+        "de": "Black bean sauce",
+        "ar": "فول الصويا الاسود المخمر",
+        "zh": "豆豉",
+        "ja": "豆豉"
+      },
+      "alias": {
+        "fr": ["douchi"],
+        "en": [
+          "salted black beans",
+          "tochi",
+          "fermented black soybeans",
+          "Chinese fermented black beans"
+        ],
+        "es": ["Dòuchi", "Dòuchǐ", "Douchǐ"],
+        "zh": ["幽菽", "蔭豉", "嗜"],
+        "ja": ["トウチ"]
+      }
+    },
+    "Q3273096": {
+      "libelles": {
+        "fr": "Doubanjiang",
+        "en": "doubanjiang",
+        "es": "Doubanjiang",
+        "de": "Chilli Bohnen Sauce",
+        "ar": "دوبانجيانغ",
+        "zh": "豆瓣醬",
+        "ja": "豆板醤"
+      },
+      "alias": {
+        "es": ["Dou ban jiang"],
+        "de": ["Toban Djan"],
+        "zh": ["豆瓣"],
+        "ja": ["トウバンジャン", "豆板醬", "豆瓣醤", "豆瓣醬"]
+      }
+    },
+    "Q3377275": {
+      "libelles": {
+        "fr": "petit pois",
+        "en": "Green pea",
+        "es": "guisante verde",
+        "it": "piselli verde",
+        "de": "grüne Erbse",
+        "pt": "Pisum sativum subsp. sativum",
+        "ja": "グリーンピース"
+      },
+      "alias": {
+        "fr": [
+          "Petit-Pois",
+          "Petits pois",
+          "Petit-pois",
+          "Pisum sativum sativum",
+          "Pois cultivé",
+          "pois vert"
+        ],
+        "en": ["Pisum sativum sativum", "Pisum sativum subsp. sativum"],
+        "es": ["Pisum sativum sativum", "bisalto"],
+        "it": ["Pisum sativum sativum"],
+        "de": ["Pisum sativum subsp. sativum"],
+        "ja": ["アオエンドウ"]
+      }
+    },
+    "Q33913": {
+      "libelles": {
+        "fr": "Cymbopogon citratus",
+        "en": "Cymbopogon citratus",
+        "es": "Cymbopogon citratus",
+        "it": "Cymbopogon citratus",
+        "de": "Cymbopogon citratus",
+        "pt": "capim-limão",
+        "hi": "लेमन ग्रास",
+        "ar": "إذخر ليموني",
+        "zh": "柠檬草",
+        "ja": "レモングラス"
+      },
+      "alias": {
+        "fr": [
+          "citronnelle",
+          "verveine des Indes",
+          "herbe citronnée",
+          "citronnelle indienne",
+          "lemongrass"
+        ],
+        "en": ["lemongrass"],
+        "es": [
+          "Andropogon nardus subsp ceriferus",
+          "Malojillo",
+          "Andropogon roxburghii",
+          "Caña santa",
+          "Cymbopogon nardus subvar citratus",
+          "Caña de limon",
+          "Cana de limon",
+          "Andropogon citratus",
+          "Hierba limon",
+          "Cana de limón",
+          "Caña de limón",
+          "Andropogon nardus subsp. ceriferus",
+          "Hierba limón",
+          "Andropogon cerifer",
+          "Limonaria",
+          "Cana santa",
+          "Andropogon citriodorum",
+          "Andropogon schoenanthus",
+          "Cymbopogon nardus subvar. citratus"
+        ],
+        "de": ["Zitronengras"],
+        "pt": [
+          "Capim limão",
+          "Chá de príncipe",
+          "Palha de camelo",
+          "Andropogon ceriferus",
+          "Chá de estrada",
+          "Capim-cidrilho",
+          "Belgata",
+          "Belgate",
+          "Chá-de-príncipe",
+          "Cymbopogon nardus citratus",
+          "Palha-de-camelo",
+          "Capim cidró",
+          "Chá do gabão",
+          "Chá-de-estrada",
+          "Cymbopogom citratus",
+          "Capim membeca",
+          "Andropogon schoenanthus",
+          "Cymbopogon citratus",
+          "Andropogon citriodorum",
+          "Andropogon nardus ceriferus",
+          "Andropogon roxburghii",
+          "Capim catinga",
+          "Capim cidrão",
+          "Capim-catinga",
+          "Chá-do-gabão",
+          "Capim-membeca",
+          "Andropogon nardus",
+          "Andropogon citratus",
+          "Capim-cidrão",
+          "Capim cidrilho"
+        ],
+        "zh": ["香茅", "柠檬茅", "香矛草", "风茅"]
+      }
+    },
+    "Q3393961": {
+      "libelles": {
+        "fr": "amidon de maïs",
+        "en": "corn starch",
+        "es": "maicena",
+        "it": "amido di mais",
+        "de": "Maisstärke",
+        "pt": "amido de milho",
+        "hi": "मकई का आटा",
+        "ar": "نشا الذرة",
+        "zh": "玉米澱粉",
+        "ja": "コーンスターチ"
+      },
+      "alias": {
+        "fr": ["Maïzena", "fécule de maïs"],
+        "en": ["cornstarch", "maize starch"],
+        "it": ["maizena"],
+        "de": ["Speisestärke"],
+        "ar": ["دقيق الذرة"],
+        "zh": ["玉米淀粉"]
+      }
     },
     "Q3406628": {
       "libelles": {
@@ -1459,6 +3658,22 @@
         "ja": ["牛酪", "無塩バター"]
       }
     },
+    "Q3556748": {
+      "libelles": {
+        "fr": "viande de lapin",
+        "en": "rabbit meat",
+        "es": "Carne de conejo",
+        "it": "carne di coniglio",
+        "de": "Kaninchenfleisch",
+        "zh": "兔肉",
+        "ja": "ウサギ肉"
+      },
+      "alias": {
+        "fr": ["lapin (viande)"],
+        "en": ["Rabbit"],
+        "de": ["Kaninchen"]
+      }
+    },
     "Q35625": {
       "libelles": {
         "fr": "gingembre",
@@ -1492,6 +3707,23 @@
         ],
         "zh": ["姜", "姜叶"],
         "ja": ["しょうが", "生姜", "カンキョウ", "ショウキョウ", "薑", "生薑", "乾姜", "谷中生姜"]
+      }
+    },
+    "Q3621199": {
+      "libelles": {
+        "fr": "cacahuète",
+        "en": "peanut",
+        "es": "maní",
+        "it": "arachide",
+        "de": "Erdnuss",
+        "zh": "花生",
+        "ja": "ピーナッツ"
+      },
+      "alias": {
+        "it": ["nocciolina americana", "spagnolette", "nocciolina", "seme di arachide", "bagigi"],
+        "de": ["Erdnüsse"],
+        "zh": ["长生果", "花生米"],
+        "ja": ["南京豆", "ナンキンマメ", "落花生", "ラッカセイ"]
       }
     },
     "Q37937": {
@@ -1733,6 +3965,208 @@
         "ja": ["メボウキ", "バジリコ"]
       }
     },
+    "Q3916957": {
+      "libelles": {
+        "fr": "navet",
+        "en": "turnip",
+        "es": "nabo",
+        "it": "rapa",
+        "de": "Speiserübe",
+        "pt": "nabo",
+        "hi": "शलजम",
+        "ar": "لفت",
+        "zh": "芜菁",
+        "ja": "カブ"
+      },
+      "alias": {
+        "en": ["white turnip", "summer turnip", "neep"],
+        "es": ["Brassica rapa rapa mado", "rábano blanco", "berza", "naba", "raba"],
+        "de": ["Rübe"],
+        "ar": ["شلغم", "شلجم (نبات)", "اللفت"],
+        "zh": ["蔓菁"],
+        "ja": ["蕪"]
+      }
+    },
+    "Q41354": {
+      "libelles": {
+        "fr": "vinaigre",
+        "en": "vinegar",
+        "es": "vinagre",
+        "it": "aceto",
+        "de": "Essig",
+        "pt": "vinagre",
+        "hi": "सिरका",
+        "ar": "خل",
+        "zh": "醋",
+        "ja": "酢"
+      },
+      "alias": {
+        "fr": ["mère de vinaigre"],
+        "en": ["spirit of vinegar", "spirits of vinegar", "acetic acid"],
+        "es": ["vinagre de vino"],
+        "it": ["aceti"],
+        "de": [
+          "Orleansverfahren",
+          "Acetum",
+          "Orleans-Verfahren",
+          "Orléansverfahren",
+          "Essiggärung",
+          "Speiseessig",
+          "Schnellessigverfahren",
+          "Orléans-Verfahren"
+        ],
+        "hi": ["चुक्र"],
+        "ar": ["خلّ", "الخل"],
+        "zh": ["食醋", "米醋"],
+        "ja": ["ヴィネガー", "醸造酢", "お酢", "醋", "ビネガー", "りんご酢", "食酢"]
+      }
+    },
+    "Q41760": {
+      "libelles": {
+        "fr": "fermentation",
+        "en": "fermentation",
+        "es": "fermentación",
+        "it": "fermentazione",
+        "de": "Fermentation",
+        "pt": "fermentação",
+        "hi": "किण्वन",
+        "ar": "تخمر",
+        "zh": "发酵",
+        "ja": "発酵"
+      },
+      "alias": {
+        "fr": ["fermenté"],
+        "en": ["GO:0006113", "fermented"],
+        "es": [
+          "Fermentacion",
+          "Fermentador",
+          "Fermentaciones",
+          "Fermentativo",
+          "Fermentable",
+          "Metabolismo fermentativo",
+          "Fermentación anaerobia",
+          "Fermentar",
+          "Fermentacion anaerobia",
+          "Fermentado"
+        ],
+        "it": ["fermentazioni"],
+        "de": ["Fermentierung", "Fermentativ", "Fermentieren"],
+        "pt": ["Fermentacao", "Fermentada"],
+        "hi": ["किण्वित", "लैक्टिक अम्ल का निर्माण", "इथाइल अल्कोहल का निर्माण"],
+        "ar": ["التخمر", "تخمير"],
+        "zh": ["發酵食品", "醱酵", "發酵"],
+        "ja": [
+          "はっ酵",
+          "醗酵",
+          "醱酵",
+          "嫌気性発酵",
+          "ファーメンテイション",
+          "ファーメンテーション"
+        ]
+      }
+    },
+    "Q425902": {
+      "libelles": {
+        "fr": "annatto",
+        "en": "annatto",
+        "es": "achiote",
+        "it": "annatto",
+        "de": "Annatto",
+        "pt": "anato",
+        "ar": "أناتو",
+        "zh": "胭脂樹紅",
+        "ja": "アナトー"
+      },
+      "alias": {
+        "en": ["roucou", "achiote"],
+        "it": ["C24H28O4"],
+        "de": ["Achote", "Orlean", "E 160b", "Anatto", "E160b"],
+        "pt": ["anoto", "arnoto", "açafrão", "pó de urucum", "pó de urucu"],
+        "ja": ["アナトー色素"]
+      }
+    },
+    "Q44": {
+      "libelles": {
+        "fr": "bière",
+        "en": "beer",
+        "es": "cerveza",
+        "it": "birra",
+        "de": "Bier",
+        "pt": "cerveja",
+        "hi": "बियर",
+        "ar": "جعة",
+        "zh": "啤酒",
+        "ja": "ビール"
+      },
+      "alias": {
+        "en": ["brew", "Beers"],
+        "de": ["Gerstensaft"],
+        "ar": ["الجعة", "البيرة", "بيرة", "فقاع", "الفقاع"],
+        "zh": ["麥仔酒"],
+        "ja": ["麦酒", "ビヤ"]
+      }
+    },
+    "Q45989": {
+      "libelles": {
+        "fr": "chou frisé",
+        "en": "kale",
+        "es": "col rizada",
+        "it": "cavolo riccio",
+        "de": "Grünkohl",
+        "pt": "couve-de-folhas",
+        "hi": "एक प्रकार का गोभी",
+        "ar": "كرنب أجعد",
+        "zh": "羽衣甘藍",
+        "ja": "ケール"
+      },
+      "alias": {
+        "fr": ["borecole", "Chou kale", "Brassica oleracea L. var. viridis L."],
+        "en": ["borecole", "Brassica oleracea L. var. viridis L.", "Brassica oleracea L. Acephala"],
+        "es": [
+          "Brassica oleracea convar acephala var sabellica",
+          "Grunkohl",
+          "Col verde",
+          "Kale portuguesa",
+          "Col crespa"
+        ],
+        "de": [
+          "Sabellinischer Kohl",
+          "Hochkohl",
+          "Brassica oleracea var. sabellica",
+          "Lippische Palme",
+          "Strunkkohl",
+          "Federkohl",
+          "Brassica oleracea convar. acephala var. sabellica",
+          "Krauskohl",
+          "Oldenburger Palme",
+          "Friesenpalme",
+          "Friesische Palme",
+          "Winterkohl",
+          "Zierkohl"
+        ],
+        "ja": ["リョクヨウカンラン", "ハゴロモカンラン"]
+      }
+    },
+    "Q460570": {
+      "libelles": {
+        "fr": "Citron séché",
+        "en": "Black lime",
+        "es": "Loomi",
+        "it": "Limetta essiccata",
+        "de": "Loomi",
+        "pt": "Limão negro",
+        "ar": "ليمون أسود",
+        "zh": "干柠檬",
+        "ja": "乾燥ライム"
+      },
+      "alias": {
+        "fr": ["Lime séchée"],
+        "en": ["black lemon", "dried lime"],
+        "es": ["Limón negro", "Limon negro"],
+        "it": ["Lime nero", "Lime essiccato", "Limetta nera", "Black lime"],
+        "ja": ["干しレモン", "ブラックレモン", "干しライム", "ドライライム"]
+      }
+    },
     "Q465934": {
       "libelles": {
         "fr": "Combava",
@@ -1884,6 +4318,56 @@
         "de": ["Paprika rosenscharf"]
       }
     },
+    "Q5339237": {
+      "libelles": {
+        "fr": "courge",
+        "en": "gourd",
+        "es": "vegetales",
+        "it": "zucca ornamentale",
+        "pt": "Cuia",
+        "hi": "स्क्वैश",
+        "ar": "قرع",
+        "zh": "葫蘆",
+        "ja": "スクワッシュ"
+      },
+      "alias": {
+        "fr": ["Calebasse"],
+        "en": ["squash", "squash (plant)"],
+        "ja": ["カボチャ"]
+      }
+    },
+    "Q538296": {
+      "libelles": {
+        "fr": "Pancetta",
+        "en": "pancetta",
+        "es": "Pancetta",
+        "it": "pancetta",
+        "de": "Pancetta",
+        "pt": "Pancetta",
+        "ar": "بانشيتا",
+        "zh": "義式培根",
+        "ja": "パンチェッタ"
+      },
+      "alias": {
+        "zh": ["意大利烟肉", "意式烟肉", "潘切塔", "意式煙肉"],
+        "ja": ["生ベーコン"]
+      }
+    },
+    "Q543805": {
+      "libelles": {
+        "fr": "reblochon",
+        "en": "Reblochon",
+        "es": "Reblochon",
+        "it": "Reblochon",
+        "de": "Reblochon",
+        "hi": "रब्लोशों",
+        "zh": "勒布洛雄奶酪",
+        "ja": "ルブロション"
+      },
+      "alias": {
+        "fr": ["reblochon de Savoie"]
+      }
+    },
     "Q545985": {
       "libelles": {
         "fr": "sauce de poisson",
@@ -1983,6 +4467,43 @@
         "zh": ["扭豆", "三叶豆", "官渡豆"]
       }
     },
+    "Q633379": {
+      "libelles": {
+        "fr": "poisson blanc",
+        "en": "whitefish",
+        "es": "pescado blanco",
+        "it": "pesce bianco",
+        "de": "Magerfisch",
+        "ar": "سمك أبيض",
+        "zh": "白身鱼",
+        "ja": "白身魚"
+      },
+      "alias": {}
+    },
+    "Q643419": {
+      "libelles": {
+        "fr": "viande d'agneau",
+        "en": "lamb meat",
+        "es": "carne de cordero",
+        "it": "carne di agnello",
+        "de": "Lammfleisch",
+        "pt": "carne de cordeiro",
+        "hi": "भेड़ का बच्चा",
+        "ar": "لحم حَمَل",
+        "zh": "绵羊羔肉",
+        "ja": "ラム肉"
+      },
+      "alias": {
+        "fr": ["agneau de lait", "agneau (viande)"],
+        "en": ["lamb"],
+        "es": ["cordero"],
+        "it": ["abbacchio"],
+        "de": ["Lämmernes"],
+        "ar": ["حَمَل"],
+        "zh": ["羔羊肉"],
+        "ja": ["ラム"]
+      }
+    },
     "Q65522500": {
       "libelles": {
         "fr": "persil",
@@ -2029,6 +4550,27 @@
         "ja": ["コリアンダー", "パクチー"]
       }
     },
+    "Q658413": {
+      "libelles": {
+        "fr": "chapelure",
+        "en": "bread crumbs",
+        "es": "pan rallado",
+        "it": "pangrattato",
+        "de": "Paniermehl",
+        "pt": "pão ralado",
+        "ar": "بقسماط",
+        "zh": "麵包屑",
+        "ja": "パン粉"
+      },
+      "alias": {
+        "en": ["breadcrumbs"],
+        "es": ["pan molido"],
+        "de": ["Semmelmehl", "Weckmehl", "Mutschelmehl", "Semmelbrösel", "Panierbrot"],
+        "pt": ["Pão ralado"],
+        "ar": ["بشماط", "قرشلة", "فتات الخبز"],
+        "ja": ["クラム"]
+      }
+    },
     "Q67445480": {
       "libelles": {
         "en": "red lentil",
@@ -2036,6 +4578,184 @@
       },
       "alias": {
         "en": ["red lentils"]
+      }
+    },
+    "Q699637": {
+      "libelles": {
+        "fr": "Gochujang",
+        "en": "gochujang",
+        "es": "Gochujang",
+        "it": "Gochujang",
+        "de": "Gochujang",
+        "pt": "gochujang",
+        "ar": "غوتشوجانغ",
+        "zh": "苦椒醬",
+        "ja": "コチュジャン"
+      },
+      "alias": {
+        "fr": ["Kochujang", "Koch’ujang"],
+        "ja": ["苦椒醤", "苦椒醬", "コチジャン"]
+      }
+    },
+    "Q7224565": {
+      "libelles": {
+        "fr": "radis",
+        "en": "Raphanus sativus",
+        "es": "rábano",
+        "it": "ravanello",
+        "de": "Garten-Rettich",
+        "pt": "Rabanete",
+        "hi": "मूली",
+        "ar": "فجل",
+        "zh": "萝卜",
+        "ja": "ダイコン"
+      },
+      "alias": {
+        "fr": ["radis rose", "radis noir", "radis botte"],
+        "en": ["radish"],
+        "es": ["Raphanus sativus", "rabano"],
+        "it": ["Raphanus sativus"],
+        "de": ["Radieschen", "Raphanus sativus", "Rettich"],
+        "pt": ["Raphanus sativus"],
+        "ar": ["الفجل", "فجل حريف"],
+        "zh": [
+          "枯萝卜",
+          "莱菔缨",
+          "地骷髅",
+          "红萝卜",
+          "白萝卜",
+          "莱菔",
+          "莱菔子",
+          "蓝花子",
+          "大萝卜",
+          "莱菔叶"
+        ],
+        "ja": ["大根", "ラディッシュ"]
+      }
+    },
+    "Q7224757": {
+      "libelles": {
+        "fr": "radis blanc",
+        "en": "white radish",
+        "es": "rábano blanco",
+        "it": "ravanello cinese",
+        "de": "Winterrettich",
+        "pt": "Raphanus sativus subsp. acanthiformis",
+        "hi": "श्वेत मूली",
+        "ar": "فجل أبيض",
+        "zh": "白萝卜",
+        "ja": "白大根"
+      },
+      "alias": {
+        "en": [
+          "daikon",
+          "mooli",
+          "long white radish",
+          "Raphanus sativus var. longipinnatus",
+          "Raphanus sativus subsp. acanthiformis"
+        ],
+        "es": ["rábano chino", "rabano blanco", "rabano chino"],
+        "it": ["ravanello giapponese", "ravanello invernale"],
+        "de": ["Raphanus sativus Radish Group"],
+        "hi": ["मूली", "दाइकॉन"],
+        "zh": ["白蘿蔔"],
+        "ja": ["白ダイコン"]
+      }
+    },
+    "Q725668": {
+      "libelles": {
+        "fr": "marinade",
+        "en": "marinating",
+        "es": "marinado",
+        "it": "marinatura",
+        "de": "Marinieren",
+        "pt": "marinada",
+        "hi": "मैरिनेशन",
+        "ar": "تخليل",
+        "zh": "腌泡",
+        "ja": "マリネ"
+      },
+      "alias": {
+        "fr": ["mariner"],
+        "en": ["marination"],
+        "es": ["marinada", "marinar"],
+        "de": ["Marinadengewürz", "marinieren"],
+        "pt": ["marinar"],
+        "ar": ["تمليح", "تحميض", "نقع"],
+        "ja": ["マリナータ"]
+      }
+    },
+    "Q72827": {
+      "libelles": {
+        "fr": "saindoux",
+        "en": "lard",
+        "es": "manteca de cerdo",
+        "it": "strutto",
+        "de": "Schweineschmalz",
+        "pt": "banha",
+        "ar": "دهن الخنزير",
+        "zh": "豬油",
+        "ja": "ラード"
+      },
+      "alias": {
+        "fr": ["Adeps suillus"],
+        "es": ["unto de cerdo"],
+        "it": ["sugna"],
+        "de": ["Schmer", "Schweinsschmalz", "Fettbemme"],
+        "pt": ["gordura de porco", "banha de porco"],
+        "zh": ["彘油"],
+        "ja": ["背脂", "豚脂", "ラルド"]
+      }
+    },
+    "Q73185": {
+      "libelles": {
+        "fr": "caramélisation",
+        "en": "caramelization",
+        "es": "caramelización",
+        "it": "caramellizzazione",
+        "de": "Karamellisierung",
+        "pt": "caramelização",
+        "ar": "كرملة",
+        "zh": "焦糖化",
+        "ja": "キャラメル化"
+      },
+      "alias": {
+        "fr": ["caramélisés", "caramelisation"],
+        "es": ["caramelizar", "caramelizacion", "acaramelar"],
+        "zh": ["焦糖化作用", "焦糖反應"],
+        "ja": ["キャラメライゼーション", "カラメル化", "キャラメリゼ"]
+      }
+    },
+    "Q734727": {
+      "libelles": {
+        "fr": "galanga",
+        "en": "galangal",
+        "es": "galangal",
+        "it": "galanga",
+        "de": "Galgant",
+        "pt": "galanga",
+        "ar": "القولنجال",
+        "zh": "高良薑",
+        "ja": "ガランガル"
+      },
+      "alias": {}
+    },
+    "Q746427": {
+      "libelles": {
+        "fr": "Roux",
+        "en": "roux",
+        "es": "Roux",
+        "it": "roux",
+        "de": "Mehlschwitze",
+        "pt": "roux",
+        "hi": "रू",
+        "zh": "奶油炒麵糊",
+        "ja": "ルー"
+      },
+      "alias": {
+        "de": ["Einbrenne", "Einbrenn"],
+        "zh": ["乳酪麵粉糊"],
+        "ja": ["ルウ"]
       }
     },
     "Q7533": {
@@ -2064,6 +4784,55 @@
         "ar": ["كوسا", "كوسة", "كوسه"]
       }
     },
+    "Q756800": {
+      "libelles": {
+        "fr": "poivre du Sichuan",
+        "en": "Sichuan pepper",
+        "es": "pimienta de Sichuan",
+        "it": "pepe di Sichuan",
+        "de": "Szechuanpfeffer",
+        "pt": "Pimenta-de-sichuan",
+        "hi": "सिचुआन मिर्च",
+        "ar": "فلفل سشوان",
+        "zh": "四川花椒",
+        "ja": "花椒"
+      },
+      "alias": {
+        "fr": ["poivre de Sichuan"],
+        "en": ["Sichuan peppercorn", "Chinese coriander"],
+        "ja": ["華北山椒", "四川山椒"]
+      }
+    },
+    "Q76605": {
+      "libelles": {
+        "fr": "couscous",
+        "en": "couscous",
+        "es": "cuscús",
+        "it": "cuscus",
+        "de": "Couscous",
+        "pt": "cuscuz",
+        "hi": "कुसकुस",
+        "ar": "كسكسي",
+        "zh": "古斯米",
+        "ja": "クスクス"
+      },
+      "alias": {
+        "es": ["cous cous", "alcuzcuz", "alcuzcuzu", "couscous", "cous-cous", "cuscus"],
+        "it": ["Cous cous", "Cus cus", "Maftul", "Couscous", "Cuscus africano"],
+        "de": ["Hartweizengrieß", "Cous Cous"],
+        "pt": [
+          "Cuzcuz",
+          "Pão de milho",
+          "Cuscus",
+          "Cuscuz de côco",
+          "Cuscuz de coco",
+          "Receitas de cuscuz",
+          "Couscous"
+        ],
+        "ar": ["الكسكس", "كسكسو", "الكسكسي", "الكُسكُسي", "سكسو", "طْعَام", "بَرْبُوشَه"],
+        "zh": ["蒸粗麥粉"]
+      }
+    },
     "Q7802": {
       "libelles": {
         "fr": "pain",
@@ -2081,6 +4850,121 @@
         "en": ["bun", "breads", "buns"],
         "zh": ["面包", "麭"],
         "ja": ["フリェープ", "ブレッド"]
+      }
+    },
+    "Q7885904": {
+      "libelles": {
+        "fr": "noix de cajou",
+        "en": "cashew nut",
+        "es": "anacardo",
+        "it": "anacardo",
+        "de": "Cashewnuss",
+        "pt": "castanha de caju",
+        "ar": "كاجو",
+        "ja": "カシューナッツ"
+      },
+      "alias": {
+        "fr": ["anacarde", "cajou", "noix d'acajou", "chachou"],
+        "en": ["cashew"],
+        "es": [
+          "nuez de cajú",
+          "alcayoiba",
+          "cajueiro",
+          "castaña de cajú",
+          "cajuil",
+          "caujil",
+          "merey",
+          "nuez de la India",
+          "pajuil",
+          "marañón",
+          "nuez de caju"
+        ],
+        "it": ["mandorla d'anacardio", "nocciola d'anacardio"],
+        "de": [
+          "Cashewkern",
+          "Cashewnüsse",
+          "Kaschunuss",
+          "Acajounuss",
+          "Indische Mandel",
+          "Kaschufrucht"
+        ]
+      }
+    },
+    "Q80235": {
+      "libelles": {
+        "fr": "Tamarinier",
+        "en": "Tamarindus indica",
+        "es": "Tamarindus indica",
+        "it": "Tamarindus indica",
+        "de": "Tamarindenbaum",
+        "pt": "Tamarindus",
+        "hi": "इमली",
+        "ar": "تمر هندي",
+        "zh": "酸豆",
+        "ja": "タマリンド"
+      },
+      "alias": {
+        "fr": ["Tamarindus indica"],
+        "en": ["tamarind"],
+        "es": ["Tamarindo", "Tamarindus erythraea", "Tamarindus somalensis"],
+        "it": ["Tamarindo"],
+        "de": ["Tamarinden-Baum", "Tamarindus indica"],
+        "pt": [
+          "Tamarindo",
+          "Tamarindus indica",
+          "Ajagbaô",
+          "Tamarineiro",
+          "Ajabaô",
+          "Tamarindeiro"
+        ],
+        "ar": ["تمرهندي", "العرديب"],
+        "zh": [
+          "酸豆属",
+          "酸荚",
+          "亚森果",
+          "酸子",
+          "泰国甜角",
+          "印度枣",
+          "酸梅",
+          "酸梅树",
+          "老虎须",
+          "罗望子",
+          "酸角"
+        ],
+        "ja": ["チョウセンモダマ"]
+      }
+    },
+    "Q803889": {
+      "libelles": {
+        "fr": "bain-marie",
+        "en": "bain-marie",
+        "es": "baño María",
+        "it": "bagnomaria",
+        "de": "Bain-Marie",
+        "pt": "banho-maria",
+        "ar": "حمام مريم",
+        "zh": "水浴锅"
+      },
+      "alias": {
+        "fr": ["bain marie", "bain-Marie", "bain Marie"],
+        "en": ["double boiler"],
+        "es": [
+          "baño de María",
+          "bano maria",
+          "baño maria",
+          "baño maría",
+          "al baño maria",
+          "baño Maria",
+          "baño de Maria",
+          "bano Maria",
+          "bano María",
+          "bano de Maria",
+          "bano de María",
+          "bano maría"
+        ],
+        "de": ["Bain Marie", "Wasserbadtopf", "Balneum Mariae", "Bemerie"],
+        "pt": ["banho Maria", "banho maria"],
+        "ja": ["バンマリ"]
       }
     },
     "Q81": {
@@ -2114,6 +4998,174 @@
         "ja": ["人参", "にんじん"]
       }
     },
+    "Q81464": {
+      "libelles": {
+        "fr": "épinard",
+        "en": "Spinacia oleracea",
+        "es": "Spinacia oleracea",
+        "it": "Spinacia oleracea",
+        "de": "Spinat",
+        "pt": "espinafre",
+        "hi": "पालक",
+        "ar": "سبانخ",
+        "zh": "菠菜",
+        "ja": "ホウレンソウ"
+      },
+      "alias": {
+        "fr": [
+          "Épinards",
+          "Epinard",
+          "Epinards",
+          "Spinacia oleracea",
+          "épinard frais",
+          "pousses d'épinard"
+        ],
+        "en": ["spinach plant", "spinach"],
+        "es": [
+          "Espinaca macho",
+          "Espinaca de invierno",
+          "Espinacas",
+          "Spinacia oleracea subsp. glabra",
+          "Spinacia glabra",
+          "Espinaca común",
+          "Espinaca hembra",
+          "Espinaca de Holanda",
+          "Espinaca",
+          "Spinacia spinosa",
+          "Spinacia oleracea subsp glabra",
+          "Spinacia inermis",
+          "Espinaca de verano",
+          "Chenopodium oleraceum",
+          "Espinaca comun"
+        ],
+        "it": ["Spinaci", "Spinacio"],
+        "de": [
+          "Blattspinat",
+          "Echter Spinat",
+          "Spinacia oleracea",
+          "Chenopodium oleraceum (L.) E.H.L.Krause",
+          "Spinacia glabra",
+          "Spinacia inermis",
+          "Spinacia spinosa",
+          "Spinacia domestica",
+          "Spinacia sessiliflora"
+        ],
+        "pt": ["Spinacia oleracea"],
+        "ar": ["السبانخ", "اسفناخ"],
+        "zh": ["菠菱菜", "法蓮草", "菱菜", "菠菱", "菠薐", "飛龍菜", "波薐", "菠薐菜", "菠菜子"],
+        "ja": [
+          "法蓮草",
+          "菠薐草",
+          "鳳蓮草",
+          "ホウレン草",
+          "スピナッチ",
+          "ほうれん草",
+          "ほうれんそう"
+        ]
+      }
+    },
+    "Q818763": {
+      "libelles": {
+        "fr": "bérbéré",
+        "en": "berbere",
+        "es": "Berbere",
+        "it": "Berberé",
+        "de": "Berbere",
+        "pt": "Berbere",
+        "ar": "بربري",
+        "ja": "ベルベレ"
+      },
+      "alias": {
+        "de": ["Bärbärre"],
+        "ja": ["バルバレ"]
+      }
+    },
+    "Q83124": {
+      "libelles": {
+        "fr": "manioc",
+        "en": "cassava",
+        "es": "yuca",
+        "it": "manioca",
+        "de": "Maniok",
+        "pt": "mandioca",
+        "hi": "kappa",
+        "ar": "بفرة",
+        "zh": "木薯",
+        "ja": "キャッサバ"
+      },
+      "alias": {
+        "fr": ["Saka-saka", "Magnoc", "Manihot esculenta"],
+        "en": ["manioc", "mandioca", "cassava plant", "Manihot Esculenta", "Manihot esculenta"],
+        "es": [
+          "Manihot esculenta var. argentea",
+          "Manihot esculenta var flavicaulis",
+          "Jatropha paniculata",
+          "Manihot esculenta var. ramosissima",
+          "Manihot dulcis var flabellifolia",
+          "Manihot esculenta var communis",
+          "Manihot esculenta var. hispaniolensis",
+          "Manihot dulcis var. diffusa",
+          "Cassava",
+          "Mandioca utilissima",
+          "Manihot esculenta var coalescens",
+          "Manihot dulcis var. flabellifolia",
+          "Manihot esculenta var fuscescens",
+          "Manihot esculenta var ramosissima",
+          "Manihot esculenta var. communis",
+          "Manihot esculenta subsp alboerecta",
+          "Manihot esculenta var rufescens",
+          "Manihot esculenta var domingensis",
+          "Manihot edule",
+          "Manihot aipi var. lanceolata",
+          "Manihot loureiroi",
+          "Jatropha stipulata",
+          "Manihot palmata var digitiformis",
+          "Manihot cassava",
+          "Manihot manihot",
+          "Jatropha flabellifolia",
+          "Manihot melanobasis",
+          "Manihot esculenta var pohlii",
+          "Manihot palmata var diffusa",
+          "Manihot esculenta subsp. grandifolia"
+        ],
+        "it": ["cassava", "yuca", "Manihot esculenta"],
+        "de": [
+          "Cassave",
+          "Kassawa",
+          "Manioka",
+          "Manihot esculenta",
+          "Kassava",
+          "Kassave",
+          "Cassava",
+          "Manjok",
+          "Mandioka"
+        ],
+        "pt": [
+          "Manihot esculenta",
+          "Manihot utilissima",
+          "mandiocazeiro",
+          "maniva",
+          "maniveira",
+          "cassava",
+          "macaxeira",
+          "aipim"
+        ],
+        "ar": ["المنيهوت", "الكسافا", "الكاسافا", "كسافا", "البفرة", "منهوت"],
+        "zh": ["树葛", "红薯"],
+        "ja": [
+          "マンジョーカ",
+          "キャサバ",
+          "ユカイモ",
+          "ユカ",
+          "マニオク",
+          "キャッサバ芋",
+          "マンジョッカ",
+          "マンジョカ",
+          "カサーバ",
+          "キャッサヴァ"
+        ]
+      }
+    },
     "Q83165": {
       "libelles": {
         "fr": "noix de muscade",
@@ -2144,6 +5196,71 @@
         "ja": ["ナッツメッグ", "ナツメッグ"]
       }
     },
+    "Q83193": {
+      "libelles": {
+        "fr": "laitue",
+        "en": "Lactuca sativa",
+        "es": "lechuga",
+        "it": "Lactuca sativa",
+        "de": "Gartensalat",
+        "pt": "alface",
+        "hi": "सलाद पत्ता",
+        "ar": "خس",
+        "zh": "萵苣",
+        "ja": "レタス"
+      },
+      "alias": {
+        "fr": ["Celtuce", "Laitue pommée", "Lactuca sativa", "Laitue iceberg", "Laitue cultivee"],
+        "en": ["lettuce"],
+        "es": ["Lactuca sativa", "lechugón", "lechugon"],
+        "it": ["lattuga"],
+        "de": ["Lactuca sativa", "Salat"],
+        "pt": ["Lactuca sativa"],
+        "ar": ["الخس", "الخس البستاني", "الخس المزروع", "خس بلدي", "خس رؤوس"],
+        "zh": ["唐生菜", "葉用萵苣", "葉萵苣", "生菜", "莴苣子", "苣胜子", "白苣", "苦菜"],
+        "ja": ["チシャ", "チサ", "サラダ菜", "萵苣", "サラダナ", "ちしゃ", "サンチュ"]
+      }
+    },
+    "Q840171": {
+      "libelles": {
+        "fr": "crème aigre",
+        "en": "sour cream",
+        "es": "crema agria",
+        "it": "panna acida",
+        "de": "saure Sahne",
+        "pt": "creme azedo",
+        "ar": "قشدة حامضة",
+        "zh": "酸奶油",
+        "ja": "サワークリーム"
+      },
+      "alias": {
+        "fr": ["Crème sure", "Sour cream"],
+        "en": ["soured cream"],
+        "es": ["Nata agria", "Crema ácida", "Crema acida"],
+        "de": ["Sauerrahm"],
+        "pt": ["sour cream", "natas azedas", "natas ácidas"],
+        "ar": ["كريمة حامضة"]
+      }
+    },
+    "Q840448": {
+      "libelles": {
+        "fr": "vermicelles cristal",
+        "en": "cellophane noodles",
+        "es": "Fideo celofán",
+        "de": "Glasnudeln",
+        "ar": "نودلز سيلوفان",
+        "zh": "粉丝",
+        "ja": "春雨"
+      },
+      "alias": {
+        "fr": ["cheveux d'ange", "vermicelles de soja"],
+        "en": ["crystal noodles", "glass noodles"],
+        "es": ["Fideos celofan", "Fideo celofan", "Fideos celofán"],
+        "de": ["Glasnudel"],
+        "ar": ["نودلز زجاجي"],
+        "zh": ["冬粉", "粉絲", "粉条", "山東粉"]
+      }
+    },
     "Q841779": {
       "libelles": {
         "fr": "lait de coco",
@@ -2163,6 +5280,27 @@
         "de": ["Kokosnussmilch"],
         "zh": ["椰奶"],
         "ja": ["ココナツミルク", "ココナッツ・ミルク", "ココナッツクリーム"]
+      }
+    },
+    "Q8486": {
+      "libelles": {
+        "fr": "café",
+        "en": "coffee",
+        "es": "café",
+        "it": "caffè",
+        "de": "Kaffee",
+        "pt": "café",
+        "hi": "कॉफ़ी",
+        "ar": "قهوة",
+        "zh": "咖啡",
+        "ja": "コーヒー"
+      },
+      "alias": {
+        "es": ["cafe"],
+        "it": ["espresso"],
+        "de": ["Caffee", "Bohnenkaffee", "Röstkaffee", "Käffchen", "Café"],
+        "hi": ["क़हवा", "कहवा", "कॉफी"],
+        "ja": ["珈琲"]
       }
     },
     "Q8495": {
@@ -2200,6 +5338,50 @@
       "alias": {
         "en": ["Cookbook:Dashi"],
         "ja": ["だし汁", "出し汁", "煮出汁"]
+      }
+    },
+    "Q854618": {
+      "libelles": {
+        "fr": "grande friture",
+        "en": "deep frying",
+        "es": "fritura profunda",
+        "it": "frittura profonda",
+        "de": "Frittieren",
+        "hi": "तलना",
+        "ar": "قلي عميق",
+        "zh": "炸",
+        "ja": "揚げ"
+      },
+      "alias": {
+        "fr": ["friture", "friture en bain"],
+        "en": ["deep fried", "deep fat frying"],
+        "it": ["frittura in immersione"],
+        "de": ["Herausbacken", "Ausbacken", "Fritieren", "Fettbacken"],
+        "zh": ["油炸", "香炸"],
+        "ja": ["油通し", "フライ", "あげる"]
+      }
+    },
+    "Q864682": {
+      "libelles": {
+        "fr": "wakame",
+        "en": "wakame",
+        "es": "Undaria pinnatifida",
+        "it": "wakame",
+        "de": "Wakame",
+        "pt": "Wakame",
+        "ar": "واكامي",
+        "zh": "海帶芽",
+        "ja": "ワカメ"
+      },
+      "alias": {
+        "fr": ["wakamé", "fougère des mers"],
+        "en": ["sea mustard"],
+        "es": ["Wakame"],
+        "de": ["Miyeok"],
+        "pt": ["Undaria pinnatifida"],
+        "ar": ["واكامه", "الواكامي"],
+        "zh": ["裙帶菜", "稚海藻", "裙带菜"],
+        "ja": ["稚海藻", "若布", "わかめ", "裙帯菜", "和布"]
       }
     },
     "Q864693": {
@@ -2240,6 +5422,30 @@
         "ja": ["チキン", "かしわ", "トリ肉"]
       }
     },
+    "Q89": {
+      "libelles": {
+        "fr": "pomme",
+        "en": "apple",
+        "es": "manzana",
+        "it": "mela",
+        "de": "Apfel",
+        "pt": "maçã",
+        "hi": "सेब",
+        "ar": "تفاح",
+        "zh": "苹果",
+        "ja": "リンゴ"
+      },
+      "alias": {
+        "en": ["apple fruit"],
+        "es": ["manzanas"],
+        "it": ["pomo"],
+        "pt": ["maçãs"],
+        "hi": ["सेवफलम्"],
+        "ar": ["تفاحة", "التفاح", "سيب"],
+        "zh": ["柰", "蘋果", "píngguǒ", "瓜果"],
+        "ja": ["林檎", "りんご"]
+      }
+    },
     "Q895177": {
       "libelles": {
         "fr": "bouquet garni",
@@ -2253,6 +5459,25 @@
       },
       "alias": {
         "en": ["Cookbook:Bouquet Garni"]
+      }
+    },
+    "Q911712": {
+      "libelles": {
+        "fr": "levure de boulanger",
+        "en": "baker's yeast",
+        "es": "levadura de panadería",
+        "de": "Backhefe",
+        "pt": "fermento de padeiro",
+        "hi": "बेकर्स यीस्ट",
+        "ar": "خميرة الخباز",
+        "zh": "商業酵母",
+        "ja": "パン酵母"
+      },
+      "alias": {
+        "fr": ["levure boulangère"],
+        "en": ["yeast", "bread yeast"],
+        "de": ["Hefe", "Germ"],
+        "zh": ["麵包酵母", "貝克酵母"]
       }
     },
     "Q93165": {
@@ -2302,6 +5527,135 @@
         "ar": ["بيضة"],
         "zh": ["蛋品"],
         "ja": ["玉子", "食用卵"]
+      }
+    },
+    "Q93235": {
+      "libelles": {
+        "fr": "airelle rouge",
+        "en": "Vaccinium vitis-idaea",
+        "es": "Vaccinium vitis-idaea",
+        "it": "Vaccinium vitis-idaea",
+        "de": "Preiselbeere",
+        "pt": "Vaccinium vitis-idaea",
+        "hi": "लिंगौबेरी",
+        "ar": "عنب الثور",
+        "zh": "越橘",
+        "ja": "コケモモ"
+      },
+      "alias": {
+        "fr": ["Vaccinium vitis-idaea vitis-idaea"],
+        "en": [
+          "lingonberry",
+          "cowberry",
+          "partridgeberry",
+          "foxberry",
+          "quailberry",
+          "bearberry",
+          "beaverberry",
+          "mountain cranberry",
+          "red whortleberry",
+          "lowbush cranberry",
+          "cougarberry",
+          "mountain bilberry",
+          "redberry",
+          "Vaccinium vitus-idaea"
+        ],
+        "es": [
+          "Vaccinium vitis idaea",
+          "Rhodococcum vitis-idaea",
+          "Vaccinium punctatum var. ellipticum",
+          "Arándano punteado",
+          "Vitis Idaea punctata",
+          "Vitis-Idaea punctata",
+          "Vaccinium rubrum",
+          "Vaccinium punctatum",
+          "Vaccinium punctifolia",
+          "Arandano encarnado",
+          "Vitis Idaea punctifolia",
+          "Vitis-Idaea punctifolia",
+          "Vaccinium nemorosum",
+          "Vaccinium punctatum var ellipticum",
+          "Arándano encarnado",
+          "Vaccinium ellipticum",
+          "Arandano punteado",
+          "Arandano de fruto encarnado",
+          "Arándano de fruto encarnado",
+          "Vaccinium jesoense",
+          "Rhodococcum vitis idaea"
+        ],
+        "it": ["mirtillo rosso", "vite d'orso"],
+        "de": [
+          "Vaccinium vitis-idaea",
+          "Kronsbeere",
+          "Riffelbeere",
+          "Granten",
+          "Grestling",
+          "Preißelbeere",
+          "Preisselbeere",
+          "Kronsbeeren",
+          "Preiselbeeren"
+        ],
+        "pt": ["Lingonberry"],
+        "ar": ["ايدا اريزا", "عنبية حمراء", "الحشيشة الحمراء"],
+        "zh": [
+          "紅豆",
+          "溫普",
+          "北國紅豆",
+          "红豆",
+          "温普",
+          "红果越橘",
+          "越桔",
+          "紅豆越橘",
+          "紅果越橘",
+          "牙疙瘩",
+          "红豆越橘",
+          "红果越桔",
+          "越橘叶",
+          "越桔（温普乌饭树）",
+          "红豆越桔"
+        ],
+        "ja": ["苔桃", "Vaccinium vitis-idaea", "ヒロハコケモモ", "オオバコケモモ"]
+      }
+    },
+    "Q935807": {
+      "libelles": {
+        "fr": "injera",
+        "en": "injera",
+        "es": "injera",
+        "it": "enjera",
+        "de": "Injera",
+        "pt": "injera",
+        "ar": "عنجيرة",
+        "zh": "英杰拉",
+        "ja": "インジェラ"
+      },
+      "alias": {
+        "fr": ["endjära"],
+        "en": ["ʾənǧära"],
+        "es": ["inyera", "taita"],
+        "it": ["injera", "ingerà"],
+        "de": ["Injerra"],
+        "ar": ["إينجيرا"]
+      }
+    },
+    "Q957434": {
+      "libelles": {
+        "fr": "viande de veau",
+        "en": "veal",
+        "es": "carne de ternera",
+        "it": "vitello",
+        "de": "Kalbfleisch",
+        "pt": "vitela",
+        "ar": "لحم العجل",
+        "zh": "小牛肉",
+        "ja": "仔牛肉"
+      },
+      "alias": {
+        "fr": ["veau (viande)"],
+        "en": ["calf meat"],
+        "es": ["ternera", "carne de vacuno"],
+        "it": ["carne di vitello"],
+        "ar": ["بتلو"]
       }
     },
     "Q961769": {

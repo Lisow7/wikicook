@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "gochujang"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Gochujang"
+autres_noms:
+  - texte: "pâte de piment coréenne"
+definition: "Pâte rouge et épaisse de piment, riz et soja fermentés. Piquante, un peu sucrée, très savoureuse."
+wikidata: "Q699637"
+regions: [asie-de-l-est]
+allergenes:
+  contient: [soja, gluten]
+  peut_contenir: []
+  note: "Contient du soja. La plupart contiennent aussi du blé ou de l’orge : vérifiez l’étiquette."
+vegetarien: true
+vegan: true
+conservation: "Ouvert, au réfrigérateur, 1 an."
+remplacer:
+  - par: [sambal-oelek, sauce-soja, sucre]
+    texte: "Sambal oelek, sauce soja et sucre"
+    pour: "1 c. à soupe"
+    ratio: "2 c. à café + 1 c. à café + 1 pincée"
+    effet: "Plus liquide et plus vif."
+voir_aussi: [sauce-soja]

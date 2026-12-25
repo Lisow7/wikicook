@@ -10,7 +10,7 @@ test.describe("référencement", () => {
       (m) => m[1] ?? "",
     );
     expect(adresses.length).toBeGreaterThan(100);
-    // Par lots de 8 : une par une, les 150 pages prennent la moitié du temps permis.
+    // Par lots de 8 : une par une, elles prendraient tout le temps permis.
     const chemins = [...new Set(adresses)];
     for (let i = 0; i < chemins.length; i += 8) {
       await Promise.all(

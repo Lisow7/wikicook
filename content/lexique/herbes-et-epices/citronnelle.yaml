@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "citronnelle"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Citronnelle"
+autres_noms:
+  - texte: "verveine des Indes"
+    precision: "ancien nom"
+  - texte: "takhrai"
+    precision: "thaï"
+  - texte: "sả"
+    precision: "vietnamien"
+definition: "Longue tige ferme au parfum de citron. On garde le bas, plus tendre, et on l’écrase avant de l’infuser."
+wikidata: "Q33913"
+regions: [asie-du-sud-est]
+vegetarien: true
+vegan: true
+choisir: "Tige lourde, base claire et souple."
+conservation: "2 semaines au réfrigérateur ; se congèle très bien."
+bon_a_savoir: "Entière, elle ne se mange pas : on la laisse au bord du bol."
+remplacer:
+  - par: [citron]
+    texte: "Zeste de citron"
+    pour: "1 tige"
+    ratio: "1 zeste"
+    effet: "Le citron sans le côté herbe."
+voir_aussi: [combava, galanga]

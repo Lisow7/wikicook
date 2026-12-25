@@ -33,6 +33,7 @@ describe("lieuxDe", () => {
 
 it("saisonCourte : une vraie saison, pas « toute l'année »", () => {
   expect(saisonCourte("De juillet à septembre.")).toBe("Juillet à septembre");
+  expect(saisonCourte("D’août à mars.")).toBe("Août à mars");
   expect(saisonCourte("Toute l’année (récolte en été).")).toBeNull();
   expect(saisonCourte("Ail nouveau au printemps, ail sec toute l’année.")).toBeNull();
 });

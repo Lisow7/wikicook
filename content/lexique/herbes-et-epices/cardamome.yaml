@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "cardamome"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Cardamome"
+autres_noms:
+  - texte: "cardamome verte"
+  - texte: "elaichi"
+    precision: "hindi"
+  - texte: "hel"
+    precision: "arabe"
+definition: "Gousses vertes aux graines noires, fraîches et citronnées. On les écrase pour libérer le parfum."
+wikidata: "Q14625808"
+regions: [asie-du-sud, moyen-orient]
+vegetarien: true
+vegan: true
+conservation: "Gousses entières, 1 an ; moulue, 3 mois."
+remplacer:
+  - par: []
+    texte: "Moitié cannelle, moitié muscade"
+    pour: "1 c. à café"
+    ratio: "½ c. à café"
+    effet: "Aussi chaud, sans la note citronnée."
+voir_aussi: [cannelle, clou-de-girofle, garam-masala]

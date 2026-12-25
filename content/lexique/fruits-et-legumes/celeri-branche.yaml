@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "celeri-branche"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Céleri branche"
+autres_noms:
+  - texte: "céleri en branches"
+  - texte: "côte de céleri"
+definition: "Tiges vertes, croquantes et parfumées. Avec l’oignon et la carotte, elles forment la base de nombreuses sauces."
+regions: []
+allergenes:
+  contient: [celeri]
+  peut_contenir: []
+  note: "Le céleri est l’un des 14 allergènes à signaler, même en petite quantité."
+vegetarien: true
+vegan: true
+choisir: "Tiges fermes et cassantes, feuilles bien vertes."
+saison: "De juillet à novembre."
+conservation: "1 semaine au réfrigérateur, dans un linge humide."
+remplacer:
+  - par: []
+    texte: "Fenouil"
+    pour: "1 branche"
+    ratio: "¼ de bulbe"
+    effet: "Croquant proche, goût anisé."
+  - omettre: true
+    texte: "Ne rien mettre"
+    effet: "Sauce un peu moins parfumée."
+voir_aussi: []

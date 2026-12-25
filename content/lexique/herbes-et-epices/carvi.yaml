@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "carvi"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Carvi"
+autres_noms:
+  - texte: "cumin des prés"
+definition: "Petites graines brunes au goût d’anis et d’agrume, typiques de l’Europe centrale. Ce n’est pas du cumin."
+wikidata: "Q26811"
+regions: [europe, afrique]
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, à l’abri de la lumière, 1 an."
+remplacer:
+  - par: [cumin]
+    texte: "Cumin"
+    pour: "1 c. à café"
+    ratio: "1 c. à café"
+    effet: "Goût différent, plus chaud."
+voir_aussi: [cumin]

@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "piment-de-la-jamaique"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Piment de la Jamaïque"
+autres_noms:
+  - texte: "quatre-épices"
+    precision: "à tort"
+  - texte: "toute-épice"
+definition: "Baie séchée au goût de clou de girofle, de cannelle et de muscade à la fois. Ce n’est pas un piment : elle ne pique pas."
+wikidata: "Q1963621"
+regions: [ameriques]
+vegetarien: true
+vegan: true
+choisir: "En baies entières, à moudre au dernier moment."
+conservation: "2 ans dans un bocal fermé, au sec."
+remplacer:
+  - par: [clou-de-girofle]
+    texte: "Clou de girofle, cannelle et muscade"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à café de chaque"
+    effet: "Très proche."
+voir_aussi: [piment-antillais, thym]

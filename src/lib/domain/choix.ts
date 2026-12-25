@@ -10,15 +10,36 @@ export type Choix = (typeof CHOIX)[number];
 
 /** « 30 min max » : préparation et cuisson réunies. */
 export const RAPIDE_MAX = 30;
+/** Au-delà, l'attente (marinade, repos au frais) se remarque : le plat n'est pas prêt en 30 min. */
+export const ATTENTE_MAX = 10;
+
+type Durees = {
+  preparation_min: number;
+  cuisson_min: number;
+  temps: readonly { duree_min: number }[];
+};
+
+/** Les minutes passées à cuisiner, et celles où l'on attend, lues dans le déroulé de la fiche. */
+export function dureesDe(fiche: Durees): { minutes: number; attente: number } {
+  const minutes = fiche.preparation_min + fiche.cuisson_min;
+  const deroule = fiche.temps.reduce((total, t) => total + t.duree_min, 0);
+  return { minutes, attente: Math.max(0, deroule - minutes) };
+}
+
+/** « Prêt en 30 min » pour de vrai : un tiramisu se monte vite, mais attend 4 h au frais. */
+export function estRapide({ minutes, attente }: { minutes: number; attente: number }): boolean {
+  return minutes <= RAPIDE_MAX && attente <= ATTENTE_MAX;
+}
 
 /** Les choix auxquels une recette répond ; une recette végane est aussi végétarienne. */
 export function choixDe(recette: {
   minutes: number;
+  attente: number;
   prix: number;
   regime: Regime | null;
 }): Choix[] {
   const repond: Record<Choix, boolean> = {
-    rapide: recette.minutes <= RAPIDE_MAX,
+    rapide: estRapide(recette),
     vegetarien: recette.regime !== null,
     vegan: recette.regime === "vegan",
     prix: recette.prix === 1,

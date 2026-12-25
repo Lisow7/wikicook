@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "citron-noir"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Citron noir"
+autres_noms:
+  - texte: "limoo amani"
+    precision: "persan"
+  - texte: "loomi"
+    precision: "arabe"
+  - texte: "lime séchée"
+definition: "Citron vert bouilli dans l’eau salée puis séché au soleil. Il donne une acidité profonde, un peu fumée."
+wikidata: "Q460570"
+regions: [moyen-orient]
+vegetarien: true
+vegan: true
+choisir: "Léger et dur, brun ou noir. En épicerie iranienne ou arabe."
+conservation: "1 an dans un bocal fermé, au sec."
+bon_a_savoir: "Percez-le avant de le mettre dans le plat. Trop cuit ou écrasé, il devient amer."
+remplacer:
+  - par: [citron-vert]
+    texte: "Jus de citron vert en fin de cuisson"
+    pour: "4"
+    ratio: "2"
+    effet: "Plus frais, sans le goût fumé."
+voir_aussi: [agneau, haricots-rouges]

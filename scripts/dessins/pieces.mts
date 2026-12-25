@@ -522,5 +522,183 @@ export const platAFour = (email: string, paroi: string, fond: string) =>
 export const contour = (l: number, h: number) =>
   `M${-l + 8} ${-h}Q0 ${-h + 2} ${l - 8} ${-h}Q${l} ${-h} ${l} ${-h + 8}Q${l - 2} 0 ${l} ${h - 8}Q${l} ${h} ${l - 8} ${h}Q0 ${h - 2} ${-l + 8} ${h}Q${-l} ${h} ${-l} ${h - 8}Q${-l + 2} 0 ${-l} ${-h + 8}Q${-l} ${-h} ${-l + 8} ${-h}Z`;
 
+/** Un brin d'aneth. */
+export const aneth = (x: number, y: number, angle: number, echelle = 1) =>
+  poser(
+    x,
+    y,
+    angle,
+    trait("M-14 0H12", "#3f7f35", 1.6) +
+      [-9, -4, 1, 6]
+        .map((u) =>
+          trait(
+            `M${u} 0L${u + 6} -8M${u + 3} -4L${u + 9} -5M${u} 0L${u + 6} 8M${u + 3} 4L${u + 9} 5`,
+            "#4f9a3c",
+            1.2,
+          ),
+        )
+        .join("") +
+      trait("M10 0L17 -3M10 0L18 1M10 0L16 4", "#5ba648", 1.2),
+    echelle,
+  );
+
+/** Une cuisse ou un pilon de volaille, l'os à droite. */
+export const pilon = (
+  x: number,
+  y: number,
+  angle: number,
+  [chair, clair, sombre]: readonly [string, string, string],
+  echelle = 1,
+) => {
+  const viande =
+    "M-34 2C-36 -18 -14 -24 2 -16C14 -10 22 -6 30 -4L30 5C20 7 14 14 2 19C-14 25 -32 20 -34 2Z";
+  return (
+    poser(
+      x + 2,
+      y + 4.5,
+      angle,
+      forme(viande, "rgba(30,10,0,.32)") + pave(26, -3.5, 20, 7, 3, "rgba(30,10,0,.32)"),
+      echelle,
+    ) +
+    poser(
+      x,
+      y,
+      angle,
+      pave(24, -3.6, 21, 7.2, 3, "#f3e6cc") +
+        cercle(45, -3, 4.4, "#f3e6cc") +
+        cercle(45, 3, 4.4, "#e6d3b0") +
+        forme(viande, sombre) +
+        forme(viande, chair, 'transform="translate(-1 -1.2) scale(.93)"') +
+        forme(
+          "M-26 -4C-24 -15 -10 -17 0 -11C6 -8 2 -3 -6 -5C-14 -7 -20 0 -26 -4Z",
+          clair,
+          'opacity=".75"',
+        ),
+      echelle,
+    )
+  );
+};
+
+/** Une moule ouverte, sa chair orange dans sa coquille. */
+export const moule = (x: number, y: number, angle: number, echelle = 1) => {
+  const coquille = "M-20 3C-18 -12 4 -16 18 -7C24 -2 22 8 12 11C-2 15 -18 12 -20 3Z";
+  return poser(
+    x,
+    y,
+    angle,
+    forme(coquille, "rgba(10,10,20,.35)", 'transform="translate(1.5 3.5)"') +
+      forme(coquille, "#1d2433") +
+      forme(coquille, "#8fa0b8", 'transform="translate(.5 .3) scale(.87)"') +
+      forme(coquille, "#c9d3de", 'transform="translate(1 .6) scale(.74)"') +
+      forme("M-10 3C-9 -5 4 -8 12 -3C16 0 13 6 7 7C-1 9 -10 8 -10 3Z", "#e58a35") +
+      trait("M-6 3C-3 -2 5 -3 10 0", "#f9bd78", 2),
+    echelle,
+  );
+};
+
+/** Un demi-œuf, blanc cuit et jaune coulant ou dur. */
+export const demiOeuf = (x: number, y: number, angle: number, jaune = "#f2a21c", echelle = 1) =>
+  poser(
+    x,
+    y,
+    angle,
+    ovale(1.5, 3, 16, 12.5, "rgba(40,20,0,.28)") +
+      ovale(0, 0, 16, 12.5, "#e9e0cc") +
+      ovale(-0.4, -0.6, 14.8, 11.4, "#fffdf6") +
+      ovale(-1.5, 0, 7.6, 7, jaune) +
+      ovale(-3.6, -2.4, 2.4, 1.4, "#fff", -30, 'opacity=".6"'),
+    echelle,
+  );
+
+/** Un haricot sec cuit, brillant. */
+export const haricot = (x: number, y: number, couleur: string, echelle = 1) =>
+  poser(
+    x,
+    y,
+    entre(0, 360),
+    forme(
+      "M-6 1C-7 -5 7 -5 6 1C6 5 2 4 0 2.5C-2 4 -6 5 -6 1Z",
+      "rgba(0,0,0,.3)",
+      'transform="translate(1 2)"',
+    ) +
+      forme("M-6 1C-7 -5 7 -5 6 1C6 5 2 4 0 2.5C-2 4 -6 5 -6 1Z", couleur) +
+      trait("M-3 -1.4Q0 -3 3 -1.6", "#fff", 1.1, 'opacity=".45"'),
+    echelle,
+  );
+
+/** Petits oignons grelots entiers. */
+export const grelot = (x: number, y: number) =>
+  cercle(x + 1.5, y + 3, 9.5, "rgba(20,5,0,.35)") +
+  cercle(x, y, 9.5, "#f0dcb4") +
+  trait(`M${x + 1} ${y - 7}Q${x + 7} ${y} ${x + 1} ${y + 7}`, "#d4b077", 1.4) +
+  ovale(x - 3, y - 4, 2.6, 1.5, "#fff", -30, 'opacity=".8"');
+
+/** Un quartier de tomate et ses pépins. */
+export const quartierDeTomate = (x: number, y: number, angle: number) =>
+  poser(
+    x,
+    y,
+    angle,
+    forme(
+      "M-19 6C-16 -14 16 -14 19 6C10 13 -10 13 -19 6Z",
+      "rgba(40,10,0,.28)",
+      'transform="translate(1.5 3)"',
+    ) +
+      forme("M-19 6C-16 -14 16 -14 19 6C10 13 -10 13 -19 6Z", "#c92f1f") +
+      forme("M-15 5C-12 -9 12 -9 15 5C8 9 -8 9 -15 5Z", "#ee6148") +
+      ovale(-6, 2, 4.4, 2.8, "#f9a986", -20) +
+      ovale(6, 2, 4.4, 2.8, "#f9a986", 20),
+  );
+
+/** Une fraise coupée en deux. */
+export const fraise = (x: number, y: number, angle: number, echelle = 1) => {
+  const chair = "M0 17C-13 9 -17 -4 -11 -10C-6 -14 6 -14 11 -10C17 -4 13 9 0 17Z";
+  return poser(
+    x,
+    y,
+    angle,
+    forme(chair, "rgba(50,0,0,.3)", 'transform="translate(1.5 3)"') +
+      forme(chair, "#c81f2d") +
+      forme(chair, "#ee5a55", 'transform="translate(0 -.4) scale(.78)"') +
+      forme("M0 8C-5 4 -6 -3 0 -7C6 -3 5 4 0 8Z", "#fbd0c4") +
+      forme("M-10 -10L-4 -15L0 -11L4 -15L10 -10L0 -7Z", "#4f9a3c"),
+    echelle,
+  );
+};
+
+/** Un bâton de cannelle roulé. */
+export const cannelle = (x: number, y: number, angle: number, l = 40) =>
+  poser(
+    x,
+    y,
+    angle,
+    pave(-l / 2 + 1, -2, l, 10, 4, "rgba(30,10,0,.3)") +
+      pave(-l / 2, -5, l, 10, 4, "#8a4f27") +
+      pave(-l / 2, -5, l, 4.4, 2.2, "#b5733f") +
+      trait(`M${-l / 2 + 2} 0H${l / 2 - 2}`, "#5a2f14", 1.2),
+  );
+
+/** Un ravioli rond, plissé sur le dessus. */
+export const momo = (x: number, y: number, r: number, angle = 0) =>
+  poser(
+    x,
+    y,
+    angle,
+    cercle(1.5, 4, r, "rgba(40,20,0,.32)") +
+      cercle(0, 0, r, "#dcc79c") +
+      cercle(-0.5, -0.8, r * 0.94, "#f8ecd0") +
+      Array.from({ length: 11 }, (_, i) => {
+        const a = (i / 11) * 2 * Math.PI;
+        const [u, v] = [Math.cos(a), Math.sin(a)];
+        const [s, t] = [Math.cos(a + 0.5), Math.sin(a + 0.5)];
+        return trait(
+          `M${n(r * 0.16 * u)} ${n(r * 0.16 * v)}Q${n(r * 0.5 * u)} ${n(r * 0.5 * v)} ${n(r * 0.78 * s)} ${n(r * 0.78 * t)}`,
+          "#cdb381",
+          1.8,
+        );
+      }).join("") +
+      cercle(0, 0, r * 0.15, "#b99c68"),
+  );
+
 /** Les dessins d'une région : l'adresse de la recette, et de quoi la dessiner. */
 export type Dessins = Record<string, () => string>;

@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "farine-de-manioc"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Farine de manioc"
+autres_noms:
+  - texte: "farinha de mandioca"
+    precision: "portugais"
+  - texte: "gari"
+    precision: "proche, fermenté"
+definition: "Manioc râpé, pressé puis grillé en grains secs. Au Brésil, on la dore au beurre pour faire la farofa."
+wikidata: "Q10261845"
+regions: [ameriques, afrique]
+vegetarien: true
+vegan: true
+conservation: "1 an dans un bocal fermé, au sec."
+remplacer:
+  - par: [chapelure]
+    texte: "Chapelure"
+    pour: "150 g"
+    ratio: "150 g"
+    effet: "Même croquant. Contient du blé."
+voir_aussi: [manioc]

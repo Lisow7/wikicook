@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "saindoux"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Saindoux"
+autres_noms:
+  - texte: "graisse de porc fondue"
+  - texte: "manteca"
+    precision: "espagnol"
+definition: "Graisse de porc fondue, blanche et douce. Elle rend les pâtes feuilletées et croustillantes."
+wikidata: "Q72827"
+regions: [europe, ameriques]
+vegetarien: false
+vegan: false
+conservation: "3 mois au réfrigérateur, dans un bocal fermé."
+remplacer:
+  - par: [beurre]
+    texte: "Beurre"
+    pour: "100 g"
+    ratio: "120 g"
+    effet: "Goût de beurre, pâte un peu moins croustillante."
+  - par: [huile-neutre]
+    texte: "Huile neutre"
+    pour: "100 g"
+    ratio: "8 cl"
+    effet: "Pâte plus souple, moins feuilletée."
+voir_aussi: [porc]

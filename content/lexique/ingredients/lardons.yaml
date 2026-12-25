@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "lardons"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Lardons"
+autres_noms:
+  - texte: "petit salé"
+  - texte: "lard fumé"
+definition: "Petits bâtonnets de poitrine de porc salée, fumée ou non. Ils rendent leur gras en cuisant : pas besoin d’huile."
+wikidata: "Q3217888"
+regions: [europe]
+vegetarien: false
+vegan: false
+conservation: "Au réfrigérateur jusqu’à la date indiquée ; ouverts, 2 jours."
+remplacer:
+  - par: [pancetta]
+    texte: "Pancetta"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Goût proche, sans le fumé."
+  - par: []
+    texte: "Tofu fumé en dés"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Version végétarienne, à dorer dans un peu d’huile. Contient du soja."
+voir_aussi: [pancetta, guanciale]

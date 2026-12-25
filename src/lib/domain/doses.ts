@@ -83,7 +83,8 @@ export function doseAffichee(
   };
 }
 
-const VOYELLE = /^[aeiouyàâäéèêëîïôöûüœæ]/i;
+// « de yaourt » : un « y » suivi d’une voyelle ne s’élide pas.
+const VOYELLE = /^(?:[aeiouàâäéèêëîïôöûüœæ]|y(?![aeiou]))/i;
 
 /**
  * La dose telle qu'elle s'écrit dans une phrase d'étape :

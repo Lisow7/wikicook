@@ -1,0 +1,10 @@
+# Entrée du lexique (format : content/README.md).
+slug: "blanchir"
+langue: "fr"
+categorie: "vocabulaire-et-gestes"
+statut: "brouillon"
+nom: "Blanchir"
+autres_noms: []
+definition: "Plonger un aliment dans l’eau bouillante, ou l’amener à ébullition dans l’eau froide, puis l’égoutter. Pour une viande, l’écume part et le bouillon reste clair."
+regions: []
+voir_aussi: [mijoter]

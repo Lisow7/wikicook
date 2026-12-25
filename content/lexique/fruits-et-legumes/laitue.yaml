@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "laitue"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Laitue"
+autres_noms:
+  - texte: "salade verte"
+  - texte: "romaine"
+  - texte: "batavia"
+definition: "Feuilles tendres et fraîches, pour garnir un sandwich ou envelopper une bouchée."
+wikidata: "Q83193"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Cœur ferme, feuilles sans taches."
+saison: "De mai à septembre."
+conservation: "4 jours au réfrigérateur, lavée et bien essorée."
+remplacer:
+  - par: []
+    texte: "Chou blanc en fines lanières"
+    pour: "4 feuilles"
+    ratio: "60 g"
+    effet: "Plus croquant, goût plus fort."
+voir_aussi: []

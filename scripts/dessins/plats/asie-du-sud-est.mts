@@ -1,9 +1,13 @@
 import {
   assiette,
   basilic,
+  baton,
   bol,
+  cannelle,
   cercle,
+  champignon,
   ciboule,
+  coriandre,
   coupelle,
   crevette,
   des,
@@ -19,6 +23,7 @@ import {
   ovale,
   parmi,
   pave,
+  pilon,
   piment,
   poser,
   poulet,
@@ -154,4 +159,124 @@ export const DESSINS: Dessins = {
     }) +
     basilic(-34, -44, 30, 0.85) +
     basilic(-6, 54, 200, 0.7),
+  "tom-yam-kung": () =>
+    bol("#d9dde2", "#a9b0b9", "#b8401a") +
+    forme(tache(74, 0.03), "#d4602a") +
+    forme(tache(50, 0.08), "#e27a3c", 'opacity=".7"') +
+    gouttesDHuile(34, 72, "#a82a12", [1.6, 4.6]) +
+    champignon(-46, -18, 1.45) +
+    champignon(34, -44, 1.4) +
+    champignon(8, 50, 1.45) +
+    champignon(52, 10, 1.3) +
+    champignon(-6, -14, 1.3) +
+    // La citronnelle, coupée en tronçons.
+    [
+      [-20, -50, 20],
+      [46, 34, -50],
+      [-50, 24, 70],
+    ]
+      .map(
+        ([x, y, a]) =>
+          baton(x!, y!, a!, ["#cfd99a", "#f3f6d8"], 34, 8) +
+          poser(x!, y!, a!, trait("M-8 -3V3M2 -3V3", "#a3b36a", 1.2)),
+      )
+      .join("") +
+    // Les feuilles de combava vont par deux.
+    [
+      [14, -58, 10],
+      [-38, 50, 200],
+    ]
+      .map(([x, y, a]) =>
+        poser(
+          x!,
+          y!,
+          a!,
+          feuille("#2f7a3a", "#1c5426", 19) + poser(18, 0, 0, feuille("#3a8c45", "#1c5426", 19)),
+        ),
+      )
+      .join("") +
+    crevette(-26, 6, -20, 1.7) +
+    crevette(18, -18, 40, 1.65) +
+    crevette(22, 24, 190, 1.65) +
+    crevette(-16, 34, 130, 1.5) +
+    piment(44, -16, 70, 0.6) +
+    piment(-6, 16, 10, 0.6) +
+    piment(-56, 4, 110, 0.55) +
+    coriandre(2, -2, 0.95) +
+    coriandre(-32, -34, 0.8) +
+    coriandre(38, 48, 0.8),
+  "rendang-de-boeuf": () =>
+    assiette("#f3ead6", "#dccba6", "#6953a0") +
+    forme(tache(64, 0.05, 14), "#3a1a0c") +
+    forme(tache(59, 0.06, 14), "#5a2c14") +
+    semer(40, 56, 8, (x, y) =>
+      forme(tache(entre(3, 6), 0.35, 7, x, y), parmi(["#7a4220", "#45200d", "#8a5028"])),
+    ) +
+    semer(14, 48, 23, (x, y) => poulet(x, y, parmi(["#6d3819", "#7a4220", "#5f2e13"]), 1.35)) +
+    // La noix de coco grillée colle à la viande.
+    semer(90, 58, 5, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 180),
+        pave(-2.8, -0.9, 5.6, 1.8, 0.8, parmi(["#d9a866", "#c08a48", "#efd09a"])),
+      ),
+    ) +
+    cannelle(-34, -42, -30, 40) +
+    baton(44, -34, 48, ["#cfd99a", "#f3f6d8"], 40, 8) +
+    poser(
+      -50,
+      26,
+      60,
+      feuille("#2f7a3a", "#1c5426", 20) + poser(19, 0, 0, feuille("#3a8c45", "#1c5426", 20)),
+    ) +
+    poser(
+      22,
+      48,
+      -20,
+      feuille("#3a8c45", "#1c5426", 20) + poser(19, 0, 0, feuille("#2f7a3a", "#1c5426", 20)),
+    ) +
+    piment(6, -8, 30, 0.9) +
+    piment(-14, 40, -30, 0.75),
+  "adobo-de-poulet": () => {
+    const laque = ["#7a3d17", "#c07a3a", "#4a2009"] as const;
+    return (
+      assiette("#e9f0ea", "#c5d6c9", "#6953a0") +
+      forme(tache(35, 0.07, 13, -28, -31), "#dfe3d6") +
+      forme(tache(33, 0.07, 13, -29, -33), "#fffdf5") +
+      grainsDeRiz(70, 31, ["#efe8d8", "#e4dac4", "#fff"], 5.5, { x: -29, y: -33 }) +
+      forme(tache(47, 0.08, 14, 12, 18), "#3a1a0a") +
+      forme(tache(42, 0.09, 14, 12, 18), "#5c2c10") +
+      gouttesDHuile(9, 40, "#a8662a", [1.6, 3.6]) +
+      pilon(16, -8, -10, laque, 1.12) +
+      pilon(16, 24, 170, laque, 1.12) +
+      pilon(4, 50, -12, laque, 1.02) +
+      poser(-26, 12, -36, feuille("#6d8a45", "#45602a", 27)) +
+      poser(50, 46, -110, feuille("#7d9a4f", "#45602a", 25)) +
+      semer(
+        8,
+        40,
+        18,
+        (x, y) =>
+          poser(
+            x,
+            y,
+            entre(0, 360),
+            forme(
+              "M-6 2C-5 -5 4 -6 7 0C4 5 -3 5 -6 2Z",
+              "rgba(30,10,0,.4)",
+              'transform="translate(1 2)"',
+            ) + forme("M-6 2C-5 -5 4 -6 7 0C4 5 -3 5 -6 2Z", "#f3dcae"),
+          ),
+        { x: 12, y: 18 },
+      ) +
+      semer(
+        17,
+        44,
+        11,
+        (x, y) => cercle(x + 0.6, y + 1, 2.2, "rgba(20,5,0,.4)") + cercle(x, y, 2.1, "#1c0f0a"),
+        { x: 12, y: 18 },
+      )
+    );
+  },
 };

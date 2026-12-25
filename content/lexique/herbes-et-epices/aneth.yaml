@@ -1,0 +1,29 @@
+# Entrée du lexique (format : content/README.md).
+slug: "aneth"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Aneth"
+autres_noms:
+  - texte: "fenouil bâtard"
+    precision: "ancien nom"
+definition: "Herbe aux feuilles fines comme des plumes, au goût frais et anisé. Elle va avec le poisson, le concombre et la crème."
+wikidata: "Q26686"
+regions: [europe, mediterranee]
+vegetarien: true
+vegan: true
+saison: "De mai à octobre."
+conservation: "4 jours au réfrigérateur dans un linge humide."
+bon_a_savoir: "Ajoutez-le hors du feu : la chaleur efface son goût."
+remplacer:
+  - par: [menthe]
+    texte: "Menthe"
+    pour: "10 g"
+    ratio: "10 g"
+    effet: "Plus fraîche, sans l’anis."
+  - par: []
+    texte: "Feuilles de fenouil"
+    pour: "10 g"
+    ratio: "10 g"
+    effet: "Anis plus marqué."
+voir_aussi: [persil-plat, concombre]

@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "fecule-de-mais"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Fécule de maïs"
+autres_noms:
+  - texte: "maïzena"
+  - texte: "amidon de maïs"
+definition: "Poudre blanche tirée du maïs. Délayée à froid, elle épaissit une sauce en une minute et protège la viande au wok."
+wikidata: "Q3393961"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "1 an dans un bocal fermé, au sec."
+remplacer:
+  - par: []
+    texte: "Fécule de pomme de terre"
+    pour: "1 c. à soupe"
+    ratio: "2 c. à café"
+    effet: "Épaissit davantage, sauce plus brillante."
+  - par: [farine-de-ble]
+    texte: "Farine de blé"
+    pour: "1 c. à soupe"
+    ratio: "2 c. à soupe"
+    effet: "Sauce plus trouble, à cuire 3 min de plus. Contient du gluten."
+voir_aussi: []

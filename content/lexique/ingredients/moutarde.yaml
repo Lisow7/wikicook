@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "moutarde"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Moutarde"
+autres_noms:
+  - texte: "moutarde de Dijon"
+definition: "Graines de moutarde broyées avec vinaigre ou verjus. Elle relève, lie les sauces et aide les marinades à accrocher."
+wikidata: "Q131748"
+regions: [europe]
+allergenes:
+  contient: [moutarde]
+  peut_contenir: [sulfites]
+  note: "La moutarde est un allergène à signaler. Beaucoup contiennent aussi des sulfites."
+vegetarien: true
+vegan: true
+conservation: "Ouverte, au réfrigérateur, 3 mois."
+remplacer:
+  - par: []
+    texte: "Raifort râpé"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à café"
+    effet: "Piquant proche, sans moutarde : vérifiez l’étiquette."
+voir_aussi: []

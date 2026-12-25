@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "haricots-noirs-fermentes"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Haricots noirs fermentés"
+autres_noms:
+  - texte: "douchi"
+    precision: "chinois"
+  - texte: "haricots noirs salés"
+definition: "Graines de soja noires, salées et fermentées. Quelques-unes suffisent : elles goûtent la sauce soja en plus profond."
+wikidata: "Q3242685"
+regions: [asie-de-l-est]
+allergenes:
+  contient: [soja]
+  peut_contenir: [gluten]
+  note: "Contient du soja. Certaines marques ajoutent du blé."
+vegetarien: true
+vegan: true
+conservation: "1 an dans un bocal fermé, au réfrigérateur une fois ouvert."
+bon_a_savoir: "Rincez-les vite et hachez-les : ils sont très salés."
+remplacer:
+  - par: [sauce-soja]
+    texte: "Sauce soja"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à soupe"
+    effet: "Moins profond, plus liquide."
+voir_aussi: [doubanjiang, sauce-soja]

@@ -124,11 +124,13 @@ test("les recettes se filtrent : une feuille sur téléphone, une colonne sur or
   await expect(filtres.getByRole("link", { name: "Europe" })).toHaveCount(0);
   await filtres.getByRole("link", { name: "20 min ou moins" }).click();
   await expect(page).toHaveURL(/temps=20/);
-  const resultats = page.locator("[data-liste-table]").getByRole("link");
-  await expect(resultats).toHaveCount(1);
-  await expect(resultats).toHaveAccessibleName(/^Guacamole/);
+  const rapide = page.locator("[data-liste-table]").getByRole("link", { name: /^Guacamole/ });
+  const longue = page.locator("[data-liste-table]").getByRole("link", { name: /^Dal tadka/ });
+  await expect(rapide).toBeVisible();
+  await expect(longue).toHaveCount(0);
   await page.getByRole("link", { name: "Retirer le filtre 20 min ou moins" }).click();
-  await expect(resultats).toHaveCount(4);
+  await expect(rapide).toBeVisible();
+  await expect(longue).toBeVisible();
 });
 
 test("les recettes qui ne vont pas à ma table sont séparées, et le réglage est à portée", async ({

@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "nori"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Nori"
+autres_noms:
+  - texte: "algue nori"
+  - texte: "gim"
+    precision: "coréen"
+definition: "Algue séchée en feuilles fines et noires. Elle entoure les makis et trempe dans le ramen."
+wikidata: "Q201565"
+regions: [asie-de-l-est]
+allergenes:
+  contient: []
+  peut_contenir: [crustaces, mollusques, poissons]
+  note: "Récoltée en mer, elle peut contenir des traces de crustacés, de mollusques et de poissons."
+vegetarien: true
+vegan: true
+conservation: "6 mois dans un bocal fermé, au sec."
+bon_a_savoir: "Passez-la 2 secondes au-dessus d’une flamme pour la rendre croquante."
+remplacer:
+  - omettre: true
+    texte: "Sans nori"
+    effet: "On perd le goût d’iode, le plat reste bon."
+voir_aussi: [dashi]

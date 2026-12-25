@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "galette-de-riz"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Galette de riz"
+autres_noms:
+  - texte: "feuille de riz"
+  - texte: "bánh tráng"
+    precision: "vietnamien"
+definition: "Fins disques secs de farine de riz, parfois mêlée de tapioca. Trempés quelques secondes, ils deviennent souples."
+wikidata: "Q3094709"
+regions: [asie-du-sud-est]
+vegetarien: true
+vegan: true
+choisir: "Pour frire, prenez les plus fines, de 22 cm."
+conservation: "1 an dans leur emballage, bien à plat et au sec."
+remplacer:
+  - par: []
+    texte: "Feuilles de brick"
+    pour: "16 galettes"
+    ratio: "16 feuilles"
+    effet: "Plus croustillantes, goût plus neutre. Contiennent du gluten."
+voir_aussi: [nouilles-de-riz]

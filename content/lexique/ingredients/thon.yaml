@@ -1,0 +1,33 @@
+# Entrée du lexique (format : content/README.md).
+slug: "thon"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Thon"
+autres_noms:
+  - texte: "thon germon"
+    precision: "blanc"
+  - texte: "listao"
+    precision: "le plus courant en boîte"
+definition: "Grand poisson de mer à chair ferme. En boîte, à l’huile d’olive, il reste en gros morceaux moelleux."
+wikidata: "Q2346039"
+regions: [mediterranee]
+allergenes:
+  contient: [poissons]
+  peut_contenir: []
+  note: "Le thon est un poisson, un allergène majeur."
+vegetarien: false
+vegan: false
+conservation: "En boîte, au placard ; ouvert, 2 jours au réfrigérateur dans une boîte."
+remplacer:
+  - par: []
+    texte: "Sardines ou maquereau à l’huile"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Goût plus fort. Contiennent aussi du poisson."
+  - par: [pois-chiche]
+    texte: "Pois chiches cuits"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Version sans poisson."
+voir_aussi: [anchois]

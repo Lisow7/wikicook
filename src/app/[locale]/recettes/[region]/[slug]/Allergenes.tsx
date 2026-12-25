@@ -19,7 +19,13 @@ import {
 import { Etiquettes, type GroupeEtiquettes } from "./Etiquettes";
 import styles from "./Etiquettes.module.css";
 
-const PICTO_ATTENTION = { oeuf: "oeufs", riz: "froid", piment: "piment", cuire: "alerte" } as const;
+const PICTO_ATTENTION = {
+  oeuf: "oeufs",
+  cru: "alerte",
+  riz: "froid",
+  piment: "piment",
+  cuire: "alerte",
+} as const;
 
 /** « Contient », « Traces possibles » et « Attention en cuisine » (planche F16, B1 et D5). */
 export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan }) {

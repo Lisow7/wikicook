@@ -168,7 +168,7 @@ export function lireConservation(texte: string): { durees: Duree[]; reste: strin
   return { durees, reste: reste.charAt(0).toLocaleUpperCase("fr") + reste.slice(1) };
 }
 
-export type Attention = "oeuf" | "riz" | "piment" | "cuire";
+export type Attention = "oeuf" | "cru" | "riz" | "piment" | "cuire";
 
 /**
  * Les conseils de sécurité qui reviennent d'une fiche à l'autre deviennent une étiquette ; le
@@ -177,8 +177,13 @@ export type Attention = "oeuf" | "riz" | "piment" | "cuire";
  */
 export function attentionDe(conseil: string): Attention | null {
   const c = normaliser(conseil);
-  if (/\b(oeufs?|jaunes?|eggs?|yolks?)\b/.test(c) && /\b(enceintes?|fragiles?|pregnant)\b/.test(c))
-    return "oeuf";
+  if (/\b(enceintes?|fragiles?|pregnant)\b/.test(c)) {
+    if (/\b(oeufs?|jaunes?|eggs?|yolks?)\b/.test(c)) return "oeuf";
+    // Viande hachée, fromage au lait cru : le conseil demande de cuire jusqu'au centre.
+    if (/\ba coeur\b|\bright through\b/.test(c)) return "cuire";
+    // Poisson mariné, viande à peine chauffée par le bouillon.
+    if (/\b(crue?s?|raw)\b/.test(c)) return "cru";
+  }
   if (
     /\b(riz|rice)\b/.test(c) &&
     /rendre malade|temperature ambiante|make you ill|room temp/.test(c)
