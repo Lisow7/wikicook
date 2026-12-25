@@ -1,8 +1,11 @@
 import {
   assiette,
   bol,
+  cacahuete,
+  cercle,
   champignon,
   ciboule,
+  coupelle,
   entre,
   feuille,
   forme,
@@ -10,6 +13,8 @@ import {
   oeuf,
   ovale,
   parmi,
+  pave,
+  piment,
   poser,
   poulet,
   semer,
@@ -85,4 +90,59 @@ export const DESSINS: Dessins = {
     forme(tache(9, 0.2, 8, 24, 20), "#a81b12") +
     forme(tache(6, 0.2, 8, 23, 18), "#cf3220") +
     semer(26, 60, 9, (x, y) => ovale(x, y, 2.3, 1.3, "#fbeccb", entre(0, 180))),
+  gyoza: () => {
+    const ravioli = "M-29 9C-31 -17 31 -17 29 9C22 17 -22 17 -29 9Z";
+    return (
+      assiette("#33506b", "#243c53", "#cfe0ea") +
+      (
+        [
+          [-30, -46],
+          [30, -40],
+          [-42, -14],
+          [18, -8],
+          [-46, 19],
+          [10, 25],
+        ] as const
+      )
+        .map(([x, y]) =>
+          poser(
+            x,
+            y,
+            entre(-2, 10),
+            forme(ravioli, "rgba(10,10,20,.35)", 'transform="translate(2 4)"') +
+              forme(ravioli, "#f5e3bb") +
+              // Le dessous doré à la poêle.
+              forme("M-28 8.5C-21 16 21 16 28 8.5C19 3 -19 3 -28 8.5Z", "#c57a2c") +
+              forme("M-21 10C-15 14 15 14 21 10C13 7 -13 7 -21 10Z", "#a35c1c", 'opacity=".7"') +
+              trait("M-20 -5L-15 1M-11 -9L-8 -1M0 -10V-2M11 -9L8 -1M20 -5L15 1", "#d3b478", 2.2) +
+              trait("M-23 -1C-18 -6 -12 -7.5 -4 -8.5", "#fffaea", 2, 'opacity=".85"'),
+          ),
+        )
+        .join("") +
+      semer(9, 52, 20, (x, y) => ciboule(1, 0, { x, y }), { y: -8 }) +
+      coupelle(45, 54, 23, ["#e9eef0", "#c3ced3", "#4a2413"]) +
+      semer(6, 13, 7, (x, y) => cercle(x, y, entre(1.4, 2.8), "#b9762f"), { x: 45, y: 54 })
+    );
+  },
+  "poulet-kung-pao": () =>
+    assiette("#f4f0e8", "#d9d2c3", "#2266a4") +
+    forme(tache(64, 0.07), "#5a200e") +
+    forme(tache(57, 0.08), "#702a12") +
+    semer(17, 52, 19, (x, y) => poulet(x, y, parmi(["#c9742f", "#b96526", "#d98a42"]), 0.95)) +
+    semer(17, 58, 15, (x, y) => cacahuete(x, y)) +
+    piment(-30, -26, 30, 0.8) +
+    piment(28, -34, 130, 0.8) +
+    piment(38, 20, 60, 0.75) +
+    piment(-14, 36, -20, 0.8) +
+    piment(2, 0, 100, 0.75) +
+    semer(13, 58, 14, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 180),
+        pave(-5, -1, 11, 4.6, 2, "rgba(30,10,0,.3)") +
+          pave(-6, -2.8, 11, 4.6, 2, parmi(["#5ba648", "#86bf5c", "#e4efcb"])),
+      ),
+    ) +
+    semer(22, 58, 8, (x, y) => cercle(x, y, entre(1.2, 2), parmi(["#5b1a10", "#3a120a"]))),
 };

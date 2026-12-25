@@ -423,6 +423,92 @@ export const basilic = (x: number, y: number, angle = 0, echelle = 1) =>
     echelle,
   );
 
+/** Un bâtonnet de légume, une frite : ombre, chair, reflet. */
+export const baton = (
+  x: number,
+  y: number,
+  angle: number,
+  [chair, reflet]: readonly [string, string],
+  l = 34,
+  h = 9,
+) =>
+  poser(
+    x,
+    y,
+    angle,
+    pave(-l / 2 + 1, -h / 2 + 3, l, h, h * 0.4, "rgba(40,15,0,.28)") +
+      pave(-l / 2, -h / 2, l, h, h * 0.4, chair) +
+      pave(-l / 2 + 3, -h / 2 + 1.6, l - 8, h * 0.24, 1, reflet, 'opacity=".8"'),
+  );
+
+/** Un quartier de chou, feuilles serrées autour du trognon. */
+export const chou = (x: number, y: number, angle: number, echelle = 1) =>
+  poser(
+    x,
+    y,
+    angle,
+    forme(
+      "M-22 12C-24 -14 24 -14 22 12Q0 20 -22 12Z",
+      "rgba(40,20,0,.28)",
+      'transform="translate(1.5 3)"',
+    ) +
+      forme("M-22 12C-24 -14 24 -14 22 12Q0 20 -22 12Z", "#b9cf86") +
+      forme("M-17 11C-18 -9 18 -9 17 11Q0 17 -17 11Z", "#dbe6b0") +
+      trait(
+        "M0 13V-1M-3 13C-6 5 -10 3 -13 4M3 13C6 5 10 3 13 4M-2 9C-4 2 -6 -1 -8 -2M2 9C4 2 6 -1 8 -2",
+        "#a7bf70",
+        1.4,
+      ),
+    echelle,
+  );
+
+/** Une feuille de laitue aux bords frisés. */
+export const laitue = (x: number, y: number, rayon: number, angle = 0) => {
+  const bord = tache(rayon, 0.16, 18);
+  const [a, b, c] = [n(rayon * 0.7), n(rayon * 0.3), n(rayon * 0.1)];
+  const nervures = `M-${a} 0H${n(rayon * 0.6)}M-${b} 0L${c} -${n(rayon * 0.5)}M-${b} 0L${c} ${n(rayon * 0.5)}`;
+  return (
+    poser(x + 1.5, y + 3.5, angle, forme(bord, "rgba(20,30,0,.25)")) +
+    poser(
+      x,
+      y,
+      angle,
+      forme(bord, "#6fae45") +
+        forme(tache(rayon * 0.8, 0.14, 16), "#93c95f") +
+        trait(nervures, "#d3ebaa", 2.2),
+    )
+  );
+};
+
+export const cacahuete = (x: number, y: number) =>
+  poser(
+    x,
+    y,
+    entre(0, 180),
+    ovale(1, 2.2, 7, 4.4, "rgba(40,15,0,.3)") +
+      ovale(0, 0, 7, 4.4, parmi(["#e8c585", "#dcb26c"])) +
+      trait("M-4.5 0H4.5", "#b98a45", 1) +
+      ovale(-2, -2, 2.6, 0.9, "#fff", 0, 'opacity=".5"'),
+  );
+
+/** Une petite coupelle de sauce, posée à côté du plat. */
+export const coupelle = (
+  x: number,
+  y: number,
+  r: number,
+  [bord, paroi, sauce]: readonly [string, string, string],
+) =>
+  cercle(x + 2, y + 4.5, r, "rgba(40,15,0,.25)") +
+  cercle(x, y, r, bord) +
+  cercle(x, y, r * 0.86, paroi) +
+  cercle(x + 0.6, y + 1, r * 0.79, sauce) +
+  trait(
+    `M${n(x - r * 0.52)} ${n(y - r * 0.2)}Q${n(x - r * 0.4)} ${n(y - r * 0.5)} ${n(x - r * 0.05)} ${n(y - r * 0.55)}`,
+    "#fff",
+    1.8,
+    'opacity=".5"',
+  );
+
 /** Un plat à four rectangulaire avec ses deux poignées ; l'intérieur va de -78 à 78 et de -56 à 56. */
 export const platAFour = (email: string, paroi: string, fond: string) =>
   pave(-92, -62, 192, 142, 18, OMBRE) +

@@ -7,10 +7,13 @@ import {
   des,
   entre,
   forme,
+  laitue,
   oignons,
+  ovale,
   parmi,
   pave,
   poser,
+  poulet,
   quartierDeCitron,
   rondelle,
   semer,
@@ -170,4 +173,163 @@ export const DESSINS: Dessins = {
         pave(-15, -13, 30, 24, 4, "#f7d977") +
         pave(-12, -11, 23, 17, 3, "#fff0b4"),
     ),
+  brownies: () =>
+    assiette("#dfe9ea", "#bfd0d3", "#8f4478") +
+    (
+      [
+        [-28, -30, -8],
+        [30, -26, 10],
+        [-32, 30, 6],
+        [27, 33, -12],
+      ] as const
+    )
+      .map(([x, y, angle]) =>
+        poser(
+          x,
+          y,
+          angle,
+          pave(-25, -21, 54, 54, 5, "rgba(20,5,0,.3)") +
+            pave(-27, -27, 54, 57, 5, "#33170c") +
+            pave(-27, -27, 54, 52, 5, "#5f3019") +
+            forme(tache(21, 0.12, 10, -1, -2), "#74401f") +
+            // La croûte fine et craquelée.
+            trait(
+              "M-24 -10L-13 -14L-6 -6L6 -11L15 -3L25 -8M-13 -14L-16 -25M6 -11L9 -25M-6 -6L-9 8L-20 13M-9 8L4 15L2 24M15 -3L13 10L24 14",
+              "#a06a3e",
+              1.5,
+            ) +
+            semer(4, 19, 14, (u, v) =>
+              poser(
+                u,
+                v,
+                entre(0, 360),
+                forme(
+                  "M-7 0C-7 -6 -1 -6 0 -3C2 -7 8 -5 7 1C7 6 1 6 0 3C-2 6 -7 5 -7 0Z",
+                  "rgba(20,5,0,.4)",
+                  'transform="translate(1 2)"',
+                ) +
+                  forme(
+                    "M-7 0C-7 -6 -1 -6 0 -3C2 -7 8 -5 7 1C7 6 1 6 0 3C-2 6 -7 5 -7 0Z",
+                    "#d9a566",
+                  ) +
+                  trait("M-4 0Q0 -1 4 0.5", "#a8733a", 1.2),
+              ),
+            ),
+        ),
+      )
+      .join(""),
+  hamburger: () =>
+    assiette("#f6efe4", "#ddcfba", "#8f4478") +
+    laitue(6, 8, 60) +
+    cercle(7, 11, 50, "rgba(40,15,0,.35)") +
+    cercle(5, 7, 50, "#5c2f18") +
+    semer(26, 46, 9, (x, y) => cercle(x + 5, y + 7, entre(1.5, 3), "#7b4425"), { vide: 34 }) +
+    poser(
+      6,
+      8,
+      14,
+      pave(-39, -36, 80, 80, 5, "rgba(60,25,0,.35)") +
+        pave(-41, -41, 80, 80, 5, "#f5a92a") +
+        trait("M-36 -36H26", "#fbd07a", 2.4),
+    ) +
+    [
+      [34, 24],
+      [6, 44],
+    ]
+      .map(([x, y]) =>
+        rondelle(
+          x!,
+          y!,
+          19,
+          "#e8503a",
+          "#c42f20",
+          [0, 1, 2, 3, 4]
+            .map((i) => {
+              const a = (i / 5) * 2 * Math.PI;
+              return ovale(
+                x! + 9 * Math.cos(a),
+                y! + 9 * Math.sin(a),
+                4.2,
+                2.8,
+                "#f7a07f",
+                (a * 180) / Math.PI,
+              );
+            })
+            .join(""),
+        ),
+      )
+      .join("") +
+    [
+      [46, -2, 11],
+      [-14, 50, 10],
+    ]
+      .map(
+        ([x, y, r]) =>
+          `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fdf6ea" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r! + 1.8}" fill="none" stroke="#c9a6c4" stroke-width="1"/>`,
+      )
+      .join("") +
+    // Le pain du dessus, un peu décalé pour montrer la garniture.
+    cercle(-7, -4, 48, "rgba(40,15,0,.35)") +
+    cercle(-11, -11, 48, "#b86a24") +
+    cercle(-12, -12.5, 45.5, "#d98f3c") +
+    cercle(-16, -18, 34, "#e8a957") +
+    ovale(-26, -30, 14, 7, "#f8d49a", -40, 'opacity=".8"') +
+    [
+      [-66, 46],
+      [-52, 58],
+      [-72, 30],
+    ]
+      .map(([x, y]) => rondelle(x!, y!, 9, "#b5c45a", "#5f7a2a", cercle(x!, y!, 3.6, "#d5dd92")))
+      .join(""),
+  "tacos-al-pastor": () =>
+    assiette("#f7efe0", "#e0d0b0", "#8f4478") +
+    (
+      [
+        [-32, -28],
+        [36, -20],
+        [-4, 36],
+      ] as const
+    )
+      .map(
+        ([x, y]) =>
+          forme(tache(36, 0.03, 14, x + 2, y + 4), "rgba(40,15,0,.28)") +
+          forme(tache(36, 0.03, 14, x, y), "#e0ad4c") +
+          forme(tache(33, 0.03, 14, x, y), "#f4cf7a") +
+          semer(9, 31, 9, (u, v) => cercle(u, v, entre(1.4, 3), "#b97a2c", 'opacity=".6"'), {
+            x,
+            y,
+            vide: 22,
+          }) +
+          semer(13, 20, 8, (u, v) => poulet(u, v, parmi(["#b8431f", "#a53618", "#c9572a"]), 0.62), {
+            x,
+            y,
+          }) +
+          semer(
+            5,
+            19,
+            13,
+            (u, v) =>
+              poser(
+                u,
+                v,
+                entre(0, 90),
+                pave(-4, -3, 9.5, 8, 2, "rgba(40,15,0,.3)") +
+                  pave(-5, -5, 9.5, 8, 2, "#f9d84a") +
+                  pave(-3.5, -4, 5, 1.6, 0.8, "#fff6b8"),
+              ),
+            { x, y },
+          ) +
+          semer(
+            11,
+            21,
+            6,
+            (u, v) => poser(u, v, entre(0, 90), pave(-1.8, -1.8, 3.8, 3.8, 0.8, "#fffdf6")),
+            { x, y },
+          ) +
+          coriandre(x + entre(-9, 9), y + entre(-9, 9), 0.62) +
+          coriandre(x + entre(-12, 12), y + entre(-12, 12), 0.5),
+      )
+      .join("") +
+    quartierDeCitron(52, 42, -36, ["#6ea52f", "#dcecae"], 1.05) +
+    quartierDeCitron(-60, 30, 60, ["#6ea52f", "#dcecae"], 0.9),
 };
