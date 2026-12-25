@@ -1,11 +1,14 @@
 import {
   OMBRE,
+  aneth,
   assiette,
   basilic,
   baton,
   bol,
   cercle,
   contour,
+  coriandre,
+  coupelle,
   des,
   entre,
   feuille,
@@ -360,4 +363,151 @@ export const DESSINS: Dessins = {
         ),
       { x: 3, y: 2 },
     ),
+  kofte: () => {
+    const galette = (x: number, y: number, angle: number) =>
+      poser(
+        x,
+        y,
+        angle,
+        ovale(2, 5, 31, 15.5, "rgba(30,10,0,.35)") +
+          ovale(0, 0, 31, 15.5, "#5f2c14") +
+          ovale(-0.8, -1.2, 29, 13.6, "#87451f") +
+          trait(
+            "M-18 -9L-13 10M-7 -12L-2 12M5 -12L10 11M16 -10L20 8",
+            "#32140a",
+            4,
+            'opacity=".85"',
+          ) +
+          semer(9, 24, 8, (u, v) =>
+            cercle(u, v * 0.45, entre(1, 1.8), parmi(["#4d9a3f", "#c97a45"])),
+          ) +
+          trait("M-22 -5C-14 -11 -2 -12 6 -11", "#d99a6c", 2, 'opacity=".8"'),
+      );
+    return (
+      assiette("#f6efe0", "#ddd0b4", "#994920") +
+      // Le pain pita, en dessous.
+      poser(
+        -34,
+        30,
+        -20,
+        ovale(2, 4, 40, 34, "rgba(40,15,0,.25)") +
+          ovale(0, 0, 40, 34, "#d9a860") +
+          ovale(-0.8, -1, 37, 31, "#f3d9a4") +
+          semer(10, 28, 11, (u, v) =>
+            forme(tache(entre(2.4, 5), 0.25, 8, u, v * 0.85), "#b9732e", 'opacity=".55"'),
+          ),
+      ) +
+      galette(-24, -46, -14) +
+      galette(24, -30, -10) +
+      galette(-28, -14, -12) +
+      galette(20, 2, -12) +
+      galette(-16, 20, -8) +
+      coupelle(38, 44, 25, ["#3f7f8c", "#2c5f6a", "#fbf7ec"]) +
+      trait("M27 44C27 34 46 32 48 43C49 50 38 52 37 46", "#e4dcc8", 2.4) +
+      semer(9, 13, 6, (x, y) => cercle(x, y, 1.3, "#c4391f"), { x: 38, y: 44 }) +
+      coriandre(-52, 42, 0.95) +
+      coriandre(4, 52, 0.85)
+    );
+  },
+  "pesto-a-la-genoise": () =>
+    // Un mortier de marbre et ses quatre oreilles.
+    [45, 135, 225, 315]
+      .map((a) =>
+        poser(0, 0, a, pave(70, -13, 30, 34, 10, OMBRE) + pave(68, -16, 30, 32, 10, "#cfd3d2")),
+      )
+      .join("") +
+    cercle(4, 8, 86, OMBRE) +
+    cercle(0, 0, 85, "#eceeec") +
+    trait(
+      "M-70 -30C-50 -38 -44 -60 -28 -76M30 74C40 56 62 52 74 34M-78 16C-70 24 -66 40 -52 58",
+      "#d3d8d8",
+      2.4,
+    ) +
+    cercle(0, 0, 70, "#c3c9c8") +
+    cercle(1.5, 2.5, 66, "#8a9a2c") +
+    forme(tache(61, 0.04), "#4f8f2f") +
+    forme(tache(46, 0.08, 12, -3, -3), "#62a53a", 'opacity=".8"') +
+    semer(110, 60, 6, (x, y) =>
+      forme(
+        tache(entre(1.6, 3.6), 0.35, 6, x, y),
+        parmi(["#2f6f28", "#84bf52", "#3f8230", "#c5dc8a"]),
+      ),
+    ) +
+    trait("M-46 -14C-40 -44 -6 -56 22 -46", "#c9d65a", 4, 'opacity=".75"') +
+    gouttesDHuile(12, 56, "#cbd24a", [2, 4.5]) +
+    semer(13, 46, 15, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 360),
+        forme(
+          "M-6 0C-5 -5 4 -4 7 0C4 4 -5 5 -6 0Z",
+          "rgba(20,30,0,.35)",
+          'transform="translate(1 2)"',
+        ) +
+          forme("M-6 0C-5 -5 4 -4 7 0C4 4 -5 5 -6 0Z", "#f3e0ae") +
+          trait("M-3 -1.4Q0 -2.6 3 -1", "#fff", 1, 'opacity=".8"'),
+      ),
+    ) +
+    basilic(-18, 14, 20, 1.1) +
+    // Le pilon.
+    poser(
+      26,
+      -26,
+      -45,
+      pave(-20, -8, 92, 24, 11, "rgba(20,25,0,.35)") +
+        pave(-22, -13, 92, 24, 11, "#a86c38") +
+        pave(-22, -13, 24, 24, 11, "#8a5428") +
+        pave(-10, -9, 72, 4.6, 2.3, "#d9a066"),
+    ),
+  tzatziki: () =>
+    bol("#3f77b5", "#2c5688", "#e3e9dc") +
+    forme(tache(75, 0.02), "#fbfbf3") +
+    forme(tache(58, 0.06), "#ffffff") +
+    trait(
+      "M-44 10C-50 -30 -8 -54 26 -40C58 -26 54 22 18 34C-12 42 -34 18 -18 -4C-8 -18 16 -12 12 4",
+      "#dfe6d6",
+      9,
+    ) +
+    trait("M-45 7C-50 -32 -8 -56 26 -42", "#ffffff", 3) +
+    // L'huile d'olive se niche dans le creux.
+    trait("M-40 14C-44 -22 -8 -46 22 -34C48 -24 46 16 16 27", "#d3c13a", 4.6, 'opacity=".9"') +
+    gouttesDHuile(12, 56, "#dccb4c", [1.8, 4]) +
+    semer(34, 64, 9, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 180),
+        trait("M-6 1Q0 -4 6 1", parmi(["#8fc26a", "#6fae45", "#c5e0a4"]), 2.4),
+      ),
+    ) +
+    [
+      [26, 44, 13],
+      [44, 30, 13],
+      [10, 54, 12],
+    ]
+      .map(([x, y, r]) =>
+        rondelle(
+          x!,
+          y!,
+          r!,
+          "#dcefb8",
+          "#2f7a3a",
+          Array.from({ length: 7 }, (_, i) => {
+            const a = (i / 7) * 2 * Math.PI;
+            return ovale(
+              x! + 5.4 * Math.cos(a),
+              y! + 5.4 * Math.sin(a),
+              2.2,
+              1,
+              "#f6fbe6",
+              (a * 180) / Math.PI,
+            );
+          }).join(""),
+        ),
+      )
+      .join("") +
+    aneth(-6, -2, -30, 1.25) +
+    aneth(-36, 34, 40, 0.95) +
+    aneth(38, -22, 100, 0.9),
 };

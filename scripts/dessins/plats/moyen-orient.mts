@@ -7,6 +7,7 @@ import {
   des,
   entre,
   forme,
+  gouttesDHuile,
   grainsDeRiz,
   herbesHachees,
   laitue,
@@ -190,4 +191,25 @@ export const DESSINS: Dessins = {
         .join("")
     );
   },
+  "baba-ganoush": () =>
+    bol("#b5643c", "#86421f", "#a98f64") +
+    forme(tache(75, 0.02), "#cbb489") +
+    forme(tache(62, 0.05), "#d9c59c") +
+    trait(
+      "M-48 8C-52 -34 -6 -58 30 -42C62 -28 58 26 18 38C-16 46 -40 18 -20 -6C-8 -20 18 -12 12 6",
+      "#b89f72",
+      11,
+    ) +
+    trait("M-50 4C-53 -36 -6 -61 30 -45C52 -36 58 -14 50 8", "#ece0c0", 3.4) +
+    trait("M-42 14C-46 -24 -6 -48 24 -36C50 -24 48 18 16 29", "#c9a22a", 6, 'opacity=".85"') +
+    gouttesDHuile(10, 50, "#d4af38", [2, 4.4]) +
+    // Un peu de peau grillée reste dans la purée.
+    semer(20, 64, 13, (x, y) =>
+      forme(tache(entre(1.4, 3), 0.4, 6, x, y), parmi(["#3a2a26", "#5a4436"]), 'opacity=".8"'),
+    ) +
+    semer(26, 60, 9, (x, y) => ovale(x, y, 2.2, 1.2, "#f3ead0", entre(0, 180))) +
+    herbesHachees(20, 44, { x: -4, y: 2 }) +
+    coriandre(-2, 0, 1.25) +
+    coriandre(-22, 40, 0.9) +
+    quartierDeCitron(44, 48, -24, undefined, 1.15),
 };

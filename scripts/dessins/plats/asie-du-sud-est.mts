@@ -1,9 +1,12 @@
 import {
   assiette,
   basilic,
+  baton,
   bol,
   cercle,
+  champignon,
   ciboule,
+  coriandre,
   coupelle,
   crevette,
   des,
@@ -154,4 +157,50 @@ export const DESSINS: Dessins = {
     }) +
     basilic(-34, -44, 30, 0.85) +
     basilic(-6, 54, 200, 0.7),
+  "tom-yam-kung": () =>
+    bol("#d9dde2", "#a9b0b9", "#b8401a") +
+    forme(tache(74, 0.03), "#d4602a") +
+    forme(tache(50, 0.08), "#e27a3c", 'opacity=".7"') +
+    gouttesDHuile(34, 72, "#a82a12", [1.6, 4.6]) +
+    champignon(-46, -18, 1.45) +
+    champignon(34, -44, 1.4) +
+    champignon(8, 50, 1.45) +
+    champignon(52, 10, 1.3) +
+    champignon(-6, -14, 1.3) +
+    // La citronnelle, coupée en tronçons.
+    [
+      [-20, -50, 20],
+      [46, 34, -50],
+      [-50, 24, 70],
+    ]
+      .map(
+        ([x, y, a]) =>
+          baton(x!, y!, a!, ["#cfd99a", "#f3f6d8"], 34, 8) +
+          poser(x!, y!, a!, trait("M-8 -3V3M2 -3V3", "#a3b36a", 1.2)),
+      )
+      .join("") +
+    // Les feuilles de combava vont par deux.
+    [
+      [14, -58, 10],
+      [-38, 50, 200],
+    ]
+      .map(([x, y, a]) =>
+        poser(
+          x!,
+          y!,
+          a!,
+          feuille("#2f7a3a", "#1c5426", 19) + poser(18, 0, 0, feuille("#3a8c45", "#1c5426", 19)),
+        ),
+      )
+      .join("") +
+    crevette(-26, 6, -20, 1.7) +
+    crevette(18, -18, 40, 1.65) +
+    crevette(22, 24, 190, 1.65) +
+    crevette(-16, 34, 130, 1.5) +
+    piment(44, -16, 70, 0.6) +
+    piment(-6, 16, 10, 0.6) +
+    piment(-56, 4, 110, 0.55) +
+    coriandre(2, -2, 0.95) +
+    coriandre(-32, -34, 0.8) +
+    coriandre(38, 48, 0.8),
 };
