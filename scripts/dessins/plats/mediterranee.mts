@@ -5,6 +5,7 @@ import {
   basilic,
   baton,
   bol,
+  cannelle,
   cercle,
   contour,
   coriandre,
@@ -13,15 +14,19 @@ import {
   entre,
   feuille,
   forme,
+  fraise,
   gouttesDHuile,
   grainsDeRiz,
   herbesHachees,
+  oignons,
   ovale,
   parmi,
   pave,
   platAFour,
   poser,
   poulet,
+  quartierDeCitron,
+  quartierDeTomate,
   rondelle,
   semer,
   spaghettis,
@@ -510,4 +515,136 @@ export const DESSINS: Dessins = {
     aneth(-6, -2, -30, 1.25) +
     aneth(-36, 34, 40, 0.95) +
     aneth(38, -22, 100, 0.9),
+  "panna-cotta": () =>
+    assiette("#7d9a8c", "#5f7d70", "#f3e6c8") +
+    forme(tache(58, 0.07, 14, 2, 5), "#a8182a") +
+    forme(tache(54, 0.07, 14, 1, 3), "#cc2a3a") +
+    // La crème démoulée, un peu plus haute que large.
+    cercle(3, 9, 40, "rgba(60,0,10,.4)") +
+    cercle(0, 0, 41, "#e6d6bd") +
+    Array.from({ length: 12 }, (_, i) => {
+      const a = (i / 12) * 2 * Math.PI;
+      return cercle(
+        35 * Math.cos(a),
+        35 * Math.sin(a),
+        9.5,
+        i > 1 && i < 6 ? "#eadcc4" : "#fbf4e6",
+      );
+    }).join("") +
+    cercle(-1, -2, 34, "#fffaf0") +
+    forme(
+      "M-22 -14C-20 -30 14 -32 22 -16C30 -8 27 2 24 8C23 20 15 22 13 12C10 4 4 8 4 18C2 30 -8 30 -10 18C-12 8 -18 12 -22 6C-28 0 -26 -8 -22 -14Z",
+      "#a8182a",
+      'transform="translate(1 2)"',
+    ) +
+    forme(
+      "M-22 -14C-20 -30 14 -32 22 -16C30 -8 27 2 24 8C23 20 15 22 13 12C10 4 4 8 4 18C2 30 -8 30 -10 18C-12 8 -18 12 -22 6C-28 0 -26 -8 -22 -14Z",
+      "#d9303f",
+    ) +
+    trait("M-14 -16C-8 -23 6 -24 13 -18", "#f79a9a", 3, 'opacity=".9"') +
+    fraise(-2, -6, 20, 0.95) +
+    fraise(-50, -34, -30, 1.15) +
+    fraise(50, 30, 140, 1.15) +
+    fraise(36, 50, 60, 1.05) +
+    semer(14, 60, 14, (x, y) => cercle(x, y, entre(1.6, 3.4), "#cc2a3a"), { vide: 56 }),
+  "pasteis-de-nata": () => {
+    const tarte = (x: number, y: number, r: number) =>
+      poser(
+        x,
+        y,
+        entre(0, 360),
+        forme(tache(r, 0.03, 14, 1.5, 0), "#8f551f") +
+          forme(tache(r, 0.03, 14), "#c98a3e") +
+          // La pâte feuilletée roulée tourne tout autour.
+          [0.97, 0.9, 0.83]
+            .map((k, i) => {
+              const c = r * k;
+              return `<circle r="${c.toFixed(1)}" fill="none" stroke="${i % 2 ? "#a8682a" : "#edc381"}" stroke-width="1.6" stroke-dasharray="${(r * 0.9).toFixed(1)} 3"/>`;
+            })
+            .join("") +
+          cercle(0, 0, r * 0.76, "#b5701f") +
+          forme(tache(r * 0.72, 0.03, 13), "#f6c944") +
+          forme(tache(r * 0.5, 0.12, 10, -r * 0.08, -r * 0.1), "#fbdc74", 'opacity=".9"') +
+          semer(8, r * 0.56, r * 0.28, (u, v) =>
+            forme(
+              tache(entre(r * 0.07, r * 0.17), 0.3, 8, u, v),
+              parmi(["#6d3412", "#8f4a18", "#4f230c"]),
+              'opacity=".88"',
+            ),
+          ),
+      );
+    const places = [
+      [-34, -34, 30],
+      [32, -38, 29],
+      [44, 22, 29],
+      [-8, 46, 30],
+      [-52, 20, 27],
+      [0, 2, 29],
+    ] as const;
+    return (
+      assiette("#dfe8f1", "#b3c6d9", "#2f5aa0") +
+      places
+        .map(([x, y, r]) => cercle(x + 2, y + 5, r, "rgba(20,20,40,.28)") + tarte(x, y, r))
+        .join("") +
+      semer(60, 66, 6, (x, y) => cercle(x, y, entre(0.6, 1.2), "#a35c22", 'opacity=".7"')) +
+      cannelle(56, -10, 74, 34)
+    );
+  },
+  souvlaki: () => {
+    const brochette = (x: number, y: number, angle: number) =>
+      poser(
+        x,
+        y,
+        angle,
+        trait("M-62 1H64", "rgba(40,15,0,.3)", 4, 'transform="translate(1 4)"') +
+          trait("M-62 0H64", "#d9b478", 3.4) +
+          [-40, -20, 0, 20, 40]
+            .map((u) =>
+              poser(
+                u,
+                entre(-1.5, 1.5),
+                entre(-10, 10),
+                pave(-9, -9, 21, 25, 5, "rgba(40,15,0,.35)") +
+                  pave(-11, -13, 21, 25, 5, "#7a3f1c") +
+                  pave(-10, -12, 19, 21, 5, parmi(["#b5703a", "#a8622f", "#c07d45"])) +
+                  trait("M-6 -11L-3 8M3 -11L6 8", "#4a2210", 3, 'opacity=".75"') +
+                  trait("M-7 -9H2", "#e8b98a", 1.8, 'opacity=".8"'),
+              ),
+            )
+            .join("") +
+          semer(12, 48, 7, (u, v) =>
+            Math.abs(v) > 34 ? "" : ovale(u, v * 0.24, 1.8, 0.9, "#7d9a4f", entre(0, 180)),
+          ),
+      );
+    return (
+      assiette("#f4f0e4", "#dbd2bb", "#2f5aa0") +
+      poser(
+        -30,
+        34,
+        -20,
+        ovale(2, 4, 44, 34, "rgba(40,15,0,.25)") +
+          ovale(0, 0, 44, 34, "#d9a860") +
+          ovale(-0.8, -1, 41, 31, "#f3d9a4") +
+          semer(12, 30, 11, (u, v) =>
+            forme(tache(entre(2.4, 5), 0.25, 8, u, v * 0.8), "#b9732e", 'opacity=".55"'),
+          ),
+      ) +
+      brochette(0, -42, -10) +
+      brochette(0, -14, -10) +
+      brochette(-4, 14, -10) +
+      quartierDeTomate(-46, 42, -20) +
+      quartierDeTomate(-22, 56, 16) +
+      oignons(8, 18, ["#a8336b", "#c75a8b", "#dc8db0"], { x: -34, y: 48 }) +
+      coupelle(36, 46, 25, ["#3f77b5", "#2c5688", "#fbfbf3"]) +
+      trait("M25 47C24 35 46 33 48 45C49 53 37 54 36 47", "#dfe6d6", 2.6) +
+      semer(
+        9,
+        15,
+        8,
+        (x, y) => poser(x, y, entre(0, 180), trait("M-3 .5Q0 -2 3 .5", "#8fc26a", 1.8)),
+        { x: 36, y: 46 },
+      ) +
+      quartierDeCitron(62, 12, -70, undefined, 1)
+    );
+  },
 };

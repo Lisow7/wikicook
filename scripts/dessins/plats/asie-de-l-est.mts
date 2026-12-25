@@ -272,4 +272,85 @@ export const DESSINS: Dessins = {
       ciboule(5, 30, { x: 6, y: -6 })
     );
   },
+  kimchi: () => {
+    const cote = "M-24 -9C-10 -14 4 -12 10 -8L10 9C2 13 -12 14 -24 9C-27 4 -27 -4 -24 -9Z";
+    const vert = "M8 -9C16 -18 28 -12 30 -5C34 0 32 8 26 11C20 17 12 14 8 9Z";
+    return (
+      bol("#8fb0a0", "#66877a", "#8f1f12") +
+      forme(tache(75, 0.03), "#b32c17") +
+      semer(17, 46, 19, (x, y) =>
+        poser(
+          x,
+          y,
+          entre(0, 360),
+          forme(cote + vert, "rgba(50,0,0,.4)", 'transform="translate(1.5 3.5)"') +
+            forme(vert, parmi(["#7f9a35", "#6d8a2f"])) +
+            forme(cote, parmi(["#f6cfa4", "#f3bd8a", "#f8dcb8"])) +
+            trait("M-20 -4C-8 -7 4 -5 18 -4M-20 4C-8 6 4 5 20 5", "#e08a58", 1.6) +
+            forme(tache(7, 0.3, 8, -10, 2), "#d23c1c", 'opacity=".85"') +
+            forme(tache(6, 0.3, 8, 14, -3), "#c4321a", 'opacity=".85"') +
+            trait("M-18 -8C-10 -11 -2 -11 6 -8", "#fff", 1.6, 'opacity=".6"'),
+          entre(0.95, 1.12),
+        ),
+      ) +
+      semer(20, 62, 13, (x, y) =>
+        poser(
+          x,
+          y,
+          entre(0, 180),
+          pave(-9, -0.5, 19, 4, 1.6, "rgba(50,0,0,.35)") + pave(-10, -2, 19, 4, 1.6, "#fbe9d2"),
+        ),
+      ) +
+      semer(13, 60, 17, (x, y) =>
+        poser(x, y, entre(0, 180), pave(-7, -2.4, 15, 4.8, 2, parmi(["#4c9a44", "#6fae45"]))),
+      ) +
+      semer(70, 68, 5, (x, y) =>
+        poser(
+          x,
+          y,
+          entre(0, 90),
+          pave(-1.5, -1, 3, 2, 0.6, parmi(["#e8502a", "#a81f10", "#f07a45"])),
+        ),
+      )
+    );
+  },
+  "soupe-miso": () =>
+    bol("#2a1d1b", "#a32a1c", "#b98a4c") +
+    forme(tache(75, 0.02), "#d9b272") +
+    // Le miso reste en nuage dans le bouillon.
+    semer(9, 52, 26, (x, y) =>
+      forme(
+        tache(entre(14, 22), 0.2, 10, x, y),
+        parmi(["#e6c78e", "#cfa35e", "#edd3a0"]),
+        'opacity=".6"',
+      ),
+    ) +
+    semer(11, 58, 24, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 360),
+        forme(
+          "M-17 2C-14 -8 -7 -2 -2 -7C4 -11 10 -3 17 -5C18 4 9 3 5 8C-2 12 -8 5 -17 2Z",
+          "rgba(40,25,0,.3)",
+          'transform="translate(1 2.5)"',
+        ) +
+          forme(
+            "M-17 2C-14 -8 -7 -2 -2 -7C4 -11 10 -3 17 -5C18 4 9 3 5 8C-2 12 -8 5 -17 2Z",
+            parmi(["#2c4f3a", "#234232"]),
+          ) +
+          trait("M-11 1C-5 -3 3 -2 11 -2", "#4f7a5c", 1.6),
+      ),
+    ) +
+    semer(15, 58, 21, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 90),
+        pave(-6, -4, 15, 15, 2.5, "rgba(60,35,0,.35)") +
+          pave(-7.5, -7.5, 15, 15, 2.5, "#e9dfc9") +
+          pave(-7.5, -7.5, 15, 12.6, 2.5, "#fffcf2"),
+      ),
+    ) +
+    ciboule(26, 64),
 };

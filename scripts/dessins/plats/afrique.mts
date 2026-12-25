@@ -16,6 +16,7 @@ import {
   olive,
   ovale,
   parmi,
+  pilon,
   poele,
   poisChiche,
   poser,
@@ -255,4 +256,76 @@ export const DESSINS: Dessins = {
     coriandre(-4, 0, 1.1) +
     coriandre(16, -14, 0.85) +
     quartierDeCitron(48, -46, 34, undefined, 1.1),
+  "doro-wat": () =>
+    assiette("#f3ead6", "#dccba6", "#00774b") +
+    // L'injera sert d'assiette et de cuillère.
+    forme(tache(80, 0.02, 18, 2, 4), "rgba(40,20,0,.25)") +
+    forme(tache(80, 0.02, 18), "#b58a5a") +
+    forme(tache(77, 0.02, 18), "#cfa878") +
+    semer(230, 75, 5, (x, y) =>
+      cercle(x, y, entre(0.8, 1.7), parmi(["#a87c4c", "#b98e5e", "#e2c194"])),
+    ) +
+    forme(tache(54, 0.08), "#4f140c") +
+    forme(tache(49, 0.09), "#7a2010") +
+    semer(30, 44, 9, (x, y) =>
+      forme(tache(entre(3, 6), 0.3, 7, x, y), parmi(["#93301a", "#651a0d", "#a8401f"])),
+    ) +
+    gouttesDHuile(12, 48, "#d9601f", [1.6, 3.4]) +
+    pilon(-16, -20, -18, ["#8f2c14", "#c25a30", "#5a160a"], 0.98) +
+    pilon(14, 22, 160, ["#8f2c14", "#c25a30", "#5a160a"], 0.98) +
+    [
+      [26, -16, 30],
+      [-28, 18, -40],
+      [4, 0, 80],
+    ]
+      .map(([x, y, a]) =>
+        poser(
+          x!,
+          y!,
+          a!,
+          ovale(1.5, 3.5, 15, 11.5, "rgba(30,0,0,.4)") +
+            ovale(0, 0, 15, 11.5, "#efdcc4") +
+            ovale(-1, -1, 13.4, 10, "#fffaf0") +
+            forme("M2 8C8 7 13 3 14 -2C11 3 7 6 2 8Z", "#c25a30", 'opacity=".5"') +
+            ovale(-5, -4, 4, 2, "#fff", -20),
+        ),
+      )
+      .join(""),
+  koshari: () =>
+    bol("#e9eef0", "#bccad0", "#cdb48a") +
+    forme(tache(75, 0.02), "#ecdcb6") +
+    grainsDeRiz(150, 73, ["#fff6df", "#f3e4bf", "#fffdf5"], 6) +
+    semer(80, 72, 7, (x, y) =>
+      ovale(x, y, 3.6, 2.6, parmi(["#7a4a22", "#8f5a2b", "#5f3a1a"]), entre(0, 180)),
+    ) +
+    semer(
+      38,
+      65,
+      13,
+      (x, y) =>
+        poser(
+          x,
+          y,
+          entre(0, 360),
+          trait("M-8 3C-6 -6 6 -6 8 3", "#b98a3c", 8) +
+            trait("M-8 3C-6 -6 6 -6 8 3", parmi(["#f6dc98", "#f0d084"]), 6) +
+            trait("M-6 0C-4 -5 3 -6 5 -3", "#fffaea", 1.4),
+        ),
+      { vide: 26 },
+    ) +
+    forme(tache(37, 0.12, 13, 1, 3), "rgba(60,10,0,.35)") +
+    forme(tache(37, 0.12, 13), "#a82a14") +
+    forme(tache(31, 0.12, 12), "#cc4122") +
+    semer(8, 27, 12, (x, y) => forme(tache(entre(2.5, 5), 0.3, 7, x, y), "#e5653c")) +
+    semer(13, 64, 19, (x, y) => poisChiche(x, y), { vide: 36 }) +
+    // Les oignons croustillants se posent en dernier.
+    semer(30, 27, 6.5, (x, y) =>
+      poser(
+        x,
+        y,
+        entre(0, 360),
+        trait("M-9 1C-5 -7 5 -7 9 1", "rgba(40,10,0,.4)", 3.8, 'transform="translate(1 2.4)"') +
+          trait("M-9 1C-5 -7 5 -7 9 1", parmi(["#7a3d16", "#a35c22", "#8f4a1a"]), 3.4),
+      ),
+    ),
 };
