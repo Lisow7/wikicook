@@ -70,7 +70,7 @@ remplacer:
   - de: bœuf haché
     vers: galette de haricots rouges et de flocons d’avoine
     ratio: "1:1"
-    effet: "Version sans viande, plus fragile : retournez-la une seule fois."
+    effet: "Version sans viande, plus fragile : retournez-la une seule fois. L’avoine contient du gluten."
   - de: cheddar
     vers: comté ou bleu
     ratio: "1:1"

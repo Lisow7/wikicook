@@ -62,7 +62,7 @@ remplacer:
   - de: huile neutre
     vers: beurre fondu
     ratio: "60 ml pour 60 g"
-    effet: Plus de goût, un peu moins moelleux le lendemain.
+    effet: Plus de goût, un peu moins moelleux le lendemain. Contient du lait.
   - de: yaourt nature
     vers: yaourt de soja nature
     ratio: "1:1"

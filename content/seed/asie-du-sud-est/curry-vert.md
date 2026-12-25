@@ -79,7 +79,7 @@ remplacer:
   - de: sauce poisson
     vers: sauce soja claire
     ratio: "1:1"
-    effet: Remplace le poisson. Vérifiez aussi la pâte de curry, qui contient souvent de la pâte de crevettes.
+    effet: Remplace le poisson. Contient du soja et du blé. Vérifiez aussi la pâte de curry, qui contient souvent de la pâte de crevettes.
 
 variantes:
   - nom: Pâte maison

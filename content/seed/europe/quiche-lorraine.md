@@ -75,7 +75,7 @@ remplacer:
   - de: lardons fumés
     vers: poireaux fondus au beurre
     ratio: "200 g pour 400 g"
-    effet: Version végétarienne, plus douce. Salez la garniture.
+    effet: Version végétarienne, plus douce. Salez la garniture. Contient du lait.
   - de: crème liquide entière
     vers: moitié crème, moitié lait
     ratio: "1:1"

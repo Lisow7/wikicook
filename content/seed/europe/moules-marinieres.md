@@ -61,7 +61,7 @@ remplacer:
   - de: vin blanc
     vers: cidre brut ou bière blonde
     ratio: "1:1"
-    effet: Plus doux, façon normande ou belge.
+    effet: Plus doux, façon normande ou belge. La bière contient du gluten.
   - de: vin blanc
     vers: eau et un filet de citron
     ratio: "1:1"

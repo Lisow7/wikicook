@@ -15,5 +15,6 @@ describe("vérification du contenu", () => {
     expect(unitesSeparees({ note: "8 min en autocuiseur" })).toHaveLength(1);
     expect(unitesSeparees({ note: "8 min en autocuiseur" })).toEqual([]);
     expect(unitesSeparees({ a: { b: "2 gousses" } })).toEqual([]);
+    expect(unitesSeparees({ note: "2 clémentines" })).toEqual([]);
   });
 });

@@ -27,9 +27,9 @@ remplacer:
     pour: "2 c. à soupe"
     ratio: "2 c. à soupe"
     effet: "Plus sucré, moins salé. Contient du soja et souvent du blé."
-  - par: [sambal-oelek]
+  - par: [sambal-oelek, sauce-soja]
     texte: "Sambal oelek et sauce soja"
     pour: "2 c. à soupe"
     ratio: "2 c. à soupe"
-    effet: "Le piquant sans le goût fermenté."
+    effet: "Le piquant sans le goût fermenté. Contient du soja et du blé."
 voir_aussi: [haricots-noirs-fermentes, poivre-du-sichuan]

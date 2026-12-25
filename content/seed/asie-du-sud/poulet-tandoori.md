@@ -89,7 +89,7 @@ remplacer:
   - de: poulet
     vers: paneer ou chou-fleur
     ratio: "1:1"
-    effet: "Version sans viande : 20 min au four."
+    effet: "Version sans viande : 20 min au four. Le paneer contient du lait."
 
 variantes:
   - nom: Tikka

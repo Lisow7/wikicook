@@ -98,7 +98,7 @@ remplacer:
   - de: poulet
     vers: légumes et paneer
     ratio: "1:1"
-    effet: "Version sans viande : 10 min de précuisson suffisent."
+    effet: "Version sans viande : 10 min de précuisson suffisent. Contient du lait."
   - de: ghee
     vers: beurre
     ratio: "1:1"

@@ -18,6 +18,7 @@ import { getPathname, Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { GENRES, type Genre } from "@/lib/contenu/indexRecherche";
 import { REGIONS } from "@/lib/contenu/regions";
+import { entreeDe } from "@/lib/contenu/schema";
 import { estGenre, nettoyer, RechercheIndisponible, type Resultat } from "@/lib/data/recherche";
 import { chercher } from "@/lib/data/resultats";
 import { bilanDe, bilanEntree, bilansParAdresse } from "@/lib/data/etiquettes";
@@ -466,8 +467,14 @@ async function Eviter({
   const allergene = ALLERGENES.find((a) => a === evite);
   const concerne = (e: Entree) =>
     allergene ? e.allergenes?.contient.includes(allergene) : e[evite as "vegetarien"] === false;
+  // Les plus cuisinés d'abord : la sauce soja aide plus de monde que l'asa-fœtida.
+  const emplois = new Map<string, number>();
+  for (const f of await toutesLesFiches("fr"))
+    for (const slug of new Set(f.ingredients.flatMap((g) => g.liste.map(entreeDe))))
+      emplois.set(slug, (emplois.get(slug) ?? 0) + 1);
   const remplacables = leLexique("fr")
     .entrees.filter(concerne)
+    .sort((x, y) => (emplois.get(y.slug) ?? 0) - (emplois.get(x.slug) ?? 0))
     .flatMap((e) => {
       const connu = remplacementPour(e, evite, (slug) => entreeParSlug(slug, "fr"));
       // `par` vide : le lexique ne connaît pas ce remplaçant, on ne se fie qu'à ce qu'il en dit.

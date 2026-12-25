@@ -90,7 +90,7 @@ remplacer:
   - de: poulet
     vers: paneer ou tofu ferme
     ratio: "700 g pour 400 g"
-    effet: Version végétarienne. Marinez 30 min et ne faites que dorer.
+    effet: Version végétarienne. Marinez 30 min et ne faites que dorer. Contient du lait ou du soja.
   - de: beurre et crème
     vers: huile neutre et lait de coco
     ratio: "1:1"

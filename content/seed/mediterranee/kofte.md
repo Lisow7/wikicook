@@ -81,7 +81,7 @@ remplacer:
   - de: viande hachée
     vers: lentilles corail et boulgour cuits
     ratio: "1:1"
-    effet: "Version sans viande, connue en Turquie : mercimek köftesi, servies froides."
+    effet: "Version sans viande, connue en Turquie : mercimek köftesi, servies froides. Contient du gluten."
   - de: chapelure
     vers: pain rassis trempé et pressé
     ratio: "1:1"

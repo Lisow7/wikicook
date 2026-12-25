@@ -30,7 +30,7 @@ export function unitesSeparees(arbre: Arbre, prefixe = ""): string[] {
   return Object.entries(arbre).flatMap(([cle, v]) => {
     const chemin = `${prefixe}${cle}`;
     if (typeof v !== "string") return unitesSeparees(v, `${chemin}.`);
-    return / \d+ (min|h|g|kg|ml|cl|l|cm|°C)\b/.test(` ${v}`)
+    return / \d+ (min|h|g|kg|ml|cl|l|cm|°C)(?!\p{L})/u.test(` ${v}`)
       ? [`${chemin} : espace insécable attendue entre le nombre et l’unité`]
       : [];
   });

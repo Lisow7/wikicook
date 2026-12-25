@@ -77,7 +77,7 @@ remplacer:
   - de: mirin
     vers: sucre en plus et un trait de vin blanc sec
     ratio: "2 c. à soupe pour 1 c. à café de sucre"
-    effet: Goût proche, moins rond.
+    effet: Goût proche, moins rond. Le vin contient des sulfites.
 
 variantes:
   - nom: Au saké
