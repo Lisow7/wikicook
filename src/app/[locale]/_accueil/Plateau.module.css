@@ -1,0 +1,223 @@
+/*
+ * Un grand disque safran dont on ne voit que le haut ; les plats sont posés sur son bord. `--axe` est
+ * le centre du disque, `--rayon` la distance du centre aux plats.
+ */
+.plateau {
+  --cote: 210px;
+  --disque: 536px;
+  --axe: 372px;
+  --rayon: 254px;
+
+  position: relative;
+  height: 404px;
+  overflow: hidden;
+  transition: background-color 0.5s;
+}
+
+.prise {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.prise:active {
+  cursor: grabbing;
+}
+
+.bois {
+  position: absolute;
+  top: calc(var(--axe) - var(--disque) / 2);
+  left: calc(50% - var(--disque) / 2);
+  width: var(--disque);
+  height: var(--disque);
+  border-radius: 50%;
+  background: var(--safran);
+  box-shadow:
+    0 0 0 7px color-mix(in srgb, var(--safran) 82%, #000),
+    0 6px 0 10px rgb(0 0 0 / 20%);
+}
+
+.tour,
+.tour > div {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.tour {
+  top: var(--axe);
+  left: 50%;
+  will-change: transform;
+}
+
+.tour > div {
+  top: 0;
+  left: 0;
+}
+
+.tour img {
+  position: absolute;
+  top: calc(-1 * var(--rayon) - var(--cote) / 2);
+  left: calc(var(--cote) / -2);
+  width: var(--cote);
+  max-width: none;
+  height: var(--cote);
+  pointer-events: none;
+}
+
+/* Avant le JavaScript : seul le premier plat est en grand. */
+.tour > div:not(:first-child) img {
+  transform: scale(0.62);
+}
+
+.devant {
+  position: absolute;
+  top: 226px;
+  right: 0;
+  left: 0;
+  color: var(--sur-safran);
+  text-align: center;
+  pointer-events: none;
+}
+
+.devant :is(a, button) {
+  pointer-events: auto;
+}
+
+.devant h2 {
+  min-height: 30px;
+  margin: 0;
+  padding: 0 var(--e-4);
+  font-size: 27px;
+  font-weight: 650;
+}
+
+.devant p {
+  margin: 2px 0 10px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.infos {
+  display: var(--convient);
+}
+
+.pasPour {
+  display: none;
+}
+
+/* « Ma table » évite ce plat : l'étiquette rouge prend la place du pays et de la durée. */
+.devant [data-pas-pour] .pasPour {
+  display: var(--evite);
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0 10px;
+  border-radius: var(--arrondi-champ);
+  background: var(--etat-urgent);
+  color: var(--fond);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  gap: var(--e-2);
+  align-items: center;
+  justify-content: center;
+}
+
+.actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--zone-tactile);
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 700 16px var(--police-texte);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actions a,
+.actions .hasard {
+  padding: 0 13px;
+  border: 1.5px solid var(--sur-safran);
+  border-radius: var(--arrondi-bouton);
+}
+
+/* Bloc plein, le même en clair et en sombre : il est posé sur le safran. */
+.actions a {
+  background: var(--sur-safran);
+  color: var(--safran);
+}
+
+.actions :focus-visible {
+  outline-color: var(--sur-safran);
+}
+
+.lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 600px) {
+  .plateau {
+    --cote: 270px;
+    --disque: 720px;
+    --axe: 480px;
+    --rayon: 340px;
+
+    height: 470px;
+  }
+
+  .devant {
+    top: 290px;
+  }
+
+  .devant h2 {
+    min-height: 40px;
+    font-size: 36px;
+  }
+
+  .devant p {
+    font-size: 17px;
+  }
+
+  .actions {
+    gap: var(--e-3);
+  }
+
+  .actions a,
+  .actions .hasard {
+    padding: 0 18px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .plateau {
+    --cote: 300px;
+    --axe: 510px;
+
+    height: 560px;
+  }
+
+  .devant {
+    top: 346px;
+  }
+}
+
+/* Sans les couleurs du site, le disque disparaît : un trait garde sa forme. */
+@media (forced-colors: active) {
+  .bois {
+    border: 2px solid;
+  }
+}
