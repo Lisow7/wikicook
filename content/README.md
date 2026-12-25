@@ -44,8 +44,11 @@ Une recette montre son dessin, ou une vraie photo si `photos.yaml` en donne une.
   CC BY ou CC BY-SA), avec son auteur, son titre et sa licence. Jamais une image fabriquée par ordinateur.
 - **montre la recette de la fiche** : si on y voit un ingrédient que la fiche n’a pas, elle est écartée.
   Une personne allergique regarde aussi l’image. Seule exception, ce qui est posé
-  dessus et sans surprise : une herbe, une épice, ou une garniture que la fiche cite déjà. `en_plus` la
-  nomme, et la page l’écrit sous la photo.
+  dessus ou à côté et sans surprise : une herbe, une épice, une garniture que la fiche cite déjà ou qui
+  n’apporte aucun allergène nouveau (un quartier de citron, une olive). `en_plus` la nomme, et la page
+  l’écrit sous la photo.
+- montre le plat tel qu’on le cuisine ici : lire aussi la page de la photo sur Commons (une version vegan
+  ou un autre morceau de viande ne se voient pas toujours).
 - a un texte `alt` qui dit ce que l’on voit, en français et en anglais.
 
 Mettre l’original dans un dossier à part, nommé `<recette>.jpg`, ajouter l’entrée, puis
