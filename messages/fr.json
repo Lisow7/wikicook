@@ -1811,6 +1811,16 @@
       "bouton": "Je veux cette recette"
     }
   },
+  "Photo": {
+    "credit": "Photo : {auteur}, {licence}",
+    "en_plus": "Sur la photo, en plus de la recette : {quoi}.",
+    "titre": "Crédit de la photo",
+    "fermer": "Fermer",
+    "oeuvre": "« {titre} », sur Wikimedia Commons. Licence {licence}. Photo recadrée et allégée.",
+    "allergie": "Ce plat a été cuisiné par quelqu’un d’autre. Pour les allergies, fiez-vous à la liste d’ingrédients, pas à l’image.",
+    "origine": "Voir la photo d’origine",
+    "licence": "Lire la licence"
+  },
   "Sauver": {
     "titre": "Sauver mon plat",
     "question": "Qu’est-ce qui cloche ?",

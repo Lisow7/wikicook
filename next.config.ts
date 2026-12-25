@@ -70,9 +70,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/(.*)", headers: entetesDeSecurite },
-      // Les dessins changent rarement : gardés un jour, puis revus en arrière-plan.
+      // Dessins et photos changent rarement : gardés un jour, puis revus en arrière-plan.
       {
-        source: "/dessins/(.*)",
+        source: "/:genre(dessins|photos)/(.*)",
         headers: [
           { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
         ],
