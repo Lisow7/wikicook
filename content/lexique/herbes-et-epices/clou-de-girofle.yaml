@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "clou-de-girofle"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Clou de girofle"
+autres_noms:
+  - texte: "girofle"
+definition: "Bouton de fleur séché, au parfum très puissant. Deux ou trois suffisent pour un bouillon."
+wikidata: "Q15622897"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, à l’abri de la lumière, 1 an."
+remplacer:
+  - par: []
+    texte: "Quatre-épices"
+    pour: "2 clous"
+    ratio: "1 pincée"
+    effet: "Parfum proche, plus doux."
+voir_aussi: []

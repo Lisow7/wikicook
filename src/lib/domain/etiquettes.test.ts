@@ -138,6 +138,8 @@ describe("lireConservation", () => {
 describe("attentionDe", () => {
   it.each([
     ["Des jaunes coulants sont déconseillés aux femmes enceintes.", "oeuf"],
+    ["Le poisson reste cru : déconseillé aux femmes enceintes.", "cru"],
+    ["The fish stays raw: not recommended for pregnant women.", "cru"],
     ["Le riz cuit laissé tiède plusieurs heures peut rendre malade.", "riz"],
     ["S’il éclate, le plat devient très fort : gardez le piment entier.", "piment"],
     ["Les haricots rouges secs, crus ou mal cuits, sont toxiques.", "cuire"],
@@ -149,6 +151,6 @@ describe("attentionDe", () => {
     const conseils = lireFiches(join(process.cwd(), "content", "seed")).flatMap((f) => f.conseils);
     const fragiles = conseils.filter((c) => /enceinte|fragile/.test(c));
     expect(fragiles.length).toBeGreaterThan(3);
-    for (const c of fragiles) expect(attentionDe(c), c).toBe("oeuf");
+    for (const c of fragiles) expect(["oeuf", "cru"], c).toContain(attentionDe(c));
   });
 });

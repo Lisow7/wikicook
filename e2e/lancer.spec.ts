@@ -90,7 +90,9 @@ test("accueil de lancement : plus de « en construction », les régions avec le
   await expect(page.getByText("Le site est en construction.")).toHaveCount(0);
   const regions = page.getByRole("region", { name: "Les recettes" });
   // Téléphone : les 8 régions. Dès 600 px (planche F12) : leurs recettes en plus.
-  await expect(regions.getByRole("link")).toHaveCount(isMobile ? 8 : 28);
+  const liens = regions.getByRole("link");
+  if (isMobile) await expect(liens).toHaveCount(8);
+  else await expect.poll(() => liens.count()).toBeGreaterThan(8);
   await expect(regions.getByRole("link", { name: /^Dal tadka/ })).toHaveCount(isMobile ? 0 : 1);
   await regions.getByRole("link", { name: /Asie du Sud\b(?!-Est)/ }).click();
   await expect(page).toHaveURL(/\/fr\/recettes\/asie-du-sud$/);

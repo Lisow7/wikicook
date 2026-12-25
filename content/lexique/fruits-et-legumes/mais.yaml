@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "mais"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Maïs"
+autres_noms:
+  - texte: "maïs doux"
+  - texte: "choclo"
+    precision: "espagnol"
+definition: "Épi à grains sucrés, à cuire à l’eau, au four ou grillé. Au Pérou, le choclo a de très gros grains pâles."
+wikidata: "Q18966"
+regions: [ameriques]
+vegetarien: true
+vegan: true
+choisir: "Feuilles vertes, grains gonflés et brillants."
+saison: "De juillet à octobre."
+conservation: "2 jours au réfrigérateur, avec ses feuilles."
+remplacer:
+  - par: []
+    texte: "Maïs en boîte, égoutté"
+    pour: "1 épi"
+    ratio: "150 g"
+    effet: "Prêt tout de suite, plus sucré."
+voir_aussi: []

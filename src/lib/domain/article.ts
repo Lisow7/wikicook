@@ -2,12 +2,12 @@
 
 /** Premiers mots féminins du lexique (le reste est masculin) ; un test garde la liste à jour. */
 const FEMININS = new Set(
-  "carotte ciboule coriandre courgette crème farine feuille menthe noix patate pâte pomme sauce tomate".split(
+  "badiane cacahuète cannelle carotte cassonade ciboule coriandre courgette crème crevette farine feuille levure menthe moutarde mozzarella noix pancetta patate pâte pomme sauce tomate vanille".split(
     " ",
   ),
 );
-/** Un « h » aspiré garde son article entier. */
-const ASPIRES = /^(haricot|harissa)/;
+/** Un « h » aspiré ou un « y » suivi d’une voyelle garde son article entier. */
+const ASPIRES = /^(haricot|harissa|yaourt)/;
 
 /** Dans une autre langue que le français, le nom seul : « Swap garlic ». */
 export function avecArticle(nom: string, langue: string): string {

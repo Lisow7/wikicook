@@ -1,0 +1,23 @@
+# Entrée du lexique (format : content/README.md).
+slug: "mascarpone"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Mascarpone"
+autres_noms: []
+definition: "Crème italienne épaissie, très riche et à peine acide. À travailler froide et sans trop la fouetter."
+wikidata: "Q209889"
+regions: [mediterranee]
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+vegetarien: true
+vegan: false
+conservation: "Au réfrigérateur ; ouvert, 3 jours."
+remplacer:
+  - par: []
+    texte: "Fromage frais à tartiner et crème"
+    pour: "500 g"
+    ratio: "350 g + 15 cl"
+    effet: "Plus acide et plus salé."
+voir_aussi: [creme]

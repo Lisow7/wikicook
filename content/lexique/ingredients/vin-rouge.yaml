@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "vin-rouge"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Vin rouge"
+autres_noms: []
+definition: "En cuisine, un vin fruité et peu boisé suffit. L’alcool s’évapore en grande partie, pas en totalité ; l’acidité attendrit et relève les sauces."
+wikidata: "Q1827"
+regions: [europe, mediterranee]
+allergenes:
+  contient: [sulfites]
+  peut_contenir: [oeufs, lait]
+  note: "Presque tous les vins contiennent des sulfites. Certains sont clarifiés à l’œuf ou au lait : lisez l’étiquette."
+vegetarien: true
+vegan: false
+conservation: "Ouvert, 3 jours au réfrigérateur, bouchon remis."
+bon_a_savoir: "Certains vins sont clarifiés avec des produits d’origine animale. Même longuement mijoté, un plat au vin garde un peu d’alcool."
+remplacer:
+  - par: [bouillon]
+    texte: "Bouillon et un filet de vinaigre"
+    pour: "15 cl"
+    ratio: "15 cl"
+    effet: "Sans alcool, moins profond."
+voir_aussi: []

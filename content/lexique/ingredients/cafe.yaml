@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "cafe"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Café"
+autres_noms:
+  - texte: "expresso"
+definition: "Grains torréfiés et moulus. En dessert, prenez-le fort et sans sucre : il équilibre la crème."
+wikidata: "Q8486"
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Moulu, boîte fermée, 2 semaines une fois ouvert."
+remplacer:
+  - par: []
+    texte: "Chicorée ou café décaféiné"
+    pour: "30 cl"
+    ratio: "30 cl"
+    effet: "Goût proche, sans caféine ou presque."
+voir_aussi: []

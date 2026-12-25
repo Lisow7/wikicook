@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "yaourt"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Yaourt"
+autres_noms:
+  - texte: "yogourt"
+    precision: "Québec"
+  - texte: "dahi"
+    precision: "hindi"
+  - texte: "yaourt grec"
+    precision: "plus épais"
+definition: "Lait fermenté et pris. En marinade, son acidité attendrit la viande ; dans une pâte, il la rend moelleuse."
+wikidata: "Q13317"
+regions: []
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+vegetarien: true
+vegan: false
+conservation: "Au réfrigérateur jusqu’à la date indiquée ; ouvert, 3 jours."
+bon_a_savoir: "Il tranche s’il bout : ajoutez-le à feu doux."
+remplacer:
+  - par: []
+    texte: "Yaourt de soja nature"
+    pour: "150 g"
+    ratio: "150 g"
+    effet: "Sans lait de vache. Contient du soja."
+voir_aussi: [lait-fermente]

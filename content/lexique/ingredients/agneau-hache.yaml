@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "agneau-hache"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Agneau haché"
+autres_noms:
+  - texte: "viande d’agneau hachée"
+definition: "Épaule ou collier d’agneau hachés. Son goût marqué aime la cannelle, le cumin et la menthe."
+regions: [mediterranee, moyen-orient]
+vegetarien: false
+vegan: false
+conservation: "Cru, 24 h au réfrigérateur au plus."
+bon_a_savoir: "Comme toute viande hachée, il se cuit à cœur, sans rose."
+remplacer:
+  - par: [boeuf-hache]
+    texte: "Bœuf haché"
+    pour: "700 g"
+    ratio: "700 g"
+    effet: "Goût plus doux, texture proche."
+  - par: [lentilles-brunes]
+    texte: "Lentilles brunes cuites"
+    pour: "700 g"
+    ratio: "600 g"
+    effet: "Version végétarienne."
+voir_aussi: [boeuf-hache]

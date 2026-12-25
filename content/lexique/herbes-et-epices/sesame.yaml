@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "sesame"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Sésame"
+autres_noms:
+  - texte: "graines de sésame"
+definition: "Petites graines plates, blanches ou noires. Grillées à sec une minute, elles prennent un goût de noisette."
+wikidata: "Q2763698"
+regions: []
+allergenes:
+  contient: [sesame]
+  peut_contenir: []
+  note: "Le sésame peut provoquer des allergies graves."
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, au réfrigérateur, 6 mois."
+remplacer:
+  - par: []
+    texte: "Graines de tournesol concassées"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à soupe"
+    effet: "Du croquant, sans le parfum."
+voir_aussi: [tahini, huile-de-sesame]

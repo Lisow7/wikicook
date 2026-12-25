@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "nouilles-de-riz"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Nouilles de riz"
+autres_noms:
+  - texte: "vermicelles de riz"
+    precision: "plus fins"
+  - texte: "bánh phở"
+    precision: "vietnamien"
+definition: "Nouilles de farine de riz et d’eau, plates ou fines. On les trempe ou on les cuit quelques minutes : trop cuites, elles se cassent."
+wikidata: "Q1322949"
+regions: [asie-du-sud-est, asie-de-l-est]
+vegetarien: true
+vegan: true
+conservation: "Sèches, au placard, jusqu’à la date indiquée."
+remplacer:
+  - par: []
+    texte: "Nouilles de blé fines"
+    pour: "200 g"
+    ratio: "200 g"
+    effet: "Plus fermes. Contiennent du blé."
+voir_aussi: []

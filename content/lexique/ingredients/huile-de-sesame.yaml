@@ -1,0 +1,30 @@
+# Entrée du lexique (format : content/README.md).
+slug: "huile-de-sesame"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Huile de sésame"
+autres_noms:
+  - texte: "huile de sésame grillé"
+definition: "Huile brune de graines grillées, au parfum très fort. C’est un assaisonnement : quelques gouttes, en fin de cuisson."
+wikidata: "Q212317"
+regions: [asie-de-l-est]
+allergenes:
+  contient: [sesame]
+  peut_contenir: []
+  note: "Le sésame peut provoquer des allergies graves."
+vegetarien: true
+vegan: true
+conservation: "Bouteille fermée, à l’abri de la lumière, 6 mois."
+remplacer:
+  - par: [huile-neutre, sesame]
+    texte: "Huile neutre et sésame grillé écrasé"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à soupe + 1 c. à café"
+    effet: "Parfum plus léger."
+  - par: []
+    texte: "Huile de noix"
+    pour: "1 c. à soupe"
+    ratio: "1 c. à soupe"
+    effet: "Autre parfum grillé. Contient des fruits à coque."
+voir_aussi: [sesame]

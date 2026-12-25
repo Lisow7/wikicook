@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "bicarbonate"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Bicarbonate de soude"
+autres_noms:
+  - texte: "bicarbonate alimentaire"
+  - texte: "baking soda"
+    precision: "Amériques"
+definition: "Poudre qui fait lever les pâtes en présence d’un ingrédient acide (lait fermenté, yaourt, citron). Il aide aussi à dorer."
+wikidata: "Q179731"
+regions: []
+vegetarien: true
+vegan: true
+choisir: "Prenez-le marqué « alimentaire », jamais celui du ménage."
+conservation: "Boîte fermée, au sec, 1 an."
+remplacer:
+  - par: [levure-chimique]
+    texte: "Levure chimique"
+    pour: "½ c. à café"
+    ratio: "2 c. à café"
+    effet: "Lève aussi bien, goût plus neutre."
+voir_aussi: [levure-chimique]

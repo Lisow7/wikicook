@@ -1,0 +1,34 @@
+# Entrée du lexique (format : content/README.md).
+slug: "parmesan"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Parmesan"
+autres_noms:
+  - texte: "parmigiano reggiano"
+    precision: "italien"
+  - texte: "grana padano"
+    precision: "proche"
+definition: "Fromage italien au lait de vache, dur et longuement affiné. Il sale, gratine et donne de la profondeur."
+wikidata: "Q155922"
+regions: [mediterranee]
+allergenes:
+  contient: [lait]
+  peut_contenir: [oeufs]
+  note: "Contient du lait. Le grana padano contient aussi du lysozyme, tiré de l’œuf."
+vegetarien: false
+vegan: false
+conservation: "3 semaines au réfrigérateur, emballé dans un papier."
+bon_a_savoir: "Il est fait avec de la présure animale : il n’est donc pas végétarien."
+remplacer:
+  - par: [pecorino]
+    texte: "Pecorino romano"
+    pour: "100 g"
+    ratio: "70 g"
+    effet: "Plus salé et plus piquant."
+  - par: [gruyere]
+    texte: "Gruyère"
+    pour: "100 g"
+    ratio: "100 g"
+    effet: "Plus doux, plus fondant."
+voir_aussi: [pecorino]

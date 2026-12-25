@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "cacao"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Cacao en poudre"
+autres_noms:
+  - texte: "cacao non sucré"
+definition: "Cacao dégraissé et moulu, sans sucre. Amer et puissant, il se poudre ou s’ajoute aux pâtes."
+regions: []
+vegetarien: true
+vegan: true
+conservation: "Boîte fermée, au sec, 1 an."
+remplacer:
+  - par: []
+    texte: "Chocolat noir râpé"
+    pour: "2 c. à soupe"
+    ratio: "2 c. à soupe"
+    effet: "Pour poudrer un dessert : plus doux et plus croquant."
+voir_aussi: [chocolat-noir]

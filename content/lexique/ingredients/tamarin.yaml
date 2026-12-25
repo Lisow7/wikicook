@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "tamarin"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Tamarin"
+autres_noms:
+  - texte: "pâte de tamarin"
+  - texte: "imli"
+    precision: "hindi"
+definition: "Pulpe brune et acide d’une gousse tropicale. Elle donne l’aigre du pad thaï et de nombreux currys."
+wikidata: "Q80235"
+regions: [asie-du-sud-est, asie-du-sud]
+vegetarien: true
+vegan: true
+choisir: "La pâte prête à l’emploi varie beaucoup : le concentré noir est deux à trois fois plus fort."
+conservation: "Ouvert, au réfrigérateur, 3 mois."
+remplacer:
+  - par: [citron-vert]
+    texte: "Jus de citron vert"
+    pour: "3 c. à soupe"
+    ratio: "2 c. à soupe"
+    effet: "Plus vif, moins fruité."
+voir_aussi: []

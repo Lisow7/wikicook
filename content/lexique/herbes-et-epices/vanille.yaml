@@ -1,0 +1,25 @@
+# Entrée du lexique (format : content/README.md).
+slug: "vanille"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Vanille"
+autres_noms:
+  - texte: "extrait de vanille"
+  - texte: "gousse de vanille"
+definition: "Gousse d’une orchidée du Mexique, cultivée aujourd’hui surtout à Madagascar. Entière, en poudre ou en extrait."
+wikidata: "Q13241"
+regions: [ameriques]
+vegetarien: true
+vegan: true
+conservation: "En tube fermé, à l’abri de la lumière, 1 an."
+remplacer:
+  - par: []
+    texte: "Sucre vanillé"
+    pour: "1 c. à café d’extrait"
+    ratio: "1 sachet"
+    effet: "Moins parfumé : retirez un peu de sucre."
+  - omettre: true
+    texte: "Ne rien mettre"
+    effet: "Le dessert reste bon, un peu moins rond."
+voir_aussi: []

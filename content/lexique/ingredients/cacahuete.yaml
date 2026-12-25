@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "cacahuete"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Cacahuète"
+autres_noms:
+  - texte: "arachide"
+definition: "Graine de l’arachide, une légumineuse. Grillée et concassée, elle termine nouilles et salades."
+wikidata: "Q3621199"
+regions: [afrique, asie-du-sud-est, ameriques]
+allergenes:
+  contient: [arachides]
+  peut_contenir: [fruits-a-coque]
+  note: "La cacahuète est une arachide, un allergène majeur. Traces de fruits à coque possibles."
+vegetarien: true
+vegan: true
+conservation: "Bocal fermé, au sec, 3 mois."
+bon_a_savoir: "L’arachide peut provoquer des allergies graves, même en petite quantité."
+remplacer:
+  - par: [sesame]
+    texte: "Sésame grillé"
+    pour: "30 g"
+    ratio: "20 g"
+    effet: "Croquant plus fin. Contient du sésame."
+voir_aussi: [pate-d-arachide]

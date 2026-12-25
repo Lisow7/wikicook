@@ -1,0 +1,20 @@
+# Entrée du lexique (format : content/README.md).
+slug: "olive-verte"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Olive verte"
+autres_noms:
+  - texte: "picholine"
+definition: "Olive cueillie avant d’être mûre, puis saumurée. Ferme, un peu amère."
+regions: [mediterranee, afrique]
+vegetarien: true
+vegan: true
+conservation: "Ouvertes, dans leur saumure, 2 semaines au réfrigérateur."
+remplacer:
+  - par: [olive-noire]
+    texte: "Olives noires"
+    pour: "150 g"
+    ratio: "150 g"
+    effet: "Plus douces et plus fondantes."
+voir_aussi: [olive-noire]

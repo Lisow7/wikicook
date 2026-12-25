@@ -1,0 +1,22 @@
+# Entrée du lexique (format : content/README.md).
+slug: "safran"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Safran"
+autres_noms: []
+definition: "Pistils séchés d’un crocus, cueillis à la main. Une pincée colore en jaune et parfume tout un plat."
+wikidata: "Q25434"
+regions: [mediterranee, moyen-orient, asie-du-sud]
+vegetarien: true
+vegan: true
+choisir: "En filaments rouge sombre, plutôt qu’en poudre, souvent coupée."
+conservation: "Bocal fermé, à l’abri de la lumière, 2 ans."
+bon_a_savoir: "Faites-le tremper 10 min dans un peu d’eau tiède avant de l’ajouter."
+remplacer:
+  - par: [curcuma]
+    texte: "Curcuma"
+    pour: "1 pincée"
+    ratio: "1 pincée"
+    effet: "La couleur seulement, pas le parfum."
+voir_aussi: [curcuma]

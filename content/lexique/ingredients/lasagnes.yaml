@@ -1,0 +1,24 @@
+# Entrée du lexique (format : content/README.md).
+slug: "lasagnes"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Feuilles de lasagnes"
+autres_noms:
+  - texte: "pâte à lasagnes"
+definition: "Grandes feuilles de pâtes de blé dur, sèches ou fraîches. Sèches et sans précuisson, il leur faut une sauce assez liquide."
+regions: [mediterranee]
+allergenes:
+  contient: [gluten]
+  peut_contenir: [oeufs]
+  note: "Contiennent du blé. Les fraîches, et une partie des sèches, contiennent des œufs."
+vegetarien: true
+vegan: false
+conservation: "Sèches, au placard, jusqu’à la date indiquée."
+remplacer:
+  - par: []
+    texte: "Tranches fines d’aubergine ou de courgette grillées"
+    pour: "250 g"
+    ratio: "800 g"
+    effet: "Sans blé, plus léger, plus humide : égouttez bien."
+voir_aussi: [spaghetti]
