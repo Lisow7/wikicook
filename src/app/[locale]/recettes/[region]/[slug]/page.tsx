@@ -82,7 +82,7 @@ function hrefFiche(fiche: Fiche) {
 }
 
 /** Lien vers le lexique, remplacements et allergènes de chaque ingrédient (CA5.4, CA6.2). */
-async function liensLexique(fiche: Fiche): Promise<LiensLexique> {
+async function liensLexique(fiche: Fiche, locale: Locale): Promise<LiensLexique> {
   const t = await getTranslations("Etiquettes");
   const tl = await getTranslations("Lexique");
   const t2 = await getTranslations("Recette");
@@ -92,7 +92,10 @@ async function liensLexique(fiche: Fiche): Promise<LiensLexique> {
     if (!e) continue;
     const contient = e.allergenes?.contient ?? [];
     liens[i.id] = {
-      slug: e.slug,
+      adresse: getPathname({
+        locale,
+        href: { pathname: "/lexique/[slug]", params: { slug: e.slug } },
+      }),
       nom: e.nom,
       titre: t2("remplacerNom", { nom: avecArticle(e.nom, e.langue) }),
       pour: e.remplacer[0]?.pour,
@@ -390,6 +393,10 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
                     langue={fiche.langue}
                     portions={fiche.portions}
                     ingredients={ingredientsCourses(fiche)}
+                    courses={getPathname({
+                      locale,
+                      href: { pathname: "/carnet", query: { onglet: "courses" } },
+                    })}
                   >
                     <li>
                       <a href={adresse("/modifier/[region]/[slug]")}>
@@ -444,7 +451,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
             </div>
 
             <CorpsRecette
-              lexique={await liensLexique(fiche)}
+              lexique={await liensLexique(fiche, locale)}
               fiche={{
                 id: `${fiche.region}/${fiche.slug}`,
                 langue: fiche.langue,

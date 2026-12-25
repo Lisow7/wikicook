@@ -1,0 +1,446 @@
+# « Sauver mon plat » : douze soucis de cuisine et quoi faire. Mode d'emploi : content/README.md, « Les soucis ».
+- id: sale
+  adresse: { fr: trop-sale, en: too-salty }
+  nom: { fr: Trop salé, en: Too salty }
+  titre: { fr: "Plat trop salé : que faire ?", en: "Dish too salty: how to fix it" }
+  maintenant:
+    fr: "Allongez avec du non salé : eau, tomates, légumes ou lait de coco, selon la recette."
+    en: "Stretch it with something unsalted: water, tomatoes, vegetables or coconut milk, depending on the recipe."
+  sinon:
+    fr: Servez avec du riz ou des pâtes cuits sans sel.
+    en: Serve with rice or pasta cooked without salt.
+  ensuite:
+    fr: "Salez à la fin : quand la sauce réduit, le sel, lui, reste."
+    en: "Salt at the end: when a sauce reduces, the salt stays behind."
+  a_savoir:
+    fr: "La pomme de terre qui boit le sel ? Essayé et mesuré : l’eau reste aussi salée."
+    en: "The potato that soaks up salt? Tried and measured: the water stays just as salty."
+  recettes: [trop sale, trop salee, trop sales, trop salees]
+  recherche: [trop sale, trop salee, trop de sel, dessaler, too salty, too much salt, oversalted]
+  sources:
+    - titre: Quick fixes for common cooking mistakes (Popular Science)
+      url: https://www.popsci.com/diy/fix-cooking-mistakes/
+    - titre: Common cooking mistakes and how to fix them (Taste of Home)
+      url: https://www.tasteofhome.com/collection/common-cooking-mistakes-and-how-to-fix-them/
+    - titre: Do potatoes remove salt from food? (Fine Dining Lovers)
+      url: https://www.finedininglovers.com/explore/articles/do-potatoes-remove-salt-food-food-mythbusting
+
+- id: piquant
+  adresse: { fr: trop-piquant, en: too-spicy }
+  nom: { fr: Trop piquant, en: Too spicy }
+  titre: { fr: "Plat trop piquant : que faire ?", en: "Dish too spicy: how to fix it" }
+  maintenant:
+    fr: "Ajoutez du gras ou du laitage : crème, yaourt, lait de coco ou pâte d’arachide."
+    en: "Add fat or dairy: cream, yoghurt, coconut milk or peanut butter."
+  sinon:
+    fr: Une pincée de sucre et un filet de citron, puis plus de riz ou de pain à côté.
+    en: A pinch of sugar and a squeeze of lemon, then more rice or bread on the side.
+  ensuite:
+    fr: "Retirez les parties blanches et les graines du piment : c’est là que ça brûle."
+    en: "Remove the white ribs and the seeds of the chilli: that is where the heat is."
+  a_savoir:
+    fr: "Boire de l’eau n’y change presque rien : ce qui pique ne s’y dissout pas."
+    en: "Drinking water hardly helps: what burns does not dissolve in it."
+  recettes: [trop piquant, trop piquante, trop fort, trop forte, trop pimente, trop pimentee]
+  recherche:
+    [
+      trop piquant,
+      trop piquante,
+      trop pimente,
+      trop pimentee,
+      trop epice,
+      trop epicee,
+      trop de piment,
+      too spicy,
+      too hot,
+    ]
+  sources:
+    - titre: Quick fixes for common cooking mistakes (Popular Science)
+      url: https://www.popsci.com/diy/fix-cooking-mistakes/
+    - titre: "Science of Cooking: seasoning (Exploratorium)"
+      url: https://annex.exploratorium.edu/cooking/seasoning/dinner_party/printerfriendly.html
+
+- id: acide
+  adresse: { fr: trop-acide-ou-amer, en: too-sour-or-bitter }
+  nom: { fr: Acide ou amer, en: Sour or bitter }
+  titre:
+    fr: "Sauce trop acide ou plat amer : que faire ?"
+    en: "Sour sauce or bitter dish: how to fix it"
+  maintenant:
+    fr: "Acide : une pincée de sucre. Amer : une pincée de sel. Mélangez, puis goûtez."
+    en: "Sour: a pinch of sugar. Bitter: a pinch of salt. Stir, then taste."
+  sinon:
+    fr: "Un peu de gras adoucit les deux : crème, beurre ou huile."
+    en: "A little fat softens both: cream, butter or oil."
+  ensuite:
+    fr: Ajoutez le citron ou le vinaigre petit à petit, en goûtant.
+    en: Add lemon or vinegar little by little, tasting as you go.
+  recettes: [acide, aigre, amer, amere]
+  recherche:
+    [
+      trop acide,
+      trop amer,
+      trop amere,
+      sauce acide,
+      sauce amere,
+      trop de vinaigre,
+      trop de citron,
+      too sour,
+      too acidic,
+      too bitter,
+    ]
+  sources:
+    - titre: Quick fixes for common cooking mistakes (Popular Science)
+      url: https://www.popsci.com/diy/fix-cooking-mistakes/
+    - titre: 5 meal fixes to save your recipe (Experience Life)
+      url: https://experiencelife.lifetime.life/article/5-meal-fixes-to-save-your-recipe/
+
+- id: fade
+  adresse: { fr: trop-fade, en: too-bland }
+  nom: { fr: Fade, en: Bland }
+  titre: { fr: "Plat trop fade : que faire ?", en: "Bland dish: how to fix it" }
+  maintenant:
+    fr: "Une pincée de sel, mélangez, goûtez : il réveille les goûts déjà là."
+    en: "A pinch of salt, stir, taste: it wakes up the flavours already there."
+  sinon:
+    fr: Puis un filet de citron ou de vinaigre, des herbes ou des épices.
+    en: Then a squeeze of lemon, a dash of vinegar, herbs or spices.
+  ensuite:
+    fr: Goûtez à chaque étape, pas seulement à la fin.
+    en: Taste at every step, not only at the end.
+  recettes: [fade, soupe est plate, manque de relief]
+  recherche:
+    [
+      trop fade,
+      plat fade,
+      sauce fade,
+      soupe fade,
+      pas de gout,
+      manque de gout,
+      too bland,
+      no flavour,
+      no flavor,
+    ]
+  sources:
+    - titre: Quick fixes for common cooking mistakes (Popular Science)
+      url: https://www.popsci.com/diy/fix-cooking-mistakes/
+
+- id: liquide
+  adresse: { fr: trop-liquide, en: too-runny }
+  nom: { fr: Trop liquide, en: Too runny }
+  titre: { fr: "Sauce trop liquide : que faire ?", en: "Sauce too runny: how to thicken it" }
+  maintenant:
+    fr: Enlevez le couvercle et laissez réduire, en remuant de temps en temps.
+    en: Take the lid off and let it reduce, stirring now and then.
+  sinon:
+    fr: "Mixez une louche de haricots, de lentilles ou de pommes de terre du plat, puis remettez-la."
+    en: "Blend a ladleful of the beans, lentils or potatoes from the dish, then stir it back in."
+  ensuite:
+    fr: "Versez le liquide en plusieurs fois : on peut toujours en rajouter."
+    en: "Pour the liquid in stages: you can always add more."
+  recettes:
+    [
+      trop liquide,
+      est liquide,
+      reste liquide,
+      baigne dans l eau,
+      baigne dans le jus,
+      trop de jus,
+      est noye,
+      rendu de l eau,
+    ]
+  recherche:
+    [
+      trop liquide,
+      sauce liquide,
+      trop d eau,
+      epaissir,
+      too runny,
+      too thin,
+      too watery,
+      watery sauce,
+      thicken,
+    ]
+  sources:
+    - titre: How to thicken a sauce (Food Network)
+      url: https://www.foodnetwork.com/how-to/packages/food-network-essentials/how-to-thicken-a-sauce
+    - titre: How to thicken soup (Food Network)
+      url: https://foodnetwork.com/how-to/packages/food-network-essentials/how-to-thicken-soups-sauces-foods
+
+- id: epais
+  adresse: { fr: trop-epais, en: too-thick }
+  nom: { fr: Trop épais, en: Too thick }
+  titre: { fr: "Sauce trop épaisse : que faire ?", en: "Sauce too thick: how to thin it" }
+  maintenant:
+    fr: "Un liquide chaud, une cuillère à la fois, en remuant : bouillon, lait de coco ou eau."
+    en: "Something hot and liquid, one spoonful at a time, stirring: stock, coconut milk or water."
+  sinon:
+    fr: "Goûtez ensuite : après de l’eau, il manque souvent un peu de sel."
+    en: "Taste afterwards: once you have added water, it often needs a little salt."
+  ensuite:
+    fr: "Couvrez pendant la cuisson : la sauce réduit moins vite."
+    en: "Keep the lid on while it cooks: the sauce reduces more slowly."
+  recettes: [trop epais, trop epaisse, est epaisse]
+  recherche: [trop epais, trop epaisse, sauce epaisse, allonger une sauce, too thick]
+  sources:
+    - titre: How to fix an over-reduced sauce (Tasting Table)
+      url: https://www.tastingtable.com/1234750/how-to-fix-an-over-reduced-sauce
+    - titre: Why cover your sauce while it is simmering (Chowhound)
+      url: https://www.chowhound.com/1854329/sauce-covered-while-simmering/
+
+- id: attache
+  adresse: { fr: plat-brule-attache, en: burnt-stuck }
+  nom: { fr: Ça a attaché, en: Stuck or burnt }
+  titre:
+    fr: "Plat brûlé ou attaché au fond : que faire ?"
+    en: "Food burnt or stuck to the pan: how to save it"
+  maintenant:
+    fr: "Ne remuez pas, ne grattez pas. Prenez le dessus à la louche et versez-le dans une autre casserole."
+    en: "Do not stir, do not scrape. Ladle the top into another pan."
+  sinon:
+    fr: "Goûtez. Un léger goût de brûlé s’adoucit avec un filet de citron et une pincée de sucre. S’il est partout, il ne part plus."
+    en: "Taste. A faint burnt taste softens with a squeeze of lemon and a pinch of sugar. If it is everywhere, it will not go away."
+  ensuite:
+    fr: Feu plus doux, et remuez jusqu’au fond.
+    en: Lower heat, and stir right down to the bottom.
+  recettes:
+    [
+      attache,
+      accroche,
+      accrochent,
+      colle a la poele,
+      collent a la poele,
+      colle au gaufrier,
+      collent au panier,
+      collees au moule,
+      fond a brule,
+      oignons brulent,
+    ]
+  recherche:
+    [
+      brule,
+      sauce brulee,
+      soupe brulee,
+      trop cuit au fond,
+      a attache,
+      attache au fond,
+      accroche,
+      gout de brule,
+      burnt,
+      burned,
+      scorched,
+      stuck to the pan,
+    ]
+  sources:
+    - titre: Saving scorched chili (The Reluctant Gourmet)
+      url: https://reluctantgourmet.com/saving-scorched-chili/
+
+- id: dur
+  adresse: { fr: pas-assez-cuit, en: undercooked }
+  nom: { fr: Encore dur, en: Still hard }
+  titre:
+    fr: "Riz, lentilles ou légumes encore durs : que faire ?"
+    en: "Rice, lentils or vegetables still hard: what to do"
+  maintenant:
+    fr: "Un peu d’eau chaude, un couvercle, et 5 à 10 min de plus à feu doux."
+    en: "A little hot water, a lid, and 5 to 10 more minutes over low heat."
+  sinon:
+    fr: "Coupez plus petit : ça cuit plus vite."
+    en: "Cut it smaller: it cooks faster."
+  ensuite:
+    fr: "Légumes secs : faites-les tremper, et gardez la tomate, le citron ou le vinaigre pour la fin."
+    en: "Dried beans: soak them, and keep tomato, lemon or vinegar for the end."
+  a_savoir:
+    fr: "Ne goûtez pas des haricots rouges secs encore durs, ils peuvent rendre malade : 5 h de trempage, on jette l’eau, puis 10 min au moins à gros bouillons. En conserve, ils sont déjà cuits."
+    en: "Do not taste dried red kidney beans while they are still hard, they can make you ill: soak them for 5 hours, throw the water away, then boil hard for at least 10 minutes. Canned ones are already cooked."
+  recettes:
+    [
+      restent durs,
+      restent dures,
+      mais dur dessous,
+      centre est dur,
+      riz est dur,
+      riz est cru,
+      viande est dure,
+      viande dure,
+      nouilles sont dures,
+      feuilles sont dures,
+      interieur est cru,
+      et crus dedans,
+      ne prennent pas,
+    ]
+  recherche:
+    [
+      pas assez cuit,
+      pas assez cuite,
+      pas cuit,
+      encore dur,
+      encore cru,
+      riz dur,
+      lentilles dures,
+      haricots durs,
+      viande dure,
+      undercooked,
+      still hard,
+      not cooked,
+    ]
+  sources:
+    - titre: How to fix undercooked rice (Tasting Table)
+      url: https://www.tastingtable.com/1846745/how-to-fix-undercooked-rice/
+    - titre: Cooking with dry beans and other pulses (Colorado State University)
+      url: https://extension.colostate.edu/resource/cooking-with-dry-beans-and-other-pulses
+    - titre: Les lectines dans les légumineuses sèches (Santé Canada)
+      url: https://www.canada.ca/fr/sante-canada/services/aliments-nutrition/salubrite-aliments/contaminants-chimiques/toxines-naturelles/lectines-legumineuses.html
+
+- id: sec
+  adresse: { fr: trop-sec, en: too-dry }
+  nom: { fr: Trop sec, en: Too dry }
+  titre:
+    fr: "Viande, pâtes ou gâteau trop secs : que faire ?"
+    en: "Meat, pasta or cake too dry: what to do"
+  maintenant:
+    fr: "Un liquide chaud, hors du feu : sauce, bouillon ou eau de cuisson."
+    en: "Something hot and liquid, off the heat: sauce, stock or cooking water."
+  sinon:
+    fr: "De la viande ? Tranchez-la fin ou effilochez-la, puis nappez-la de sauce."
+    en: "Meat? Slice it thinly or shred it, then cover it with sauce."
+  ensuite:
+    fr: "Un rôti cuit encore en reposant : sortez-le un peu avant."
+    en: "A roast keeps cooking as it rests: take it out a little early."
+  recettes: [trop sec, trop seche, trop secs, est sec, est seche, sont sec, sont secs, sont seches]
+  recherche:
+    [
+      trop sec,
+      trop seche,
+      trop secs,
+      trop seches,
+      viande seche,
+      poulet sec,
+      gateau sec,
+      too dry,
+      dry chicken,
+      dry meat,
+    ]
+  sources:
+    - titre: Common cooking mistakes and how to fix them (Taste of Home)
+      url: https://www.tasteofhome.com/collection/common-cooking-mistakes-and-how-to-fix-them/
+    - titre: 10 common cooking mistakes and how to fix them (Time)
+      url: https://time.com/4115053/cooking-mistake-solutions
+    - titre: Carryover cooking (AmazingRibs)
+      url: https://amazingribs.com/more-technique-and-science/more-cooking-science/carryover-cooking/
+
+- id: colle
+  adresse: { fr: riz-collant, en: mushy-rice }
+  nom: { fr: Le riz colle, en: Mushy rice }
+  titre: { fr: "Riz collant ou pâteux : que faire ?", en: "Sticky or mushy rice: how to fix it" }
+  maintenant:
+    fr: "Étalez-le sur une plaque : 10 min à l’air, puis 20 min au réfrigérateur."
+    en: "Spread it on a tray: 10 minutes in the open air, then 20 minutes in the fridge."
+  sinon:
+    fr: "Vraiment pâteux ? Bien étalé, 5 à 10 min au four à 180 °C."
+    en: "Really mushy? Spread it thinly and give it 5 to 10 minutes in the oven at 180 °C."
+  ensuite:
+    fr: "Pour un riz sauté, prenez celui de la veille, gardé au froid : il est plus sec."
+    en: "For fried rice, use yesterday’s rice, kept in the fridge: it is drier."
+  recettes: [riz colle, riz est collant, riz est pateux, casse et pateux, lentilles collent]
+  recherche:
+    [
+      riz collant,
+      riz qui colle,
+      riz colle,
+      riz pateux,
+      riz trop cuit,
+      mushy rice,
+      sticky rice,
+      gummy rice,
+    ]
+  sources:
+    - titre: How to make the best fried rice when you do not have leftover rice (America’s Test Kitchen)
+      url: https://www.americastestkitchen.com/articles/3390-how-to-make-the-best-fried-rice-when-you-don-t-have-leftover-rice
+    - titre: How to fix mushy rice with this easy oven trick (Chowhound)
+      url: https://www.chowhound.com/1687120/fix-mushy-rice-oven/
+    - titre: Why it is better to use leftover rice for fried rice (Tasting Table)
+      url: https://www.tastingtable.com/856326/why-its-better-to-use-leftover-rice-for-fried-rice/
+
+- id: grumeaux
+  adresse: { fr: grumeaux, en: lumpy }
+  nom: { fr: Grumeaux, en: Lumpy }
+  titre:
+    fr: "Grumeaux dans la pâte ou la sauce : que faire ?"
+    en: "Lumpy batter or sauce: how to fix it"
+  maintenant:
+    fr: Un coup de mixeur plongeant. Sans mixeur, passez au tamis.
+    en: Use a stick blender. No blender? Push it through a sieve.
+  sinon:
+    fr: "Une sauce à la crème a tranché ? Hors du feu tout de suite, passez-la au tamis et fouettez vivement."
+    en: "Has a cream sauce split? Off the heat at once, strain it and whisk hard."
+  ensuite:
+    fr: Versez le liquide petit à petit en fouettant, et ne faites jamais bouillir une sauce à la crème.
+    en: Pour the liquid in little by little while whisking, and never let a cream sauce boil.
+  recettes: [grumeaux, grains, granuleux, a tranche, oeufs brouilles, se separe]
+  recherche:
+    [
+      grumeaux,
+      grumeau,
+      sauce tranchee,
+      sauce qui tranche,
+      creme tranchee,
+      lumps,
+      lumpy,
+      curdled,
+      split sauce,
+      grainy,
+    ]
+  sources:
+    - titre: We tried 5 ways to fix lumpy gravy (The Kitchn)
+      url: https://www.thekitchn.com/best-way-to-fix-lumpy-gravy-showdown-23455094
+    - titre: How to fix a broken or curdled sauce (Food52)
+      url: https://food52.com/blog/14876-kitchen-rescue-how-to-fix-a-broken-or-curdled-sauce
+
+- id: casse
+  adresse: { fr: ca-se-casse, en: falling-apart }
+  nom: { fr: Ça se casse, en: Falling apart }
+  titre: { fr: "Un plat qui se casse : que faire ?", en: "A dish that falls apart: what to do" }
+  maintenant:
+    fr: Rassemblez les morceaux et servez dans un bol ou un plat creux.
+    en: Gather the pieces and serve them in a bowl or a deep dish.
+  sinon:
+    fr: "C’est en purée ? Mixez avec du bouillon : c’est une soupe."
+    en: "Gone to mush? Blend it with stock: it is a soup."
+  ensuite:
+    fr: "Laissez reposer avant de couper : 20 à 30 min pour des lasagnes."
+    en: "Let it rest before cutting: 20 to 30 minutes for a lasagne."
+  recettes:
+    [
+      se casse,
+      se cassent,
+      cassent,
+      cassantes,
+      se defont,
+      s effondre,
+      s ouvrent,
+      en puree,
+      s ecrasent,
+      eclatent,
+      se detache,
+      se fissure,
+      glissent,
+    ]
+  recherche:
+    [
+      se casse,
+      se cassent,
+      qui se defait,
+      s effondre,
+      tombe en morceaux,
+      falls apart,
+      falling apart,
+      breaks,
+    ]
+  sources:
+    - titre: How to fix common cooking mistakes (Oprah)
+      url: https://www.oprah.com/food/how-to-fix-common-cooking-mistakes
+    - titre: 10 common cooking mistakes and how to fix them (Time)
+      url: https://time.com/4115053/cooking-mistake-solutions
+    - titre: Lasagna needs to rest longer than you might expect (Tasting Table)
+      url: https://www.tastingtable.com/1179760/lasagna-needs-to-rest-longer-than-you-might-expect

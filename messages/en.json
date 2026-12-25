@@ -149,6 +149,7 @@
     "bonASavoir": "Good to know",
     "conservation": "Keeping leftovers",
     "siCaRate": "If it goes wrong",
+    "autreSouci": "Another problem? Rescue my dish",
     "remplacer": "Substitutions",
     "sources": "Sources",
     "niveauSource": "level {niveau}",
@@ -1819,5 +1820,25 @@
     "allergie": "Someone else cooked this dish. For allergies, trust the ingredient list, not the picture.",
     "origine": "See the original photo",
     "licence": "Read the licence"
+  },
+  "Sauver": {
+    "titre": "Rescue my dish",
+    "question": "What went wrong?",
+    "description": "Too salty, too runny, burnt at the bottom, mushy rice: twelve kitchen mishaps and what to do right now, with checked and sourced advice.",
+    "autre": "Another problem",
+    "maintenant": "Right now",
+    "sinon": "If that is not enough",
+    "ensuite": "Next time",
+    "aSavoir": "Good to know",
+    "recettes": "In our recipes",
+    "plus": "{n, plural, one {See # more recipe} other {See # more recipes}}",
+    "allergie": "Is someone at the table allergic? Check what you add, too.",
+    "sources": "Where this advice comes from",
+    "tourneMal": "Something wrong?",
+    "avec": "With this recipe",
+    "cloche": "What went wrong?",
+    "fermer": "Close",
+    "raccourci": "Too salty, too runny, burnt: what to do right now.",
+    "voir": "{nom}? See what to do"
   }
 }

@@ -52,6 +52,18 @@ Mettre l’original dans un dossier à part, nommé `<recette>.jpg`, ajouter l�
 `npm run photos -- <dossier>` : l’image est recadrée en 4:3 autour de `centre` (plus serré avec `zoom`,
 par exemple `1.3`), allégée, et rangée dans `public/photos/`.
 
+## Les soucis
+
+`soucis.yaml` : les douze soucis de « Sauver mon plat », en français et en anglais. Chacun a sa page et
+sert aussi dans le mode cuisine (« Ça tourne mal ? »).
+
+- **Trois phrases** : `maintenant` (le geste à faire la casserole à la main), `sinon`, `ensuite`. Courtes,
+  un verbe en tête. `a_savoir` seulement pour une idée reçue ou un danger.
+- **Un conseil général a sa source**, relue avant d’être écrite ; on ne copie pas sa phrase.
+- `recettes` : les mots qui rangent ici un « Si ça rate » de recette, écrits sans accent ni apostrophe
+  (« s effondre »). `recherche` : ce que l’on tape pour arriver ici, dans les deux langues.
+- La casserole est dans `scripts/dessins/soucis.mts`, puis `npm run dessins`.
+
 ## Traductions anglaises
 
 `traductions/en/recettes/<région>/<adresse>.yaml` et `traductions/en/lexique/<adresse>.yaml` : chaque

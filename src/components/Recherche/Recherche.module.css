@@ -372,6 +372,14 @@
   text-decoration: none;
 }
 
+/* « Sauver mon plat » : sa casserole à la place de l'icône. */
+.raccourci > img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-left: -4px;
+}
+
 .raccourci > span:first-child {
   display: grid;
   place-items: center;

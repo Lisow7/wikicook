@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
 import { Picto, type NomPicto } from "@/components/Etiquette/pictos";
+import { Link } from "@/i18n/navigation";
 import type { Fiche } from "@/lib/contenu/schema";
 import { lireConservation } from "@/lib/domain/etiquettes";
 import styles from "./Astuces.module.css";
@@ -68,6 +69,11 @@ export async function Astuces({ fiche }: { fiche: Fiche }) {
               </div>
             ))}
           </dl>
+          <p>
+            <Link prefetch={false} href="/sauver">
+              {t("autreSouci")}
+            </Link>
+          </p>
         </Bloc>
       )}
       {fiche.remplacer.length > 0 && (

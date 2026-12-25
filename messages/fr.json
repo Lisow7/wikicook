@@ -149,6 +149,7 @@
     "bonASavoir": "Bon à savoir",
     "conservation": "Garder les restes",
     "siCaRate": "Si ça rate",
+    "autreSouci": "Un autre souci ? Sauver mon plat",
     "remplacer": "Remplacer",
     "sources": "Sources",
     "niveauSource": "niveau {niveau}",
@@ -1819,5 +1820,25 @@
     "allergie": "Ce plat a été cuisiné par quelqu’un d’autre. Pour les allergies, fiez-vous à la liste d’ingrédients, pas à l’image.",
     "origine": "Voir la photo d’origine",
     "licence": "Lire la licence"
+  },
+  "Sauver": {
+    "titre": "Sauver mon plat",
+    "question": "Qu’est-ce qui cloche ?",
+    "description": "Trop salé, trop liquide, brûlé au fond, riz collant : douze soucis de cuisine et quoi faire tout de suite, conseils vérifiés et sourcés.",
+    "autre": "Un autre souci",
+    "maintenant": "Maintenant",
+    "sinon": "Si ça ne suffit pas",
+    "ensuite": "La prochaine fois",
+    "aSavoir": "Bon à savoir",
+    "recettes": "Dans nos recettes",
+    "plus": "{n, plural, one {Voir # autre recette} other {Voir # autres recettes}}",
+    "allergie": "Quelqu’un est allergique à table ? Vérifiez aussi ce que vous ajoutez.",
+    "sources": "D’où viennent ces conseils",
+    "tourneMal": "Ça tourne mal ?",
+    "avec": "Avec cette recette",
+    "cloche": "Qu’est-ce qui cloche ?",
+    "fermer": "Fermer",
+    "raccourci": "Trop salé, trop liquide, brûlé : quoi faire tout de suite.",
+    "voir": "{nom} ? Voir quoi faire"
   }
 }

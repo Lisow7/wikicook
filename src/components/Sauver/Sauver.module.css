@@ -1,0 +1,224 @@
+/* « Sauver mon plat » (planche « Surprendre, sauver, prévoir ») : les pages et la feuille du mode
+   cuisine. Pensé pour des mains mouillées : gros boutons, trois phrases. */
+
+/* --- Les douze casseroles --- */
+.soucis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(96px, 26%)), 1fr));
+  gap: var(--e-1);
+  margin: var(--e-2) calc(-1 * var(--e-2)) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.soucis > li {
+  display: grid;
+}
+
+.soucis > li > a,
+.soucis > li > button {
+  display: grid;
+  gap: var(--e-1);
+  align-content: start;
+  justify-items: center;
+  padding: 6px 2px 10px;
+  border: 0;
+  border-radius: var(--arrondi-bouton);
+  background: none;
+  color: var(--encre);
+  font: 700 16px/1.15 var(--police-texte);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.soucis > li > a:hover,
+.soucis > li > button:hover {
+  background: var(--surface-2);
+}
+
+.soucis img {
+  width: 100px;
+  height: 100px;
+}
+
+/* --- Un souci --- */
+.tete {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  gap: var(--e-3);
+  align-items: center;
+}
+
+.tete img {
+  width: 128px;
+  height: 128px;
+}
+
+.gestes {
+  margin: var(--e-2) 0 0;
+}
+
+.gestes > div {
+  padding: 14px 0 var(--e-4);
+  border-top: 1.5px solid var(--encre);
+}
+
+.gestes dt {
+  color: var(--galet);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.gestes dd {
+  margin: var(--e-1) 0 0;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.gestes > [data-premier] dd {
+  font: 650 25px/1.2 var(--police-titre);
+}
+
+.savoir {
+  margin: 0;
+  padding: 14px var(--e-4);
+  border-radius: var(--arrondi-bouton);
+  background: var(--safran);
+  color: var(--sur-safran);
+  line-height: 1.4;
+}
+
+.savoir strong {
+  display: block;
+}
+
+.allergie {
+  margin: var(--e-3) 0 0;
+  color: var(--galet);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* --- « Ça tourne mal ? » dans le mode cuisine --- */
+.ouvrir {
+  display: flex;
+  gap: var(--e-2);
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--e-5);
+  border: 0;
+  border-top: 1px solid var(--filet);
+  background: none;
+  color: var(--encre);
+  font: 700 16px var(--police-texte);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ouvrir img {
+  width: 34px;
+  height: 34px;
+}
+
+/* Une feuille en bas ; ne jamais poser `display` ici hors de :popover-open. */
+.feuille {
+  position: fixed;
+  inset: auto 0 0;
+  /* Déjà au-dessus de tout dans un navigateur ; pour les outils qui ignorent les popovers. */
+  z-index: 20;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  max-height: 85dvh;
+  margin: 0 auto;
+  padding: var(--e-5) var(--e-5) var(--e-6);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--arrondi-feuille) var(--arrondi-feuille) 0 0;
+  background: var(--fond);
+  color: var(--encre);
+  text-align: left;
+}
+
+.feuille::backdrop {
+  background: rgb(18 20 23 / 0.5);
+}
+
+/* Ouverte par-dessus la première : le fond est déjà assombri. */
+.feuille .feuille::backdrop {
+  background: none;
+}
+
+.feuille h2 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.feuille > h2:first-of-type {
+  padding: 8px 52px 0 0;
+}
+
+.fermer {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  float: right;
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  margin-right: calc(-1 * var(--e-2));
+  padding: 0;
+  border: 0;
+  border-radius: var(--arrondi-pilule);
+  background: var(--fond);
+  color: var(--encre);
+  font: 28px/1 var(--police-texte);
+  cursor: pointer;
+}
+
+.retour {
+  min-height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 700 16px var(--police-texte);
+  cursor: pointer;
+}
+
+.connus {
+  margin: var(--e-3) 0 var(--e-5);
+}
+
+.connus > div {
+  padding: var(--e-3) 0;
+  border-top: 1px solid var(--filet);
+}
+
+.connus > div:first-child {
+  border-top: 1.5px solid var(--encre);
+}
+
+.connus dt {
+  font: 650 19px/1.2 var(--police-titre);
+}
+
+.connus dd {
+  margin: var(--e-1) 0 0;
+  line-height: 1.4;
+}
+
+/* Écran couché : la barre du bas a déjà ses marges. */
+@media (orientation: landscape) and (min-width: 740px) {
+  .ouvrir {
+    padding-inline: var(--e-8);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  .ouvrir {
+    min-height: var(--zone-tactile);
+  }
+}

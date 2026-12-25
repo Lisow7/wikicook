@@ -13,6 +13,7 @@
         "http://localhost:3200/fr/recettes",
         "http://localhost:3200/fr/recettes/asie-du-sud",
         "http://localhost:3200/fr/ardoise",
+        "http://localhost:3200/fr/sauver-mon-plat/trop-sale",
         "http://localhost:3200/fr/carnet",
         "http://localhost:3200/fr/connexion"
       ],
