@@ -460,7 +460,11 @@ export function ModeCuisine({
           <span>{t("horsLigneTexte")}</span>
         </p>
       )}
-      {ecranAllume === "non" && !fin && <p className={styles.aide}>{t("ecranImpossible")}</p>}
+      {ecranAllume === "non" && !fin && (
+        <p className={styles.aide} role="status">
+          {t("ecranImpossible")}
+        </p>
+      )}
 
       {sonnent.map((m) => {
         const liee = m.etape > 0 ? etapes[m.etape - 1] : undefined;
