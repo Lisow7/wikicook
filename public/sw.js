@@ -6,7 +6,7 @@
  * - pages publiques (/fr/…, /en/…, /images/…) : le réseau d'abord, la copie gardée si pas de réseau.
  *   Une mise à jour du site est donc vue dès qu'il y a du réseau ;
  * - fichiers de /_next/static/ et /icones/ : leur nom change à chaque version, la copie suffit ;
- * - dessins des plats (/dessins/) : la copie tout de suite, remplacée en arrière-plan ;
+ * - dessins et photos des plats (/dessins/, /photos/) : la copie tout de suite, remplacée en arrière-plan ;
  * - jamais de copie de /api/, des requêtes autres que GET, des autres sites, ni d'une réponse
  *   « no-store » ou privée (CA11.6 : compte, carnet et relecture ne seront jamais gardés).
  */
@@ -33,7 +33,7 @@ function estFichier(url) {
   return url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icones/");
 }
 
-const estDessin = (url) => url.pathname.startsWith("/dessins/");
+const estImageDePlat = (url) => /^\/(dessins|photos)\//.test(url.pathname);
 
 function estPagePublique(url) {
   return /^\/(fr|en)(\/|$)/.test(url.pathname) || url.pathname.startsWith("/images/");
@@ -93,7 +93,7 @@ self.addEventListener("fetch", (evenement) => {
   const url = new URL(requete.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
   if (estFichier(url)) evenement.respondWith(copieDAbord(requete));
-  else if (estDessin(url)) evenement.respondWith(copiePuisReseau(requete));
+  else if (estImageDePlat(url)) evenement.respondWith(copiePuisReseau(requete));
   else if (estPagePublique(url)) evenement.respondWith(reseauDAbord(requete));
 });
 
@@ -107,7 +107,7 @@ self.addEventListener("message", (evenement) => {
         try {
           const url = new URL(String(brute), self.location.origin);
           if (url.origin !== self.location.origin) return;
-          if (estFichier(url) || estDessin(url)) {
+          if (estFichier(url) || estImageDePlat(url)) {
             const cache = await caches.open(FICHIERS);
             if (await cache.match(url)) return;
             const reponse = await fetch(url);

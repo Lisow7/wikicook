@@ -55,6 +55,8 @@ branche [`copie-fiches`](../../tree/copie-fiches), un fichier par fiche, sans ps
   mettez en ligne une version modifiée, son code doit être publié sous la même licence.
 - **Recettes, lexique et pages** (`content/`) : [CC BY-SA 4.0](content/LICENSE). Citez WikiCook et
   partagez dans les mêmes conditions. Les noms venus de Wikidata sont dans le domaine public (CC0).
+- **Photos des plats** (`public/photos/`) : chacune garde la licence de son auteur, écrite dans
+  `content/photos.yaml`.
 - **Nom et logo** : « WikiCook » et son icône ne sont pas couverts par ces licences. Une version
   modifiée doit porter un autre nom et une autre icône.
 

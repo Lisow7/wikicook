@@ -16,6 +16,7 @@ import { ChampRecherche } from "@/components/Recherche/ChampRecherche";
 import { Appel } from "@/components/Demander/Appel";
 import { DemandeTrouvee } from "@/components/Demander/DemandeTrouvee";
 import demander from "@/components/Demander/Demander.module.css";
+import { Casserole } from "@/components/Sauver/Casserole";
 import { Recents } from "@/components/Recherche/Recents";
 import styles from "@/components/Recherche/Recherche.module.css";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -24,6 +25,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { GENRES, type Genre } from "@/lib/contenu/indexRecherche";
 import { REGIONS } from "@/lib/contenu/regions";
 import { entreeDe } from "@/lib/contenu/schema";
+import { souciCherche, type Souci } from "@/lib/contenu/soucis";
 import { cleSiteTurnstile } from "@/lib/contribuer/turnstile";
 import { ardoise } from "@/lib/data/ardoise";
 import { estGenre, nettoyer, RechercheIndisponible, type Resultat } from "@/lib/data/recherche";
@@ -31,6 +33,7 @@ import { chercher } from "@/lib/data/resultats";
 import { bilanDe, bilanEntree, bilansParAdresse } from "@/lib/data/etiquettes";
 import { entreeParSlug, leLexique } from "@/lib/data/lexique";
 import { toutesLesFiches } from "@/lib/data/recettes";
+import { lesSoucis } from "@/lib/data/soucis";
 import { ALLERGENES, type Entree } from "@/lib/contenu/lexique";
 import { dureesDe, estRapide } from "@/lib/domain/choix";
 import { pasPour, remplacementPour, type Bilan } from "@/lib/domain/etiquettes";
@@ -84,6 +87,8 @@ export default async function PageRecherche({
   let duGenre: Resultat[] = [];
   let erreur = false;
   const evite = aEviter(q);
+  /** « sauce trop liquide » : on ne cherche pas une recette, on veut sauver son plat. */
+  const souci = evite ? undefined : souciCherche(lesSoucis(), q);
   if (q.length >= 2 && !evite) {
     try {
       const trouves = await chercher(q, null, 50, locale);
@@ -173,7 +178,9 @@ export default async function PageRecherche({
 
         {evite && <Eviter evite={evite} locale={locale} />}
 
-        {q.length >= 2 && !evite && !erreur && total === 0 && (
+        {souci && <SauverSonPlat souci={souci} locale={locale} />}
+
+        {q.length >= 2 && !evite && !souci && !erreur && total === 0 && (
           <AucunResultat q={q} action={action} locale={locale} />
         )}
 
@@ -344,6 +351,28 @@ async function Filtres({
   );
 }
 
+/** Le souci reconnu dans la recherche ; sans lui, la porte vers les douze. */
+async function SauverSonPlat({ souci, locale }: { souci?: Souci; locale: Locale }) {
+  const t = await getTranslations("Sauver");
+  return (
+    <Link
+      prefetch={false}
+      href={
+        souci
+          ? { pathname: "/sauver/[souci]", params: { souci: souci.adresse[locale] } }
+          : "/sauver"
+      }
+      className={styles.raccourci}
+    >
+      <Casserole id={souci?.id ?? "attache"} premier />
+      <span>
+        <strong>{souci ? t("voir", { nom: souci.nom[locale] }) : t("titre")}</strong>
+        <small>{souci ? souci.maintenant[locale] : t("raccourci")}</small>
+      </span>
+    </Link>
+  );
+}
+
 /** « cilantro » = coriandre : le nom reconnu est dit en clair (planche J3, A2 et A3). */
 async function Reconnu({ r, q }: { r: Resultat; q: string }) {
   const t = await getTranslations("Recherche");
@@ -451,6 +480,7 @@ async function Accueil({ action, locale }: { action: string; locale: Locale }) {
           <small>{t("avecTexte")}</small>
         </span>
       </Link>
+      <SauverSonPlat locale={locale} />
       <Recents action={action} />
       <section aria-labelledby="parcourir" className={styles.parcourir}>
         <h2 id="parcourir" className={styles.groupe}>

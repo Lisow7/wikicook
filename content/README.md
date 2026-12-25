@@ -36,6 +36,34 @@ Les premières fiches du site (SPEC § 6.4). Une fiche = un fichier
 - **Dessin du plat** : une recette de `scripts/dessins/plats/<région>.mts`, d’après ses vrais ingrédients, puis
   `npm run dessins -- <adresse>`. Sans dessin, la recette montre l’assiette vide et passe en dernier sur le plateau.
 
+## Les photos
+
+Une recette montre son dessin, ou une vraie photo si `photos.yaml` en donne une. Une photo :
+
+- vient de [Wikimedia Commons](https://commons.wikimedia.org), sous licence libre (CC0, domaine public,
+  CC BY ou CC BY-SA), avec son auteur, son titre et sa licence. Jamais une image fabriquée par ordinateur.
+- **montre la recette de la fiche** : si on y voit un ingrédient que la fiche n’a pas, elle est écartée.
+  Une personne allergique regarde aussi l’image. Seule exception, ce qui est posé
+  dessus et sans surprise : une herbe, une épice, ou une garniture que la fiche cite déjà. `en_plus` la
+  nomme, et la page l’écrit sous la photo.
+- a un texte `alt` qui dit ce que l’on voit, en français et en anglais.
+
+Mettre l’original dans un dossier à part, nommé `<recette>.jpg`, ajouter l’entrée, puis
+`npm run photos -- <dossier>` : l’image est recadrée en 4:3 autour de `centre` (plus serré avec `zoom`,
+par exemple `1.3`), allégée, et rangée dans `public/photos/`.
+
+## Les soucis
+
+`soucis.yaml` : les douze soucis de « Sauver mon plat », en français et en anglais. Chacun a sa page et
+sert aussi dans le mode cuisine (« Ça tourne mal ? »).
+
+- **Trois phrases** : `maintenant` (le geste à faire la casserole à la main), `sinon`, `ensuite`. Courtes,
+  un verbe en tête. `a_savoir` seulement pour une idée reçue ou un danger.
+- **Un conseil général a sa source**, relue avant d’être écrite ; on ne copie pas sa phrase.
+- `recettes` : les mots qui rangent ici un « Si ça rate » de recette, écrits sans accent ni apostrophe
+  (« s effondre »). `recherche` : ce que l’on tape pour arriver ici, dans les deux langues.
+- La casserole est dans `scripts/dessins/soucis.mts`, puis `npm run dessins`.
+
 ## Traductions anglaises
 
 `traductions/en/recettes/<région>/<adresse>.yaml` et `traductions/en/lexique/<adresse>.yaml` : chaque

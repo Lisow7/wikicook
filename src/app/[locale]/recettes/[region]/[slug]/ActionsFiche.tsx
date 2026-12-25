@@ -1,8 +1,8 @@
 "use client";
 
+import NextLink from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import { partagerPage } from "@/lib/appareil/partager";
 import { signalerNouveau } from "@/lib/appareil/pastille";
 import {
@@ -26,6 +26,8 @@ type Props = {
   langue: "fr" | "en";
   portions: number;
   ingredients: IngredientCourses[];
+  /** L'adresse de la liste de courses. */
+  courses: string;
   /** Les liens de « Plus » (modifier, signaler, historique, sources), rendus par le serveur. */
   children: ReactNode;
 };
@@ -75,6 +77,7 @@ export function ActionsFiche({
   langue,
   portions,
   ingredients,
+  courses,
   children,
 }: Props) {
   const t = useTranslations("Carnet");
@@ -292,9 +295,9 @@ export function ActionsFiche({
           <p>
             <span>{message.texte}</span>
             {message.voir && (
-              <Link href={{ pathname: "/carnet", query: { onglet: "courses" } }} prefetch={false}>
+              <NextLink href={courses} prefetch={false}>
                 {t("voir")}
-              </Link>
+              </NextLink>
             )}
             {message.annuler && (
               <button

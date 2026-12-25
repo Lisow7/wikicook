@@ -11,6 +11,7 @@ import sharp from "sharp";
 import { INGREDIENTS } from "./ingredients.mts";
 import { assiette } from "./pieces.mts";
 import { PLATS } from "./plats.mts";
+import { ecrireSoucis } from "./soucis.mts";
 
 const SORTIE = fileURLToPath(new URL("../../public/dessins/", import.meta.url));
 const LISTE = fileURLToPath(new URL("../../src/lib/contenu/dessins.ts", import.meta.url));
@@ -55,6 +56,8 @@ await Promise.all([
     ecrire(`ingredients/${slug}.webp`, svg, 220),
   ),
 ]);
+
+ecrireSoucis(`${SORTIE}soucis/`);
 
 const mots = (liste: readonly { slug: string }[]) =>
   liste.map((d) => `  ${JSON.stringify(d.slug)},\n`).join("");
