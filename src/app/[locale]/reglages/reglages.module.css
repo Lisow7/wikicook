@@ -182,6 +182,37 @@
   cursor: pointer;
 }
 
+.plein {
+  border-color: var(--plein-fond);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+}
+
+.boutons {
+  display: grid;
+  gap: var(--e-3);
+  margin-top: var(--e-4);
+}
+
+.liste {
+  margin: var(--e-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li {
+  display: flex;
+  gap: var(--e-3);
+  padding: var(--e-1) 0;
+  line-height: 1.4;
+}
+
+.liste li::before {
+  flex: none;
+  content: "·";
+  font-family: var(--police-chiffres);
+}
+
 .texte {
   margin: var(--e-2) 0 0;
   line-height: 1.45;
@@ -204,7 +235,7 @@ a.bouton {
   font-weight: 700;
 }
 
-/* Réglages > E-mails (planche J6 A6) */
+/* Mon compte > E-mails (planche J6 A6) */
 .adresse {
   margin: var(--e-3) 0 0;
   font-size: 17px;

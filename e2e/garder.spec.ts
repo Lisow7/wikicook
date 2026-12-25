@@ -195,7 +195,7 @@ test("mes données : le fichier contient le carnet, puis le téléphone est effa
   await sansViolation(page, "mes données");
   const [telechargement] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: "Télécharger le fichier" }).click(),
+    page.getByRole("button", { name: "Télécharger, pour un autre site" }).click(),
   ]);
   const chemin = await telechargement.path();
   const { readFile } = await import("node:fs/promises");
@@ -205,7 +205,7 @@ test("mes données : le fichier contient le carnet, puis le téléphone est effa
   expect(Object.keys(donnees.appareil.carnet)).toContain("favori:asie-du-sud/dal-tadka");
 
   page.once("dialog", (d) => void d.accept());
-  await page.getByRole("button", { name: "Effacer cet appareil" }).click();
+  await page.getByRole("button", { name: "Vider cet appareil" }).click();
   await expect(
     page.getByText("C’est fait : plus rien n’est gardé sur cet appareil."),
   ).toBeVisible();

@@ -4,6 +4,7 @@
  */
 import { captureException } from "@sentry/nextjs";
 import { z } from "zod";
+import { NOM_RESERVE, schemaNom } from "@/lib/compte/nom";
 import {
   clientSupabase,
   CompteIndisponible,
@@ -14,12 +15,7 @@ import {
 import { rattacher } from "@/lib/contribuer/rattacher";
 
 const schema = z.strictObject({
-  pseudo: z
-    .string()
-    .trim()
-    .min(1)
-    .max(40)
-    .refine((s) => !/[\u0000-\u001f\u007f]/.test(s)),
+  pseudo: schemaNom,
   quinzeAns: z.literal(true),
   langue: z.enum(["fr", "en"]).default("fr"),
 });
@@ -50,6 +46,7 @@ export async function POST(requete: Request) {
       },
       { onConflict: "id", ignoreDuplicates: true },
     );
+    if (error?.code === NOM_RESERVE) return reponse({ erreur: "reserve" }, 409);
     if (error) throw new Error(`profil : ${error.code ?? ""} ${error.message}`);
     await rattacher(client);
     return reponse({ ok: true });

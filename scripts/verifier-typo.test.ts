@@ -12,4 +12,9 @@ describe("vérification typographique", () => {
       "a.b : espace insécable manquante avant ? ! : ;",
     ]);
   });
+
+  it("signale un guillemet qui peut se retrouver seul au bout d'une ligne", () => {
+    expect(fautes({ a: "« ancien membre »" })).toEqual(["a : espace insécable manquante dans « »"]);
+    expect(fautes({ a: "«\u00a0ancien membre\u00a0»" })).toEqual([]);
+  });
 });

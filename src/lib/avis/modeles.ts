@@ -11,7 +11,13 @@ export type Langue = "fr" | "en";
 export type TypeAvis = "signalement" | "modifications";
 export type Decision = "validated" | "asked" | "refused";
 
-export type Courriel = { sujet: string; html: string; texte: string; desabonnement: string };
+/** `desabonnement` : l'adresse en un clic, ou null pour un e-mail de sécurité, qui part toujours. */
+export type Courriel = {
+  sujet: string;
+  html: string;
+  texte: string;
+  desabonnement: string | null;
+};
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SEGMENT = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -61,7 +67,7 @@ const TEXTES = {
     voirParticipation: "Voir ma participation",
     neplus: "Ne plus recevoir ces e-mails",
     unClic: "un clic suffit",
-    pied: "wikicook.fr · Vous recevez cet e-mail parce que vous l’avez activé dans Réglages > E-mails.",
+    pied: "wikicook.fr · Vous recevez cet e-mail parce que vous l’avez activé dans Mon compte > E-mails.",
     signalementSujet: (code: string) => `Votre signalement ${code} est corrigé`,
     signalementCorps: (titre: string) =>
       `Merci ! Vous aviez signalé une erreur sur ${titre}. Elle est corrigée.`,
@@ -86,7 +92,7 @@ const TEXTES = {
     voirParticipation: "See my contributions",
     neplus: "Stop these emails",
     unClic: "one click is enough",
-    pied: "wikicook.fr · You get this email because you turned it on in Settings > Emails.",
+    pied: "wikicook.fr · You get this email because you turned it on in My account > Emails.",
     signalementSujet: (code: string) => `Your report ${code} has been fixed`,
     signalementCorps: (titre: string) =>
       `Thank you! You reported a mistake in ${titre}. It has been fixed.`,
@@ -116,6 +122,26 @@ type Bloc = {
   desabonnement: string;
 };
 
+export function boutonHtml(bouton: { texte: string; lien: string } | null): string {
+  if (!bouton) return "";
+  return `<p style="margin: 20px 0 0"><a href="${echapper(bouton.lien)}" style="display: inline-block; padding: 12px 20px; background: #121417; color: #efede8; border-radius: 12px; font-weight: bold; text-decoration: none;">${echapper(bouton.texte)}</a></p>`;
+}
+
+/** La même feuille pour tous les e-mails du site. `corps` et `pied` : du HTML déjà échappé. */
+export function cadre(langue: Langue, corps: string, pied: string): string {
+  return `<!doctype html>
+<html lang="${langue}">
+  <body style="margin: 0; padding: 24px; background: #efede8; color: #121417; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5;">
+    <div style="max-width: 480px; margin: 0 auto; padding: 24px; background: #ffffff; border: 1px solid #d8d5ce; border-radius: 12px;">
+      <p style="margin: 0; font-size: 22px; font-weight: bold">WikiCook<span style="color: #e9a21b">.</span></p>
+      ${corps}
+      ${pied}
+    </div>
+  </body>
+</html>
+`;
+}
+
 function enHtml(b: Bloc): string {
   const t = TEXTES[b.langue];
   let phrase = echapper(b.phrase);
@@ -126,24 +152,16 @@ function enHtml(b: Bloc): string {
   const citation = b.citation
     ? `<p style="margin: 16px 0 0; padding: 12px; background: #efede8; border-radius: 10px;">${echapper(t.citation)}&#160;: « ${echapper(b.citation)} »</p>`
     : "";
-  const bouton = b.bouton
-    ? `<p style="margin: 20px 0 0"><a href="${echapper(b.bouton.lien)}" style="display: inline-block; padding: 12px 20px; background: #121417; color: #efede8; border-radius: 12px; font-weight: bold; text-decoration: none;">${echapper(b.bouton.texte)}</a></p>`
-    : "";
-  return `<!doctype html>
-<html lang="${b.langue}">
-  <body style="margin: 0; padding: 24px; background: #efede8; color: #121417; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5;">
-    <div style="max-width: 480px; margin: 0 auto; padding: 24px; background: #ffffff; border: 1px solid #d8d5ce; border-radius: 12px;">
-      <p style="margin: 0; font-size: 22px; font-weight: bold">WikiCook<span style="color: #e9a21b">.</span></p>
-      <p style="margin: 20px 0 0">${echapper(t.bonjour)}</p>
+  const pied = `<p style="margin: 20px 0 0; padding-top: 12px; border-top: 1px solid #d8d5ce; font-size: 13px; color: #4a4d52;"><a href="${echapper(b.desabonnement)}" style="color: #121417;">${echapper(t.neplus)}</a> · ${echapper(t.unClic)}</p>
+      <p style="margin: 8px 0 0; font-size: 12px; color: #4a4d52;">${echapper(t.pied)}</p>`;
+  return cadre(
+    b.langue,
+    `<p style="margin: 20px 0 0">${echapper(t.bonjour)}</p>
       <p style="margin: 8px 0 0">${phrase}</p>
       ${citation}
-      ${bouton}
-      <p style="margin: 20px 0 0; padding-top: 12px; border-top: 1px solid #d8d5ce; font-size: 13px; color: #4a4d52;"><a href="${echapper(b.desabonnement)}" style="color: #121417;">${echapper(t.neplus)}</a> · ${echapper(t.unClic)}</p>
-      <p style="margin: 8px 0 0; font-size: 12px; color: #4a4d52;">${echapper(t.pied)}</p>
-    </div>
-  </body>
-</html>
-`;
+      ${boutonHtml(b.bouton)}`,
+    pied,
+  );
 }
 
 function enTexte(b: Bloc): string {

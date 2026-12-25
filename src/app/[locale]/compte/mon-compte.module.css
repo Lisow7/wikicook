@@ -1,0 +1,107 @@
+/* Mon compte (planche du 2026-12-25) : une colonne au téléphone, trois à l'ordinateur. */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--e-2) var(--e-5) var(--e-8);
+}
+
+.annonce:empty {
+  display: none;
+}
+
+.annonce {
+  margin: var(--e-2) 0 0;
+  font-weight: 700;
+}
+
+.identite {
+  display: flex;
+  gap: var(--e-4);
+  align-items: center;
+  margin-top: var(--e-4);
+}
+
+.identite h2,
+.identite p {
+  margin: 0;
+}
+
+.identite h2 {
+  font-size: 28px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.identite p {
+  margin-top: var(--e-1);
+  color: var(--galet);
+  font-size: 15px;
+}
+
+/* L'assiette du logo : un disque safran, un bord d'assiette. */
+.assiette {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 5px solid var(--fond);
+  border-radius: var(--arrondi-pilule);
+  outline: 2px solid var(--safran);
+  background: var(--safran);
+  color: var(--sur-safran);
+  font: 650 36px/1 var(--police-titre);
+}
+
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--e-2);
+  margin: var(--e-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chiffres a {
+  display: block;
+  min-height: 72px;
+  padding: var(--e-2) 0;
+  border-top: 4px solid var(--encre);
+  color: var(--encre);
+  font-size: 15px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.chiffres a:hover {
+  border-top-color: var(--safran);
+}
+
+.chiffres b {
+  display: block;
+  font: 650 28px/1.1 var(--police-titre);
+}
+
+.nom {
+  flex: none;
+}
+
+.valeur {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+
+@media (min-width: 1000px) {
+  .page {
+    max-width: 1160px;
+    padding-inline: 40px;
+  }
+
+  .colonnes {
+    display: grid;
+    grid-template-columns: 5fr 7fr 5fr;
+    gap: 48px;
+    align-items: start;
+  }
+}

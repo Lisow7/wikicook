@@ -1,6 +1,6 @@
 /**
  * Typographie française des textes du site (charte éditoriale) :
- * apostrophe typographique ’ et espace fine insécable avant ? ! : ;
+ * apostrophe typographique ’, espace fine insécable avant ? ! : ; et insécable dans « ».
  * Lancé en CI : `npm run check:typo`.
  */
 import { readFileSync } from "node:fs";
@@ -16,6 +16,8 @@ export function fautes(arbre: Arbre, prefixe = ""): string[] {
     if (valeur.includes("'")) trouvees.push(`${chemin} : apostrophe droite ' → ’`);
     if (/(^|[^  ])[?!;:](\s|$)/.test(valeur))
       trouvees.push(`${chemin} : espace insécable manquante avant ? ! : ;`);
+    if (/«[^\u00a0\u202f]|[^\u00a0\u202f]»/.test(valeur))
+      trouvees.push(`${chemin} : espace insécable manquante dans « »`);
     return trouvees;
   });
 }
