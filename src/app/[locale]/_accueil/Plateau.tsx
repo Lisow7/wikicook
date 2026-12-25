@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from "rea
 import { useTranslations } from "next-intl";
 import { adresseDuPlat, Plat } from "@/components/Plat/Plat";
 import { Dessin } from "@/components/Navigation/Dessin";
+import { estEvite } from "@/lib/appareil/eviter";
 import { lireChoix } from "@/lib/domain/choix";
 import { boucler, PLACES, rangSurPlace, tailleSurPlace } from "@/lib/domain/plateau";
 import { garderPlat, lire, useChoix } from "./memoire";
@@ -26,14 +27,6 @@ export interface PlatDuPlateau {
 /** Le doigt parcourt cette distance (px) pour faire passer un plat. */
 const PAS = 170;
 const calme = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** « Ma table » évite ce plat : lu sur l'appareil, jamais envoyé. */
-function evite(plat: PlatDuPlateau) {
-  const mots = plat.pasPour.split(" ");
-  return (document.documentElement.dataset.table ?? "")
-    .split(" ")
-    .some((m) => m && mots.includes(m));
-}
 
 /**
  * Le plateau tournant de l'accueil (planche « L'accueil passe à table », A) : on le fait tourner au
@@ -118,7 +111,7 @@ export function Plateau({ plats }: { plats: PlatDuPlateau[] }) {
   function auHasard() {
     const ici = Math.round(position.current);
     const possibles = Array.from({ length: total }, (_, i) => i).filter(
-      (i) => i !== boucler(ici, total) && !evite(liste[i]!),
+      (i) => i !== boucler(ici, total) && !estEvite(liste[i]!.pasPour),
     );
     const but = possibles[Math.floor(Math.random() * possibles.length)];
     if (but === undefined) return;

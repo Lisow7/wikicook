@@ -32,6 +32,14 @@ export function lireAEviter(connus: readonly Allergene[]): AEviter {
   }
 }
 
+/** « Ma table » évite-t-elle ce plat ? `pasPour` : « gluten lait vegan ». Lu sur l'appareil. */
+export function estEvite(pasPour: string): boolean {
+  const mots = pasPour.split(" ");
+  return (document.documentElement.dataset.table ?? "")
+    .split(" ")
+    .some((m) => m && mots.includes(m));
+}
+
 /** Retient le choix et l'applique à la page. Faux si l'appareil refuse de le garder. */
 export function choisirAEviter({ regime, allergenes }: AEviter): boolean {
   const mots = [...allergenes, ...(regime ? [regime] : [])].join(" ");

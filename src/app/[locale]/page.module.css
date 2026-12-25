@@ -105,6 +105,39 @@
   font: 400 13px var(--police-chiffres);
 }
 
+/* La cloche de « Surprends-moi » : elle bouge un peu quand on s'approche. */
+.surprise {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--e-3);
+  align-items: center;
+  margin: var(--e-4) var(--marge) var(--e-1);
+  padding: 10px var(--e-4) 10px 10px;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--encre);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.surprise img {
+  transition: transform 0.3s;
+}
+
+.surprise:hover img {
+  transform: translate(3px, -7px) rotate(9deg);
+}
+
+.surprise b {
+  display: block;
+  font: 650 24px/1.1 var(--police-titre);
+}
+
+.surprise small {
+  color: var(--galet);
+  font-size: 16px;
+}
+
 .suite {
   display: flex;
   gap: var(--e-2);

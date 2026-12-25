@@ -569,6 +569,39 @@
     "rienTexte": "Enlevez un filtre pour revoir des recettes.",
     "toutEnlever": "Enlever les filtres"
   },
+  "Surprise": {
+    "titre": "Surprends-moi",
+    "description": "Pas d’idée pour ce soir ? Soulevez la cloche : un plat du monde vous attend dessous, vite fait, mijoté, frais ou relevé.",
+    "entree": "Un plat au hasard, sous la cloche",
+    "envies": "Une envie ?",
+    "envie": {
+      "vite": "Vite",
+      "mijote": "Mijoté",
+      "frais": "Frais",
+      "releve": "Relevé"
+    },
+    "soulever": "Soulever la cloche",
+    "question": "Qu’y a-t-il dessous ?",
+    "aide": "Touchez la cloche.",
+    "voir": "Voir la recette",
+    "autre": "Autre chose",
+    "vus": "Déjà vus",
+    "revoir": "Revoir {plat}",
+    "rien": "Rien sous la cloche",
+    "rienEnvie": "Aucune recette ne va à la fois avec « {envie} » et « Ma table » pour l’instant.",
+    "rienTable": "Aucune recette ne va avec « Ma table » pour l’instant.",
+    "enlever": "Enlever « {envie} »",
+    "maTable": "Voir ma table",
+    "raison": {
+      "sansCuire": "Rien à cuire, et prêt en {minutes}.",
+      "sansCuireAttente": "Rien à cuire : {preparation} de travail, et {attente} d’attente.",
+      "attente": "{minutes} de cuisine, et {attente} d’attente.",
+      "vite": "À table dans {minutes}.",
+      "mijote": "Prêt en {minutes} : ça mijote pendant que vous faites autre chose.",
+      "courte": "{preparation} de préparation, puis {cuisson} de cuisson.",
+      "enTout": "{minutes} en tout, et ça les vaut."
+    }
+  },
   "Carnet": {
     "partoutTitre": "Retrouvez ce carnet partout",
     "partoutTexte": "Pour l’instant, il est gardé seulement sur cet appareil.",
