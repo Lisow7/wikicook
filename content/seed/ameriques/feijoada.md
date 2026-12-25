@@ -83,7 +83,7 @@ conservation:
 
 si_ca_rate:
   - probleme: Les haricots restent durs.
-    solution: Ils étaient vieux, ou le sel est arrivé trop tôt. Prolongez la cuisson, à couvert.
+    solution: Ils étaient vieux, ou l’eau est très calcaire. Prolongez la cuisson, à couvert.
   - probleme: C’est trop salé.
     solution: "Les viandes fumées salent beaucoup : goûtez avant d’ajouter du sel, et servez plus de riz."
 

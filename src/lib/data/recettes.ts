@@ -111,10 +111,29 @@ export const notesPubliques = cache(
   },
 );
 
+/**
+ * Les fiches se lisent par lots. Next.js garde chaque réponse dans un fichier : au-delà de 512 Ko,
+ * deux pages construites en même temps s'écrivent l'une sur l'autre et l'abîment ; au-delà de 2 Mo,
+ * il ne garde plus rien. Un lot pèse environ 230 Ko.
+ */
+const PAR_LOT = 30;
+
+async function lignesPubliees(): Promise<unknown[] | null> {
+  const lignes: unknown[] = [];
+  for (;;) {
+    const page = `order=region,slug&limit=${PAR_LOT}&offset=${lignes.length}`;
+    const lot = await lireBase(`fiches_publiees?${page}`, ETIQUETTE_FICHES);
+    // Un lot manque : mieux vaut les fichiers qu'une partie des fiches.
+    if (!lot) return null;
+    lignes.push(...lot);
+    if (lot.length < PAR_LOT) return lignes;
+  }
+}
+
 /** Les fiches de la base seulement, ou null si elle ne répond pas. */
 export async function fichesDeLaBase(): Promise<Fiche[] | null> {
   // Base pas encore migrée ou indisponible : on garde les fichiers.
-  const lignes = await lireBase("fiches_publiees", ETIQUETTE_FICHES);
+  const lignes = await lignesPubliees();
   if (!lignes) return null;
   const fiches: Fiche[] = [];
   for (const l of lignes) {

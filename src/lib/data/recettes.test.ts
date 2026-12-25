@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@sentry/nextjs", () => ({ captureException: () => undefined }));
-const { ficheDeLaBase, fichesDuDepot } = await import("./recettes");
+const { ficheDeLaBase, fichesDeLaBase, fichesDuDepot } = await import("./recettes");
 
 // Une version lue en base passe par le même schéma que les fichiers (jalon 5).
 const dal = fichesDuDepot().find((f) => f.slug === "dal-tadka")!;
@@ -43,5 +43,48 @@ describe("fiche lue en base", () => {
     c.temps[0]!.etapes[0]!.texte = "Ajouter {fantome}.";
     expect(ficheDeLaBase(ligne(c))).toBeNull();
     expect(ficheDeLaBase({ region: 1 })).toBeNull();
+  });
+});
+
+describe("les fiches lues par lots", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  const toutes = fichesDuDepot().map((f) => ({
+    region: f.region,
+    slug: f.slug,
+    statut: "draft",
+    contenu: JSON.parse(JSON.stringify(f)) as unknown,
+  }));
+
+  function base(panneAuLot?: number) {
+    vi.stubEnv("SUPABASE_URL", "http://base.test");
+    vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", "cle");
+    const tailles: number[] = [];
+    vi.stubGlobal("fetch", (adresse: string) => {
+      const p = new URL(adresse).searchParams;
+      const debut = Number(p.get("offset"));
+      const lot = JSON.stringify(toutes.slice(debut, debut + Number(p.get("limit"))));
+      tailles.push(Buffer.from(lot).toString("base64").length);
+      return Promise.resolve(
+        tailles.length === panneAuLot ? new Response("", { status: 500 }) : new Response(lot),
+      );
+    });
+    return tailles;
+  }
+
+  it("les réunit toutes, sans qu'un lot dépasse ce que Next.js écrit d'un seul coup", async () => {
+    const tailles = base();
+    const lues = await fichesDeLaBase();
+    expect(lues?.map((f) => f.slug)).toEqual(toutes.map((f) => f.slug));
+    expect(tailles.length).toBeGreaterThan(1);
+    expect(Math.max(...tailles)).toBeLessThan(400 * 1024);
+  });
+
+  it("un lot en panne : les fichiers du dépôt servent, jamais une partie des fiches", async () => {
+    base(2);
+    expect(await fichesDeLaBase()).toBeNull();
   });
 });
