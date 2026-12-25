@@ -24,6 +24,7 @@ const TRACES = {
     <path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9.5 8h5M9.5 12h5M9.5 16h3" />
   ),
   panier: <path d="M4 7h16l-1.5 11h-13zM9 7V5h6v2" />,
+  semaine: <path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5" />,
   marmite: (
     <path d="M4 10h16M6 10v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7M2 12h2M20 12h2M9 6V4M13 6V3" />
   ),

@@ -1,7 +1,7 @@
 -- Comptes et carnet (pgTAP) : chacun ne voit et n'écrit que son carnet ; fusion « le plus récent l'emporte ».
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(17);
+select plan(18);
 
 insert into auth.users (id, email, is_anonymous) values
   ('00000000-0000-0000-0000-00000000000a', 'a@exemple.test', false),
@@ -53,6 +53,10 @@ select is(
 select throws_ok(
   $$select public.fusionner_carnet('{"nimporte:x":{"v":1,"t":1}}'::jsonb)$$,
   '23514', null, 'une clé inconnue est refusée'
+);
+select is(
+  (select v from public.fusionner_carnet('{"semaine:moi":{"v":{"soirs":[]},"t":3}}'::jsonb) where cle = 'semaine:moi'),
+  '{"soirs":[]}'::jsonb, 'la semaine se garde avec le carnet'
 );
 select throws_ok($$select public.fusionner_carnet('[]'::jsonb)$$, '22023', null, 'un carnet doit être un objet');
 

@@ -18,7 +18,7 @@ The site’s publisher, a private individual (see the [legal notice](/en/legal-n
 
 ### Without an account
 
-Your favourites, collections, shopping lists, your table (people, diets, allergies), the recipe in progress, the theme and the text size are kept **on your device only**. We do not receive them. You erase them in [Settings › My data](/en/settings/data), or by clearing the site’s data in your browser.
+Your favourites, collections, shopping lists, your week, your table (people, diets, allergies), the recipe in progress, the theme and the text size are kept **on your device only**. We do not receive them. You erase them in [Settings › My data](/en/settings/data), or by clearing the site’s data in your browser.
 
 ### Reporting, rating or requesting a recipe without an account
 
@@ -32,7 +32,7 @@ To send a report, a rating, a recipe request or a vote without an account, we op
 - Your **email address** and, if you sign in with Google or Discord, the information they send us: identifier, name, email address and profile picture (which we do not display).
 - The **display name** you choose: it is public when you contribute.
 - The date you ticked “I am 15 or over”, and the date you accepted the community rules. Never your date of birth.
-- Your **synced notebook** (favourites, collections, shopping, number of people, recipe in progress). Your diet and allergies are not part of it: they **stay on your device**.
+- Your **synced notebook** (favourites, collections, shopping, week, number of people, recipe in progress). Your diet and allergies are not part of it: they **stay on your device**.
 - The **initial** of your display name, kept **on your device only**, to show at the top of the pages that you are signed in. It is erased when you sign out.
 - Your **contributions** (suggested changes, with their reason), your reports, your ratings, the recipes you asked for and your votes.
 - The **day of your last visit**, to know when an account is no longer used. Not the time, nor the pages you read.

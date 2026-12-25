@@ -20,6 +20,7 @@ export const GENRES = [
   "cuisine",
   "table",
   "encours",
+  "semaine",
 ] as const;
 export type Genre = (typeof GENRES)[number];
 
@@ -76,6 +77,14 @@ export interface Cuisinee extends RecetteGardee {
   personnes: number;
 }
 
+/** « Ma semaine » : sept soirs, du lundi au dimanche. */
+export interface Semaine {
+  /** `null` : on ne cuisine pas. `reste` : les restes d'un soir d'avant. */
+  soirs: ({ fiche: IdFiche; reste?: true } | null)[];
+  /** Recettes que la semaine a mises dans les courses : la suivante les remplace. */
+  courses: IdFiche[];
+}
+
 /** Ce que contient la valeur d'un élément, genre par genre (`null` = supprimé). */
 export interface Valeurs {
   favori: Favori;
@@ -88,6 +97,7 @@ export interface Valeurs {
   cuisine: Cuisinee;
   table: { personnes: number };
   encours: RecetteEnCours;
+  semaine: Semaine;
 }
 
 export interface Element<G extends Genre = Genre> {
@@ -206,6 +216,16 @@ export function valeurValide<G extends Genre>(genre: G, v: unknown): Valeurs[G] 
     case "table": {
       const personnes = personnesValides(o.personnes);
       return personnes === null ? undefined : ({ personnes } as Valeurs[G]);
+    }
+    case "semaine": {
+      if (!Array.isArray(o.soirs) || o.soirs.length !== 7) return undefined;
+      const soirs = o.soirs.map((s: { fiche?: unknown; reste?: unknown } | null) =>
+        estIdFiche(s?.fiche)
+          ? { fiche: s.fiche, ...(s.reste === true ? { reste: true } : {}) }
+          : null,
+      );
+      const courses = Array.isArray(o.courses) ? o.courses.filter(estIdFiche).slice(0, 7) : [];
+      return { soirs, courses } as Valeurs[G];
     }
     case "encours":
       return (recetteValide(o, Date.now()) ?? undefined) as Valeurs[G] | undefined;

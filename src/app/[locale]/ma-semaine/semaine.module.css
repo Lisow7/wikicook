@@ -1,0 +1,420 @@
+/* Sept nappes d'un bord à l'autre du téléphone ; sept colonnes sur un ordinateur. */
+.page {
+  --marge: var(--e-5);
+
+  padding: var(--e-4) 0 var(--e-8);
+}
+
+.tete {
+  display: flex;
+  gap: var(--e-3);
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 var(--marge);
+}
+
+.tete h1 {
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.05;
+}
+
+.tete a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  color: var(--encre);
+  white-space: nowrap;
+  text-underline-offset: 4px;
+}
+
+.jours {
+  display: grid;
+  margin: var(--e-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jours button {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  align-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 96px;
+  padding: var(--e-1) 118px var(--e-1) var(--marge);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  font: 400 16px/1.3 var(--police-texte);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Un soir libre, ou pas encore lu : pas de nappe. */
+.jours button:not([data-nappe]) {
+  border-bottom: 1px solid var(--filet);
+  background: var(--surface);
+  color: var(--encre);
+}
+
+.jours small {
+  font: 700 15px/1.2 var(--police-texte);
+}
+
+.jours b {
+  font: 650 23px/1.08 var(--police-titre);
+  text-wrap: balance;
+}
+
+.jours img {
+  position: absolute;
+  top: calc(50% - 59px);
+  right: -4px;
+  width: 118px;
+  height: 118px;
+  transition: transform 0.3s;
+}
+
+.jours [data-reste] img {
+  top: calc(50% - 44px);
+  right: 11px;
+  width: 88px;
+  height: 88px;
+}
+
+.jours button:hover img {
+  transform: rotate(10deg);
+}
+
+.jours button:focus-visible {
+  outline-offset: -5px;
+}
+
+.jours [data-nappe]:focus-visible {
+  outline-color: var(--sur-nappe);
+}
+
+.duree {
+  display: var(--convient);
+}
+
+/* « Ma table » a changé depuis : l'étiquette rouge prend la place de la durée. */
+.evite {
+  display: none;
+}
+
+.jours [data-pas-pour] .evite {
+  display: var(--evite);
+  width: fit-content;
+  padding: 0 10px;
+  border-radius: var(--arrondi-champ);
+  background: var(--etat-urgent);
+  color: var(--fond);
+  font-weight: 700;
+}
+
+.faire {
+  display: grid;
+  gap: 10px;
+  padding: var(--e-4) var(--marge) 0;
+}
+
+.faire button,
+.vide button,
+.sans {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 54px;
+  padding: var(--e-1) var(--e-5);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: none;
+  color: var(--encre);
+  font: 700 17px var(--police-texte);
+  cursor: pointer;
+}
+
+.faire [data-plein],
+.vide [data-plein] {
+  border-color: var(--safran);
+  border-radius: var(--arrondi-principal);
+  background: var(--safran);
+  color: var(--sur-safran);
+}
+
+.faire button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Le carnet n'est pas encore lu : l'appareil sait seulement si une semaine est prévue. */
+:global(:root:not([data-semaine])) .semaine[data-attente],
+:global(:root[data-semaine]) .vide[data-attente] {
+  display: none;
+}
+
+/* La hauteur des sept nappes : rien ne saute quand la semaine est lue. */
+.vide {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  justify-items: center;
+  box-sizing: border-box;
+  min-height: 680px;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: var(--e-8) var(--marge) 0;
+  text-align: center;
+}
+
+.vide img {
+  width: 190px;
+  height: 190px;
+}
+
+.vide h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.vide p {
+  margin: 0 0 var(--e-2);
+}
+
+/* --- La feuille d'un soir --- */
+.feuille {
+  position: fixed;
+  box-sizing: border-box;
+  width: min(480px, 100vw);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  padding: var(--e-4) var(--e-5) calc(var(--e-5) + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-radius: var(--arrondi-feuille) var(--arrondi-feuille) 0 0;
+  background: var(--fond);
+  color: var(--encre);
+}
+
+.feuille::backdrop {
+  background: rgb(18 20 23 / 0.5);
+}
+
+.feuille h2 {
+  margin: 0 0 var(--e-1);
+  padding-right: var(--zone-tactile);
+  font-size: 28px;
+}
+
+.fermer {
+  position: absolute;
+  top: var(--e-2);
+  right: var(--e-2);
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 26px/1 var(--police-chiffres);
+  cursor: pointer;
+}
+
+.rang {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: var(--e-3);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 76px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--filet);
+  background: none;
+  color: inherit;
+  font: 400 16px/1.3 var(--police-texte);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rang:hover b {
+  text-decoration: underline;
+  text-decoration-color: var(--safran-texte);
+  text-underline-offset: 3px;
+}
+
+.rang img {
+  width: 64px;
+  height: 64px;
+}
+
+.rang b {
+  display: block;
+  font: 650 19px/1.15 var(--police-titre);
+}
+
+.rang small {
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.rang em {
+  color: var(--galet);
+  font: 400 14px var(--police-chiffres);
+}
+
+.idees {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--zone-tactile);
+  margin-top: var(--e-3);
+}
+
+.idees h3 {
+  margin: 0;
+  font: 700 17px var(--police-texte);
+}
+
+.idees button {
+  min-height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 400 16px var(--police-texte);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.sans {
+  margin-top: var(--e-4);
+}
+
+.toast {
+  position: fixed;
+  right: var(--e-4);
+  bottom: calc(var(--menu-bas, 0px) + var(--e-6));
+  left: var(--e-4);
+  z-index: 10;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.toast p {
+  display: flex;
+  gap: var(--e-3);
+  align-items: center;
+  min-height: var(--zone-tactile);
+  margin: 0;
+  padding: var(--e-1) var(--e-4);
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-size: 15px;
+}
+
+.toast span {
+  flex: 1;
+}
+
+.toast button {
+  min-height: var(--zone-tactile);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 700 15px var(--police-texte);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (min-width: 600px) {
+  .page {
+    --marge: 40px;
+
+    padding-top: 36px;
+  }
+
+  .tete h1 {
+    font-size: 52px;
+  }
+
+  .jours {
+    margin-top: var(--e-4);
+  }
+
+  .faire {
+    grid-template-columns: repeat(2, minmax(0, 300px));
+  }
+
+  .feuille {
+    margin: auto;
+    border-radius: var(--arrondi-feuille);
+  }
+}
+
+/* Ordinateur : la semaine d'un seul regard. */
+@media (min-width: 1000px) {
+  .jours {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    padding: 0 var(--marge);
+  }
+
+  .jours button {
+    align-content: start;
+    height: 380px;
+    padding: 18px 14px;
+  }
+
+  .jours button:not([data-nappe]) {
+    border: 0;
+    border-left: 1px solid var(--filet);
+  }
+
+  .jours b {
+    margin: 6px 0 2px;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .jours img {
+    inset: auto auto 22px calc(50% - 92px);
+    width: 184px;
+    height: 184px;
+  }
+
+  .jours [data-reste] img {
+    inset: auto auto 48px calc(50% - 66px);
+    width: 132px;
+    height: 132px;
+  }
+
+  .vide {
+    min-height: 480px;
+  }
+}
+
+@media print {
+  .faire,
+  .toast {
+    display: none;
+  }
+
+  .jours button {
+    min-height: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .jours button {
+    border: 1px solid;
+  }
+}
