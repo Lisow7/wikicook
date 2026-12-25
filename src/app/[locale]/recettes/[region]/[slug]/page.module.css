@@ -60,6 +60,15 @@
   margin-top: var(--e-2);
 }
 
+/* La vraie photo, quand il y en a une : bord à bord sur téléphone, son crédit aligné sur le texte. */
+.photo {
+  margin: calc(-1 * var(--e-3)) calc(-1 * var(--e-5)) var(--e-2);
+}
+
+.photo figcaption {
+  padding: 0 var(--e-5);
+}
+
 /* Premier écran (planche F16, B1) : temps, régime, allergènes, puis les ingrédients. */
 .titreLigne {
   position: relative;
@@ -170,6 +179,14 @@
     margin: 0 0 50px;
   }
 
+  .photo {
+    margin: 0 0 var(--e-4);
+  }
+
+  .photo figcaption {
+    padding: 0;
+  }
+
   .titreLigne {
     gap: 18px;
     align-items: center;
@@ -262,6 +279,11 @@
   .nappe img {
     width: 240px;
     height: 240px;
+    margin: 0;
+  }
+
+  .photo {
+    grid-column: 2;
     margin: 0;
   }
 

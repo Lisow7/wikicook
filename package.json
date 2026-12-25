@@ -27,6 +27,7 @@
     "check:verrou": "node --experimental-strip-types scripts/verifier-verrou.mts",
     "contenu:sql": "node --experimental-strip-types scripts/contenu/importer-sql.mts",
     "contenu:wikidata": "node --experimental-strip-types scripts/contenu/wikidata.mts",
+    "photos": "node --experimental-strip-types scripts/contenu/photos.mts",
     "dessins": "node --experimental-strip-types scripts/dessins/generer.mts"
   },
   "dependencies": {

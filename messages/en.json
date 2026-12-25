@@ -1809,5 +1809,14 @@
       "texte": "Check the spelling, or ask for this recipe.",
       "bouton": "I want this recipe"
     }
+  },
+  "Photo": {
+    "credit": "Photo: {auteur}, {licence}",
+    "titre": "Photo credit",
+    "fermer": "Close",
+    "oeuvre": "“{titre}”, on Wikimedia Commons. Licence: {licence}. Photo cropped and compressed.",
+    "allergie": "Someone else cooked this dish. For allergies, trust the ingredient list, not the picture.",
+    "origine": "See the original photo",
+    "licence": "Read the licence"
   }
 }
