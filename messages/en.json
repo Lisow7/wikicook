@@ -569,6 +569,39 @@
     "rienTexte": "Remove a filter to see recipes again.",
     "toutEnlever": "Remove the filters"
   },
+  "Surprise": {
+    "titre": "Surprise me",
+    "description": "No idea for tonight? Lift the cloche: a dish from somewhere in the world is waiting underneath, quick, slow-cooked, fresh or spicy.",
+    "entree": "A random dish, under the cloche",
+    "envies": "In the mood for something?",
+    "envie": {
+      "vite": "Quick",
+      "mijote": "Slow-cooked",
+      "frais": "Fresh",
+      "releve": "Spicy"
+    },
+    "soulever": "Lift the cloche",
+    "question": "What’s underneath?",
+    "aide": "Tap the cloche.",
+    "voir": "See the recipe",
+    "autre": "Something else",
+    "vus": "Already seen",
+    "revoir": "See {plat} again",
+    "rien": "Nothing under the cloche",
+    "rienEnvie": "No recipe fits both “{envie}” and “My table” right now.",
+    "rienTable": "No recipe fits “My table” right now.",
+    "enlever": "Remove “{envie}”",
+    "maTable": "See my table",
+    "raison": {
+      "sansCuire": "Nothing to cook, ready in {minutes}.",
+      "sansCuireAttente": "Nothing to cook: {preparation} of work, and {attente} of waiting.",
+      "attente": "{minutes} of cooking, and {attente} of waiting.",
+      "vite": "On the table in {minutes}.",
+      "mijote": "Ready in {minutes}: it simmers while you do something else.",
+      "courte": "{preparation} of prep, then {cuisson} of cooking.",
+      "enTout": "{minutes} in all, and worth it."
+    }
+  },
   "Carnet": {
     "partoutTitre": "Find this notebook everywhere",
     "partoutTexte": "For now, it is kept only on this device.",

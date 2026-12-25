@@ -59,13 +59,15 @@ describe("les fiches lues par lots", () => {
     contenu: JSON.parse(JSON.stringify(f)) as unknown,
   }));
 
-  function base(panneAuLot?: number) {
+  function base(panneAuLot?: number, decalage = 0) {
     vi.stubEnv("SUPABASE_URL", "http://base.test");
     vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", "cle");
     const tailles: number[] = [];
-    vi.stubGlobal("fetch", (adresse: string) => {
+    vi.stubGlobal("fetch", (adresse: string, options: { next?: { revalidate?: number } }) => {
+      // Sans durée, l'import des fiches ne se verrait jamais en ligne.
+      expect(options.next?.revalidate).toBe(86400);
       const p = new URL(adresse).searchParams;
-      const debut = Number(p.get("offset"));
+      const debut = Math.max(0, Number(p.get("offset")) - decalage);
       const lot = JSON.stringify(toutes.slice(debut, debut + Number(p.get("limit"))));
       tailles.push(Buffer.from(lot).toString("base64").length);
       return Promise.resolve(
@@ -81,6 +83,13 @@ describe("les fiches lues par lots", () => {
     expect(lues?.map((f) => f.slug)).toEqual(toutes.map((f) => f.slug));
     expect(tailles.length).toBeGreaterThan(1);
     expect(Math.max(...tailles)).toBeLessThan(400 * 1024);
+  });
+
+  it("deux lots qui se chevauchent : aucune fiche en double", async () => {
+    base(undefined, 1);
+    const slugs = (await fichesDeLaBase())?.map((f) => `${f.region}/${f.slug}`) ?? [];
+    expect(slugs.length).toBeGreaterThan(90);
+    expect(new Set(slugs).size).toBe(slugs.length);
   });
 
   it("un lot en panne : les fichiers du dépôt servent, jamais une partie des fiches", async () => {

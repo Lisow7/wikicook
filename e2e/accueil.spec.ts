@@ -185,8 +185,9 @@ test("« Au hasard » ne tombe jamais sur un plat que « ma table » évite", as
 
 test("chaque recette a son dessin, sinon l'assiette vide", async ({ page, request }) => {
   await page.goto("/fr");
+  // Les plats seulement : la cloche de « Surprends-moi » est un dessin vectoriel.
   const images = await page
-    .locator('main img[src^="/dessins/"]')
+    .locator('main img[src^="/dessins/"][src$=".webp"]')
     .evaluateAll((l) => [...new Set(l.map((i) => i.getAttribute("src")!))]);
   expect(images.length).toBeGreaterThan(28);
   for (const adresse of [...images, "/dessins/recette-toute-neuve-petit.webp"]) {

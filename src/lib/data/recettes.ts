@@ -20,6 +20,13 @@ import { textesAnglais } from "./traductions";
 const DOSSIER = join(process.cwd(), "content", "seed");
 export const ETIQUETTE_FICHES = "fiches";
 
+/**
+ * Une publication depuis le site rafraîchit les pages tout de suite. L'import des fiches, lui,
+ * écrit droit dans la base : sans cette durée, l'hébergeur garderait l'ancienne lecture pour
+ * toujours, même après une nouvelle mise en ligne du site.
+ */
+const RELUES_APRES = 86400;
+
 let duDepot: Fiche[] | undefined;
 
 /**
@@ -77,7 +84,7 @@ export function ficheDeLaBase(ligne: unknown): Fiche | null {
  * `région/slug`. Sans base joignable : aucune.
  */
 export const fichesEnAlerte = cache(async (): Promise<Set<string>> => {
-  const lignes = await lireBase("fiches_en_alerte", ETIQUETTE_FICHES);
+  const lignes = await lireBase("fiches_en_alerte", ETIQUETTE_FICHES, RELUES_APRES);
   const alerte = z.object({ region: z.string(), slug: z.string() });
   return new Set(
     (lignes ?? []).flatMap((l) => {
@@ -122,7 +129,7 @@ async function lignesPubliees(): Promise<unknown[] | null> {
   const lignes: unknown[] = [];
   for (;;) {
     const page = `order=region,slug&limit=${PAR_LOT}&offset=${lignes.length}`;
-    const lot = await lireBase(`fiches_publiees?${page}`, ETIQUETTE_FICHES);
+    const lot = await lireBase(`fiches_publiees?${page}`, ETIQUETTE_FICHES, RELUES_APRES);
     // Un lot manque : mieux vaut les fichiers qu'une partie des fiches.
     if (!lot) return null;
     lignes.push(...lot);
@@ -135,13 +142,14 @@ export async function fichesDeLaBase(): Promise<Fiche[] | null> {
   // Base pas encore migrée ou indisponible : on garde les fichiers.
   const lignes = await lignesPubliees();
   if (!lignes) return null;
-  const fiches: Fiche[] = [];
+  // Deux lots relus à quelques instants d'écart peuvent se chevaucher : une fiche ne compte qu'une fois.
+  const fiches = new Map<string, Fiche>();
   for (const l of lignes) {
     const f = ficheDeLaBase(l);
-    if (f) fiches.push(f);
-    else captureException(new Error("Version de fiche invalide en base, ignorée"));
+    if (!f) captureException(new Error("Version de fiche invalide en base, ignorée"));
+    else if (!fiches.has(`${f.region}/${f.slug}`)) fiches.set(`${f.region}/${f.slug}`, f);
   }
-  return fiches;
+  return [...fiches.values()];
 }
 
 /** Les originaux : les fiches de la base, plus celles du dépôt pas encore importées. */
