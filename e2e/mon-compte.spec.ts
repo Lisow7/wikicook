@@ -170,10 +170,12 @@ test("connexions : ajouter, adresse déjà prise ailleurs, retirer après une qu
   await sansViolation(page, "connexions");
   await question.getByRole("button", { name: "Garder" }).click();
   await expect(question).toBeHidden();
+  await expect(page.getByRole("button", { name: "Retirer Google" })).toBeFocused();
   expect(retiree).toBeNull();
   await page.getByRole("button", { name: "Retirer Google" }).click();
   await question.getByRole("button", { name: "Retirer" }).click();
   await expect(page.getByRole("status")).toHaveText("Google est retiré.");
+  await expect(page.getByRole("status")).toBeFocused();
   expect(retiree).toEqual({ id: RESUME.connexions[0]?.id, langue: "fr" });
 });
 

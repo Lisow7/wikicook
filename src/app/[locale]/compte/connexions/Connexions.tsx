@@ -18,7 +18,8 @@ const RETOURS: Record<SuiteAjout, "ajoutee" | "dejaPrise" | "echec"> = {
   echec: "echec",
 };
 
-type Message = { texte: string; erreur?: boolean };
+/** `focus` : le bouton « Retirer » a disparu, le clavier repart du message. */
+type Message = { texte: string; erreur?: boolean; focus?: boolean };
 
 export function Connexions({ langue }: { langue: "fr" | "en" }) {
   const t = useTranslations("MonCompte");
@@ -28,11 +29,16 @@ export function Connexions({ langue }: { langue: "fr" | "en" }) {
   const [aRetirer, setARetirer] = useState<Connexion | null>(null);
   const [envoi, setEnvoi] = useState(false);
   const garder = useRef<HTMLButtonElement>(null);
+  const mot = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     // La question s'ouvre sous la liste : le geste prudent reçoit le focus.
     if (aRetirer) garder.current?.focus();
   }, [aRetirer]);
+
+  useEffect(() => {
+    if (message?.focus) mot.current?.focus();
+  }, [message]);
 
   useEffect(() => {
     void Promise.resolve().then(() => {
@@ -68,19 +74,33 @@ export function Connexions({ langue }: { langue: "fr" | "en" }) {
     setEnvoi(false);
     setARetirer(null);
     if (r.statut === 200) {
-      setMessage({ texte: t("Connexions.retiree", { nom: nomFournisseur(c.fournisseur) }) });
+      setMessage({
+        texte: t("Connexions.retiree", { nom: nomFournisseur(c.fournisseur) }),
+        focus: true,
+      });
     } else {
       setMessage({
         texte: r.erreur === "derniere" ? t("Connexions.derniere") : t("panne"),
         erreur: true,
+        focus: true,
       });
     }
     relire();
   }
 
+  function renoncer(c: Connexion) {
+    setARetirer(null);
+    document.getElementById(`retirer-${c.fournisseur}`)?.focus();
+  }
+
   return (
     <>
-      <p className={message?.erreur ? styles.messageErreur : styles.messageOk} role="status">
+      <p
+        ref={mot}
+        tabIndex={-1}
+        className={message?.erreur ? styles.messageErreur : styles.messageOk}
+        role="status"
+      >
         {message?.texte}
       </p>
       <ul className={styles.connexions}>
@@ -109,6 +129,7 @@ export function Connexions({ langue }: { langue: "fr" | "en" }) {
                 <button
                   type="button"
                   className={styles.lienTexte}
+                  id={`retirer-${f}`}
                   aria-label={t("Connexions.retirerA", { nom })}
                   aria-expanded={aRetirer?.id === c.id}
                   disabled={envoi}
@@ -150,7 +171,7 @@ export function Connexions({ langue }: { langue: "fr" | "en" }) {
               ref={garder}
               type="button"
               className={styles.contour}
-              onClick={() => setARetirer(null)}
+              onClick={() => renoncer(aRetirer)}
             >
               {t("Connexions.garder")}
             </button>
