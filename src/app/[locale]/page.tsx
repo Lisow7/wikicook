@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { EnTete } from "@/components/EnTete/EnTete";
-import { PasPourTable } from "@/components/Etiquette/PasPourTable";
+import { Etiquette } from "@/components/Etiquette/Etiquette";
 import { Picto } from "@/components/Etiquette/pictos";
 import { Icone } from "@/components/Navigation/icones";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { Plat } from "@/components/Plat/Plat";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { ALLERGENES } from "@/lib/contenu/lexique";
 import { REGIONS, type Region } from "@/lib/contenu/regions";
 import { lAccueil } from "@/lib/data/accueil";
 import { compterParChoix } from "@/lib/domain/choix";
-import { pasPour } from "@/lib/domain/etiquettes";
+import { pasPour, REGIMES } from "@/lib/domain/etiquettes";
 import { alternatesTraduites } from "@/lib/referencement/adresses";
 import { ChoixAccueil, Trouvees } from "./_accueil/ChoixAccueil";
 import { Plateau } from "./_accueil/Plateau";
@@ -40,6 +40,8 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
   const t = await getTranslations("Accueil");
   const tr = await getTranslations("Recherche");
+  const te = await getTranslations("Etiquettes");
+  const tl = await getTranslations("Lexique");
   const { fiches, ingredients, mot } = await lAccueil(locale);
 
   const adresse = (f: { region: Region; slug: string }) =>
@@ -47,6 +49,33 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
       pathname: "/recettes/[region]/[slug]",
       params: { region: f.region[locale].slug, slug: f.slug },
     }) as const;
+
+  const plats = fiches.map((f) => ({
+    slug: f.slug,
+    titre: f.titre,
+    lieu: f.lieu,
+    minutes: f.minutes,
+    region: f.region.id,
+    href: getPathname({ locale, href: adresse(f) }),
+    choix: f.choix.join(" "),
+    pasPour: pasPour(f.bilan),
+  }));
+  const comptes = compterParChoix(fiches.map((f) => f.choix));
+  // Les 16 étiquettes rouges, écrites une fois pour toutes les recettes.
+  const raisons = Object.fromEntries([
+    ...ALLERGENES.map((a) => [
+      a,
+      <Etiquette key={a} genre="eviter" picto={<Picto nom={a} taille={18} />}>
+        {tl(`allergene.${a}`)}
+      </Etiquette>,
+    ]),
+    ...REGIMES.map((r) => [
+      r,
+      <Etiquette key={r} genre="eviter">
+        {te(`refuseCourt.${r}`)}
+      </Etiquette>,
+    ]),
+  ]);
 
   return (
     <>
@@ -74,7 +103,7 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
               <span aria-hidden="true">{tr("indication")}</span>
             </Link>
             <ChoixAccueil
-              comptes={compterParChoix(fiches.map((f) => f.choix))}
+              comptes={comptes}
               pictos={{
                 rapide: <Picto nom="horloge" />,
                 vegetarien: <Picto nom="feuille" />,
@@ -83,42 +112,11 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
               }}
             />
           </div>
-          <Plateau
-            plats={fiches.map((f) => ({
-              slug: f.slug,
-              titre: f.titre,
-              lieu: f.lieu,
-              minutes: f.minutes,
-              region: f.region.id,
-              href: getPathname({ locale, href: adresse(f) }),
-              choix: f.choix.join(" "),
-              pasPour: pasPour(f.bilan),
-            }))}
-          />
+          <Plateau plats={plats} />
         </div>
 
         <section aria-label={t("lesRecettes")} className={styles.recettes}>
-          <Trouvees comptes={compterParChoix(fiches.map((f) => f.choix))} />
-          <ul data-liste-table>
-            {fiches.map((f) => (
-              <li
-                key={f.slug}
-                data-pas-pour={pasPour(f.bilan)}
-                data-choix={f.choix.join(" ")}
-                style={{ "--minutes": f.minutes } as CSSProperties}
-              >
-                <Link href={adresse(f)} prefetch={false}>
-                  <Plat petit slug={f.slug} />
-                  <span>
-                    {f.titre}
-                    <small>{f.lieu}</small>
-                    <PasPourTable discret bilan={f.bilan} />
-                  </span>
-                  <small className={styles.minutes}>{t("minutes", { n: f.minutes })}</small>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Trouvees plats={plats} comptes={comptes} raisons={raisons} />
         </section>
 
         <Link prefetch={false} href="/ma-table" className={styles.maTable}>

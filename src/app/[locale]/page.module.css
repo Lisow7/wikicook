@@ -101,7 +101,7 @@
   font: 400 15px/1.35 var(--police-texte);
 }
 
-.recettes .minutes {
+.recettes [data-minutes] {
   font: 400 13px var(--police-chiffres);
 }
 
@@ -422,13 +422,6 @@
 
 .recettes li[data-choix] {
   order: calc(var(--evite-ordre) * 1000 + var(--minutes));
-}
-
-.page:has([value="rapide"]:checked) .recettes li:not([data-choix~="rapide"]),
-.page:has([value="vegetarien"]:checked) .recettes li:not([data-choix~="vegetarien"]),
-.page:has([value="vegan"]:checked) .recettes li:not([data-choix~="vegan"]),
-.page:has([value="prix"]:checked) .recettes li:not([data-choix~="prix"]) {
-  display: none;
 }
 
 @media (min-width: 600px) {
