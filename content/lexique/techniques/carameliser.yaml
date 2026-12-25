@@ -1,0 +1,15 @@
+# Entrée du lexique (format : content/README.md).
+slug: "carameliser"
+langue: "fr"
+categorie: "techniques"
+statut: "brouillon"
+nom: "Caraméliser"
+autres_noms:
+  - texte: "caramélisation"
+  - texte: "brûler"
+    precision: "une crème"
+definition: "Chauffer un aliment jusqu’à ce que son sucre brunisse : du sucre en caramel, des oignons, une sauce réduite."
+wikidata: "Q73185"
+regions: []
+bon_a_savoir: "Du blond au brûlé, il ne faut que quelques secondes : retirez du feu un peu avant."
+voir_aussi: [sucre]

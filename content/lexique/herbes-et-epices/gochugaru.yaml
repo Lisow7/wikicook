@@ -1,0 +1,21 @@
+# Entrée du lexique (format : content/README.md).
+slug: "gochugaru"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Gochugaru"
+autres_noms:
+  - texte: "piment coréen en flocons"
+definition: "Piment rouge coréen séché au soleil, en flocons. Fruité, un peu fumé et modéré en piquant : il colore le kimchi."
+regions: [asie-de-l-est]
+vegetarien: true
+vegan: true
+choisir: "Rouge vif, en gros flocons pour le kimchi, en poudre fine pour les sauces."
+conservation: "6 mois au congélateur : il garde sa couleur."
+remplacer:
+  - par: [paprika]
+    texte: "Paprika doux et une pincée de Cayenne"
+    pour: "50 g"
+    ratio: "45 g"
+    effet: "Même rouge, moins fruité."
+voir_aussi: [chou-chinois, gochujang]

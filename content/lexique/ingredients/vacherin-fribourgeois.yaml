@@ -1,0 +1,26 @@
+# Entrée du lexique (format : content/README.md).
+slug: "vacherin-fribourgeois"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Vacherin fribourgeois"
+autres_noms:
+  - texte: "vacherin"
+    precision: "nom court"
+definition: "Fromage suisse au lait de vache, tendre et un peu acide. Il fond à basse température et rend la fondue crémeuse."
+regions: [europe]
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+  note: "Contient du lait."
+vegetarien: false
+vegan: false
+choisir: "À ne pas confondre avec le mont-d’or, aussi appelé vacherin, qui se mange à la cuillère."
+conservation: "2 semaines au réfrigérateur, bien emballé."
+remplacer:
+  - par: []
+    texte: "Fontina ou raclette"
+    pour: "400 g"
+    ratio: "400 g"
+    effet: "Aussi fondantes, moins acides. Contiennent du lait."
+voir_aussi: [gruyere]

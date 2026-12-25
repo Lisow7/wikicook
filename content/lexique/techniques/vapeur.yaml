@@ -1,0 +1,13 @@
+# Entrée du lexique (format : content/README.md).
+slug: "vapeur"
+langue: "fr"
+categorie: "techniques"
+statut: "brouillon"
+nom: "Cuisson à la vapeur"
+autres_noms:
+  - texte: "cuire à la vapeur"
+definition: "Cuire un aliment au-dessus de l’eau bouillante, sans qu’il la touche. Il reste tendre et garde son goût."
+wikidata: "Q1415859"
+regions: []
+bon_a_savoir: "Attendez que l’eau bouille avant de poser le panier, et laissez de la place entre les morceaux."
+voir_aussi: [feuille-de-gyoza]

@@ -1,0 +1,29 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pain-pita"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pain pita"
+autres_noms:
+  - texte: "khobz"
+    precision: "arabe"
+  - texte: "pita grecque"
+    precision: "sans poche"
+definition: "Pain plat et rond au blé. Au Levant, il s’ouvre en poche ; en Grèce, il est plus épais et s’enroule."
+wikidata: "Q211340"
+regions: [mediterranee, moyen-orient]
+allergenes:
+  contient: [gluten]
+  peut_contenir: [sesame]
+  note: "Contient du blé."
+vegetarien: true
+vegan: true
+conservation: "2 jours dans un sac fermé, au sec ; 2 mois au congélateur."
+bon_a_savoir: "Réchauffez-le 30 s par face dans une poêle à peine huilée."
+remplacer:
+  - par: []
+    texte: "Tortillas de blé"
+    pour: "4"
+    ratio: "4"
+    effet: "Plus fines, moins moelleuses. Contiennent du gluten."
+voir_aussi: [porc, yaourt]

@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "radis-blanc"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Radis blanc"
+autres_noms:
+  - texte: "daikon"
+    precision: "japonais"
+  - texte: "mu"
+    precision: "coréen, plus rond"
+  - texte: "mooli"
+    precision: "Inde"
+definition: "Long radis blanc, croquant et juteux, moins piquant que le radis rose. Il se mange cru, mijoté ou fermenté."
+wikidata: "Q7224757"
+regions: [asie-de-l-est]
+vegetarien: true
+vegan: true
+choisir: "Lourd et ferme : léger, il est creux."
+saison: "D’octobre à mars."
+conservation: "2 semaines au réfrigérateur, sans les feuilles."
+remplacer:
+  - par: [navet]
+    texte: "Navet"
+    pour: "300 g"
+    ratio: "300 g"
+    effet: "Plus sucré, un peu moins croquant."
+voir_aussi: [chou-chinois, radis]

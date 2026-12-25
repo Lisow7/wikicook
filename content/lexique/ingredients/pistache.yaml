@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "pistache"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Pistache"
+autres_noms:
+  - texte: "antep fıstığı"
+    precision: "turc"
+definition: "Graine verte au goût doux et résineux, reine des pâtisseries turques et iraniennes."
+wikidata: "Q14959225"
+regions: [mediterranee, moyen-orient]
+allergenes:
+  contient: [fruits-a-coque]
+  peut_contenir: [arachides]
+  note: "Fait partie des fruits à coque, un allergène majeur."
+vegetarien: true
+vegan: true
+choisir: "Non salée et bien verte pour les desserts."
+conservation: "3 mois au réfrigérateur, dans un bocal fermé."
+remplacer:
+  - par: [noix]
+    texte: "Cerneaux de noix"
+    pour: "300 g"
+    ratio: "300 g"
+    effet: "Moins chères, plus amères. Contiennent des fruits à coque."
+voir_aussi: [pate-filo]

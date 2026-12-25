@@ -1,0 +1,15 @@
+# Entrée du lexique (format : content/README.md).
+slug: "frire"
+langue: "fr"
+categorie: "techniques"
+statut: "brouillon"
+nom: "Frire"
+autres_noms:
+  - texte: "friture"
+  - texte: "double friture"
+    precision: "en deux bains"
+definition: "Cuire dans un bain d’huile entre 150 et 190 °C. L’eau s’échappe en bulles et une croûte se forme."
+wikidata: "Q854618"
+regions: []
+bon_a_savoir: "Casserole remplie au tiers au plus, jamais sans surveillance. Si l’huile prend feu : couvercle, jamais d’eau."
+voir_aussi: [huile-neutre]

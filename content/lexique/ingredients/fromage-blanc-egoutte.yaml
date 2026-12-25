@@ -1,0 +1,36 @@
+# Entrée du lexique (format : content/README.md).
+slug: "fromage-blanc-egoutte"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Fromage blanc égoutté"
+autres_noms:
+  - texte: "twaróg"
+    precision: "polonais"
+  - texte: "quark"
+    precision: "allemand"
+  - texte: "tvorog"
+    precision: "russe"
+definition: "Fromage frais au lait caillé, pressé et un peu acide. En Pologne et en Allemagne, il garnit raviolis et gâteaux."
+wikidata: "Q259642"
+regions: [europe]
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+  note: "Contient du lait."
+vegetarien: true
+vegan: false
+choisir: "Il doit s’émietter, pas couler. En épicerie polonaise, demandez du « twaróg półtłusty »."
+conservation: "3 jours au réfrigérateur une fois ouvert."
+remplacer:
+  - par: []
+    texte: "Ricotta bien égouttée et un filet de citron"
+    pour: "250 g"
+    ratio: "250 g"
+    effet: "Plus douce, un peu plus humide. Contient du lait."
+  - par: []
+    texte: "Feta"
+    pour: "250 g"
+    ratio: "200 g"
+    effet: "Plus salée : ne salez pas la farce. Contient du lait."
+voir_aussi: [creme-aigre, pomme-de-terre]

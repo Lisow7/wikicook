@@ -179,10 +179,10 @@ export function attentionDe(conseil: string): Attention | null {
   const c = normaliser(conseil);
   if (/\b(enceintes?|fragiles?|pregnant)\b/.test(c)) {
     if (/\b(oeufs?|jaunes?|eggs?|yolks?)\b/.test(c)) return "oeuf";
+    // Viande hachée, fromage au lait cru : le conseil demande de cuire jusqu'au centre.
+    if (/\ba coeur\b|\bright through\b/.test(c)) return "cuire";
     // Poisson mariné, viande à peine chauffée par le bouillon.
     if (/\b(crue?s?|raw)\b/.test(c)) return "cru";
-    // Viande hachée : le conseil demande de cuire jusqu'au centre.
-    if (/\ba coeur\b|\bright through\b/.test(c)) return "cuire";
   }
   if (
     /\b(riz|rice)\b/.test(c) &&

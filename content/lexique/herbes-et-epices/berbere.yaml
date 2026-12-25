@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "berbere"
+langue: "fr"
+categorie: "herbes-et-epices"
+statut: "brouillon"
+nom: "Berbéré"
+autres_noms:
+  - texte: "barbaré"
+    precision: "autre écriture"
+definition: "Mélange éthiopien rouge vif : piment, gingembre, fenugrec, coriandre, cardamome et bien d’autres."
+wikidata: "Q818763"
+regions: [afrique]
+allergenes:
+  contient: []
+  peut_contenir: [moutarde, sesame, celeri]
+  note: "Les mélanges du commerce peuvent contenir des traces : lisez l’étiquette."
+vegetarien: true
+vegan: true
+choisir: "Rouge vif, avec une odeur de fenugrec. La force change beaucoup d’une marque à l’autre."
+conservation: "6 mois dans un bocal fermé, au sec."
+remplacer:
+  - par: [paprika]
+    texte: "Paprika doux, piment de Cayenne, gingembre et fenugrec"
+    pour: "3 c. à soupe"
+    ratio: "2 c. à soupe de paprika et 1 c. à café de chaque"
+    effet: "La base du goût, moins complexe."
+voir_aussi: [oignon, fenugrec]

@@ -1,0 +1,28 @@
+# Entrée du lexique (format : content/README.md).
+slug: "reblochon"
+langue: "fr"
+categorie: "ingredients"
+statut: "brouillon"
+nom: "Reblochon"
+autres_noms:
+  - texte: "reblochon de Savoie"
+    precision: "AOP"
+definition: "Fromage de vache au lait cru de Savoie, à croûte orangée et à cœur coulant. C’est lui qui gratine la tartiflette."
+wikidata: "Q543805"
+regions: [europe]
+allergenes:
+  contient: [lait]
+  peut_contenir: []
+  note: "Contient du lait."
+vegetarien: false
+vegan: false
+choisir: "Souple sous le doigt. Pastille verte : fermier ; pastille rouge : laitier."
+conservation: "1 semaine au réfrigérateur, dans son papier."
+bon_a_savoir: "Au lait cru, il est déconseillé aux femmes enceintes et aux jeunes enfants s’il n’est pas cuit à cœur."
+remplacer:
+  - par: []
+    texte: "Munster ou fromage à tartiflette"
+    pour: "450 g"
+    ratio: "450 g"
+    effet: "Munster : plus fort. Fromage à tartiflette : plus doux, au lait pasteurisé. Contiennent du lait."
+voir_aussi: [pomme-de-terre, lardons]

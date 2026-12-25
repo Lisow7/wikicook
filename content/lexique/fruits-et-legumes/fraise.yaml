@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "fraise"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Fraise"
+autres_noms:
+  - texte: "gariguette"
+    precision: "variété"
+  - texte: "mara des bois"
+    precision: "variété"
+definition: "Fruit rouge et parfumé du printemps. En coulis, il réveille les desserts à la crème."
+wikidata: "Q14458220"
+regions: [europe]
+vegetarien: true
+vegan: true
+choisir: "Rouge jusqu’à la queue, avec une odeur nette."
+saison: "D’avril à juillet."
+conservation: "2 jours au réfrigérateur, sans les laver."
+bon_a_savoir: "Lavez-les avant d’enlever la queue, sinon elles prennent l’eau."
+remplacer:
+  - par: []
+    texte: "Framboises, même surgelées"
+    pour: "250 g"
+    ratio: "250 g"
+    effet: "Plus acides ; filtrez les pépins."
+voir_aussi: [sucre, citron]

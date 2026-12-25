@@ -1,0 +1,27 @@
+# Entrée du lexique (format : content/README.md).
+slug: "chou-chinois"
+langue: "fr"
+categorie: "fruits-et-legumes"
+statut: "brouillon"
+nom: "Chou chinois"
+autres_noms:
+  - texte: "baechu"
+    precision: "coréen"
+  - texte: "pé-tsaï"
+  - texte: "hakusai"
+    precision: "japonais"
+definition: "Chou allongé, à côtes blanches et feuilles vert pâle, doux et juteux. C’est le chou du kimchi et des raviolis."
+wikidata: "Q13360268"
+regions: [asie-de-l-est]
+vegetarien: true
+vegan: true
+choisir: "Lourd et serré, sans taches noires."
+saison: "D’octobre à février."
+conservation: "2 semaines au réfrigérateur, entier."
+remplacer:
+  - par: [chou-blanc]
+    texte: "Chou blanc ou pointu"
+    pour: "1 kg"
+    ratio: "1 kg"
+    effet: "Plus croquant ; à saler 1 h de plus."
+voir_aussi: [gochugaru, sel]

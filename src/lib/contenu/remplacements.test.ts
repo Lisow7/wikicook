@@ -15,7 +15,10 @@ const { entrees } = lireLexique(join(process.cwd(), "content", "lexique"));
 const fiches = lireFiches(join(process.cwd(), "content", "seed"));
 
 const COURANTS: [string, Allergene[]][] = [
-  ["avoine|ble|orge|seigle|crackers|brick|chapelure|pain|pates|spaghettis|biere", ["gluten"]],
+  [
+    "avoine|ble|orge|seigle|crackers|brick|chapelure|pain|pate brisee|pate maison|pates|spaghettis|biere",
+    ["gluten"],
+  ],
   ["sauce soja", ["soja", "gluten"]],
   ["soja|tofu", ["soja"]],
   ["beurre|fromage|yaourt|ricotta|feta|halloumi|fontina|raclette|munster|comte", ["lait"]],

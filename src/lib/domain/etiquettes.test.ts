@@ -143,6 +143,10 @@ describe("attentionDe", () => {
     ["Le riz cuit laissé tiède plusieurs heures peut rendre malade.", "riz"],
     ["S’il éclate, le plat devient très fort : gardez le piment entier.", "piment"],
     ["Pour les enfants et les personnes fragiles, cuisez le steak haché à cœur.", "cuire"],
+    [
+      "Le reblochon est au lait cru : pour une femme enceinte, il doit être bouillant à cœur.",
+      "cuire",
+    ],
     ["For pregnant women, cook minced beef right through.", "cuire"],
     ["Les haricots rouges secs, crus ou mal cuits, sont toxiques.", "cuire"],
     ["Un mortier donne la meilleure texture.", null],
