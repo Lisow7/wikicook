@@ -529,14 +529,12 @@ test("les recettes demandées : réunir, afficher, écarter, dire qu'on l'écrit
     ...plus,
   });
   const pho = demande(1, "Phở bò", { statut: "listed", voix: 38, pays: "Viêt Nam" });
-  const { envois } = await serveur(page, {
-    demandes: [
-      demande(4, "pho", { proche: pho.id, proche_nom: "Phở bò" }),
-      demande(2, "gâteau au yaourt de mamie"),
-      demande(3, "mon chat"),
-      pho,
-    ],
-  });
+  const gateau = demande(2, "gâteau au yaourt de mamie");
+  const chat = demande(3, "mon chat");
+  const boite = {
+    demandes: [demande(4, "pho", { proche: pho.id, proche_nom: "Phở bò" }), gateau, chat, pho],
+  };
+  const { envois } = await serveur(page, boite);
   await page.goto(RELECTURE);
   await expect(page.getByRole("heading", { name: /Recettes demandées 3/ })).toBeVisible();
   const ouvrir = async (phrase: string) => {
@@ -548,20 +546,20 @@ test("les recettes demandées : réunir, afficher, écarter, dire qu'on l'écrit
   await ouvrir("On demande « pho ».");
   await expect(page.getByText(/Ressemble à «\sPhở bò\s», déjà à l’ardoise/)).toBeVisible();
   await bouton("Réunir avec Phở bò").click();
+  // Après chaque envoi, la page relit la boîte : la demande réglée n'y est plus.
+  boite.demandes = [gateau, chat, pho];
   await dixSecondes(page);
   await ouvrir("On demande « gâteau au yaourt de mamie ».");
   await bouton("Afficher").click();
+  boite.demandes = [chat, pho];
   await dixSecondes(page);
   await ouvrir("On demande « mon chat ».");
-  // Les réponses simulées ne règlent rien : la ligne visée est la dernière des trois.
-  await page
-    .getByRole("button", { name: /^Écarter/ })
-    .last()
-    .click();
+  await bouton("Écarter").click();
   await page
     .getByRole("dialog")
     .getByRole("button", { name: /Pas un plat/ })
     .click();
+  boite.demandes = [pho];
   await dixSecondes(page);
   await page.getByText(/À l’ardoise\s: 1 recette demandée/).click();
   await page.getByRole("button", { name: /^Je l’écris/ }).click();
