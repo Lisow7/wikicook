@@ -57,16 +57,24 @@
 .telephone small {
   margin-left: auto;
   color: var(--galet);
-  font: 400 13px var(--police-chiffres);
+  font: 400 14px var(--police-chiffres);
 }
 
+/* Téléphone : le mot sous le dessin, et la place gardée dans l'en-tête à côté du retour. */
 @media (max-width: 599.98px) {
-  .bouton span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  :global(body):has(.actions) {
+    --place-actions: 196px;
+  }
+
+  .bouton:not(.large) {
+    grid-auto-flow: row;
+    align-content: center;
+    gap: 1px;
+    width: auto;
+    min-width: 54px;
+    height: 52px;
+    padding: 0 3px;
+    font: 600 14px/1.1 var(--police-texte);
     white-space: nowrap;
   }
 }
@@ -165,7 +173,7 @@
 }
 
 /* Dès 600 px, un menu sous le bouton « … » si le navigateur sait l'ancrer. */
-.icone[aria-haspopup] {
+.bouton[aria-haspopup] {
   anchor-name: --plus;
 }
 
@@ -193,7 +201,7 @@
 .plus small {
   margin-left: auto;
   color: var(--galet);
-  font: 400 13px var(--police-chiffres);
+  font: 400 14px var(--police-chiffres);
   white-space: nowrap;
 }
 
@@ -293,7 +301,7 @@
 .feuilleNombre {
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .feuilleNouvelle {

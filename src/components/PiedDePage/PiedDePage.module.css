@@ -14,7 +14,7 @@
 .titre {
   margin: 0;
   color: var(--galet);
-  font: 12px var(--police-chiffres);
+  font: 14px var(--police-chiffres);
 }
 
 .pied ul {
@@ -56,13 +56,13 @@
 
 .bientot {
   margin-left: auto;
-  font: 400 12px var(--police-chiffres);
+  font: 400 14px var(--police-chiffres);
 }
 
 .petit {
   margin: var(--e-2) 0 0;
   color: var(--galet);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .contact {

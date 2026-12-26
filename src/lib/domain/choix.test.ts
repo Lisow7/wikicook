@@ -7,6 +7,7 @@ import { entreeDe } from "@/lib/contenu/schema";
 import {
   arrondirAttente,
   attenteLongue,
+  joursAvant,
   CHOIX,
   choixDe,
   combien,
@@ -103,5 +104,12 @@ describe("l'attente", () => {
     expect(arrondirAttente(43)).toEqual({ jours: 0, minutes: 45 });
     expect(arrondirAttente(740)).toEqual({ jours: 0, minutes: 720 });
     expect(arrondirAttente(2995)).toEqual({ jours: 2, minutes: 0 });
+  });
+
+  it("dès 8 h, dit combien de jours avant s'y mettre", () => {
+    expect(joursAvant({ attente: 479 })).toBe(0);
+    expect(joursAvant({ attente: 740 })).toBe(1);
+    expect(joursAvant({ attente: 1440 })).toBe(1);
+    expect(joursAvant({ attente: 2995 })).toBe(2);
   });
 });

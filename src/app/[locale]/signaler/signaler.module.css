@@ -84,7 +84,7 @@
   margin-top: var(--e-1);
   color: var(--safran-texte);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .lienLigne {
@@ -128,7 +128,7 @@
 .facultatif {
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
 }
 
@@ -303,7 +303,7 @@
   border-bottom: 1.5px solid var(--encre);
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
 }
 
@@ -345,7 +345,7 @@
   margin-left: auto;
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .actions {

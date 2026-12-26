@@ -54,7 +54,7 @@ test("« Ça tourne mal ? » : la recette d'abord, puis les douze soucis, hors c
   await expect(feuille(page, "Trop salé").getByText(/^Allongez avec du non salé/)).toBeVisible();
   // Les flèches du clavier, dans la feuille, ne changent pas d'étape.
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("1 / ");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Étape 1 sur");
 
   await bouton(page, /Un autre souci$/).click();
   await expect(feuille(page, "Trop salé")).toBeHidden();

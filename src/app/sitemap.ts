@@ -51,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...leLexique("en").entrees.flatMap((e) =>
       lignesDe({ pathname: "/lexique/[slug]", params: { slug: e.slug } }, e.langue),
     ),
+    ...lignesTraduites("/aide"),
     ...PAGES_FIXES.flatMap((id) =>
       routing.locales.every((l) => pageFixe(id, l).traduite)
         ? lignesTraduites(`/${id}`)

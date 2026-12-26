@@ -39,6 +39,7 @@
     "mot": "Le mot du jour"
   },
   "Navigation": {
+    "aide": "Aide",
     "principale": "Navigation principale",
     "passer": "Aller au contenu",
     "marque": "WikiCook, accueil",
@@ -59,6 +60,7 @@
     "recettes": "Recettes"
   },
   "Introuvable": {
+    "aide": "Aide",
     "titre": "Page introuvable",
     "texte": "Cette page n’existe pas ou a changé d’adresse.",
     "retour": "Voir toutes les recettes",
@@ -187,6 +189,10 @@
     "variantes": "Variantes",
     "histoire": "Histoire du plat",
     "plusActions": "Plus d’actions",
+    "plusCourt": "Plus",
+    "veille": "{n, plural, one {À commencer la veille} other {À commencer # jours avant}}",
+    "erreurTitre": "Une erreur dans cette recette ?",
+    "erreurTexte": "Une dose, un temps, un allergène : dites-le-nous, même sans compte.",
     "pourN": "pour {n}",
     "modifierAide": "avec compte",
     "historiqueAide": "qui a changé quoi",
@@ -243,11 +249,10 @@
   "Cuisine": {
     "titrePage": "Cuisiner : {titre}",
     "quitter": "Quitter",
-    "progression": "{titre} · {n} / {total}",
+    "progression": "Étape {n} sur {total}",
     "termine": "{titre} · terminé",
     "ecranAllume": "écran allumé",
-    "ecranNormal": "l’écran peut s’éteindre",
-    "ecranImpossible": "Cet appareil ne peut pas garder l’écran allumé. Touchez l’écran de temps en temps, ou allongez la mise en veille dans ses réglages.",
+    "ecranImpossible": "L’écran peut s’éteindre : touchez-le de temps en temps.",
     "horsLigne": "hors ligne",
     "horsLigneTexte": "Pas de réseau. La recette et les minuteurs continuent de marcher.",
     "avantDeCommencer": "Avant de commencer",
@@ -263,7 +268,7 @@
     "etape": "Étape {n} · {temps}",
     "aGouter": "à goûter : {liste}",
     "ingredientsEtape": "Ingrédients de l’étape",
-    "lancer": "Lancer {duree}",
+    "lancer": "Lancer le minuteur : {duree}",
     "minuteurs": "Minuteurs",
     "minuteurEtape": "Étape {n} · {temps}",
     "minuteurLibre": "Minuteur libre",
@@ -310,8 +315,8 @@
     "fiche": "Recette",
     "cestParti": "C’est parti",
     "terminer": "Terminer",
-    "lire": "lire",
-    "stop": "stop",
+    "lire": "Lire",
+    "stop": "Stop",
     "lireAide": "Lire l’étape à voix haute",
     "stopAide": "Arrêter la lecture",
     "lireEnArrivant": "Lire chaque étape en arrivant",
@@ -1759,7 +1764,48 @@
     "indisponible": "Pas envoyé : le serveur ne répond pas. Réessayez.",
     "antiRobot": "Vérification anti-robot"
   },
+  "Aide": {
+    "titre": "Aide",
+    "description": "Tout ce que WikiCook sait faire, le sens des dessins et la taille du texte.",
+    "jeVeux": "Je veux…",
+    "envies": {
+      "trouver": "Trouver une recette",
+      "placard": "Cuisiner avec ce que j’ai",
+      "hasard": "Me laisser surprendre",
+      "semaine": "Prévoir la semaine",
+      "rattraper": "Rattraper un plat",
+      "eviter": "Éviter un aliment",
+      "garder": "Retrouver mes recettes et mes courses",
+      "mot": "Comprendre un mot",
+      "corriger": "Signaler une erreur"
+    },
+    "enviesAide": {
+      "trouver": "Par nom, pays, temps ou régime",
+      "placard": "Dites ce qu’il y a dans le placard",
+      "hasard": "Un plat au hasard, sous la cloche",
+      "semaine": "Sept dîners et leurs courses",
+      "rattraper": "Trop salé, brûlé, trop liquide",
+      "eviter": "Régime et allergies, dans « Ma table »",
+      "garder": "Dans le carnet, sans compte",
+      "mot": "Le lexique de la cuisine",
+      "corriger": "Avec ou sans compte"
+    },
+    "dessins": "Comprendre les dessins",
+    "dessinsTexte": "Un dessin à côté d’une recette ou d’un ingrédient annonce un allergène.",
+    "trait": {
+      "contient": "Trait plein : la recette en contient.",
+      "traces": "Pointillés : traces possibles, lisez l’étiquette du produit.",
+      "eviter": "En rouge : ce plat ne va pas avec votre régime ou vos allergies.",
+      "repos": "45 min + repos",
+      "reposTexte": "45 min de cuisine, plus une longue attente : marinade, trempage ou passage au frais.",
+      "remplacer": "Touchez-le pour savoir par quoi remplacer l’ingrédient."
+    },
+    "bloque": "Toujours bloqué ?",
+    "bloqueTexte": "Écrivez-nous, avec le nom de la page et ce qui vous arrête :",
+    "accessibilite": "Accessibilité du site"
+  },
   "Pied": {
+    "aide": "Aide",
     "wiki": "Le wiki",
     "legal": "Légal",
     "verifier": "Comment on vérifie",

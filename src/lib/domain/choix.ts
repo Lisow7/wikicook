@@ -39,6 +39,10 @@ export function arrondirAttente(attente: number): { jours: number; minutes: numb
   return { jours: 0, minutes: Math.round(attente / pas) * pas };
 }
 
+/** Dès 8 h d'attente, on ne mange pas le jour même : combien de jours avant s'y mettre (sinon 0). */
+export const joursAvant = ({ attente }: { attente: number }) =>
+  attente >= 480 ? Math.max(1, arrondirAttente(attente).jours) : 0;
+
 /** Le temps avant de manger : cuisine et longue attente réunies. */
 export const dureeTotale = (d: { minutes: number; attente: number }) =>
   d.minutes + (attenteLongue(d) ? d.attente : 0);

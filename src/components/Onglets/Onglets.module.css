@@ -32,7 +32,7 @@
 .titre {
   max-width: 100%;
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   /* 4 onglets sur un téléphone : un mot long se coupe proprement plutôt que de déborder. */
   overflow-wrap: break-word;

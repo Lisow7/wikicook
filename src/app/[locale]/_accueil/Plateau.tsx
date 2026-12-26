@@ -201,7 +201,12 @@ export function Plateau({ plats }: { plats: PlatDuPlateau[] }) {
           <span className={styles.pasPour}>{t("pasPourTable")}</span>
         </p>
         <div className={styles.actions}>
-          <button type="button" aria-label={t("precedent")} onClick={() => suivant(-1)}>
+          <button
+            type="button"
+            className={styles.fleche}
+            aria-label={t("precedent")}
+            onClick={() => suivant(-1)}
+          >
             <Dessin taille={26}>
               <path d="M15 5l-7 7 7 7" />
             </Dessin>
@@ -213,7 +218,12 @@ export function Plateau({ plats }: { plats: PlatDuPlateau[] }) {
           <button type="button" className={styles.hasard} onClick={auHasard}>
             {t("auHasard")}
           </button>
-          <button type="button" aria-label={t("suivant")} onClick={() => suivant(1)}>
+          <button
+            type="button"
+            className={styles.fleche}
+            aria-label={t("suivant")}
+            onClick={() => suivant(1)}
+          >
             <Dessin taille={26}>
               <path d="M9 5l7 7-7 7" />
             </Dessin>

@@ -36,7 +36,7 @@ import { Photo } from "@/components/Photo/Photo";
 import { Plat } from "@/components/Plat/Plat";
 import { ActionsFiche } from "./ActionsFiche";
 import { avecArticle } from "@/lib/domain/article";
-import { dureesDe } from "@/lib/domain/choix";
+import { dureesDe, joursAvant } from "@/lib/domain/choix";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { Allergenes } from "./Allergenes";
 import { Astuces } from "./Astuces";
@@ -120,7 +120,10 @@ async function liensLexique(fiche: Fiche, locale: Locale): Promise<LiensLexique>
           })}
         >
           {contient.map((a) => (
-            <Picto key={a} nom={a} taille={20} />
+            <span key={a}>
+              <Picto nom={a} taille={20} />
+              {tl(`allergene.${a}`)}
+            </span>
           ))}
         </span>
       ),
@@ -224,6 +227,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
   const { preparation_min: preparation, cuisson_min: cuisson } = fiche;
   const duree = await ecrireDuree();
   const repos = (await ecrireRepos())(dureesDe(fiche));
+  const veille = joursAvant(dureesDe(fiche));
 
   return (
     <>
@@ -354,6 +358,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
                     </li>
                   )}
                 </ul>
+                {veille > 0 && <p className={styles.veille}>{t("veille", { n: veille })}</p>}
                 {/* Mode cuisine (F3) : dans le menu du bas sur téléphone, ici dès 600 px. Pas de
                     préchargement : son JS (étoiles et anti-robot compris) compterait dans le
                     budget de la fiche. */}
@@ -437,6 +442,16 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
               }}
               astuces={<Astuces fiche={fiche} />}
             />
+
+            {/* Là où l'on arrive après avoir lu ou cuisiné ; le menu « Plus » les garde aussi. */}
+            <section className={styles.erreur} aria-labelledby="titre-erreur">
+              <h2 id="titre-erreur">{t("erreurTitre")}</h2>
+              <p>{t("erreurTexte")}</p>
+              <div>
+                <a href={adresse("/signaler/[region]/[slug]")}>{t("signaler")}</a>
+                <a href={adresse("/modifier/[region]/[slug]")}>{t("modifier")}</a>
+              </div>
+            </section>
 
             {/* Ouvertes depuis « Plus » ; toujours imprimées. */}
             <section

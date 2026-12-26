@@ -9,7 +9,7 @@
   margin-bottom: var(--e-1);
   padding: 0;
   color: var(--galet);
-  font: 13px/1.5 var(--police-chiffres);
+  font: 14px/1.5 var(--police-chiffres);
 }
 
 .groupe label {

@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // Audit d'accessibilité du 26/12/2026 : ce qu'axe ne sait pas voir.
@@ -87,4 +88,112 @@ test("la police agrandie du navigateur est suivie, sauf si l'on choisit autre ch
   await expect(page.locator("html")).not.toHaveAttribute("data-texte");
   await page.reload();
   await expect(page.locator("html")).not.toHaveAttribute("data-texte");
+});
+
+test("la fiche écrit ce qu'il fallait deviner", async ({ page }) => {
+  await page.goto("/fr/recettes/moyen-orient/falafel");
+  await expect(page.getByText("À commencer la veille")).toBeVisible();
+  const actions = page.getByRole("group", { name: "Actions sur la recette" });
+  for (const mot of ["Garder", "Partager", "Plus"])
+    await expect(actions.getByText(mot, { exact: true })).toBeVisible();
+  await page.goto("/fr/recettes/asie-de-l-est/kimchi");
+  await expect(page.getByText("À commencer 2 jours avant")).toBeVisible();
+
+  await page.goto("/fr/recettes/asie-du-sud/dal-tadka");
+  await expect(page.getByText(/À commencer/)).toHaveCount(0);
+  const ghee = page.getByRole("listitem").filter({ hasText: "ghee" }).first();
+  await expect(ghee.getByText("Lait", { exact: true })).toBeVisible();
+  await expect(ghee.getByText("Remplacer", { exact: true })).toBeVisible();
+  const erreur = page.getByRole("region", { name: /Une erreur dans cette recette/ });
+  await expect(erreur.getByRole("link", { name: "Proposer une modification" })).toBeVisible();
+  await erreur.getByRole("link", { name: "Signaler un problème" }).click();
+  await expect(page).toHaveURL(/\/fr\/signaler\/asie-du-sud\/dal-tadka$/);
+});
+
+test("sur un petit téléphone, aucune étiquette n'est cachée sur le côté", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const adresse of ["/fr", "/fr/recettes"]) {
+    await page.goto(adresse);
+    const cachees = await page
+      .getByRole("main")
+      .locator("[data-genre]:visible")
+      .evaluateAll((l) => l.filter((e) => e.getBoundingClientRect().right > innerWidth).length);
+    expect(cachees, adresse).toBe(0);
+  }
+});
+
+test("aucun texte sous 14 px", async ({ page }) => {
+  for (const adresse of [
+    "/fr",
+    "/fr/aide",
+    "/fr/recettes",
+    "/fr/recherche?q=tomate",
+    "/fr/recettes/asie-du-sud/dal-tadka",
+    "/fr/lexique/asa-foetida",
+    "/fr/carnet",
+    "/fr/confidentialite",
+  ]) {
+    await page.goto(adresse);
+    const petits = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>("body *")]
+        .filter(
+          (e) =>
+            e.offsetWidth > 1 &&
+            [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()),
+        )
+        .filter((e) => parseFloat(getComputedStyle(e).fontSize) < 13.9)
+        .map((e) => e.textContent),
+    );
+    expect(petits, adresse).toEqual([]);
+  }
+});
+
+test("la page introuvable garde le menu et mène à l'aide", async ({ page }) => {
+  await page.goto("/fr/adresse-inconnue");
+  await expect(page.getByRole("link", { name: "Lexique" }).filter({ visible: true })).toBeVisible();
+  await page.getByRole("main").getByRole("link", { name: "Aide" }).click();
+  await expect(page).toHaveURL(/\/fr\/aide$/);
+});
+
+test("l'aide : la taille du texte se règle, chaque entrée mène quelque part", async ({ page }) => {
+  await page.goto("/fr/aide");
+  await page.getByRole("radio", { name: "Grande", exact: true }).check();
+  await expect(page.locator("html")).toHaveAttribute("data-texte", "grande");
+  await page.reload();
+  await expect(page.getByRole("radio", { name: "Grande", exact: true })).toBeChecked();
+  const adresses = await page
+    .getByRole("main")
+    .getByRole("link")
+    .evaluateAll((l) => l.map((a) => (a as HTMLAnchorElement).href));
+  expect(adresses.length).toBeGreaterThan(9);
+  for (const a of adresses.filter((x) => x.startsWith("http")))
+    expect((await page.request.get(a)).status(), a).toBe(200);
+  // Le premier lien du pied de page, partout.
+  await page.goto("/en/recipes/south-asia/dal-tadka");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Help" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Help");
+});
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`l'aide : aucun défaut détectable (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    for (const adresse of ["/fr/aide", "/en/help"]) {
+      await page.goto(adresse);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations, adresse).toEqual([]);
+    }
+  });
+}
+
+test("texte très grand : rien ne sort de l'écran", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("wk-texte", "tres-grande"));
+  for (const width of [360, 1200])
+    for (const adresse of ["/fr", "/en/help", "/fr/recettes/asie-du-sud/dal-tadka"]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(adresse);
+      const trop = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(trop, `${adresse} à ${width} px`).toBeLessThanOrEqual(0);
+    }
 });

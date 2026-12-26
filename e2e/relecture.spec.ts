@@ -586,8 +586,11 @@ test("au clavier : J et K changent de ligne, A accepte, R refuse", async ({ page
   await serveur(page, { propositions: PROPOSITIONS, fiches: FICHES });
   await page.goto(RELECTURE);
   await expect(page.getByRole("heading", { name: dit(CAMILLE) })).toBeVisible();
-  await page.keyboard.press("j");
-  await expect(page.getByRole("heading", { name: dit(SAM) })).toBeFocused();
+  // La ligne s'affiche un instant avant que la page écoute le clavier : une touche peut se perdre.
+  await expect(async () => {
+    await page.keyboard.press("j");
+    await expect(page.getByRole("heading", { name: dit(SAM) })).toBeFocused({ timeout: 1000 });
+  }).toPass();
   await page.keyboard.press("j");
   await expect(page.getByRole("heading", { name: "Dal tadka", level: 2 })).toBeVisible();
   // Une fiche entière ne se vérifie pas d'une touche.

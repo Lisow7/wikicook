@@ -18,6 +18,12 @@
   color: var(--evite-bord, var(--galet));
 }
 
+/* Sur sa propre ligne, sous le nom de la recette. */
+.signes[data-dessous] {
+  justify-content: flex-start;
+  margin: 2px 0 0 -3px;
+}
+
 .signes[data-dessous] > span {
   display: var(--convient, inline-flex);
 }

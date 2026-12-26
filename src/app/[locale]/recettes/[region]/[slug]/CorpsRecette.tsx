@@ -292,7 +292,6 @@ function FeuilleRemplacer({ id, mot }: { id: string; mot: LiensLexique[string] }
         popoverTarget={id}
         className={styles.remplacerBouton}
         aria-label={mot.titre}
-        title={mot.titre}
       >
         <svg
           aria-hidden="true"
@@ -305,6 +304,7 @@ function FeuilleRemplacer({ id, mot }: { id: string; mot: LiensLexique[string] }
         >
           <path d="M4 8h15l-4-4M20 16H5l4 4" />
         </svg>
+        {t("remplacerCourt")}
       </button>
       <div
         id={id}

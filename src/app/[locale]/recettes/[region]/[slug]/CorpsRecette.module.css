@@ -124,7 +124,7 @@
   border-bottom: 1.5px solid var(--encre);
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.4;
 }
@@ -163,7 +163,34 @@
 
 .droite {
   display: flex;
+  gap: var(--e-2);
   align-items: center;
+}
+
+/* Petit téléphone ou texte agrandi : l'allergène et « Remplacer » passent sous le nom. */
+.ingredients {
+  container-type: inline-size;
+}
+
+@container (max-width: 300px) {
+  .ingredient {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  .droite {
+    grid-column: 2;
+    gap: var(--e-4);
+  }
+
+  .droite:empty {
+    display: none;
+  }
+
+  .remplacerBouton {
+    grid-auto-flow: column;
+    gap: 5px;
+    min-height: var(--zone-tactile);
+  }
 }
 
 .quantite {
@@ -181,7 +208,7 @@
   display: block;
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .note {
@@ -215,7 +242,7 @@
 .duree {
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -242,13 +269,15 @@
 .remplacerBouton {
   display: grid;
   place-items: center;
-  width: var(--zone-tactile);
-  height: var(--zone-tactile);
-  margin: -6px -10px -6px 0;
+  align-content: center;
+  min-width: var(--zone-tactile);
+  min-height: 46px;
+  margin: -4px 0;
   padding: 0;
   border: 0;
   background: none;
   color: var(--genre-remplacement);
+  font: 600 14px/1.1 var(--police-texte);
   cursor: pointer;
 }
 
@@ -276,7 +305,7 @@
   margin: 0;
   color: var(--genre-remplacement);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .feuilleTitre {
@@ -311,7 +340,7 @@
 .feuilleDose {
   color: var(--safran-texte);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .feuilleNote {

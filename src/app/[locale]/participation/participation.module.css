@@ -32,7 +32,7 @@
   margin: 0;
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .statut {
@@ -81,7 +81,7 @@
 .qui {
   display: block;
   color: var(--galet);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .alerte {

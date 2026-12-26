@@ -6,12 +6,13 @@ import type { Locale } from "@/i18n/routing";
 import { REGIONS } from "@/lib/contenu/regions";
 import { toutesLesFiches } from "@/lib/data/recettes";
 import { ChampRecherche } from "@/components/Recherche/ChampRecherche";
-import { Icone, type NomIcone } from "./icones";
+import { Icone } from "./icones";
 import { LiensCompte } from "./LiensCompte";
+import { Rail } from "./Rail";
 import styles from "./Navigation.module.css";
 
 export type Rubrique =
-  "accueil" | "chercher" | "recettes" | "regions" | "avec" | "lexique" | "carnet";
+  "accueil" | "chercher" | "recettes" | "regions" | "avec" | "lexique" | "carnet" | "aide";
 type Adresse = ComponentProps<typeof Link>["href"];
 
 /**
@@ -43,62 +44,13 @@ export async function Navigation({
   const fiches = await toutesLesFiches(locale);
   const courant = (r: Rubrique) => (actif === r ? ("page" as const) : undefined);
 
-  const rail = (rubrique: Rubrique, href: Adresse, icone: NomIcone, nom: string) => (
-    <Link
-      prefetch={false}
-      href={href}
-      className={styles.entree}
-      aria-current={courant(rubrique)}
-      // « Toutes les recettes » n'a pas d'entrée ici : on y arrive par « Chercher ».
-      data-actif={(rubrique === "chercher" && actif === "recettes") || undefined}
-      aria-label={rubrique === "carnet" ? t("monCarnet") : undefined}
-    >
-      <span className={styles.icone}>
-        <Icone nom={icone} />
-        {rubrique === "carnet" && <span className={styles.pastille} aria-hidden="true" />}
-      </span>
-      <span className={styles.nom}>{nom}</span>
-    </Link>
-  );
-
   return (
     <>
       <a href="#contenu" className={styles.passer}>
         {t("passer")}
       </a>
 
-      <nav aria-label={t("principale")} className={styles.rail} data-tache={tache || undefined}>
-        <Link prefetch={false} href="/" className={styles.assiette} aria-label={t("marque")}>
-          <span aria-hidden="true">w</span>
-        </Link>
-        {rail("accueil", "/", "accueil", t("accueil"))}
-        {rail("chercher", "/recherche", "chercher", t("chercher"))}
-        <button
-          type="button"
-          className={`${styles.entree} ${styles.regions}`}
-          popoverTarget="menu-regions"
-          data-actif={actif === "regions" || undefined}
-        >
-          <span className={styles.icone}>
-            <Icone nom="regions" />
-          </span>
-          <span className={styles.nom}>{t("regions")}</span>
-        </button>
-        {rail("lexique", "/lexique", "lexique", t("lexique"))}
-        {rail("carnet", "/carnet", "carnet", t("carnet"))}
-        <LiensCompte rail={{ entree: styles.entree!, icone: styles.icone!, nom: styles.nom! }} />
-        <Link
-          prefetch={false}
-          href={cuisiner ?? "/avec-ce-que-j-ai"}
-          className={styles.action}
-          aria-current={cuisiner ? undefined : courant("avec")}
-        >
-          <span>
-            <Icone nom={cuisiner ? "marmite" : "panier"} taille={26} />
-          </span>
-          <span className={styles.nom}>{cuisiner ? t("cuisiner") : t("avec")}</span>
-        </Link>
-      </nav>
+      <Rail actif={actif} cuisiner={cuisiner} tache={tache} regions />
 
       <nav aria-label={t("principale")} className={styles.barre}>
         <div className={styles.ligne}>
@@ -156,6 +108,14 @@ export async function Navigation({
           >
             {t("monCarnet")}
             <span className={styles.pastille} aria-hidden="true" />
+          </Link>
+          <Link
+            prefetch={false}
+            href="/aide"
+            className={styles.lien}
+            aria-current={courant("aide")}
+          >
+            {t("aide")}
           </Link>
           <LiensCompte />
         </div>

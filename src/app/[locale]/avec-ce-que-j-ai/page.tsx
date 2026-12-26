@@ -154,7 +154,6 @@ export default async function PageAvec({
                         <Plat petit slug={r.slug} />
                         <span className={styles.ligne}>
                           <span className={styles.titre}>{r.titre}</span>
-                          {bilan && <Signes bilan={bilan} dessous />}
                         </span>
                         <span className={styles.sousTitre}>
                           {[
@@ -201,6 +200,7 @@ export default async function PageAvec({
                             ].join(" · ")}
                           </span>
                         )}
+                        {bilan && <Signes bilan={bilan} dessous />}
                         {bilan && <PasPourTable bilan={bilan} />}
                       </Link>
                     </li>

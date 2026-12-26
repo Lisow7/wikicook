@@ -39,6 +39,7 @@
     "mot": "Word of the day"
   },
   "Navigation": {
+    "aide": "Help",
     "principale": "Main navigation",
     "passer": "Skip to content",
     "marque": "WikiCook, home",
@@ -59,6 +60,7 @@
     "recettes": "Recipes"
   },
   "Introuvable": {
+    "aide": "Help",
     "titre": "Page not found",
     "texte": "This page does not exist or has moved.",
     "retour": "See all recipes",
@@ -187,6 +189,10 @@
     "variantes": "Variations",
     "histoire": "About this dish",
     "plusActions": "More actions",
+    "plusCourt": "More",
+    "veille": "{n, plural, one {Start the day before} other {Start # days ahead}}",
+    "erreurTitre": "Spotted a mistake?",
+    "erreurTexte": "An amount, a time, an allergen: tell us, even without an account.",
     "pourN": "for {n}",
     "modifierAide": "account needed",
     "historiqueAide": "who changed what",
@@ -243,11 +249,10 @@
   "Cuisine": {
     "titrePage": "Cook: {titre}",
     "quitter": "Quit",
-    "progression": "{titre} · {n} / {total}",
+    "progression": "Step {n} of {total}",
     "termine": "{titre} · done",
     "ecranAllume": "screen on",
-    "ecranNormal": "the screen may turn off",
-    "ecranImpossible": "This device can’t keep the screen on. Tap the screen now and then, or lengthen the sleep delay in its settings.",
+    "ecranImpossible": "The screen may switch off: tap it now and then.",
     "horsLigne": "offline",
     "horsLigneTexte": "No network. The recipe and the timers keep working.",
     "avantDeCommencer": "Before you start",
@@ -263,7 +268,7 @@
     "etape": "Step {n} · {temps}",
     "aGouter": "to taste: {liste}",
     "ingredientsEtape": "Ingredients for this step",
-    "lancer": "Start {duree}",
+    "lancer": "Start the timer: {duree}",
     "minuteurs": "Timers",
     "minuteurEtape": "Step {n} · {temps}",
     "minuteurLibre": "Free timer",
@@ -310,8 +315,8 @@
     "fiche": "Recipe",
     "cestParti": "Let’s go",
     "terminer": "Finish",
-    "lire": "read",
-    "stop": "stop",
+    "lire": "Read",
+    "stop": "Stop",
     "lireAide": "Read the step aloud",
     "stopAide": "Stop reading",
     "lireEnArrivant": "Read each step when it opens",
@@ -1759,7 +1764,48 @@
     "indisponible": "Not sent: the server isn’t responding. Try again.",
     "antiRobot": "Anti-robot check"
   },
+  "Aide": {
+    "titre": "Help",
+    "description": "Everything WikiCook can do, what the symbols mean and the text size.",
+    "jeVeux": "I want to…",
+    "envies": {
+      "trouver": "Find a recipe",
+      "placard": "Cook with what I have",
+      "hasard": "Be surprised",
+      "semaine": "Plan the week",
+      "rattraper": "Rescue a dish",
+      "eviter": "Avoid an ingredient",
+      "garder": "Find my recipes and shopping list",
+      "mot": "Understand a word",
+      "corriger": "Report a mistake"
+    },
+    "enviesAide": {
+      "trouver": "By name, country, time or diet",
+      "placard": "Tell us what is in the cupboard",
+      "hasard": "A random dish, under the cloche",
+      "semaine": "Seven dinners and their shopping",
+      "rattraper": "Too salty, burnt, too runny",
+      "eviter": "Diet and allergies, in “My table”",
+      "garder": "In the notebook, no account needed",
+      "mot": "The cooking glossary",
+      "corriger": "With or without an account"
+    },
+    "dessins": "What the symbols mean",
+    "dessinsTexte": "A symbol next to a recipe or an ingredient flags an allergen.",
+    "trait": {
+      "contient": "Solid line: the recipe contains it.",
+      "traces": "Dashed line: possible traces, read the product label.",
+      "eviter": "In red: this dish does not suit your diet or allergies.",
+      "repos": "45 min + resting",
+      "reposTexte": "45 min of cooking, plus a long wait: marinating, soaking or chilling.",
+      "remplacer": "Tap it to see what you can use instead."
+    },
+    "bloque": "Still stuck?",
+    "bloqueTexte": "Write to us with the name of the page and what stops you:",
+    "accessibilite": "Site accessibility"
+  },
   "Pied": {
+    "aide": "Help",
     "wiki": "The wiki",
     "legal": "Legal",
     "verifier": "How we check",

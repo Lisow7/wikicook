@@ -77,6 +77,7 @@
 
 /* Dans le flux : un texte agrandi allonge le plateau au lieu d’être coupé. */
 .devant {
+  container-type: inline-size;
   position: relative;
   padding: var(--haut) 0 var(--e-4);
   color: var(--sur-safran);
@@ -124,7 +125,8 @@
 
 .actions {
   display: flex;
-  gap: var(--e-2);
+  flex-wrap: wrap;
+  gap: var(--e-2) clamp(5px, 2cqi, 10px);
   align-items: center;
   justify-content: center;
 }
@@ -144,9 +146,19 @@
   cursor: pointer;
 }
 
+/* Les flèches : deux gros boutons ronds, impossibles à manquer. */
+.actions .fleche {
+  flex: none;
+  width: clamp(46px, 13.4cqi, 54px);
+  height: clamp(46px, 13.4cqi, 54px);
+  border-radius: 50%;
+  background: var(--sur-safran);
+  color: var(--safran);
+}
+
 .actions a,
 .actions .hasard {
-  padding: 0 13px;
+  padding: 0 clamp(9px, 2.9cqi, 13px);
   border: 1.5px solid var(--sur-safran);
   border-radius: var(--arrondi-bouton);
 }
@@ -216,5 +228,13 @@
 @media (forced-colors: active) {
   .bois {
     border: 2px solid;
+  }
+}
+
+/* Petit téléphone ou texte agrandi : « Au hasard » passe dessous, les flèches restent aux bords. */
+@container (max-width: 365px) {
+  .actions .hasard {
+    order: 1;
+    min-width: 60%;
   }
 }

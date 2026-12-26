@@ -102,7 +102,7 @@
 }
 
 .recettes [data-minutes] {
-  font: 400 13px var(--police-chiffres);
+  font: 400 14px var(--police-chiffres);
 }
 
 /* La cloche de « Surprends-moi » : elle bouge un peu quand on s'approche. */

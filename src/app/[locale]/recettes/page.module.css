@@ -11,16 +11,12 @@
 }
 
 /* --- Types, « Filtrer » et tri --- */
-/* `relative` : le texte pour lecteurs d'écran reste dans la rangée qui défile. */
 .types {
   position: relative;
   display: flex;
-  gap: var(--e-2);
-  margin: var(--e-2) calc(-1 * var(--e-5)) 0;
-  padding: 0 var(--e-5);
-  overflow-x: auto;
-  scroll-padding-inline: var(--e-5);
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  gap: 0 var(--e-2);
+  margin: var(--e-2) 0 0;
 }
 
 .choix {
@@ -34,7 +30,7 @@
 
 .choix small {
   color: var(--galet);
-  font: 400 13px var(--police-chiffres);
+  font: 400 14px var(--police-chiffres);
 }
 
 .choix[aria-pressed="true"] small {
@@ -287,13 +283,6 @@
   .page {
     max-width: 48rem;
     padding: var(--e-5) 40px var(--e-8);
-  }
-
-  .types {
-    flex-wrap: wrap;
-    gap: 0 var(--e-2);
-    margin-inline: 0;
-    padding: 0;
   }
 }
 

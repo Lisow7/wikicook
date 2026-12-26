@@ -443,10 +443,10 @@ async function LigneResultat({
               : r.titre}
           </span>
           {autreNom && <small>{autreNom}</small>}
-          {bilan && <Signes bilan={bilan} dessous />}
           {entree && <Signes bilan={bilanEntree(entree)} />}
         </span>
         {detail && <span className={`${styles.sousTitre} ${page.detail}`}>{detail}</span>}
+        {bilan && <Signes bilan={bilan} dessous />}
         {bilan && <PasPourTable bilan={bilan} />}
       </Link>
     </li>

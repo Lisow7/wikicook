@@ -25,11 +25,11 @@ test("la fiche ouvre le mode cuisine, qui commence par « Avant de commencer »"
   await page.goto(DAL);
   await page.getByRole("link", { name: /^Cuisiner( pas à pas)?/ }).click();
   await expect(page).toHaveURL(CUISINER);
-  await expect(titre(page)).toHaveText("Dal tadka · 0 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka");
   await expect(page.getByText("Sortez le matériel")).toBeVisible();
   await expect(page.getByText("Petite poêle")).toBeVisible();
   await suivante(page).click();
-  await expect(titre(page)).toHaveText("Dal tadka · 1 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 1 sur 12");
   await expect(page.getByText("Rincer 200 g de toor dal")).toBeVisible();
   // Le repère à guetter est sur sa propre ligne, sans répéter la phrase.
   await expect(page.getByText(/^jusqu’à ce que l’eau soit presque claire$/)).toBeVisible();
@@ -55,13 +55,13 @@ test("mains sales : moitié droite = suivante, moitié gauche = précédente", a
   const zone = (await page.locator("#zone-etape").boundingBox())!;
   const bas = zone.y + zone.height - 20;
   await page.touchscreen.tap(zone.x + zone.width * 0.8, bas);
-  await expect(titre(page)).toHaveText("Dal tadka · 2 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 2 sur 12");
   await page.touchscreen.tap(zone.x + zone.width * 0.2, bas);
-  await expect(titre(page)).toHaveText("Dal tadka · 1 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 1 sur 12");
   // Toucher une case à cocher ne change pas d'étape.
   await page.getByLabel("Toor dal").click();
   await expect(page.getByLabel("Toor dal")).toBeChecked();
-  await expect(titre(page)).toHaveText("Dal tadka · 1 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 1 sur 12");
 });
 
 test("au clavier : flèches gauche et droite", async ({ page, isMobile }) => {
@@ -70,9 +70,9 @@ test("au clavier : flèches gauche et droite", async ({ page, isMobile }) => {
   await expect(page.locator("[data-pret]")).toBeVisible();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
-  await expect(titre(page)).toHaveText("Dal tadka · 2 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 2 sur 12");
   await page.keyboard.press("ArrowLeft");
-  await expect(titre(page)).toHaveText("Dal tadka · 1 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 1 sur 12");
 });
 
 test("deux minuteurs, chacun lié à son étape, et l'alerte quand l'un finit", async ({ page }) => {
@@ -80,11 +80,11 @@ test("deux minuteurs, chacun lié à son étape, et l'alerte quand l'un finit", 
   await page.goto(CUISINER);
   await suivante(page).click();
   await suivante(page).click();
-  await page.getByRole("button", { name: /Lancer 40 min/ }).click();
+  await page.getByRole("button", { name: /Lancer le minuteur : 40 min/ }).click();
   // Le minuteur lancé ne se propose plus une seconde fois.
-  await expect(page.getByRole("button", { name: /Lancer 40 min/ })).toBeHidden();
+  await expect(page.getByRole("button", { name: /Lancer le minuteur : 40 min/ })).toBeHidden();
   for (let i = 0; i < 4; i++) await suivante(page).click();
-  await page.getByRole("button", { name: /Lancer 7 min/ }).click();
+  await page.getByRole("button", { name: /Lancer le minuteur : 7 min/ }).click();
   const minuteurs = page.getByRole("region", { name: "Minuteurs" });
   await expect(minuteurs.getByRole("button")).toHaveCount(2);
   await expect(minuteurs).toContainText("Étape 2 · Les lentilles");
@@ -110,7 +110,7 @@ test("écran couché : ingrédients puis minuteurs à droite, moitié droite = s
   await page.locator("[data-pret]").waitFor();
   await suivante(page).click();
   await suivante(page).click();
-  await page.getByRole("button", { name: "Lancer 40 min" }).click();
+  await page.getByRole("button", { name: "Lancer le minuteur : 40 min" }).click();
   const texte = (await page.getByText(/^Cuire à couvert avec/).boundingBox())!;
   const ingredients = page.getByRole("group", { name: "Ingrédients de l’étape" });
   const minuteurs = page.getByRole("region", { name: "Minuteurs" });
@@ -121,9 +121,9 @@ test("écran couché : ingrédients puis minuteurs à droite, moitié droite = s
   await sansViolation(page, "étape couchée");
   if (!isMobile) return;
   await page.touchscreen.tap(1100, 640);
-  await expect(titre(page)).toHaveText("Dal tadka · 3 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 3 sur 12");
   await page.touchscreen.tap(100, 640);
-  await expect(titre(page)).toHaveText("Dal tadka · 2 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 2 sur 12");
 });
 
 test("un minuteur ne cache pas le début de l'étape", async ({ page }) => {
@@ -132,7 +132,7 @@ test("un minuteur ne cache pas le début de l'étape", async ({ page }) => {
   await page.locator("[data-pret]").waitFor();
   await suivante(page).click();
   await suivante(page).click();
-  await page.getByRole("button", { name: "Lancer 40 min" }).click();
+  await page.getByRole("button", { name: "Lancer le minuteur : 40 min" }).click();
   const minuteur = (await page
     .getByRole("region", { name: "Minuteurs" })
     .getByRole("button")
@@ -146,7 +146,7 @@ test("la liste des minuteurs : pause, minuteur libre et promesse honnête", asyn
   await page.goto(CUISINER);
   await suivante(page).click();
   await suivante(page).click();
-  await page.getByRole("button", { name: /Lancer 40 min/ }).click();
+  await page.getByRole("button", { name: /Lancer le minuteur : 40 min/ }).click();
   await page.getByRole("button", { name: /Étape 2 · Les lentilles/ }).click();
   const feuille = page.getByRole("dialog", { name: "Minuteurs" });
   await expect(feuille).toBeVisible();
@@ -171,7 +171,7 @@ test("notifications : l'état se lit, le bouton répond, une réponse tardive es
   await page.goto(CUISINER);
   await suivante(page).click();
   await suivante(page).click();
-  await page.getByRole("button", { name: /Lancer 40 min/ }).click();
+  await page.getByRole("button", { name: /Lancer le minuteur : 40 min/ }).click();
   await page.getByRole("button", { name: /Étape 2 · Les lentilles/ }).click();
   const feuille = page.getByRole("dialog", { name: "Minuteurs" });
   await expect(feuille.getByText("désactivées")).toBeVisible();
@@ -197,13 +197,13 @@ test("la recette en cours est reprise après un rechargement et depuis la fiche"
 }) => {
   await page.goto(CUISINER);
   for (let i = 0; i < 4; i++) await suivante(page).click();
-  await expect(titre(page)).toHaveText("Dal tadka · 4 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 4 sur 12");
   await page.reload();
-  await expect(titre(page)).toHaveText("Dal tadka · 4 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 4 sur 12");
   await page.goto(DAL);
   await expect(page.getByText("Vous en étiez à l’étape 4")).toBeVisible();
   await page.getByRole("link", { name: "Reprendre" }).click();
-  await expect(titre(page)).toHaveText("Dal tadka · 4 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 4 sur 12");
   await page.goto(DAL);
   await page.getByRole("button", { name: "Abandonner cette recette" }).click();
   await expect(page.getByText("Vous en étiez")).toBeHidden();
@@ -258,10 +258,10 @@ test("hors connexion, la recette déjà ouverte reste cuisinable", async ({ page
   await page.waitForLoadState("networkidle");
   await context.setOffline(true);
   await page.reload();
-  await expect(titre(page)).toHaveText(/Dal tadka · \d+ \/ 12/);
+  await expect(titre(page)).toHaveText(/^Dal tadka( · Étape \d+ sur 12)?$/);
   await expect(page.getByText("Pas de réseau.")).toBeVisible();
   await suivante(page).click();
-  await expect(titre(page)).toHaveText("Dal tadka · 1 / 12");
+  await expect(titre(page)).toHaveText("Dal tadka · Étape 1 sur 12");
   await context.setOffline(false);
 });
 
