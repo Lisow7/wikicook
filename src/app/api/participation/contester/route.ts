@@ -1,5 +1,5 @@
 /**
- * Contester un refus (planche « À faire », DSA art. 17 et 20) : POST { genre, id, texte }, avec ou
+ * Contester un refus, ou une décision de l'administrateur (genre « mesure ») (DSA art. 17 et 20) : POST { genre, id, texte }, avec ou
  * sans compte. La demande revient dans la boîte des relecteurs. La base vérifie que c'est bien la
  * sienne, qu'elle est refusée depuis moins de 6 mois et qu'elle n'a pas déjà été contestée.
  */
@@ -11,7 +11,7 @@ import { ecrireDansFil } from "@/lib/contribuer/discord";
 import { messageContestation } from "@/lib/domain/signalement";
 
 const schema = z.strictObject({
-  genre: z.enum(["proposition", "signalement"]),
+  genre: z.enum(["proposition", "signalement", "mesure"]),
   id: z.uuid(),
   texte: z.string().trim().min(3).max(1000),
 });

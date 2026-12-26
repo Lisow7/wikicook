@@ -40,9 +40,12 @@ export default async function PageRelecture({ params }: PageProps<"/[locale]/rel
           </>
         }
         colonne="file"
+        droite={<span id="a-faire-gestion" />}
       />
       <main className={`${styles.page} ${r.large}`}>
-        <TextesDePage espaces={["Relecture", "Decider", "Modifier", "Participation"]}>
+        <TextesDePage
+          espaces={["Relecture", "Decider", "Modifier", "Participation", "Gestion", "Motifs"]}
+        >
           <AFaire langue={locale} />
         </TextesDePage>
       </main>

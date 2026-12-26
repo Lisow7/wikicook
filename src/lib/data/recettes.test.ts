@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@sentry/nextjs", () => ({ captureException: () => undefined }));
-const { ficheDeLaBase, fichesDeLaBase, fichesDuDepot } = await import("./recettes");
+const { ficheDeLaBase, fichesDeLaBase, fichesDuDepot, fichesOriginales, retireeParAdresse } =
+  await import("./recettes");
 
 // Une version lue en base passe par le même schéma que les fichiers (jalon 5).
 const dal = fichesDuDepot().find((f) => f.slug === "dal-tadka")!;
@@ -97,5 +98,33 @@ describe("les fiches lues par lots", () => {
   it("un lot en panne : les fichiers du dépôt servent, jamais une partie des fiches", async () => {
     base(2);
     expect(await fichesDeLaBase()).toBeNull();
+  });
+
+  it("une recette retirée quitte les listes, même si son fichier est encore là", async () => {
+    vi.stubEnv("SUPABASE_URL", "http://base.test");
+    vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", "cle");
+    vi.stubGlobal("fetch", (adresse: string) =>
+      Promise.resolve(
+        adresse.includes("recettes_retirees")
+          ? new Response(
+              JSON.stringify([
+                {
+                  region: "asie-du-sud",
+                  slug: "dal-tadka",
+                  titre: "Dal tadka",
+                  motif: "copie",
+                  le: "2027-01-14T10:00:00Z",
+                },
+                { region: "asie-du-sud", slug: "autre", motif: "inconnu" },
+              ]),
+            )
+          : new Response("", { status: 500 }),
+      ),
+    );
+    const slugs = (await fichesOriginales()).map((f) => f.slug);
+    expect(slugs).not.toContain("dal-tadka");
+    expect(slugs.length).toBe(toutes.length - 1);
+    expect((await retireeParAdresse("fr", "asie-du-sud", "dal-tadka"))?.motif).toBe("copie");
+    expect(await retireeParAdresse("fr", "asie-du-sud", "autre")).toBeNull();
   });
 });

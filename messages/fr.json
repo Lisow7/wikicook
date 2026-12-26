@@ -57,7 +57,10 @@
     "retour": "Retour :",
     "cuisiner": "Cuisiner",
     "fiches": "{n, plural, =0 {aucune recette} one {# recette} other {# recettes}}",
-    "recettes": "Recettes"
+    "recettes": "Recettes",
+    "annonce": "Annonce",
+    "lireAnnonce": "Lire",
+    "fermerAnnonce": "Fermer l’annonce"
   },
   "Introuvable": {
     "aide": "Aide",
@@ -197,7 +200,18 @@
     "modifierAide": "avec compte",
     "historiqueAide": "qui a changé quoi",
     "nbSources": "{n, plural, one {# source} other {# sources}}, niveau {niveaux}",
-    "memeQuantite": "même quantité"
+    "memeQuantite": "même quantité",
+    "retiree": {
+      "titre": "Cette recette n’est plus en ligne.",
+      "motif": "Motif : {motif}.",
+      "le": "Retirée le {date}.",
+      "chercher": "Chercher une autre recette",
+      "voisines": "Dans la même région",
+      "erreur": "Vous pensez que c’est une erreur ?"
+    },
+    "pauseTitre": "Les contributions sont en pause.",
+    "pauseTexte": "Une erreur dans cette recette ? Vous pouvez toujours la signaler.",
+    "toutRelire": "En ce moment, chaque modification est relue avant de paraître."
   },
   "Etiquettes": {
     "contient": "Contient",
@@ -928,8 +942,9 @@
       "enregistrer": "Enregistrer",
       "erreurs": {
         "pseudo": "Écrivez un nom de 1 à 40 caractères.",
-        "reserve": "Ce nom est réservé à l’équipe du site. Choisissez-en un autre.",
-        "trop": "Vous avez changé de nom plusieurs fois aujourd’hui. Réessayez demain."
+        "reserve": "Ce nom est réservé à l’équipe du site, ou a été refusé. Choisissez-en un autre.",
+        "trop": "Vous avez changé de nom plusieurs fois aujourd’hui. Réessayez demain.",
+        "suspendu": "Votre compte est suspendu : vous pourrez changer de nom ensuite."
       }
     },
     "Adresse": {
@@ -1016,6 +1031,10 @@
       "finMerci": "Merci d’avoir cuisiné avec nous.",
       "finAppareil": "Le carnet de cet appareil est resté ici. Le site marche toujours sans compte.",
       "finVide": "Cet appareil ne garde plus rien. Le site marche toujours sans compte."
+    },
+    "nomChange": {
+      "titre": "Votre nom a été changé.",
+      "texte": "L’ancien ne respectait pas les règles de la communauté. Choisissez-en un autre."
     }
   },
   "Lisible": {
@@ -1174,7 +1193,8 @@
       "allergene": "L’allergène ou le régime est faux",
       "remplacement": "Le remplacement ne marche pas",
       "source": "J’ai une source à proposer"
-    }
+    },
+    "suspendu": "Votre compte ne peut plus contribuer. La raison est dans « Ma participation »."
   },
   "Participation": {
     "titre": "Ma participation",
@@ -1209,7 +1229,8 @@
       "sources": "sources",
       "photo": "photo",
       "page": "page",
-      "autre": "autre"
+      "autre": "autre",
+      "mot": "lexique"
     },
     "relecture": "À faire",
     "contributionsStatuts": {
@@ -1242,7 +1263,28 @@
       "refused": "Écartée"
     },
     "voirRecette": "Voir la recette",
-    "voirArdoise": "Voir l’ardoise"
+    "voirArdoise": "Voir l’ardoise",
+    "mesures": {
+      "suspension": "Vous ne pouvez plus contribuer {fin}",
+      "suspensionSansFin": "Vous ne pouvez plus contribuer",
+      "suspensionPassee": "Compte suspendu",
+      "warning": "Un avertissement",
+      "rename": "Votre nom a été changé",
+      "renameTexte": "L’ancien ne respectait pas les règles de la communauté. Vous pouvez en choisir un autre dans « Mon compte ».",
+      "hidden": "Votre version {numero} de « {titre} » est masquée",
+      "withdrawn": "« {titre} » n’est plus en ligne",
+      "motif": "Motif : {motif}.",
+      "reste": "Vous pouvez toujours lire, cuisiner et garder votre carnet.",
+      "compris": "J’ai compris",
+      "repondre": "Répondre",
+      "pourquoi": "Pourquoi est-ce une erreur ?",
+      "votreReponse": "Votre réponse",
+      "jusquAu": "Vous pouvez contester jusqu’au {date}.",
+      "levee": "Annulée le {date}",
+      "finie": "Finie le {date}",
+      "passees": "{n, plural, one {# décision passée} other {# décisions passées}}",
+      "panne": "Pas enregistré : le serveur ne répond pas. Réessayez dans un moment."
+    }
   },
   "Modifier": {
     "titre": "Modifier",
@@ -1397,7 +1439,8 @@
       "cuisson": "la cuisson",
       "dosage": "une dose de sel, d’alcool ou de piment",
       "fiche_sensible": "une recette sensible",
-      "nouveau_compte": "un compte de moins de 7 jours"
+      "nouveau_compte": "un compte de moins de 7 jours",
+      "tout_relire": "tout est relu en ce moment"
     },
     "alertes": {
       "allergene_retire": "Allergène retiré : {detail}. Ce changement sera relu avant d’être publié.",
@@ -1424,7 +1467,20 @@
     },
     "envoyerEssai": "Envoyer l’essai",
     "essaiSuite": "Envoyer l’essai…",
-    "email": "Continuer avec un e-mail"
+    "email": "Continuer avec un e-mail",
+    "ferme": {
+      "pause": "Les contributions sont en pause.",
+      "pauseGarde": "Votre texte est gardé sur cet appareil. Vous pourrez l’envoyer dès la réouverture.",
+      "pauseTexte": "Vous pourrez proposer une modification dès la réouverture.",
+      "suspendu": "Votre compte ne peut plus contribuer.",
+      "suspenduFin": "Il pourra de nouveau contribuer après le {date}. La raison est dans « Ma participation ».",
+      "suspenduTexte": "La raison est dans « Ma participation ».",
+      "votre": "Votre modification",
+      "pasEnvoyee": "pas envoyée",
+      "risque": "Un risque pour la santé ?",
+      "risqueTexte": "Les signalements restent ouverts.",
+      "signaler": "Signaler une erreur"
+    }
   },
   "Relecture": {
     "titre": "À faire",
@@ -1491,7 +1547,9 @@
       "etape": "une étape pas claire",
       "nom": "une erreur de nom ou de traduction",
       "source": "un problème de source",
-      "autre": "une erreur"
+      "autre": "une erreur",
+      "definition": "une définition fausse",
+      "remplacement": "un remplacement qui ne marche pas"
     },
     "illicites": {
       "copie": "un texte ou une photo copiés",
@@ -1671,7 +1729,17 @@
       "jeLEcris": "Je l’écris",
       "retirer": "Retirer",
       "retirerNom": "Retirer « {nom} »"
-    }
+    },
+    "gestion": "Gestion",
+    "agir": "Agir",
+    "voirCompte": "Voir le compte de {auteur}",
+    "signaleMot": "On vous signale {quoi} dans le mot « {titre} ».",
+    "contesteMot": "On conteste votre refus : {quoi} dans le mot « {titre} ».",
+    "lexique": "lexique",
+    "motAllergenes": "{n, plural, =0 {Aucune recette n’utilise ce mot.} one {Ce mot sert à calculer les allergènes de <b># recette</b>.} other {Ce mot sert à calculer les allergènes de <b># recettes</b>.}}",
+    "aCorrigerMot": "À corriger",
+    "voirMot": "Voir le mot",
+    "corrigeReponseMot": "Merci ! Le mot est corrigé."
   },
   "Decider": {
     "annuler": "Annuler",
@@ -1709,7 +1777,8 @@
       "essai": "Annuler un essai",
       "erreur": "Erreur dans la version actuelle",
       "spam": "Spam ou vandalisme"
-    }
+    },
+    "texteVide": "Écrivez quelques mots (3 caractères au moins)."
   },
   "Historique": {
     "titre": "Historique",
@@ -1740,7 +1809,9 @@
     "restaure": "C’est restauré. La recette est mise à jour dans quelques secondes.",
     "voirFiche": "Voir la recette",
     "restaurerUne": "Restaurer une ancienne version",
-    "uneSeule": "Une seule version pour l’instant."
+    "uneSeule": "Une seule version pour l’instant.",
+    "masquee": "Masquée par un relecteur. Motif : {motif}.",
+    "agir": "Agir sur la v{numero}"
   },
   "Noter": {
     "titre": "Alors, ce plat ?",
@@ -1775,7 +1846,8 @@
     "trop": "Trop de notes aujourd’hui. Réessayez demain.",
     "robot": "Vérification anti-robot ratée. Réessayez dans un moment.",
     "indisponible": "Pas envoyé : le serveur ne répond pas. Réessayez.",
-    "antiRobot": "Vérification anti-robot"
+    "antiRobot": "Vérification anti-robot",
+    "suspendu": "Votre compte ne peut plus contribuer. La raison est dans « Ma participation »."
   },
   "Aide": {
     "titre": "Aide",
@@ -1931,7 +2003,9 @@
       "format": "Vérifiez le nom du plat.",
       "introuvable": "Cette demande n’est plus à l’ardoise. Rechargez la page.",
       "indisponible": "Le serveur ne répond pas. Réessayez dans un moment.",
-      "horsLigne": "Pas de réseau. Réessayez quand la connexion revient."
+      "horsLigne": "Pas de réseau. Réessayez quand la connexion revient.",
+      "pause": "Les demandes sont en pause. Réessayez dans quelques jours.",
+      "suspendu": "Votre compte ne peut plus contribuer. La raison est dans « Ma participation »."
     },
     "appelTitre": "Votre plat n’y est pas ?",
     "appelTexte": "Demandez-le. Les plus demandés sont écrits en premier.",
@@ -2047,5 +2121,316 @@
     "horsLigneTexte": "Cette page n’est pas encore sur votre appareil. Votre carnet, lui, s’ouvre sans connexion.",
     "carnet": "Ouvrir mon carnet",
     "etape": "étape {n}"
+  },
+  "Motifs": {
+    "donnees": "données personnelles",
+    "copie": "texte ou photo copiés",
+    "sante": "dangereux pour la santé",
+    "haine": "haine ou insultes",
+    "publicite": "publicité",
+    "insultes": "insultes ou haine",
+    "degradations": "dégradations répétées",
+    "signalements": "signalements abusifs"
+  },
+  "Gestion": {
+    "titre": "Gestion",
+    "retour": "À faire",
+    "retourGestion": "‹ Gestion",
+    "retourComptes": "‹ Comptes",
+    "retourCompte": "‹ Retour au compte",
+    "chargement": "Chargement…",
+    "panneTitre": "La gestion ne se charge pas.",
+    "panneTexte": "Vos décisions déjà prises sont enregistrées.",
+    "reessayer": "Réessayer",
+    "role": "Cet espace est réservé à l’administrateur.",
+    "connexion": "La gestion demande un compte administrateur.",
+    "introuvable": "Ce compte n’existe plus.",
+    "enAttente": "Votre décision part dans quelques secondes.",
+    "echecs": {
+      "reseau": "Pas enregistré : pas de réseau. Rien n’a changé sur le site.",
+      "serveur": "Pas enregistré : le serveur ne répond pas. Rien n’a changé sur le site.",
+      "traitee": "C’est déjà fait, ou ce contenu n’existe plus.",
+      "impossible": "Pas enregistré : ce geste n’est pas possible ici. Un administrateur ne se vise pas, et la seule version d’une recette ne se masque pas.",
+      "format": "Pas enregistré : ce nom ou ce texte n’est pas accepté.",
+      "role": "Pas enregistré : réservé à l’administrateur.",
+      "connexion": "Pas enregistré : votre session a expiré. Reconnectez-vous."
+    },
+    "menu": {
+      "contributions": "Contributions",
+      "annonce": "Annonce sur le site",
+      "comptes": "Comptes",
+      "retires": "Contenus retirés",
+      "journal": "Journal"
+    },
+    "annonceEtat": {
+      "oui": "Affichée jusqu’au {date}",
+      "non": "Aucune"
+    },
+    "suspendus": "{n, plural, =0 {Aucun suspendu} one {# suspendu} other {# suspendus}}",
+    "retiresNombre": "{recettes, plural, =0 {} one {# recette} other {# recettes}}{deux, select, oui { · } other {}}{versions, plural, =0 {} one {# version} other {# versions}}",
+    "retiresAucun": "Aucun",
+    "journalAide": "Tout ce qui a été décidé, par qui et quand",
+    "etats": {
+      "open": {
+        "titre": "Ouvertes",
+        "texte": "Les petites corrections paraissent tout de suite. Les cuissons, doses et allergènes sont relus."
+      },
+      "review": {
+        "titre": "Tout relire",
+        "texte": "On peut encore proposer, mais rien ne paraît sans votre accord."
+      },
+      "paused": {
+        "titre": "En pause",
+        "texte": "Personne ne peut proposer. Les signalements restent ouverts."
+      }
+    },
+    "quiEcrit": "Qui peut écrire ?",
+    "immediat": "Le changement est immédiat, sur tout le site.",
+    "etatChange": "Contributions : {etat}.",
+    "annonce": {
+      "titre": "Un message en haut du site",
+      "fr": "En français",
+      "en": "En anglais",
+      "lien": "Lien (facultatif)",
+      "lienAide": "L’adresse d’une page du site, par exemple /conditions.",
+      "fin": "L’enlever tout seul après le",
+      "enlever": "Enlever",
+      "afficher": "Afficher l’annonce",
+      "maj": "Mettre à jour",
+      "affichee": "Annonce affichée.",
+      "enlevee": "Annonce enlevée.",
+      "erreurs": {
+        "texte": "Écrivez l’annonce dans les deux langues (3 caractères au moins).",
+        "lien": "Cette page n’existe pas sur le site.",
+        "fin": "Choisissez un jour à venir, dans l’année."
+      }
+    },
+    "comptes": {
+      "chercher": "Chercher un nom",
+      "suspendus": "Suspendus",
+      "avertis": "Avertis récemment",
+      "trouves": "Trouvés",
+      "aucun": "Aucun compte ne porte ce nom.",
+      "personne": "Aucun compte suspendu ni averti.",
+      "avertiLe": "averti le {date}",
+      "creeLe": "compte créé le {date}"
+    },
+    "fin": {
+      "jusque": "jusqu’au {date}",
+      "sans": "sans date de fin"
+    },
+    "compte": {
+      "resume": "compte créé le {date} · {n, plural, =0 {aucune modification} one {# modification} other {# modifications}}{refusees, plural, =0 {} one {, dont # refusée} other {, dont # refusées}}",
+      "roles": {
+        "member": "",
+        "reviewer": "Relecteur",
+        "admin": "Administrateur"
+      },
+      "suspendu": "Suspendu {fin}",
+      "motif": "Motif : {motif}.",
+      "lever": "Lever la suspension",
+      "passe": "Ce qui s’est passé",
+      "rien": "Rien à signaler.",
+      "tout": "Voir tout ce que ce compte a écrit",
+      "avertir": "Avertir",
+      "suspendre": "Suspendre",
+      "nom": "Changer un nom insultant",
+      "premier": "Premier écart : commencez par un avertissement, sauf cas grave.",
+      "admin": "C’est un compte administrateur : rien à faire ici.",
+      "refusees": "{n, plural, one {# modification refusée} other {# modifications refusées}}",
+      "entre": "du {de} au {a}",
+      "leJour": "le {de}",
+      "lu": "message lu",
+      "pasLu": "pas encore lu",
+      "levee": "levée le {date}",
+      "mesures": {
+        "warning": "Averti",
+        "suspension": "Suspendu : {motif}",
+        "rename": "Nom changé",
+        "hidden": "{titre}, version {numero} masquée : {motif}",
+        "withdrawn": "{titre} retirée : {motif}"
+      }
+    },
+    "suspendre": {
+      "titre": "Suspendre {nom}",
+      "pourquoi": "Pourquoi",
+      "duree": "Combien de temps",
+      "message": "Le message envoyé",
+      "canal": "e-mail et site",
+      "motifs": {
+        "publicite": "Publicité ou spam",
+        "insultes": "Insultes ou haine",
+        "degradations": "Dégradations répétées",
+        "signalements": "Signalements abusifs"
+      },
+      "durees": {
+        "7": "7 jours",
+        "30": "30 jours",
+        "0": "Sans limite"
+      },
+      "boutons": {
+        "7": "Suspendre 7 jours",
+        "30": "Suspendre 30 jours",
+        "0": "Suspendre sans limite"
+      },
+      "retirer": "{n, plural, one {Retirer aussi sa proposition en attente} other {Retirer aussi ses # propositions en attente}}",
+      "langue": "La lettre part dans la langue de la personne."
+    },
+    "avertir": {
+      "titre": "Avertir {nom}",
+      "aide": "La personne reçoit ce message. Rien n’est bloqué.",
+      "champ": "Message",
+      "envoyer": "Envoyer",
+      "trou": "Remplacez […] par ce qui s’est passé.",
+      "vide": "Écrivez le message (3 caractères au moins)."
+    },
+    "renommer": {
+      "titre": "Changer le nom",
+      "aide": "« {nom} » sera remplacé partout, même dans l’Historique. La personne est prévenue et pourra en choisir un autre.",
+      "champ": "Nouveau nom",
+      "envoyer": "Changer le nom",
+      "vide": "Écrivez un autre nom (40 caractères au plus)."
+    },
+    "ecrits": {
+      "titre": "Ce que {nom} a écrit",
+      "vide": "Ce compte n’a encore rien écrit.",
+      "genres": {
+        "version": "version {numero}",
+        "proposition": "proposition",
+        "signalement": "signalement",
+        "demande": "recette demandée"
+      },
+      "statuts": {
+        "en_ligne": "en ligne",
+        "ancienne": "ancienne",
+        "masquee": "masquée",
+        "pending": "en attente",
+        "asked": "question posée",
+        "published": "publiée",
+        "refused": "refusée",
+        "withdrawn": "retirée",
+        "received": "reçu",
+        "in_progress": "pris en charge",
+        "fixed": "réglé",
+        "listed": "à l’ardoise",
+        "writing": "en cours d’écriture"
+      },
+      "agir": "Agir"
+    },
+    "agir": {
+      "titre": "Agir",
+      "masquer": "Masquer cette version",
+      "masquerTexte": "La version d’avant revient en ligne.",
+      "masquerAncienne": "Elle ne s’ouvre plus dans l’Historique.",
+      "seule": "C’est la seule version : pour la cacher, retirez la recette.",
+      "dejaMasquee": "Cette version est déjà masquée.",
+      "retirer": "Retirer toute la recette",
+      "retirerTexte": "Elle quitte les listes et la recherche.",
+      "retiree": "Cette recette est déjà retirée.",
+      "compte": "Agir sur le compte de {nom}",
+      "compteTexte": "Avertir, changer le nom ou suspendre.",
+      "masquerParce": "Masquer la version {numero}, parce que…",
+      "retirerParce": "Retirer la recette, parce que…",
+      "masquerAide": "Le motif s’affiche dans l’Historique. L’auteur le reçoit et peut contester.",
+      "retirerAide": "Le motif s’affiche à la place de la recette. L’auteur le reçoit et peut contester.",
+      "panne": "Le contenu ne se charge pas.",
+      "absente": "Cette recette n’est pas encore dans la base : elle se retire dans le dépôt.",
+      "masquee": "Version {numero} masquée.",
+      "masqueeEnLigne": "Version {numero} masquée. Celle d’avant est en ligne.",
+      "recetteRetiree": "Recette retirée.",
+      "fermer": "Retour"
+    },
+    "retraits": {
+      "donnees": {
+        "titre": "Données personnelles",
+        "texte": "Un nom, un numéro ou une adresse."
+      },
+      "copie": {
+        "titre": "Texte ou photo copiés",
+        "texte": "Le contenu vient d’ailleurs, sans autorisation."
+      },
+      "sante": {
+        "titre": "Dangereux pour la santé",
+        "texte": "La recette peut rendre malade."
+      },
+      "haine": {
+        "titre": "Haine ou insultes"
+      },
+      "publicite": {
+        "titre": "Publicité"
+      }
+    },
+    "retires": {
+      "rien": "Rien n’est retiré.",
+      "rienTexte": "Les recettes retirées et les versions masquées apparaîtront ici.",
+      "version": "{titre}, version {numero}",
+      "remettre": "Remettre",
+      "remettreNom": "Remettre {nom}",
+      "recetteRemise": "Recette remise en ligne.",
+      "versionRemise": "Version {numero} de nouveau visible."
+    },
+    "faits": {
+      "suspendu": "{nom} : compte suspendu.",
+      "leve": "Suspension levée.",
+      "averti": "Avertissement envoyé.",
+      "renomme": "Nom changé partout."
+    },
+    "journal": {
+      "rien": "Aucune décision pour l’instant.",
+      "suite": "Voir les plus anciennes",
+      "actions": {
+        "contributions": "Contributions : {etat}",
+        "annonce": "Annonce affichée",
+        "annonce_enlevee": "Annonce enlevée",
+        "compte_averti": "Avertissement",
+        "compte_suspendu": "Suspension",
+        "suspension_levee": "Suspension levée",
+        "compte_renomme": "Nom changé",
+        "version_masquee": "Version masquée",
+        "version_remise": "Version remise",
+        "recette_retiree": "Recette retirée",
+        "recette_remise": "Recette remise en ligne",
+        "recours_refuse": "Contestation : décision maintenue",
+        "recours_accepte": "Contestation : décision annulée",
+        "fiche_verifiee": "Recette vérifiée",
+        "version_restauree": "Version restaurée",
+        "proposition_validated": "Proposition acceptée",
+        "proposition_asked": "Question posée sur une proposition",
+        "proposition_refused": "Proposition refusée",
+        "proposition_withdrawn": "Proposition retirée",
+        "signalement_in_progress": "Signalement pris en charge",
+        "signalement_fixed": "Signalement réglé",
+        "signalement_refused": "Signalement classé",
+        "signalement_received": "Signalement rouvert",
+        "demande_listed": "Demande mise à l’ardoise",
+        "demande_writing": "Demande en cours d’écriture",
+        "demande_refused": "Demande écartée",
+        "demande_merged": "Demande regroupée",
+        "demande_published": "Demande publiée",
+        "role": "Rôle changé"
+      }
+    },
+    "recours": {
+      "warning": "{nom} répond à votre avertissement.",
+      "suspension": "{nom} conteste sa suspension.",
+      "rename": "{nom} conteste son changement de nom.",
+      "hidden": "{nom} conteste : sa version {numero} de « {titre} » est masquée.",
+      "withdrawn": "{nom} conteste le retrait de « {titre} ».",
+      "maintenir": "Maintenir",
+      "annuler": {
+        "warning": "Retirer l’avertissement",
+        "suspension": "Lever la suspension",
+        "rename": "Rendre l’ancien nom",
+        "hidden": "Rendre visible",
+        "withdrawn": "Remettre en ligne"
+      },
+      "parce": "Maintenir, parce que…",
+      "aide": "La personne lit ce message. Cette seconde décision est définitive.",
+      "reponse": "Votre réponse",
+      "maintenue": "Décision maintenue.",
+      "annulee": "Décision annulée.",
+      "voir": "Voir le compte de {nom}",
+      "ancienNom": "ancien nom : {nom}"
+    }
   }
 }

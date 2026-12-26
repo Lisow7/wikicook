@@ -9,7 +9,9 @@ import {
   type FicheJson,
   type Json,
 } from "@/lib/domain/edition";
+import type { MotifRetrait } from "@/lib/domain/gestion";
 import styles from "../../../modifier/[region]/[slug]/editeur.module.css";
+import { Agir } from "../../../relecture/Agir";
 import { Annonce } from "../../../relecture/Annonce";
 import { Restaurer } from "../../../relecture/Restaurer";
 import { useDecisions, type Decision } from "../../../relecture/useDecisions";
@@ -28,6 +30,8 @@ interface Ligne {
   verifiee: boolean;
   courante: boolean;
   statut: string | null;
+  /** Le motif, si un administrateur a masqué cette version : son contenu ne s'ouvre plus. */
+  masquee?: MotifRetrait | null;
 }
 
 type Ecran =
@@ -64,18 +68,31 @@ async function lireVersion(id: string): Promise<FicheJson> {
 }
 
 export function Historique(props: Props) {
-  // Compte les restaurations parties : chacune fait relire les versions, en silence.
+  // Compte les décisions parties (restaurer, masquer, retirer) : chacune fait relire les versions, en silence.
   const [restaurees, setRestaurees] = useState(0);
+  const t = useTranslations("Historique");
+  const [annonce, setAnnonce] = useState<string | null>(null);
+  const derniere = useRef<Decision | null>(null);
   const decisions = useDecisions(
     useCallback(async () => {
       setRestaurees((n) => n + 1);
+      const d = derniere.current;
+      setAnnonce(d?.id.startsWith("restaurer:") ? t("restaure") : (d?.texte ?? null));
       return true;
-    }, []),
+    }, [t]),
   );
   const zone = useRef<HTMLDivElement>(null);
   return (
     <div ref={zone}>
-      <Ecrans {...props} restaurees={restaurees} decider={decisions.decider} />
+      <Ecrans
+        {...props}
+        restaurees={restaurees}
+        faite={annonce}
+        decider={(d) => {
+          derniere.current = d;
+          decisions.decider(d);
+        }}
+      />
       <Annonce
         decisions={decisions}
         rendre={() => zone.current?.querySelector<HTMLElement>("h2[tabindex]")?.focus()}
@@ -88,13 +105,17 @@ function Ecrans({
   langue,
   fiche,
   restaurees,
+  faite,
   decider,
-}: Props & { restaurees: number; decider: (d: Decision) => void }) {
+}: Props & { restaurees: number; faite: string | null; decider: (d: Decision) => void }) {
   const t = useTranslations("Historique");
   const tm = useTranslations("Modifier");
+  const tmo = useTranslations("Motifs");
   const [ecran, setEcran] = useState<Ecran>({ e: "chargement" });
   const [lignes, setLignes] = useState<Ligne[]>([]);
   const [relecteur, setRelecteur] = useState(false);
+  const [admin, setAdmin] = useState(false);
+  const [agir, setAgir] = useState<string | null>(null);
   const [choisie, setChoisie] = useState<string | null>(null);
   const titre = useRef<HTMLHeadingElement>(null);
   const date = new Intl.DateTimeFormat(langue, { day: "numeric", month: "short", year: "numeric" });
@@ -109,9 +130,14 @@ function Ecrans({
         });
         if (r.status === 404) return setEcran({ e: "erreur", quoi: "introuvable" });
         if (!r.ok) throw new Error(String(r.status));
-        const lu = (await r.json()) as { relecteur: boolean; lignes: Ligne[] };
+        const lu = (await r.json()) as {
+          relecteur: boolean;
+          admin?: boolean;
+          lignes: Ligne[];
+        };
         setLignes(lu.lignes);
         setRelecteur(lu.relecteur);
+        setAdmin(Boolean(lu.admin));
         if (!silence) setEcran({ e: "liste" });
       } catch {
         if (!silence) setEcran({ e: "erreur", quoi: "indisponible" });
@@ -277,7 +303,11 @@ function Ecrans({
 
   // ——— La liste (E1) ———
   const choix = versions.find((v) => v.id === choisie) ?? null;
-  const precedente = choix ? versions.find((v) => v.numero === (choix.numero ?? 0) - 1) : undefined;
+  // La plus récente avant elle qui se lit encore : les versions vont de la dernière à la première.
+  const precedente = choix
+    ? versions.find((v) => !v.masquee && (v.numero ?? 0) < (choix.numero ?? 0))
+    : undefined;
+  const lisibles = versions.filter((v) => !v.masquee);
   return (
     <div>
       <p className={styles.meta}>
@@ -291,12 +321,12 @@ function Ecrans({
         {t("versions")}
       </h2>
       <p className={styles.sous}>{t("intro")}</p>
-      {restaurees > 0 ? (
+      {restaurees > 0 && faite ? (
         <p className={styles.info} role="status">
-          {t("restaure")}
+          {faite}
         </p>
       ) : null}
-      {relecteur && versions.length > 1 ? (
+      {relecteur && lisibles.length > 1 ? (
         <button
           type="button"
           className={styles.contour}
@@ -319,29 +349,41 @@ function Ecrans({
             <p className={h.texte}>{t("propositionTexte")}</p>
           </li>
         ))}
-        {versions.map((v) => (
-          <li key={v.id}>
-            <label className={h.choix}>
-              <input
-                type="radio"
-                name="version"
-                checked={choisie === v.id}
-                onChange={() => setChoisie(v.id)}
-              />
-              <span className={h.entete}>
+        {versions.map((v) =>
+          v.masquee ? (
+            <li key={v.id} className={h.masquee}>
+              <p className={h.entete}>
                 <span>
                   <strong>{t("version", { numero: v.numero ?? 0 })}</strong>{" "}
                   {date.format(new Date(v.cree_le))} · {auteur(v)}
                 </span>
-                <span className={h.etiquette} data-etat={v.verifiee ? "verifiee" : "publiee"}>
-                  {v.verifiee ? t("verifiee") : t("publiee")}
+              </p>
+              <p className={h.texte}>{t("masquee", { motif: tmo(v.masquee) })}</p>
+            </li>
+          ) : (
+            <li key={v.id}>
+              <label className={h.choix}>
+                <input
+                  type="radio"
+                  name="version"
+                  checked={choisie === v.id}
+                  onChange={() => setChoisie(v.id)}
+                />
+                <span className={h.entete}>
+                  <span>
+                    <strong>{t("version", { numero: v.numero ?? 0 })}</strong>{" "}
+                    {date.format(new Date(v.cree_le))} · {auteur(v)}
+                  </span>
+                  <span className={h.etiquette} data-etat={v.verifiee ? "verifiee" : "publiee"}>
+                    {v.verifiee ? t("verifiee") : t("publiee")}
+                  </span>
                 </span>
-              </span>
-              <span className={h.texte}>{v.motif}</span>
-              {v.courante ? <small className={h.actuelle}>{t("actuelle")}</small> : null}
-            </label>
-          </li>
-        ))}
+                <span className={h.texte}>{v.motif}</span>
+                {v.courante ? <small className={h.actuelle}>{t("actuelle")}</small> : null}
+              </label>
+            </li>
+          ),
+        )}
       </ul>
       {choix ? (
         <div className={styles.pile}>
@@ -363,10 +405,24 @@ function Ecrans({
               {t("comparerPrecedente")}
             </button>
           ) : null}
+          {admin ? (
+            <button type="button" className={styles.contour} onClick={() => setAgir(choix.id)}>
+              {t("agir", { numero: choix.numero ?? 0 })}
+            </button>
+          ) : null}
         </div>
-      ) : (
-        <p className={styles.aide}>{t(versions.length > 1 ? "choisir" : "uneSeule")}</p>
-      )}
+      ) : versions.length === 1 || lisibles.length > 1 ? (
+        <p className={styles.aide}>{t(lisibles.length > 1 ? "choisir" : "uneSeule")}</p>
+      ) : null}
+      {agir ? (
+        <Agir
+          langue={langue}
+          fiche={{ region: fiche.id.split("/")[0]!, slug: fiche.id.split("/")[1]! }}
+          version={agir}
+          decider={decider}
+          fermer={() => setAgir(null)}
+        />
+      ) : null}
     </div>
   );
 }

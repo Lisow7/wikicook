@@ -35,7 +35,7 @@ interface Props {
 }
 
 type Ecran = "choix" | "error" | "illegal" | "envoye" | "echec";
-type Echec = "trop" | "robot" | "indisponible" | "horsLigne" | "format";
+type Echec = "trop" | "robot" | "suspendu" | "indisponible" | "horsLigne" | "format";
 
 interface Brouillon {
   fiche: string | null;
@@ -304,7 +304,10 @@ export function Signaler({
         ? navigator.onLine
           ? "indisponible"
           : "horsLigne"
-        : lu.erreur === "trop" || lu.erreur === "robot" || lu.erreur === "format"
+        : lu.erreur === "trop" ||
+            lu.erreur === "robot" ||
+            lu.erreur === "suspendu" ||
+            lu.erreur === "format"
           ? lu.erreur
           : "indisponible",
     );

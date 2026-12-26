@@ -35,6 +35,7 @@ const TRACES = {
       <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
     </>
   ),
+  croix: <path d="M6 6l12 12M18 6L6 18" />,
   chevron: <path d="m6 9 6 6 6-6" />,
   crayon: <path d="M4 20h4L19 9l-4-4L4 16z" />,
   reglages: (

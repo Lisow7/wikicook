@@ -124,6 +124,8 @@ async function serveur(page: Page, boite: Record<string, unknown>) {
       total: 20,
       directes: [],
       demandes: [],
+      mesures: [],
+      admin: false,
       ...boite,
     }),
   );
@@ -634,6 +636,8 @@ test("tout est fait, et la panne se rattrape", async ({ page }) => {
           total: 20,
           directes: [],
           demandes: [],
+          mesures: [],
+          admin: false,
         }),
   );
   await page.goto(RELECTURE);

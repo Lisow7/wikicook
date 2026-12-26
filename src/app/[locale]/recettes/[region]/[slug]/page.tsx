@@ -13,12 +13,16 @@ import { entreeDe } from "@/lib/contenu/schema";
 import { ingredientsCourses } from "@/lib/data/courses";
 import { entreeParSlug } from "@/lib/data/lexique";
 import { photoDe } from "@/lib/data/photos";
+import { etatDuSite } from "@/lib/data/site";
 import {
   estTraduite,
   ficheParAdresse,
   fichesEnAlerte,
   notesPubliques,
   fichesOriginales,
+  recettesRetirees,
+  retireeParAdresse,
+  type RecetteRetiree,
 } from "@/lib/data/recettes";
 import {
   adresseAbsolue,
@@ -47,6 +51,7 @@ import { Astuces } from "./Astuces";
 import { CorpsRecette, type LiensLexique } from "./CorpsRecette";
 import { PourMaTable } from "./PourMaTable";
 import { Reprendre } from "./Reprendre";
+import { Retiree } from "./Retiree";
 import { Vivante } from "./Vivante";
 import styles from "./page.module.css";
 import actions from "./ActionsFiche.module.css";
@@ -63,18 +68,27 @@ export async function generateStaticParams({
   params: { locale: string; region?: string };
 }) {
   const langue = params.locale as Locale;
-  return (await fichesOriginales()).flatMap((f) => {
+  // Une recette retirée garde son adresse : la page y dit pourquoi.
+  return [...(await fichesOriginales()), ...(await recettesRetirees())].flatMap((f) => {
     const region = regionParId(f.region);
     if (!region || (params.region && params.region !== region[langue].slug)) return [];
     return [{ region: region[langue].slug, slug: f.slug }];
   });
 }
 
-async function trouver(params: Params): Promise<{ locale: Locale; fiche: Fiche }> {
-  if (!hasLocale(routing.locales, params.locale)) notFound();
-  const fiche = await ficheParAdresse(params.locale, params.region, params.slug);
-  if (!fiche) notFound();
-  return { locale: params.locale, fiche };
+async function trouver(
+  params: Params,
+): Promise<
+  | { locale: Locale; fiche: Fiche; retiree?: undefined }
+  | { locale: Locale; fiche?: undefined; retiree: RecetteRetiree }
+> {
+  const { locale, region, slug } = params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const fiche = await ficheParAdresse(locale, region, slug);
+  if (fiche) return { locale, fiche };
+  const retiree = await retireeParAdresse(locale, region, slug);
+  if (!retiree) notFound();
+  return { locale, retiree };
 }
 
 /** Lien d'une fiche dans une langue (le slug de la région est traduit). */
@@ -155,7 +169,15 @@ function Icone({ children }: { children: React.ReactNode }) {
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const { fiche } = await trouver(await params);
+  const { locale, fiche, retiree } = await trouver(await params);
+  if (retiree) {
+    const t = await getTranslations({ locale, namespace: "Recette" });
+    return {
+      title: retiree.titre,
+      description: t("retiree.titre"),
+      robots: { index: false, follow: true },
+    };
+  }
   const reference = adresseAbsolue(hrefFiche(fiche), fiche.langue);
   // Dans la langue du texte : une fiche pas encore traduite se présente en français partout.
   const t = await getTranslations({ locale: fiche.langue, namespace: "Moteurs.recette" });
@@ -185,12 +207,17 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 export default async function PageRecette({ params }: { params: Promise<Params> }) {
-  const { locale, fiche } = await trouver(await params);
+  const { locale, fiche, retiree } = await trouver(await params);
   setRequestLocale(locale);
+  if (retiree) {
+    return <Retiree retiree={retiree} region={regionParId(retiree.region)!} locale={locale} />;
+  }
   const t = await getTranslations("Recette");
   const region = regionParId(fiche.region);
   if (!region) notFound();
   const alerteAllergene = (await fichesEnAlerte()).has(`${fiche.region}/${fiche.slug}`);
+  const { contributions } = await etatDuSite();
+  const enPause = contributions === "paused";
   const note = (await notesPubliques()).get(`${fiche.region}/${fiche.slug}`);
 
   const entete = (
@@ -470,13 +497,17 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
               astuces={<Astuces fiche={fiche} />}
             />
 
-            {/* Là où l'on arrive après avoir lu ou cuisiné ; le menu « Plus » les garde aussi. */}
+            {/* Là où l'on arrive après avoir lu ou cuisiné ; le menu « Plus » les garde aussi. En pause
+                (« Gestion »), il ne reste que « Signaler ». */}
             <section className={styles.erreur} aria-labelledby="titre-erreur">
-              <h2 id="titre-erreur">{t("erreurTitre")}</h2>
-              <p>{t("erreurTexte")}</p>
+              <h2 id="titre-erreur">{t(enPause ? "pauseTitre" : "erreurTitre")}</h2>
+              <p>{t(enPause ? "pauseTexte" : "erreurTexte")}</p>
+              {contributions === "review" ? <p>{t("toutRelire")}</p> : null}
               <div>
                 <a href={adresse("/signaler/[region]/[slug]")}>{t("signaler")}</a>
-                <a href={adresse("/modifier/[region]/[slug]")}>{t("modifier")}</a>
+                {enPause ? null : (
+                  <a href={adresse("/modifier/[region]/[slug]")}>{t("modifier")}</a>
+                )}
               </div>
             </section>
 

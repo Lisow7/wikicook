@@ -16,6 +16,20 @@
   padding: var(--e-3) 0;
 }
 
+.versions .masquee > p {
+  padding: 0;
+  color: var(--galet);
+}
+
+.versions .masquee {
+  padding: var(--e-3) 0;
+}
+
+.versions .masquee strong {
+  color: inherit;
+  text-decoration: line-through;
+}
+
 .choix {
   display: grid;
   gap: var(--e-1);

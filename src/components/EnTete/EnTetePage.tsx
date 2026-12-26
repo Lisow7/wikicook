@@ -20,6 +20,7 @@ export function EnTetePage({
   actif,
   tache,
   colonne,
+  droite,
 }: {
   retour: Retour;
   libelleRetour: string;
@@ -34,6 +35,8 @@ export function EnTetePage({
    * ou au-dessus de la liste (« file »).
    */
   colonne?: "sommaire" | "file";
+  /** Un lien à droite du titre. */
+  droite?: ReactNode;
 }) {
   return (
     <>
@@ -58,7 +61,7 @@ export function EnTetePage({
           </Link>
         )}
         <h1 className={styles.titrePage}>{titre}</h1>
-        <span aria-hidden="true" />
+        {droite ? <div className={styles.droite}>{droite}</div> : <span aria-hidden="true" />}
       </header>
     </>
   );

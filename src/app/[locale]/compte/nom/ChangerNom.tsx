@@ -3,13 +3,11 @@
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { envoyer } from "@/lib/compte/client";
+import { changerNom, type ErreurNom } from "@/lib/compte/nomAffiche";
 import { annoncer } from "@/lib/compte/resume";
 import { useResume } from "@/lib/compte/useResume";
 import { SansCompte } from "../SansCompte";
 import styles from "../compte.module.css";
-
-type Erreur = "pseudo" | "reserve" | "trop" | "panne";
 
 export function ChangerNom() {
   const t = useTranslations("MonCompte");
@@ -17,7 +15,7 @@ export function ChangerNom() {
   const router = useRouter();
   const { etat, relire } = useResume();
   const [saisi, setSaisi] = useState<string | null>(null);
-  const [erreur, setErreur] = useState<Erreur | null>(null);
+  const [erreur, setErreur] = useState<ErreurNom | null>(null);
   const [envoi, setEnvoi] = useState(false);
 
   if (etat.etape !== "pret") return <SansCompte etape={etat.etape} relire={relire} />;
@@ -25,20 +23,17 @@ export function ChangerNom() {
 
   async function enregistrer(e: FormEvent) {
     e.preventDefault();
-    if (!nom.trim()) return setErreur("pseudo");
     setEnvoi(true);
     setErreur(null);
-    const r = await envoyer("/api/compte/nom", { nom });
-    if (r.statut === 200) {
+    const echec = await changerNom(nom);
+    if (!echec) {
       annoncer("nom");
       router.push("/compte");
       return;
     }
     setEnvoi(false);
-    if (r.statut === 401) return relire();
-    setErreur(
-      r.erreur === "pseudo" || r.erreur === "reserve" || r.erreur === "trop" ? r.erreur : "panne",
-    );
+    if (echec === "connexion") return relire();
+    setErreur(echec);
   }
 
   return (

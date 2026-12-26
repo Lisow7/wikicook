@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { envoyer } from "@/lib/compte/client";
 import styles from "./participation.module.css";
 
-/** Un refus : ce que la personne a répondu, ou le droit de répondre (une fois, pendant 6 mois). */
+/** Un refus, ou une décision de l'administrateur : ce que la personne a répondu, ou le droit de répondre (une fois, pendant 6 mois). */
 export interface Recours {
   id: string;
   texte: string | null;
@@ -17,9 +17,15 @@ type Erreur = "contesterVide" | "contesterFini" | "contesterTrop" | "contesterPa
 export function Contester({
   genre,
   recours,
+  libelle,
+  ouvert = true,
 }: {
-  genre: "proposition" | "signalement";
+  genre: "proposition" | "signalement" | "mesure";
   recours: Recours;
+  /** À la place de « Contester », quand un bouton a déjà dit ce mot. */
+  libelle?: string;
+  /** Replié : le formulaire attend un bouton, mais une contestation envoyée se montre. */
+  ouvert?: boolean;
 }) {
   const t = useTranslations("Participation");
   const id = useId();
@@ -50,7 +56,7 @@ export function Contester({
       </>
     );
   }
-  if (!recours.contestable) return null;
+  if (!recours.contestable || !ouvert) return null;
 
   async function contester() {
     const propre = texte.trim();
@@ -78,7 +84,7 @@ export function Contester({
         if (!envoi) void contester();
       }}
     >
-      <label htmlFor={id}>{t("contester")}</label>
+      <label htmlFor={id}>{libelle ?? t("contester")}</label>
       <textarea
         id={id}
         rows={2}

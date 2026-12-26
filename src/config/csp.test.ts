@@ -18,7 +18,14 @@ describe("CSP", () => {
   });
 
   it("reconnaît la relecture et son bac à sable, dans les deux langues", () => {
-    for (const oui of ["/fr/relecture", "/en/review", "/fr/relecture/essai", "/en/review/practice"])
+    for (const oui of [
+      "/fr/relecture",
+      "/en/review",
+      "/fr/relecture/essai",
+      "/en/review/practice",
+      "/fr/relecture/gestion",
+      "/en/review/management",
+    ])
       expect(estRelecture(oui)).toBe(true);
     for (const non of ["/fr", "/fr/recettes", "/fr/relecture-x", "/en/recipes"])
       expect(estRelecture(non)).toBe(false);

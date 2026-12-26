@@ -57,7 +57,10 @@
     "retour": "Back to",
     "cuisiner": "Cook",
     "fiches": "{n, plural, =0 {no recipes} one {# recipe} other {# recipes}}",
-    "recettes": "Recipes"
+    "recettes": "Recipes",
+    "annonce": "Announcement",
+    "lireAnnonce": "Read",
+    "fermerAnnonce": "Close the announcement"
   },
   "Introuvable": {
     "aide": "Help",
@@ -197,7 +200,18 @@
     "modifierAide": "account needed",
     "historiqueAide": "who changed what",
     "nbSources": "{n, plural, one {# source} other {# sources}}, level {niveaux}",
-    "memeQuantite": "same amount"
+    "memeQuantite": "same amount",
+    "retiree": {
+      "titre": "This recipe is no longer online.",
+      "motif": "Reason: {motif}.",
+      "le": "Taken down on {date}.",
+      "chercher": "Find another recipe",
+      "voisines": "From the same region",
+      "erreur": "Do you think this is a mistake?"
+    },
+    "pauseTitre": "Contributions are paused.",
+    "pauseTexte": "A mistake in this recipe? You can still report it.",
+    "toutRelire": "At the moment, every edit is reviewed before it appears."
   },
   "Etiquettes": {
     "contient": "Contains",
@@ -928,8 +942,9 @@
       "enregistrer": "Save",
       "erreurs": {
         "pseudo": "Write a name of 1 to 40 characters.",
-        "reserve": "This name is reserved for the site’s team. Please choose another.",
-        "trop": "You’ve changed your name several times today. Try again tomorrow."
+        "reserve": "This name is reserved for the site team, or was refused. Choose another one.",
+        "trop": "You’ve changed your name several times today. Try again tomorrow.",
+        "suspendu": "Your account is suspended: you can change your name afterwards."
       }
     },
     "Adresse": {
@@ -1016,6 +1031,10 @@
       "finMerci": "Thank you for cooking with us.",
       "finAppareil": "The notebook on this device is still here. The site still works without an account.",
       "finVide": "This device no longer keeps anything. The site still works without an account."
+    },
+    "nomChange": {
+      "titre": "Your name has been changed.",
+      "texte": "The previous one didn’t follow the community rules. Choose another one."
     }
   },
   "Lisible": {
@@ -1174,7 +1193,8 @@
       "allergene": "The allergen or diet is wrong",
       "remplacement": "The replacement doesn’t work",
       "source": "I have a source to suggest"
-    }
+    },
+    "suspendu": "Your account can’t contribute. The reason is in “My activity”."
   },
   "Participation": {
     "titre": "My activity",
@@ -1209,7 +1229,8 @@
       "sources": "sources",
       "photo": "photo",
       "page": "page",
-      "autre": "other"
+      "autre": "other",
+      "mot": "glossary"
     },
     "relecture": "To do",
     "contributionsStatuts": {
@@ -1242,7 +1263,28 @@
       "refused": "Turned down"
     },
     "voirRecette": "See the recipe",
-    "voirArdoise": "See the chalkboard"
+    "voirArdoise": "See the chalkboard",
+    "mesures": {
+      "suspension": "You can’t contribute {fin}",
+      "suspensionSansFin": "You can’t contribute",
+      "suspensionPassee": "Account suspended",
+      "warning": "A warning",
+      "rename": "Your name has been changed",
+      "renameTexte": "The previous one didn’t follow the community rules. You can choose another one in “My account”.",
+      "hidden": "Your version {numero} of “{titre}” is hidden",
+      "withdrawn": "“{titre}” is no longer online",
+      "motif": "Reason: {motif}.",
+      "reste": "You can still read, cook and keep your notebook.",
+      "compris": "I understand",
+      "repondre": "Reply",
+      "pourquoi": "Why is this a mistake?",
+      "votreReponse": "Your reply",
+      "jusquAu": "You can appeal until {date}.",
+      "levee": "Cancelled on {date}",
+      "finie": "Ended on {date}",
+      "passees": "{n, plural, one {# past decision} other {# past decisions}}",
+      "panne": "Not saved: the server isn’t responding. Try again in a moment."
+    }
   },
   "Modifier": {
     "titre": "Edit",
@@ -1397,7 +1439,8 @@
       "cuisson": "cooking",
       "dosage": "a dose of salt, alcohol or chilli",
       "fiche_sensible": "a sensitive recipe",
-      "nouveau_compte": "an account less than 7 days old"
+      "nouveau_compte": "an account less than 7 days old",
+      "tout_relire": "everything is reviewed at the moment"
     },
     "alertes": {
       "allergene_retire": "Allergen removed: {detail}. This change will be reviewed before being published.",
@@ -1424,7 +1467,20 @@
     },
     "envoyerEssai": "Send the practice edit",
     "essaiSuite": "Send the practice edit…",
-    "email": "Continue with an email"
+    "email": "Continue with an email",
+    "ferme": {
+      "pause": "Contributions are paused.",
+      "pauseGarde": "Your text is kept on this device. You can send it as soon as contributions reopen.",
+      "pauseTexte": "You can suggest an edit as soon as contributions reopen.",
+      "suspendu": "Your account can’t contribute.",
+      "suspenduFin": "It can contribute again after {date}. The reason is in “My activity”.",
+      "suspenduTexte": "The reason is in “My activity”.",
+      "votre": "Your edit",
+      "pasEnvoyee": "not sent",
+      "risque": "A health risk?",
+      "risqueTexte": "Reports stay open.",
+      "signaler": "Report a mistake"
+    }
   },
   "Relecture": {
     "titre": "To do",
@@ -1491,7 +1547,9 @@
       "etape": "an unclear step",
       "nom": "a name or translation mistake",
       "source": "a problem with a source",
-      "autre": "a mistake"
+      "autre": "a mistake",
+      "definition": "a wrong definition",
+      "remplacement": "a replacement that does not work"
     },
     "illicites": {
       "copie": "copied text or a copied photo",
@@ -1671,7 +1729,17 @@
       "jeLEcris": "I’m writing it",
       "retirer": "Remove",
       "retirerNom": "Remove “{nom}”"
-    }
+    },
+    "gestion": "Management",
+    "agir": "Act",
+    "voirCompte": "See {auteur}’s account",
+    "signaleMot": "Someone reports {quoi} in the word “{titre}”.",
+    "contesteMot": "Someone appeals your refusal: {quoi} in the word “{titre}”.",
+    "lexique": "glossary",
+    "motAllergenes": "{n, plural, =0 {No recipe uses this word.} one {This word is used to work out the allergens of <b># recipe</b>.} other {This word is used to work out the allergens of <b># recipes</b>.}}",
+    "aCorrigerMot": "To correct",
+    "voirMot": "See the word",
+    "corrigeReponseMot": "Thank you! The word is corrected."
   },
   "Decider": {
     "annuler": "Undo",
@@ -1709,7 +1777,8 @@
       "essai": "Undo a test",
       "erreur": "Mistake in the current version",
       "spam": "Spam or vandalism"
-    }
+    },
+    "texteVide": "Write a few words (at least 3 characters)."
   },
   "Historique": {
     "titre": "History",
@@ -1740,7 +1809,9 @@
     "restaure": "Restored. The recipe updates in a few seconds.",
     "voirFiche": "See the recipe",
     "restaurerUne": "Restore an earlier version",
-    "uneSeule": "Only one version for now."
+    "uneSeule": "Only one version for now.",
+    "masquee": "Hidden by a reviewer. Reason: {motif}.",
+    "agir": "Act on v{numero}"
   },
   "Noter": {
     "titre": "So, how was it?",
@@ -1775,7 +1846,8 @@
     "trop": "Too many ratings today. Try again tomorrow.",
     "robot": "Anti-robot check failed. Try again in a moment.",
     "indisponible": "Not sent: the server isn’t responding. Try again.",
-    "antiRobot": "Anti-robot check"
+    "antiRobot": "Anti-robot check",
+    "suspendu": "Your account can’t contribute. The reason is in “My activity”."
   },
   "Aide": {
     "titre": "Help",
@@ -1931,7 +2003,9 @@
       "format": "Check the name of the dish.",
       "introuvable": "This request is no longer on the chalkboard. Reload the page.",
       "indisponible": "The server is not responding. Try again in a moment.",
-      "horsLigne": "No connection. Try again when it is back."
+      "horsLigne": "No connection. Try again when it is back.",
+      "pause": "Requests are paused. Try again in a few days.",
+      "suspendu": "Your account can’t contribute. The reason is in “My activity”."
     },
     "appelTitre": "Can’t find your dish?",
     "appelTexte": "Ask for it. The most wanted are written first.",
@@ -2047,5 +2121,316 @@
     "horsLigneTexte": "This page isn’t on your device yet. Your notebook opens without a connection.",
     "carnet": "Open my notebook",
     "etape": "step {n}"
+  },
+  "Motifs": {
+    "donnees": "personal details",
+    "copie": "copied text or photo",
+    "sante": "health risk",
+    "haine": "hate or insults",
+    "publicite": "advertising",
+    "insultes": "insults or hate",
+    "degradations": "repeated damage",
+    "signalements": "abusive reports"
+  },
+  "Gestion": {
+    "titre": "Management",
+    "retour": "To do",
+    "retourGestion": "‹ Management",
+    "retourComptes": "‹ Accounts",
+    "retourCompte": "‹ Back to the account",
+    "chargement": "Loading…",
+    "panneTitre": "Management is not loading.",
+    "panneTexte": "The decisions you already made are saved.",
+    "reessayer": "Try again",
+    "role": "This area is for the administrator only.",
+    "connexion": "Management needs an administrator account.",
+    "introuvable": "This account no longer exists.",
+    "enAttente": "Your decision will be sent in a few seconds.",
+    "echecs": {
+      "reseau": "Not saved: no network. Nothing has changed on the site.",
+      "serveur": "Not saved: the server is not answering. Nothing has changed on the site.",
+      "traitee": "Already done, or this content no longer exists.",
+      "impossible": "Not saved: this can’t be done here. An administrator can’t be targeted, and the only version of a recipe can’t be hidden.",
+      "format": "Not saved: this name or text is not accepted.",
+      "role": "Not saved: administrators only.",
+      "connexion": "Not saved: your session has expired. Sign in again."
+    },
+    "menu": {
+      "contributions": "Contributions",
+      "annonce": "Site notice",
+      "comptes": "Accounts",
+      "retires": "Removed content",
+      "journal": "Log"
+    },
+    "annonceEtat": {
+      "oui": "Shown until {date}",
+      "non": "None"
+    },
+    "suspendus": "{n, plural, =0 {None suspended} other {# suspended}}",
+    "retiresNombre": "{recettes, plural, =0 {} one {# recipe} other {# recipes}}{deux, select, oui { · } other {}}{versions, plural, =0 {} one {# version} other {# versions}}",
+    "retiresAucun": "None",
+    "journalAide": "Every decision, by whom and when",
+    "etats": {
+      "open": {
+        "titre": "Open",
+        "texte": "Small corrections go live at once. Cooking, amounts and allergens are reviewed."
+      },
+      "review": {
+        "titre": "Review everything",
+        "texte": "People can still suggest edits, but nothing goes live without you."
+      },
+      "paused": {
+        "titre": "Paused",
+        "texte": "Nobody can suggest edits. Reports stay open."
+      }
+    },
+    "quiEcrit": "Who can write?",
+    "immediat": "The change is immediate, across the site.",
+    "etatChange": "Contributions: {etat}.",
+    "annonce": {
+      "titre": "A message at the top of the site",
+      "fr": "In French",
+      "en": "In English",
+      "lien": "Link (optional)",
+      "lienAide": "The French address of a page on the site, such as /conditions.",
+      "fin": "Remove it by itself after",
+      "enlever": "Remove",
+      "afficher": "Show the notice",
+      "maj": "Update",
+      "affichee": "Notice shown.",
+      "enlevee": "Notice removed.",
+      "erreurs": {
+        "texte": "Write the notice in both languages (at least 3 characters).",
+        "lien": "This page does not exist on the site.",
+        "fin": "Choose a day to come, within a year."
+      }
+    },
+    "comptes": {
+      "chercher": "Search for a name",
+      "suspendus": "Suspended",
+      "avertis": "Recently warned",
+      "trouves": "Found",
+      "aucun": "No account has this name.",
+      "personne": "No account is suspended or warned.",
+      "avertiLe": "warned on {date}",
+      "creeLe": "account created on {date}"
+    },
+    "fin": {
+      "jusque": "until {date}",
+      "sans": "with no end date"
+    },
+    "compte": {
+      "resume": "account created on {date} · {n, plural, =0 {no edits} one {# edit} other {# edits}}{refusees, plural, =0 {} other {, # refused}}",
+      "roles": {
+        "member": "",
+        "reviewer": "Reviewer",
+        "admin": "Administrator"
+      },
+      "suspendu": "Suspended {fin}",
+      "motif": "Reason: {motif}.",
+      "lever": "Lift the suspension",
+      "passe": "What happened",
+      "rien": "Nothing to report.",
+      "tout": "See everything this account wrote",
+      "avertir": "Warn",
+      "suspendre": "Suspend",
+      "nom": "Change an insulting name",
+      "premier": "First offence: start with a warning, unless it is serious.",
+      "admin": "This is an administrator account: nothing to do here.",
+      "refusees": "{n, plural, one {# edit refused} other {# edits refused}}",
+      "entre": "from {de} to {a}",
+      "leJour": "on {de}",
+      "lu": "message read",
+      "pasLu": "not read yet",
+      "levee": "lifted on {date}",
+      "mesures": {
+        "warning": "Warned",
+        "suspension": "Suspended: {motif}",
+        "rename": "Name changed",
+        "hidden": "{titre}, version {numero} hidden: {motif}",
+        "withdrawn": "{titre} removed: {motif}"
+      }
+    },
+    "suspendre": {
+      "titre": "Suspend {nom}",
+      "pourquoi": "Why",
+      "duree": "How long",
+      "message": "The message sent",
+      "canal": "email and site",
+      "motifs": {
+        "publicite": "Advertising or spam",
+        "insultes": "Insults or hate",
+        "degradations": "Repeated damage",
+        "signalements": "Abusive reports"
+      },
+      "durees": {
+        "7": "7 days",
+        "30": "30 days",
+        "0": "No limit"
+      },
+      "boutons": {
+        "7": "Suspend for 7 days",
+        "30": "Suspend for 30 days",
+        "0": "Suspend with no limit"
+      },
+      "retirer": "{n, plural, one {Also remove their pending suggestion} other {Also remove their # pending suggestions}}",
+      "langue": "The letter is sent in the person’s language."
+    },
+    "avertir": {
+      "titre": "Warn {nom}",
+      "aide": "The person gets this message. Nothing is blocked.",
+      "champ": "Message",
+      "envoyer": "Send",
+      "trou": "Replace […] with what happened.",
+      "vide": "Write the message (at least 3 characters)."
+    },
+    "renommer": {
+      "titre": "Change the name",
+      "aide": "“{nom}” will be replaced everywhere, even in the History. The person is told and can choose another one.",
+      "champ": "New name",
+      "envoyer": "Change the name",
+      "vide": "Write another name (40 characters at most)."
+    },
+    "ecrits": {
+      "titre": "What {nom} wrote",
+      "vide": "This account has not written anything yet.",
+      "genres": {
+        "version": "version {numero}",
+        "proposition": "suggestion",
+        "signalement": "report",
+        "demande": "requested recipe"
+      },
+      "statuts": {
+        "en_ligne": "online",
+        "ancienne": "older",
+        "masquee": "hidden",
+        "pending": "waiting",
+        "asked": "question asked",
+        "published": "published",
+        "refused": "refused",
+        "withdrawn": "withdrawn",
+        "received": "received",
+        "in_progress": "in progress",
+        "fixed": "settled",
+        "listed": "on the chalkboard",
+        "writing": "being written"
+      },
+      "agir": "Act"
+    },
+    "agir": {
+      "titre": "Act",
+      "masquer": "Hide this version",
+      "masquerTexte": "The one before goes back online.",
+      "masquerAncienne": "It can no longer be opened in the History.",
+      "seule": "This is the only version: to hide it, take the recipe down.",
+      "dejaMasquee": "This version is already hidden.",
+      "retirer": "Take the whole recipe down",
+      "retirerTexte": "It leaves the lists and the search.",
+      "retiree": "This recipe is already down.",
+      "compte": "Act on {nom}’s account",
+      "compteTexte": "Warn, change the name or suspend.",
+      "masquerParce": "Hide version {numero}, because…",
+      "retirerParce": "Take the recipe down, because…",
+      "masquerAide": "The reason is shown in the History. The author gets it and can appeal.",
+      "retirerAide": "The reason is shown in place of the recipe. The author gets it and can appeal.",
+      "panne": "The content is not loading.",
+      "absente": "This recipe is not in the database yet: take it down in the repository.",
+      "masquee": "Version {numero} hidden.",
+      "masqueeEnLigne": "Version {numero} hidden. The one before is online.",
+      "recetteRetiree": "Recipe taken down.",
+      "fermer": "Back"
+    },
+    "retraits": {
+      "donnees": {
+        "titre": "Personal details",
+        "texte": "A name, a number or an address."
+      },
+      "copie": {
+        "titre": "Copied text or photo",
+        "texte": "The content comes from elsewhere, without permission."
+      },
+      "sante": {
+        "titre": "Health risk",
+        "texte": "The recipe can make people ill."
+      },
+      "haine": {
+        "titre": "Hate or insults"
+      },
+      "publicite": {
+        "titre": "Advertising"
+      }
+    },
+    "retires": {
+      "rien": "Nothing is removed.",
+      "rienTexte": "Recipes taken down and hidden versions will appear here.",
+      "version": "{titre}, version {numero}",
+      "remettre": "Put back",
+      "remettreNom": "Put back {nom}",
+      "recetteRemise": "Recipe back online.",
+      "versionRemise": "Version {numero} can be seen again."
+    },
+    "faits": {
+      "suspendu": "{nom}: account suspended.",
+      "leve": "Suspension lifted.",
+      "averti": "Warning sent.",
+      "renomme": "Name changed everywhere."
+    },
+    "journal": {
+      "rien": "No decisions yet.",
+      "suite": "See older ones",
+      "actions": {
+        "contributions": "Contributions: {etat}",
+        "annonce": "Notice shown",
+        "annonce_enlevee": "Notice removed",
+        "compte_averti": "Warning",
+        "compte_suspendu": "Suspension",
+        "suspension_levee": "Suspension lifted",
+        "compte_renomme": "Name changed",
+        "version_masquee": "Version hidden",
+        "version_remise": "Version put back",
+        "recette_retiree": "Recipe taken down",
+        "recette_remise": "Recipe back online",
+        "recours_refuse": "Appeal: decision upheld",
+        "recours_accepte": "Appeal: decision reversed",
+        "fiche_verifiee": "Recipe verified",
+        "version_restauree": "Version restored",
+        "proposition_validated": "Suggestion accepted",
+        "proposition_asked": "Question asked about a suggestion",
+        "proposition_refused": "Suggestion refused",
+        "proposition_withdrawn": "Suggestion withdrawn",
+        "signalement_in_progress": "Report in progress",
+        "signalement_fixed": "Report settled",
+        "signalement_refused": "Report closed",
+        "signalement_received": "Report reopened",
+        "demande_listed": "Request put on the chalkboard",
+        "demande_writing": "Request being written",
+        "demande_refused": "Request turned down",
+        "demande_merged": "Request merged",
+        "demande_published": "Request published",
+        "role": "Role changed"
+      }
+    },
+    "recours": {
+      "warning": "{nom} answers your warning.",
+      "suspension": "{nom} appeals their suspension.",
+      "rename": "{nom} appeals their name change.",
+      "hidden": "{nom} appeals: their version {numero} of “{titre}” is hidden.",
+      "withdrawn": "{nom} appeals the removal of “{titre}”.",
+      "maintenir": "Uphold",
+      "annuler": {
+        "warning": "Remove the warning",
+        "suspension": "Lift the suspension",
+        "rename": "Give the old name back",
+        "hidden": "Make it visible",
+        "withdrawn": "Put it back online"
+      },
+      "parce": "Uphold, because…",
+      "aide": "The person reads this message. This second decision is final.",
+      "reponse": "Your answer",
+      "maintenue": "Decision upheld.",
+      "annulee": "Decision reversed.",
+      "voir": "See {nom}’s account",
+      "ancienNom": "former name: {nom}"
+    }
   }
 }

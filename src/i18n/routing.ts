@@ -47,6 +47,7 @@ export const routing = defineRouting({
     },
     "/participation": { fr: "/participation", en: "/my-activity" },
     "/relecture": { fr: "/relecture", en: "/review" },
+    "/relecture/gestion": { fr: "/relecture/gestion", en: "/review/management" },
     "/relecture/essai": { fr: "/relecture/essai", en: "/review/practice" },
     "/historique/[region]/[slug]": {
       fr: "/historique/[region]/[slug]",

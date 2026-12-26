@@ -11,6 +11,7 @@ import {
   clientSupabase,
   CompteIndisponible,
   origineRefusee,
+  refusDeGestion,
   reponse,
   utilisateur,
 } from "@/lib/compte/serveur";
@@ -67,6 +68,8 @@ export async function POST(requete: Request) {
         const actuelle = await ficheEnBase(client, d.fiche);
         return reponse({ erreur: "conflit", actuelle }, 409);
       }
+      const refuse = refusDeGestion(error);
+      if (refuse) return refuse;
       if (error.code === "54001") return reponse({ erreur: "trop" }, 429);
       if (error.code === "42501") return reponse({ erreur: "regles" }, 403);
       if (error.code === "22023") return reponse({ erreur: "refuse", detail: error.message }, 400);

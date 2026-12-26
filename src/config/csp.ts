@@ -40,8 +40,9 @@ function assembler(scripts: string): string {
  */
 export const CSP_PUBLIQUE = assembler(`'self' 'unsafe-inline' ${TURNSTILE}`);
 
-/** Boîte « À faire » et son bac à sable, dans les deux langues (src/i18n/routing.ts). */
-const RELECTURE = /^\/(?:fr\/relecture(?:\/essai)?|en\/review(?:\/practice)?)\/?$/;
+/** Boîte « À faire », son bac à sable et « Gestion », dans les deux langues (src/i18n/routing.ts). */
+const RELECTURE =
+  /^\/(?:fr\/relecture(?:\/(?:essai|gestion))?|en\/review(?:\/(?:practice|management))?)\/?$/;
 
 export const estRelecture = (chemin: string): boolean => RELECTURE.test(chemin);
 

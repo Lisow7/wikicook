@@ -24,6 +24,7 @@ interface Version {
   auteur: string | null;
   motif: string | null;
   courante: boolean;
+  masquee?: string | null;
 }
 
 const RAISONS = ["essai", "erreur", "spam"] as const;
@@ -76,7 +77,7 @@ export function Restaurer({
       });
       if (!lu.ok) throw new Error(String(lu.status));
       const lignes = ((await lu.json()) as { lignes: Version[] }).lignes.filter(
-        (l) => l.genre === "version",
+        (l) => l.genre === "version" && !l.masquee,
       );
       setVersions(lignes);
       setChoisie((c) => c ?? lignes.find((l) => !l.courante)?.id ?? null);

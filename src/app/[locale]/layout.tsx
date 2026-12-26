@@ -24,6 +24,8 @@ const TEXTES_A_PART = [
   "Participation",
   "Modifier",
   "Relecture",
+  "Gestion",
+  "Motifs",
   "Historique",
   "Noter",
   "MonCompte",

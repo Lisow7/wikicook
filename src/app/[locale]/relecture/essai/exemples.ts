@@ -99,6 +99,8 @@ export function boiteEssai(maintenant: Date): Boite {
     fiches: [],
     total: 0,
     directes: [],
+    mesures: [],
+    admin: false,
     demandes: [
       {
         id: "essai-demande",

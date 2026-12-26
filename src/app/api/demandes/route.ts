@@ -6,7 +6,13 @@
  */
 import { captureException } from "@sentry/nextjs";
 import { z } from "zod";
-import { clientSupabase, CompteIndisponible, origineRefusee, reponse } from "@/lib/compte/serveur";
+import {
+  clientSupabase,
+  CompteIndisponible,
+  origineRefusee,
+  refusDeGestion,
+  reponse,
+} from "@/lib/compte/serveur";
 import { ouvrirSession } from "@/lib/compte/session";
 import { LIMITES_DEMANDE, nomValable } from "@/lib/domain/demandes";
 
@@ -43,6 +49,8 @@ export async function POST(requete: Request) {
       .rpc("demander_recette", { p_nom: d.nom, p_pays: d.pays, p_langue: d.langue })
       .single();
     if (error) {
+      const refuse = refusDeGestion(error);
+      if (refuse) return refuse;
       if (error.code === "54001") return reponse({ erreur: "trop" }, 429);
       if (error.code === "22023" || error.code === "23514")
         return reponse({ erreur: "format" }, 400);
