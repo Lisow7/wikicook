@@ -11,6 +11,9 @@ import { routing, type Locale } from "@/i18n/routing";
  * donc elle-même ses langues ici, avec les vrais slugs.
  */
 type Href = Parameters<typeof getPathname>[0]["href"];
+/** Langue et pays d'un aperçu de partage (Open Graph). */
+export const LOCALE_PARTAGE: Record<Locale, string> = { fr: "fr_FR", en: "en_GB" };
+
 /** Le lien d'une page, ou sa fabrique quand un paramètre change de langue (slug de région). */
 export type HrefPage = Href | ((langue: Locale) => Href);
 
@@ -46,16 +49,24 @@ export function alternatesOriginale(href: HrefPage, originale: Locale): Metadata
   return { canonical: adresse, languages: { [originale]: adresse } };
 }
 
+/** Vraie date de modification et images, quand on les connaît. */
+type PlusDeLigne = Pick<MetadataRoute.Sitemap[number], "lastModified" | "images">;
+
 /** Ligne du sitemap d'une page traduite : une ligne par langue, chacune avec ses sœurs. */
-export function lignesTraduites(href: HrefPage): MetadataRoute.Sitemap {
+export function lignesTraduites(href: HrefPage, plus: PlusDeLigne = {}): MetadataRoute.Sitemap {
   const languages = languesDe(href);
   return routing.locales.map((l) => ({
+    ...plus,
     url: adresseAbsolue(href, l),
     alternates: { languages },
   }));
 }
 
 /** Ligne du sitemap d'un contenu dans une seule langue : seulement l'originale. */
-export function ligneOriginale(href: HrefPage, originale: Locale): MetadataRoute.Sitemap[number] {
-  return { url: adresseAbsolue(href, originale) };
+export function ligneOriginale(
+  href: HrefPage,
+  originale: Locale,
+  plus: PlusDeLigne = {},
+): MetadataRoute.Sitemap[number] {
+  return { ...plus, url: adresseAbsolue(href, originale) };
 }

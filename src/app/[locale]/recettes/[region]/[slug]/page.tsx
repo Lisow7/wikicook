@@ -3,13 +3,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { NOM_DU_SITE, URL_DU_SITE } from "@/config/site";
+import { NOM_DU_SITE } from "@/config/site";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { regionParId } from "@/lib/contenu/regions";
 import type { Fiche } from "@/lib/contenu/schema";
 import { entreeDe } from "@/lib/contenu/schema";
-import { adresseDePhoto } from "@/lib/contenu/photos";
 import { ingredientsCourses } from "@/lib/data/courses";
 import { entreeParSlug } from "@/lib/data/lexique";
 import { photoDe } from "@/lib/data/photos";
@@ -22,10 +21,14 @@ import {
 } from "@/lib/data/recettes";
 import {
   adresseAbsolue,
+  LOCALE_PARTAGE,
   alternatesOriginale,
   alternatesTraduites,
 } from "@/lib/referencement/adresses";
-import { recetteJsonLd, serialiserJsonLd } from "@/lib/referencement/recette";
+import { ariane } from "@/lib/referencement/ariane";
+import { imageDePartage, imagesDeRecette } from "@/lib/referencement/images";
+import { recetteJsonLd } from "@/lib/referencement/recette";
+import { DonneesStructurees } from "@/components/DonneesStructurees/DonneesStructurees";
 import { EnTete } from "@/components/EnTete/EnTete";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
@@ -34,6 +37,9 @@ import { Verifiee } from "@/components/Etiquette/Verifiee";
 import { Photo } from "@/components/Photo/Photo";
 import { Plat } from "@/components/Plat/Plat";
 import { ActionsFiche } from "./ActionsFiche";
+import { ecrireDuree } from "@/i18n/duree";
+import { paysDe } from "@/lib/domain/pays";
+import { dureesDe } from "@/lib/domain/choix";
 import { avecArticle } from "@/lib/domain/article";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { Allergenes } from "./Allergenes";
@@ -145,14 +151,20 @@ function Icone({ children }: { children: React.ReactNode }) {
   );
 }
 
-const image = (fiche: Fiche) => `${URL_DU_SITE}/images/recettes/${fiche.slug}.png`;
-
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { fiche } = await trouver(await params);
   const reference = adresseAbsolue(hrefFiche(fiche), fiche.langue);
+  // Dans la langue du texte : une fiche pas encore traduite se présente en français partout.
+  const t = await getTranslations({ locale: fiche.langue, namespace: "Moteurs.recette" });
+  const duree = await ecrireDuree(fiche.langue);
+  const pays = paysDe(fiche.origine, fiche.langue)[0];
   return {
-    title: fiche.titre,
-    description: fiche.accroche,
+    title: pays ? t("titre", { plat: fiche.titre, pays }) : t("sansPays", { plat: fiche.titre }),
+    description: t("description", {
+      accroche: fiche.accroche,
+      duree: duree(dureesDe(fiche).minutes),
+      n: fiche.portions,
+    }),
     // Une seule version existe ? C'est elle que les moteurs doivent retenir (CA14.4).
     alternates: (await estTraduite(fiche))
       ? alternatesTraduites(hrefFiche(fiche), fiche.langue)
@@ -163,8 +175,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       description: fiche.accroche,
       url: reference,
       siteName: NOM_DU_SITE,
-      locale: fiche.langue,
-      images: [{ url: image(fiche), width: 1200, height: 900, alt: fiche.titre }],
+      locale: LOCALE_PARTAGE[fiche.langue],
+      images: [imageDePartage(fiche, photoDe(fiche.slug))],
     },
   };
 }
@@ -198,11 +210,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
 
   const url = adresseAbsolue(hrefFiche(fiche), locale);
   const photo = photoDe(fiche.slug);
-  const images = [
-    ...(photo ? [`${URL_DU_SITE}${adresseDePhoto(fiche.slug, "secours")}`] : []),
-    image(fiche),
-  ];
-  const jsonLd = serialiserJsonLd(recetteJsonLd(fiche, url, images, NOM_DU_SITE));
+  const tm = await getTranslations("Moteurs.recette");
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
   const te = await getTranslations("Etiquettes");
   const bilan = bilanDe(fiche);
@@ -227,12 +235,33 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
       <main className={styles.page}>
         <Reprendre />
         {traduite ? (
-          <script
-            type="application/ld+json"
-            // Exception justifiée (DECISIONS.md) : JSON sérialisé et échappé par serialiserJsonLd.
-            // eslint-disable-next-line react/no-danger
-            dangerouslySetInnerHTML={{ __html: jsonLd }}
-          />
+          <>
+            <DonneesStructurees
+              donnees={recetteJsonLd(fiche, {
+                adresse: url,
+                images: imagesDeRecette(fiche, photo),
+                type: tm(`type.${fiche.type}`),
+                portions: tm("portions", { n: fiche.portions }),
+                note,
+              })}
+            />
+            <DonneesStructurees
+              donnees={ariane([
+                [t("accueil"), adresseAbsolue("/", locale)],
+                [
+                  region[locale].nom,
+                  adresseAbsolue(
+                    {
+                      pathname: "/recettes/[region]",
+                      params: { region: region[locale].slug },
+                    },
+                    locale,
+                  ),
+                ],
+                [fiche.titre, url],
+              ])}
+            />
+          </>
         ) : null}
         <nav aria-label={t("filAriane")} className={styles.ariane}>
           <ol>

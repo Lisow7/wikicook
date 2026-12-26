@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: NOM_DU_SITE,
     short_name: NOM_DU_SITE,
-    description: "Les recettes du monde, vérifiées et adaptées à votre table.",
+    description: "Les recettes du monde, sourcées et adaptées à votre table.",
     start_url: "/fr",
     scope: "/",
     display: "standalone",

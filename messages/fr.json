@@ -1,6 +1,6 @@
 {
   "Meta": {
-    "description": "Les recettes du monde, vérifiées et adaptées à votre table."
+    "description": "Des recettes du monde entier, expliquées pas à pas et sourcées : allergènes signalés, doses pour votre table, et de quoi remplacer l’ingrédient qui manque."
   },
   "Accueil": {
     "titre": "Qu’est-ce qu’on cuisine<moment></moment> ?",
@@ -1923,5 +1923,58 @@
     "fermer": "Fermer",
     "raccourci": "Trop salé, trop liquide, brûlé : quoi faire tout de suite.",
     "voir": "{nom} ? Voir quoi faire"
+  },
+  "Moteurs": {
+    "accueil": {
+      "titre": "WikiCook : recettes du monde, sources et remplacements",
+      "description": "Des recettes du monde entier, expliquées pas à pas et sourcées : allergènes signalés, doses pour votre table, et de quoi remplacer l’ingrédient qui manque."
+    },
+    "recette": {
+      "titre": "{plat} ({pays}) : la recette",
+      "sansPays": "{plat} : la recette",
+      "description": "{accroche} Préparation et cuisson : {duree}, pour {n, plural, one {# personne} other {# personnes}}. Avec ingrédients, étapes, allergènes et sources.",
+      "portions": "{n, plural, one {# portion} other {# portions}}",
+      "type": {
+        "entree": "Entrée",
+        "plat": "Plat principal",
+        "dessert": "Dessert",
+        "accompagnement": "Accompagnement",
+        "boisson": "Boisson",
+        "base": "Base"
+      }
+    },
+    "region": {
+      "europe": "Recettes d’Europe",
+      "mediterranee": "Recettes de Méditerranée",
+      "moyen-orient": "Recettes du Moyen-Orient",
+      "afrique": "Recettes d’Afrique",
+      "asie-du-sud": "Recettes d’Asie du Sud",
+      "asie-de-l-est": "Recettes d’Asie de l’Est",
+      "asie-du-sud-est": "Recettes d’Asie du Sud-Est",
+      "ameriques": "Recettes des Amériques"
+    },
+    "regionDescription": "{titre} : {exemples}… {n, plural, one {# plat expliqué} other {# plats expliqués}} pas à pas, avec sources, allergènes et ingrédients typiques.",
+    "regionVide": "{titre} : les ingrédients typiques et les mots à connaître, avec de quoi les remplacer.",
+    "toutes": "Toutes les recettes du monde, par pays, temps et régime",
+    "avec": {
+      "titre": "Que cuisiner avec ce que j’ai ? Recettes par ingrédients",
+      "description": "Dites ce que vous avez dans la cuisine : WikiCook trouve les recettes du monde faisables, ce qu’il manque et par quoi le remplacer."
+    },
+    "lexique": {
+      "titre": "Lexique de cuisine : ingrédients, épices, techniques",
+      "description": "Les mots de la cuisine expliqués simplement : ce que c’est, leurs autres noms, comment les conserver et par quoi les remplacer."
+    },
+    "categorie": {
+      "titre": "{nom} : lexique de cuisine",
+      "description": "{nom} : {exemples}… {n, plural, one {# mot expliqué} other {# mots expliqués}} simplement, avec leurs autres noms et, s’il y a lieu, de quoi les remplacer."
+    },
+    "mot": {
+      "titre": "{nom} : définition",
+      "avecRemplacement": "{nom} : définition et par quoi remplacer",
+      "description": "{definition} Pour remplacer {nom} : {options}."
+    },
+    "surprise": "Que manger ce soir ? Une recette du monde au hasard",
+    "sauver": "Sauver un plat raté : trop salé, brûlé, trop liquide",
+    "partage": "Les recettes du monde, sourcées et adaptées à votre table."
   }
 }

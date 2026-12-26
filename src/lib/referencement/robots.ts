@@ -19,10 +19,14 @@ export const ROBOTS_ENTRAINEMENT = [
   "Amazonbot",
   "MistralAI-Training",
   "CCBot",
+  "Bytespider",
 ] as const;
 
-/** Pages jamais utiles dans un moteur : compte, carnet, recherche interne, API. */
-export const CHEMINS_PRIVES = ["/api/", "/*/compte", "/*/carnet", "/*/recherche"] as const;
+/**
+ * Seule l'API est fermée ici. Compte, carnet, recherche… portent « noindex » : fermées dans
+ * robots.txt, Google ne pourrait pas lire cette consigne et afficherait quand même leur adresse.
+ */
+export const CHEMINS_PRIVES = ["/api/"] as const;
 
 /** `publie` passe à vrai à l'ouverture publique (`OUVERT_AUX_MOTEURS`) ; avant, rien n'est indexé. */
 export function reglesRobots(publie: boolean): MetadataRoute.Robots {
