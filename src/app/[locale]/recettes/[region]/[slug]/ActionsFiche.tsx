@@ -3,6 +3,7 @@
 import NextLink from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { useMessagePassager } from "@/lib/appareil/message";
 import { partagerPage } from "@/lib/appareil/partager";
 import { signalerNouveau } from "@/lib/appareil/pastille";
 import {
@@ -99,11 +100,7 @@ export function ActionsFiche({
     };
   }, []);
 
-  useEffect(() => {
-    if (!message) return;
-    const minuterie = setTimeout(() => setMessage(null), 6000);
-    return () => clearTimeout(minuterie);
-  }, [message]);
+  useMessagePassager(message, () => setMessage(null));
 
   useEffect(() => {
     // Les <details> fermés ne s'impriment pas : on les ouvre juste avant l'impression.
@@ -219,6 +216,7 @@ export function ActionsFiche({
           type="button"
           className={styles.icone}
           aria-label={tr("partager")}
+          title={tr("partager")}
           onClick={() => void partager()}
         >
           <Icone>
@@ -231,6 +229,7 @@ export function ActionsFiche({
           popoverTarget={PLUS}
           aria-haspopup="dialog"
           aria-label={tr("plusActions")}
+          title={tr("plusActions")}
         >
           <Icone>
             <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3" />
@@ -290,7 +289,7 @@ export function ActionsFiche({
         </ul>
       </div>
 
-      <div className={styles.toast} role="status">
+      <div className={styles.toast} data-message role="status">
         {message && (
           <p>
             <span>{message.texte}</span>

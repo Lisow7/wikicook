@@ -8,7 +8,7 @@ import { PasPourTable } from "@/components/Etiquette/PasPourTable";
 import { TableEvite } from "@/components/Etiquette/TableEvite";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { Plat } from "@/components/Plat/Plat";
-import { ecrireDuree } from "@/i18n/duree";
+import { ecrireDureeRecette } from "@/i18n/duree";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { TextesDePage } from "@/i18n/TextesDePage";
@@ -48,7 +48,7 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
   setRequestLocale(locale);
   const t = await getTranslations("Toutes");
   const te = await getTranslations("Etiquettes");
-  const duree = await ecrireDuree();
+  const duree = await ecrireDureeRecette();
 
   const fiches = await toutesLesFiches(locale);
   const plats = fiches
@@ -76,10 +76,7 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
               <span>
                 <span className={styles.nom}>
                   <b lang={f.langue === locale ? undefined : f.langue}>{f.titre}</b>
-                  <span>
-                    {duree(minutes)}
-                    {longue > 0 && ` ${t("repos")}`}
-                  </span>
+                  <span>{duree({ minutes, attente })}</span>
                 </span>
                 <small>{pays.join(", ") || f.origine[0]}</small>
                 <PasPourTable discret bilan={bilan} />

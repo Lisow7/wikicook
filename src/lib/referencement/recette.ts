@@ -4,6 +4,7 @@
  * Pas de `aggregateRating` tant qu'il n'y a aucun avis : une note vide est refusée par Google.
  */
 import { doseAffichee, etapeEnTexte, segmenterEtape } from "@/lib/domain/doses";
+import { dureesDe, dureeTotale } from "@/lib/domain/choix";
 import type { Fiche } from "@/lib/contenu/schema";
 
 const TYPES: Record<Fiche["type"], string> = {
@@ -45,7 +46,8 @@ export function recetteJsonLd(fiche: Fiche, adresse: string, images: string[], s
     author: { "@type": "Organization", name: site, url: new URL(adresse).origin },
     prepTime: dureeIso(fiche.preparation_min),
     cookTime: dureeIso(fiche.cuisson_min),
-    totalTime: dureeIso(fiche.preparation_min + fiche.cuisson_min),
+    // Le temps total compte aussi l'attente (marinade, trempage), comme sur la page.
+    totalTime: dureeIso(dureeTotale(dureesDe(fiche))),
     recipeYield: [String(fiche.portions), `${fiche.portions} portions`],
     recipeCategory: TYPES[fiche.type],
     recipeCuisine: fiche.origine[0],

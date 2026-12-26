@@ -65,6 +65,7 @@ import {
   type Minuteur,
 } from "@/lib/domain/minuteurs";
 import { etapeParlee } from "@/lib/domain/parole";
+import { ecrireMinutes } from "@/lib/domain/portions";
 import { FeuilleMinuteurs } from "./FeuilleMinuteurs";
 import { PastilleMinuteur } from "./PastilleMinuteur";
 import styles from "./ModeCuisine.module.css";
@@ -380,7 +381,7 @@ export function ModeCuisine({
     const m = creerMinuteur(debut.toString(36), numero, libelle, minutes * MINUTE, debut);
     setMaintenant(debut);
     setMinuteurs((ms) => [...ms.filter((x) => etat(x, debut) !== "fini"), m].slice(-MINUTEURS_MAX));
-    setAnnonce(t("annonceLance", { libelle: libelleMinuteur(m), n: minutes }));
+    setAnnonce(t("annonceLance", { libelle: libelleMinuteur(m), duree: ecrireMinutes(minutes) }));
     if (notif === "default") setNotif(await demanderNotifications());
   }
 
@@ -589,7 +590,7 @@ export function ModeCuisine({
             <div className={styles.etape}>
               <p className={styles.surTitre}>
                 {t("etape", { n: etape.numero, temps: etape.temps })}
-                {etape.duree_min !== undefined && ` · ${t("minutes", { n: etape.duree_min })}`}
+                {etape.duree_min !== undefined && ` · ${ecrireMinutes(etape.duree_min)}`}
               </p>
               <p className={styles.texteEtape} lang={recette.langue}>
                 {morceaux.map((s, k) =>
@@ -636,7 +637,9 @@ export function ModeCuisine({
                         className={i === 0 ? styles.lancerPrincipal : styles.lancerAutre}
                         onClick={() => void lancer(etape.numero, etape.temps, c.minutes)}
                       >
-                        <span className={styles.lancerDuree}>{t("lancer", { n: c.minutes })}</span>
+                        <span className={styles.lancerDuree}>
+                          {t("lancer", { duree: ecrireMinutes(c.minutes) })}
+                        </span>
                         {c.precision && <span className={styles.mono}>{c.precision}</span>}
                       </button>
                     ))}

@@ -26,6 +26,23 @@ export function dureesDe(fiche: Durees): { minutes: number; attente: number } {
   return { minutes, attente: Math.max(0, deroule - minutes) };
 }
 
+/** Une attente assez longue pour qu'on la dise avant de choisir la recette. */
+export const attenteLongue = ({ attente }: { attente: number }) => attente > ATTENTE_MAX;
+
+/**
+ * L'attente telle qu'on la dit : à l'heure près dès 3 h, en jours dès 24 h. Lue dans le déroulé,
+ * elle est faite d'arrondis : « 12 h 20 » serait faussement précis.
+ */
+export function arrondirAttente(attente: number): { jours: number; minutes: number } {
+  if (attente >= 24 * 60) return { jours: Math.round(attente / (24 * 60)), minutes: 0 };
+  const pas = attente >= 180 ? 60 : 5;
+  return { jours: 0, minutes: Math.round(attente / pas) * pas };
+}
+
+/** Le temps avant de manger : cuisine et longue attente réunies. */
+export const dureeTotale = (d: { minutes: number; attente: number }) =>
+  d.minutes + (attenteLongue(d) ? d.attente : 0);
+
 /** « Prêt en 30 min » pour de vrai : un tiramisu se monte vite, mais attend 4 h au frais. */
 export function estRapide({ minutes, attente }: { minutes: number; attente: number }): boolean {
   return minutes <= RAPIDE_MAX && attente <= ATTENTE_MAX;

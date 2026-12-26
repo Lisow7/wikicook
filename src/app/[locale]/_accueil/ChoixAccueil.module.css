@@ -52,7 +52,7 @@
 
 /* À l'intérieur du bord : la ligne qui défile couperait un contour extérieur. */
 .choix input:focus-visible + span[data-genre] {
-  outline: 3px solid var(--safran);
+  outline: 3px solid var(--anneau);
   outline-offset: 0;
 }
 

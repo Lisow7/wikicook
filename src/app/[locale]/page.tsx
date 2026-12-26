@@ -8,6 +8,7 @@ import { Picto } from "@/components/Etiquette/pictos";
 import { Icone } from "@/components/Navigation/icones";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { Plat } from "@/components/Plat/Plat";
+import { ecrireDureeRecette } from "@/i18n/duree";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { ALLERGENES } from "@/lib/contenu/lexique";
@@ -43,6 +44,7 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
   const ts = await getTranslations("Surprise");
   const te = await getTranslations("Etiquettes");
   const tl = await getTranslations("Lexique");
+  const duree = await ecrireDureeRecette();
   const { fiches, ingredients, mot } = await lAccueil(locale);
 
   const adresse = (f: { region: Region; slug: string }) =>
@@ -56,6 +58,7 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
     titre: f.titre,
     lieu: f.lieu,
     minutes: f.minutes,
+    duree: duree(f),
     region: f.region.id,
     href: getPathname({ locale, href: adresse(f) }),
     choix: f.choix.join(" "),

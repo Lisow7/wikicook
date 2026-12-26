@@ -58,7 +58,7 @@ export function MaTable({
           {tr("personnes")}
           <span className={reglages.sous}>{tr("personnesAide")}</span>
         </span>
-        <span className={reglages.compteur}>
+        <span className={reglages.compteur} role="group" aria-label={tr("personnes")}>
           <button
             type="button"
             aria-label={tr("moins")}

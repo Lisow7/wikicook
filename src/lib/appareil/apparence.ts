@@ -30,9 +30,11 @@ export const CLES_APPAREIL = [
  * Script lancé dans le <head>, avant l'affichage : pose `data-theme`, `data-texte`,
  * `data-carnet-nouveau`, `data-table`, `data-semaine` et `data-compte` sur <html>. Sans localStorage
  * (navigation privée stricte), rien ne change.
+ * Sans choix sur le site, une police agrandie dans le navigateur (16 px d'origine) compte comme un
+ * choix : le site est écrit en px, il l'ignorerait sinon.
  * `data-moment` (midi, soir) suit l'horloge de l'appareil : le titre de l'accueil dit « ce soir ».
  */
-export const SCRIPT_APPAREIL = `var d=document.documentElement,h=new Date().getHours();d.dataset.moment=h>16||h<5?"soir":h>9&&h<14?"midi":"jour";try{var s=localStorage,t=s.getItem("${CLE_THEME}"),x=s.getItem("${CLE_TAILLE}"),m=s.getItem("${CLE_TABLE}"),c=s.getItem("${CLE_COMPTE}");if(t==="clair"||t==="sombre")d.dataset.theme=t;if(x==="grande"||x==="tres-grande")d.dataset.texte=x;if(s.getItem("${CLE_NOUVEAU}"))d.dataset.carnetNouveau="";if(m)d.dataset.table=m;if(s.getItem("${CLE_SEMAINE}"))d.dataset.semaine="";if(c){d.dataset.compte="";d.style.setProperty("--initiale",JSON.stringify(c))}}catch(e){}`;
+export const SCRIPT_APPAREIL = `var d=document.documentElement,h=new Date().getHours();d.dataset.moment=h>16||h<5?"soir":h>9&&h<14?"midi":"jour";try{var s=localStorage,t=s.getItem("${CLE_THEME}"),x=s.getItem("${CLE_TAILLE}"),m=s.getItem("${CLE_TABLE}"),c=s.getItem("${CLE_COMPTE}");if(t==="clair"||t==="sombre")d.dataset.theme=t;if(!x){var f=parseFloat(getComputedStyle(d).fontSize);x=f>=22?"tres-grande":f>=18?"grande":x}if(x==="grande"||x==="tres-grande")d.dataset.texte=x;if(s.getItem("${CLE_NOUVEAU}"))d.dataset.carnetNouveau="";if(m)d.dataset.table=m;if(s.getItem("${CLE_SEMAINE}"))d.dataset.semaine="";if(c){d.dataset.compte="";d.style.setProperty("--initiale",JSON.stringify(c))}}catch(e){}`;
 
 function lireCle(cle: string): string | null {
   try {
@@ -64,11 +66,13 @@ export function choisirTheme(theme: Theme): void {
 
 export function lireTaille(): Taille {
   const x = lireCle(CLE_TAILLE);
-  return x === "grande" || x === "tres-grande" ? x : "normale";
+  if (TAILLES.includes(x as Taille)) return x as Taille;
+  // Pas de choix : ce que le script du <head> a déduit du navigateur.
+  return (document.documentElement.dataset.texte as Taille | undefined) ?? "normale";
 }
 
 export function choisirTaille(taille: Taille): void {
-  ecrireCle(CLE_TAILLE, taille === "normale" ? null : taille);
+  ecrireCle(CLE_TAILLE, taille);
   if (taille === "normale") delete document.documentElement.dataset.texte;
   else document.documentElement.dataset.texte = taille;
 }

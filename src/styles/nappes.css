@@ -8,6 +8,11 @@
   color: var(--sur-nappe);
 }
 
+/* Le repère du clavier, en blanc sur une nappe. */
+[data-nappe] {
+  --anneau: var(--sur-nappe);
+}
+
 /* Vichy */
 [data-nappe="europe"] {
   --nappe: var(--region-europe);

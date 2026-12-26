@@ -20,7 +20,7 @@ function resume(f: Fiche) {
     titre: f.titre,
     region: regionParId(f.region)!,
     lieu: f.origine.slice(0, 2).join(", "),
-    minutes: durees.minutes,
+    ...durees,
     bilan,
     choix: choixDe({ ...durees, prix: f.prix, regime: bilan.regime }),
     avec: INGREDIENTS_DESSINES.filter((i) => mots.has(i)),

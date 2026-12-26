@@ -4,13 +4,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { EnTete } from "@/components/EnTete/EnTete";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
-import { ecrireDuree } from "@/i18n/duree";
+import { ecrireDureeRecette } from "@/i18n/duree";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { TextesDePage } from "@/i18n/TextesDePage";
 import { regionParId } from "@/lib/contenu/regions";
 import { lesPlatsDuSoir } from "@/lib/data/semaine";
-import { ATTENTE_MAX } from "@/lib/domain/choix";
 import { Semaine } from "./Semaine";
 import styles from "./semaine.module.css";
 
@@ -32,8 +31,7 @@ export default async function PageSemaine({ params }: PageProps<"/[locale]/ma-se
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const tc = await getTranslations("Carnet");
-  const tt = await getTranslations("Toutes");
-  const duree = await ecrireDuree();
+  const duree = await ecrireDureeRecette();
 
   return (
     <>
@@ -50,7 +48,7 @@ export default async function PageSemaine({ params }: PageProps<"/[locale]/ma-se
             plats={(await lesPlatsDuSoir(locale)).map(({ langue, ...p }) => ({
               ...p,
               ...(langue === locale ? {} : { langue }),
-              duree: `${duree(p.minutes)}${p.attente > ATTENTE_MAX ? ` ${tt("repos")}` : ""}`,
+              duree: duree(p),
               href: getPathname({
                 locale,
                 href: {

@@ -3,6 +3,7 @@ import {
   couperGuet,
   doseAffichee,
   doseDansPhrase,
+  enToutesLettres,
   etapeEnTexte,
   quantiteExacte,
   segmenterEtape,
@@ -193,5 +194,15 @@ describe("quantiteExacte", () => {
 
   it("garde une unité inconnue telle quelle", () => {
     expect(quantiteExacte(1, "louche", "fr")).toBe("1 louche");
+  });
+});
+
+describe("enToutesLettres", () => {
+  it("dit l'unité en entier au lecteur d'écran", () => {
+    expect(enToutesLettres("1\u00a0c. à soupe")).toBe("1\u00a0cuillère à soupe");
+    expect(enToutesLettres("2\u00a0c. à café")).toBe("2\u00a0cuillères à café");
+    expect(enToutesLettres("½\u00a0tsp")).toBe("½\u00a0teaspoon");
+    expect(enToutesLettres("3\u00a0tbsp")).toBe("3\u00a0tablespoons");
+    expect(enToutesLettres("200\u00a0g")).toBe("200\u00a0g");
   });
 });

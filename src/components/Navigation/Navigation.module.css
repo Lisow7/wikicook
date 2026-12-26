@@ -157,6 +157,13 @@
     font-weight: 700;
   }
 
+  /* Contraste élevé de Windows : un trait transparent y redevient visible, sur toutes les entrées. */
+  @media (forced-colors: active) {
+    .entree:not([aria-current], [data-actif]) {
+      border-top-color: Canvas;
+    }
+  }
+
   .icone {
     position: relative;
     display: grid;
@@ -452,7 +459,7 @@
   }
 
   .recherche form:focus-within {
-    outline: 3px solid var(--safran);
+    outline: 3px solid var(--anneau);
     outline-offset: 2px;
   }
 

@@ -4,7 +4,17 @@ import { lireFiches } from "@/lib/contenu/lire";
 import { ALLERGENES } from "@/lib/contenu/lexique";
 import { lireLexique } from "@/lib/contenu/lireLexique";
 import { entreeDe } from "@/lib/contenu/schema";
-import { CHOIX, choixDe, combien, compterParChoix, dureesDe, lireChoix } from "./choix";
+import {
+  arrondirAttente,
+  attenteLongue,
+  CHOIX,
+  choixDe,
+  combien,
+  compterParChoix,
+  dureesDe,
+  dureeTotale,
+  lireChoix,
+} from "./choix";
 import { bilanEtiquettes } from "./etiquettes";
 
 describe("dureesDe", () => {
@@ -78,5 +88,20 @@ describe("combien", () => {
     );
     expect(combien(vrais, [])).toBe(fiches.length);
     for (const c of CHOIX) expect(combien(vrais, [c])).toBeGreaterThan(0);
+  });
+});
+
+describe("l'attente", () => {
+  it("se dit dès qu'elle se remarque, et compte dans le temps total", () => {
+    expect(attenteLongue({ attente: 10 })).toBe(false);
+    expect(attenteLongue({ attente: 11 })).toBe(true);
+    expect(dureeTotale({ minutes: 45, attente: 10 })).toBe(45);
+    expect(dureeTotale({ minutes: 45, attente: 740 })).toBe(785);
+  });
+
+  it("s'arrondit comme on la dirait", () => {
+    expect(arrondirAttente(43)).toEqual({ jours: 0, minutes: 45 });
+    expect(arrondirAttente(740)).toEqual({ jours: 0, minutes: 720 });
+    expect(arrondirAttente(2995)).toEqual({ jours: 2, minutes: 0 });
   });
 });

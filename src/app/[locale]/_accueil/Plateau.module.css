@@ -8,8 +8,10 @@
   --axe: 372px;
   --rayon: 254px;
 
+  --haut: 226px;
+
   position: relative;
-  height: 404px;
+  min-height: 404px;
   overflow: hidden;
   transition: background-color 0.5s;
 }
@@ -73,11 +75,10 @@
   transform: scale(0.62);
 }
 
+/* Dans le flux : un texte agrandi allonge le plateau au lieu d’être coupé. */
 .devant {
-  position: absolute;
-  top: 226px;
-  right: 0;
-  left: 0;
+  position: relative;
+  padding: var(--haut) 0 var(--e-4);
   color: var(--sur-safran);
   text-align: center;
   pointer-events: none;
@@ -176,11 +177,9 @@
     --axe: 480px;
     --rayon: 340px;
 
-    height: 470px;
-  }
+    --haut: 290px;
 
-  .devant {
-    top: 290px;
+    min-height: 470px;
   }
 
   .devant h2 {
@@ -207,11 +206,9 @@
     --cote: 300px;
     --axe: 510px;
 
-    height: 560px;
-  }
+    --haut: 346px;
 
-  .devant {
-    top: 346px;
+    min-height: 560px;
   }
 }
 

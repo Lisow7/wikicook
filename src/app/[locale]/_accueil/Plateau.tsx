@@ -16,6 +16,8 @@ export interface PlatDuPlateau {
   titre: string;
   lieu: string;
   minutes: number;
+  /** « 1 h 25 + repos ». */
+  duree: string;
   region: string;
   href: string;
   /** Étiquettes de l'accueil auxquelles il répond : « rapide vegan ». */
@@ -194,7 +196,7 @@ export function Plateau({ plats }: { plats: PlatDuPlateau[] }) {
         <h2>{plat.titre}</h2>
         <p data-pas-pour={plat.pasPour}>
           <span className={styles.infos}>
-            {plat.lieu} · {t("minutes", { n: plat.minutes })}
+            {plat.lieu} · {plat.duree}
           </span>
           <span className={styles.pasPour}>{t("pasPourTable")}</span>
         </p>

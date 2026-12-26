@@ -45,7 +45,7 @@
 
 .rang label:has(input:focus-visible),
 .puces label:has(input:focus-visible) {
-  outline: 3px solid var(--safran);
+  outline: 3px solid var(--anneau);
   outline-offset: 2px;
 }
 

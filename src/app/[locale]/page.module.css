@@ -178,8 +178,8 @@
   position: relative;
   display: block;
   box-sizing: border-box;
-  height: 108px;
-  padding: var(--e-5) var(--marge) 0;
+  min-height: 108px;
+  padding: var(--e-5) var(--marge) var(--e-3);
   overflow: hidden;
   text-decoration: none;
 }

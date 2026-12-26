@@ -134,7 +134,7 @@ export function Trouvees({
                   </span>
                 )}
               </span>
-              <small data-minutes>{t("minutes", { n: p.minutes })}</small>
+              <small data-minutes>{p.duree}</small>
             </Link>
           </li>
         ))}

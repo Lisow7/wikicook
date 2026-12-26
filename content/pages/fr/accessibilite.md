@@ -1,7 +1,7 @@
 ---
 titre: Accessibilité
 description: Où en est WikiCook pour les personnes handicapées, et comment nous signaler un obstacle.
-maj: 2026-12-17
+maj: 2026-12-26
 ---
 
 ## Où nous en sommes
@@ -13,7 +13,8 @@ Aucun audit complet n’a encore été fait par un organisme extérieur : nous
 ## Ce qui est prévu pour vous
 
 - Thème clair ou sombre, au choix ou selon votre appareil.
-- Texte agrandi jusqu’à 125 %, en plus du zoom du navigateur.
+- Texte agrandi jusqu’à 125 % dans les réglages, en plus du zoom. Si vous avez agrandi la police de votre navigateur, le site la suit.
+- Contraste renforcé si vous l’avez demandé dans les réglages de votre appareil.
 - Mode cuisine au toucher, au clavier ou au lecteur d’écran, avec lecture à voix haute des étapes.
 - Polices choisies pour la lisibilité (Atkinson Hyperlegible).
 - Couleurs contrastées, jamais seules porteuses d’une information.

@@ -26,7 +26,7 @@
 }
 
 .champ:focus-within {
-  outline: 3px solid var(--safran);
+  outline: 3px solid var(--anneau);
   outline-offset: 2px;
 }
 
@@ -205,6 +205,11 @@
   font-family: var(--police-chiffres);
   font-size: 13px;
   font-weight: 400;
+}
+
+.groupe h2 {
+  margin: 0;
+  font: inherit;
 }
 
 .groupe a {

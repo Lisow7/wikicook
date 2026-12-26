@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { NOM_DU_SITE, URL_DU_SITE } from "@/config/site";
+import { ecrireDuree, ecrireRepos } from "@/i18n/duree";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { regionParId } from "@/lib/contenu/regions";
@@ -35,6 +36,7 @@ import { Photo } from "@/components/Photo/Photo";
 import { Plat } from "@/components/Plat/Plat";
 import { ActionsFiche } from "./ActionsFiche";
 import { avecArticle } from "@/lib/domain/article";
+import { dureesDe } from "@/lib/domain/choix";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { Allergenes } from "./Allergenes";
 import { Astuces } from "./Astuces";
@@ -220,6 +222,8 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
     params: { region: region[locale].slug, slug: fiche.slug },
   } as const;
   const { preparation_min: preparation, cuisson_min: cuisson } = fiche;
+  const duree = await ecrireDuree();
+  const repos = (await ecrireRepos())(dureesDe(fiche));
 
   return (
     <>
@@ -305,17 +309,15 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
                   <li>
                     <Etiquette genre="pratique" picto={<Picto nom="horloge" />}>
                       <span aria-hidden="true" className={styles.total}>
-                        {t("minutes", { n: preparation + cuisson })}
+                        {duree(preparation + cuisson)}
                       </span>
                       <span aria-hidden="true" className={styles.detail}>
-                        {[preparation, cuisson]
-                          .filter(Boolean)
-                          .map((n) => t("minutes", { n }))
-                          .join(" + ")}
+                        {[preparation, cuisson].filter(Boolean).map(duree).join(" + ")}
                       </span>
                       <span className={styles.lecteur}>
                         {t("durees", { preparation, cuisson })}
                       </span>
+                      {repos && ` ${repos}`}
                     </Etiquette>
                   </li>
                   <li>

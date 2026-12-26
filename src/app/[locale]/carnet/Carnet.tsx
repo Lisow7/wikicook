@@ -7,6 +7,7 @@ import { Dessin } from "@/components/Navigation/Dessin";
 import { Plat } from "@/components/Plat/Plat";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { useMessagePassager } from "@/lib/appareil/message";
 import { oublierNouveau } from "@/lib/appareil/pastille";
 import {
   ecouter,
@@ -123,11 +124,7 @@ export function Carnet({ children }: { children: ReactNode }) {
     (vue ? titreListe : titrePage).current?.focus({ preventScroll: true });
   }, [ecran, vue]);
 
-  useEffect(() => {
-    if (!message) return;
-    const minuterie = setTimeout(() => setMessage(null), 6000);
-    return () => clearTimeout(minuterie);
-  }, [message]);
+  useMessagePassager(message, () => setMessage(null));
 
   const favoris = useMemo(
     () => (carnet ? vivants(carnet, "favori").sort((a, b) => b[1].ajouteLe - a[1].ajouteLe) : []),
@@ -614,7 +611,7 @@ export function Carnet({ children }: { children: ReactNode }) {
         </div>
         {panneaux[affichee]}
       </section>
-      <div className={styles.toast} role="status">
+      <div className={styles.toast} data-message role="status">
         {message && (
           <p>
             <span>{message.texte}</span>
