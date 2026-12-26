@@ -2019,5 +2019,21 @@
     "surprise": "Que manger ce soir ? Une recette du monde au hasard",
     "sauver": "Sauver un plat raté : trop salé, brûlé, trop liquide",
     "partage": "Les recettes du monde, sourcées et adaptées à votre table."
+  },
+  "Panne": {
+    "titre": "Quelque chose a brûlé.",
+    "texte": "C’est de notre faute, pas de la vôtre. Nous sommes déjà prévenus.",
+    "reessayer": "Réessayer",
+    "accueil": "Accueil",
+    "encore": "Ça continue ? Écrivez à <mail>{adresse}</mail>.",
+    "encoreCode": "Ça continue ? Écrivez à <mail>{adresse}</mail> avec ce code : <code>{numero}</code>",
+    "cuisine": "Votre recette en cours est gardée sur cet appareil. Vous reprendrez à l’étape {n}.",
+    "cuisineSansEtape": "Votre recette en cours est gardée sur cet appareil.",
+    "reprendre": "Reprendre l’étape {n}",
+    "voirRecette": "Voir la recette",
+    "horsLigne": "Pas de réseau.",
+    "horsLigneTexte": "Cette page n’est pas encore sur votre appareil. Votre carnet, lui, s’ouvre sans connexion.",
+    "carnet": "Ouvrir mon carnet",
+    "etape": "étape {n}"
   }
 }

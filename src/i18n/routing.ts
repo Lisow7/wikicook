@@ -41,6 +41,10 @@ export const routing = defineRouting({
     "/compte/bienvenue": { fr: "/compte/bienvenue", en: "/account/welcome" },
     "/signaler": { fr: "/signaler", en: "/report" },
     "/signaler/[region]/[slug]": { fr: "/signaler/[region]/[slug]", en: "/report/[region]/[slug]" },
+    "/signaler/lexique/[slug]": {
+      fr: "/signaler/lexique/[slug]",
+      en: "/report/glossary/[slug]",
+    },
     "/participation": { fr: "/participation", en: "/my-activity" },
     "/relecture": { fr: "/relecture", en: "/review" },
     "/relecture/essai": { fr: "/relecture/essai", en: "/review/practice" },
@@ -59,6 +63,8 @@ export const routing = defineRouting({
     "/accessibilite": { fr: "/accessibilite", en: "/accessibility" },
     "/aide": { fr: "/aide", en: "/help" },
     "/a-propos": { fr: "/a-propos", en: "/about" },
+    // Gardée par le service worker : montrée quand une page manque sans réseau.
+    "/hors-ligne": { fr: "/hors-ligne", en: "/offline" },
     "/cuisiner/[region]/[slug]": {
       fr: "/cuisiner/[region]/[slug]",
       en: "/cook/[region]/[slug]",

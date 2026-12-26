@@ -2019,5 +2019,21 @@
     "surprise": "What to eat tonight? A random world recipe",
     "sauver": "Rescue a dish: too salty, burnt, too runny",
     "partage": "Recipes from around the world, sourced and adapted to your table."
+  },
+  "Panne": {
+    "titre": "Something burned.",
+    "texte": "It’s our fault, not yours. We’ve been told about it.",
+    "reessayer": "Try again",
+    "accueil": "Home",
+    "encore": "Still broken? Write to <mail>{adresse}</mail>.",
+    "encoreCode": "Still broken? Write to <mail>{adresse}</mail> with this code: <code>{numero}</code>",
+    "cuisine": "Your recipe in progress is saved on this device. You’ll pick up at step {n}.",
+    "cuisineSansEtape": "Your recipe in progress is saved on this device.",
+    "reprendre": "Back to step {n}",
+    "voirRecette": "See the recipe",
+    "horsLigne": "No connection.",
+    "horsLigneTexte": "This page isn’t on your device yet. Your notebook opens without a connection.",
+    "carnet": "Open my notebook",
+    "etape": "step {n}"
   }
 }
