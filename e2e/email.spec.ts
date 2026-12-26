@@ -112,3 +112,33 @@ test("routes e-mail : origine étrangère et format refusés", async ({ request 
   });
   expect(format.status()).toBe(400);
 });
+
+test("deviner le code : refusé après dix essais, le lien de l’e-mail marche encore", async ({
+  page,
+}, testInfo) => {
+  const email = adresse(testInfo, "devine");
+  await demanderCode(page, email);
+  const { code, lien } = await dernierEmail(page, email);
+  const essayer = (essai: string) =>
+    page.evaluate(
+      ([e, c]) =>
+        fetch("/api/compte/email/verifier", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: e, code: c, langue: "fr" }),
+        }).then((r) => r.status),
+      [email, essai],
+    );
+  const faux = code === "000000" ? "111111" : "000000";
+  // Un essai de plus que la limite de deux quarts d'heure : le test peut en chevaucher deux.
+  const statuts: number[] = [];
+  for (let i = 0; i < 21; i++) statuts.push(await essayer(faux));
+  expect(statuts[0]).toBe(400);
+  expect(statuts.at(-1)).toBe(429);
+  // Même le bon code est refusé, et le message dit quoi faire.
+  await page.getByLabel("Code reçu").fill(code);
+  await page.getByRole("button", { name: "Valider" }).click();
+  await expect(page.locator("#email-erreur")).toContainText("Ouvrez le lien « Me connecter »");
+  await page.goto(lien);
+  await expect(page).toHaveURL(/\/fr\/compte\/bienvenue/);
+});
