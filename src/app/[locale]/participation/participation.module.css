@@ -165,3 +165,90 @@
 .reponse[data-statut="contestee"] {
   border-left-color: var(--galet);
 }
+
+/* Une décision qui concerne la personne (planche « Garder la main »). */
+.mesure {
+  max-width: 640px;
+  margin-top: var(--e-4);
+  padding: var(--e-4);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: var(--surface);
+  line-height: 1.45;
+}
+
+.mesure[data-grave] {
+  border-color: var(--etat-urgent);
+  background: transparent;
+}
+
+.mesure h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.mesure[data-grave] h2 {
+  font-size: 24px;
+}
+
+.mesure > p {
+  margin: var(--e-2) 0 0;
+}
+
+.mesure > .quand {
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.mesure > .erreur {
+  color: var(--etat-urgent);
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+}
+
+.boutons button {
+  flex: 1 1 140px;
+  min-height: 48px;
+  margin: 0;
+}
+
+.plein {
+  min-height: 48px;
+  padding: 0 var(--e-4);
+  border: 0;
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font: 700 17px var(--police-texte);
+  cursor: pointer;
+}
+
+.passees {
+  max-width: 640px;
+  margin-top: var(--e-4);
+}
+
+.passees summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.passees .mesure {
+  margin-top: var(--e-2);
+  border-color: var(--filet);
+}
+
+/* De l'air avant les onglets. */
+.decisions {
+  margin-bottom: var(--e-6);
+}

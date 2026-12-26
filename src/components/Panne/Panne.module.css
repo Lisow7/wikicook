@@ -1,0 +1,163 @@
+/* Pages de panne : le dessin au-dessus du texte sur téléphone, à gauche sur ordinateur. */
+.marque {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--e-5);
+  border-bottom: 1.5px solid var(--encre);
+}
+
+.marque a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  color: var(--encre);
+  font: 650 22px var(--police-titre);
+  text-decoration: none;
+}
+
+.marque span {
+  color: var(--safran-texte);
+}
+
+.barre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin: 0;
+  padding: 0 var(--e-5);
+  border-bottom: 4px solid var(--filet);
+  font: 650 20px var(--police-titre);
+  text-align: center;
+}
+
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--e-5) var(--e-5) var(--e-8);
+}
+
+.page h1 {
+  margin: 0 0 var(--e-3);
+  font-size: 36px;
+  text-wrap: balance;
+}
+
+.page h1:focus {
+  outline: none;
+}
+
+.page p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.page .code {
+  margin-top: 18px;
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.code a {
+  color: inherit;
+}
+
+.code code {
+  font: 14px/1.45 var(--police-chiffres);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: 14px;
+}
+
+.actions button,
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: none;
+  color: var(--encre);
+  font: 700 16px var(--police-texte);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actions > :first-child {
+  border-color: var(--plein-fond);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+}
+
+.poele {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 6px 0 18px;
+}
+
+.fumee {
+  fill: none;
+  stroke: var(--galet);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.fumee path {
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fumee path {
+    animation: monter 3.6s ease-in-out infinite alternate;
+  }
+
+  .fumee path:nth-child(2) {
+    animation-delay: -1.4s;
+  }
+
+  .fumee path:nth-child(3) {
+    animation-delay: -2.4s;
+  }
+}
+
+@keyframes monter {
+  from {
+    transform: translateY(5px);
+    opacity: 0.35;
+  }
+
+  to {
+    transform: translateY(-5px);
+    opacity: 0.85;
+  }
+}
+
+@media (min-width: 1000px) {
+  .page {
+    display: grid;
+    grid-template-columns: 420px 520px;
+    gap: 72px;
+    align-items: center;
+    max-width: none;
+    justify-content: center;
+    padding-block: 72px;
+  }
+
+  .page h1 {
+    font-size: 52px;
+  }
+
+  .poele {
+    max-width: 420px;
+  }
+}

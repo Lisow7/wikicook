@@ -76,6 +76,16 @@ export const ABSENTE = "PGRST202";
 /** Limite de la base atteinte (`consommer_limite`). */
 export const LIMITE = "54001";
 
+/**
+ * Écriture refusée par « Gestion » : contributions en pause pour tous, ou compte suspendu. Null pour
+ * une autre erreur.
+ */
+export function refusDeGestion(error: { code?: string }): Response | null {
+  if (error.code === "WK001") return reponse({ erreur: "pause" }, 423);
+  if (error.code === "WK002") return reponse({ erreur: "suspendu" }, 403);
+  return null;
+}
+
 export type Client = Awaited<ReturnType<typeof clientSupabase>>;
 
 /**

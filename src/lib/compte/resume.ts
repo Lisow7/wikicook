@@ -1,5 +1,6 @@
 /** « Mon compte » et ses pages : ce que renvoie /api/compte/resume, lu une fois par page. */
 import { retenirCompte } from "@/lib/appareil/initiale";
+import type { MaMesure } from "@/lib/domain/gestion";
 
 export type Chiffres = {
   favoris: number;
@@ -27,6 +28,8 @@ export type Resume = {
   emails: number;
   seulAdmin: boolean;
   chiffres: Chiffres | null;
+  /** Le nom a été changé par l'administrateur, et la personne n'en a pas encore choisi d'autre. */
+  renomme?: MaMesure | null;
   connexions: Connexion[];
 };
 

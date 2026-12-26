@@ -4,6 +4,7 @@
  */
 import type { User } from "@supabase/supabase-js";
 import { ABSENTE, avecCompte, erreurBase, noterVisite, reponse } from "@/lib/compte/serveur";
+import type { MaMesure } from "@/lib/domain/gestion";
 import { adresseApresRetrait, retirable, type Identite } from "@/lib/domain/connexions";
 
 function identites(moi: User): Identite[] {
@@ -21,13 +22,17 @@ function identites(moi: User): Identite[] {
 
 export function GET(requete: Request) {
   return avecCompte(requete, async (client, moi) => {
-    const [profil, chiffres] = await Promise.all([
+    const [profil, chiffres, mesures] = await Promise.all([
       client.from("profiles").select("*").eq("id", moi.id).maybeSingle(),
       client.rpc("resume_compte"),
+      client.rpc("mes_mesures"),
     ]);
     if (profil.error) throw erreurBase("profil", profil.error);
     if (chiffres.error && chiffres.error.code !== ABSENTE) {
       throw erreurBase("résumé du compte", chiffres.error);
+    }
+    if (mesures.error && mesures.error.code !== ABSENTE) {
+      throw erreurBase("décisions", mesures.error);
     }
     if (!profil.data) return reponse({ erreur: "profil" }, 403);
     const p = profil.data as Record<string, unknown>;
@@ -37,6 +42,10 @@ export function GET(requete: Request) {
     const adresse = moi.email?.toLowerCase() ?? null;
     return reponse({
       nom: p.pseudo,
+      renomme:
+        ((mesures.data ?? []) as MaMesure[]).find(
+          (m) => m.genre === "rename" && !m.lue && !m.levee_le,
+        ) ?? null,
       creeLe: p.created_at,
       email: moi.email ?? null,
       emails: Number(p.avis_signalement === true) + Number(p.avis_modifications === true),

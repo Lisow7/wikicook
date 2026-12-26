@@ -4,7 +4,9 @@
  */
 import { captureException } from "@sentry/nextjs";
 import { clientSupabase, CompteIndisponible, reponse } from "@/lib/compte/serveur";
+import { leLexique } from "@/lib/data/lexique";
 import type { MaDemande } from "@/lib/domain/demandes";
+import type { MaMesure } from "@/lib/domain/gestion";
 
 interface Ligne {
   numero: number;
@@ -33,6 +35,15 @@ interface Recours {
 /** Fonction pas encore en base : le site peut être publié avant la mise à jour de la base. */
 const PAS_ENCORE_EN_BASE = "PGRST202";
 
+/** Un signalement sur un mot du lexique porte son nom, dans les deux langues. */
+function nomDuMot(cible: string) {
+  const slug = /^mot:([a-z0-9-]+)$/.exec(cible)?.[1];
+  if (!slug) return {};
+  const nom = (langue: "fr" | "en") =>
+    leLexique(langue).entrees.find((e) => e.slug === slug)?.nom ?? slug;
+  return { mot: { fr: nom("fr"), en: nom("en") } };
+}
+
 export async function GET() {
   try {
     const client = await clientSupabase();
@@ -55,6 +66,12 @@ export async function GET() {
     const { data: demandes, error: sansDemandes } = await client.rpc("mes_demandes");
     if (sansDemandes && sansDemandes.code !== PAS_ENCORE_EN_BASE)
       captureException(new Error(`demandes : ${sansDemandes.code ?? ""} ${sansDemandes.message}`));
+    // Une décision de l'administrateur vise un compte : une session sans compte n'en a pas.
+    const { data: mesures, error: sansMesures } = lu.user.is_anonymous
+      ? { data: [], error: null }
+      : await client.rpc("mes_mesures");
+    if (sansMesures && sansMesures.code !== PAS_ENCORE_EN_BASE)
+      captureException(new Error(`mesures : ${sansMesures.code ?? ""} ${sansMesures.message}`));
     const suite = (trouve: (r: Recours) => boolean) => {
       const r = recours.find(trouve);
       return r
@@ -70,10 +87,15 @@ export async function GET() {
         ...suite((r) => r.genre === "proposition" && r.id === p.id),
       })),
       demandes: (demandes ?? []) as MaDemande[],
+      mesures: (mesures ?? []) as MaMesure[],
       signalements: lignes.map((l) => {
         const { code, ...reste } = l;
         void code;
-        return { ...reste, ...suite((r) => r.genre === "signalement" && r.numero === l.numero) };
+        return {
+          ...reste,
+          ...nomDuMot(reste.cible),
+          ...suite((r) => r.genre === "signalement" && r.numero === l.numero),
+        };
       }),
     });
   } catch (e) {

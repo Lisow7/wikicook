@@ -47,7 +47,17 @@ export default async function PageEssai({ params }: PageProps<"/[locale]/relectu
         colonne="file"
       />
       <main className={`${styles.page} ${r.large}`}>
-        <TextesDePage espaces={["BacASable", "Relecture", "Decider", "Modifier", "Participation"]}>
+        <TextesDePage
+          espaces={[
+            "BacASable",
+            "Relecture",
+            "Decider",
+            "Modifier",
+            "Participation",
+            "Gestion",
+            "Motifs",
+          ]}
+        >
           <BacASable langue={locale} lexique={lexique} />
         </TextesDePage>
       </main>

@@ -16,6 +16,10 @@ export const TYPES_ERREUR = [
 ] as const;
 export type TypeErreur = (typeof TYPES_ERREUR)[number];
 
+/** Sur un mot du lexique, quatre choix seulement (planche « Garder la main »). */
+export const TYPES_MOT = ["definition", "allergene", "remplacement", "source"] as const;
+export type TypeMot = (typeof TYPES_MOT)[number];
+
 export const TYPES_ILLICITE = ["copie", "haine", "donnees", "arnaque", "autre"] as const;
 export type TypeIllicite = (typeof TYPES_ILLICITE)[number];
 
@@ -34,9 +38,9 @@ export const LIMITES = {
   cible: 120,
 } as const;
 
-/** « Où » : « etape:2:1 » (temps 2, étape 1), « ingredient:toor-dal », « temps », « sources »… */
+/** « Où » : « etape:2:1 » (temps 2, étape 1), « ingredient:toor-dal », « temps », « mot:ghee »… */
 export const CIBLE =
-  /^(etape:[0-9]{1,2}:[0-9]{1,2}|ingredient:[a-z0-9-]{1,60}|entete|temps|sources|photo|page|autre)$/;
+  /^(etape:[0-9]{1,2}:[0-9]{1,2}|ingredient:[a-z0-9-]{1,60}|mot:[a-z0-9]+(?:-[a-z0-9]+)*|entete|temps|sources|photo|page|autre)$/;
 
 export interface SignalementPourDiscord {
   genre: "error" | "illegal";
@@ -62,6 +66,8 @@ const LIBELLES_TYPE: Record<string, string> = {
   nom: "Nom ou traduction",
   source: "Source",
   autre: "Autre",
+  definition: "Définition",
+  remplacement: "Remplacement",
   copie: "Texte ou photo copiés",
   haine: "Propos haineux ou violents",
   donnees: "Données personnelles",
@@ -79,6 +85,7 @@ export function libelleCible(cible: string): string {
   const [genre, a, b] = cible.split(":");
   if (genre === "etape") return `Étape ${a}.${b}`;
   if (genre === "ingredient") return `Ingrédient ${a}`;
+  if (genre === "mot") return `Mot ${a}`;
   const simples: Record<string, string> = {
     entete: "En-tête",
     temps: "Temps",
@@ -110,7 +117,11 @@ export function messageDiscord(s: SignalementPourDiscord): { titre: string; cont
   const genre = s.genre === "illegal" ? "Illicite" : "Erreur";
   const type = LIBELLES_TYPE[s.type] ?? s.type;
   const ou = libelleCible(s.cible);
-  const titre = neutraliser(`[${genre}] ${s.fiche ?? "Page"} · ${ou} · ${type}`, 100, false);
+  const titre = neutraliser(
+    `[${genre}] ${s.fiche ?? (s.cible.startsWith("mot:") ? "Lexique" : "Page")} · ${ou} · ${type}`,
+    100,
+    false,
+  );
   const lignes = [
     `**Signalement n° ${s.numero}** · code ${s.code}`,
     s.adresse ? `Page : <${s.adresse}>` : null,

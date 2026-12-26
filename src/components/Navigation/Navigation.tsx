@@ -5,6 +5,7 @@ import { getPathname, Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { REGIONS } from "@/lib/contenu/regions";
 import { toutesLesFiches } from "@/lib/data/recettes";
+import { Bandeau } from "@/components/Bandeau/Bandeau";
 import { ChampRecherche } from "@/components/Recherche/ChampRecherche";
 import { Icone } from "./icones";
 import { LiensCompte } from "./LiensCompte";
@@ -49,6 +50,7 @@ export async function Navigation({
       <a href="#contenu" className={styles.passer}>
         {t("passer")}
       </a>
+      <Bandeau />
 
       <Rail actif={actif} cuisiner={cuisiner} tache={tache} regions />
 

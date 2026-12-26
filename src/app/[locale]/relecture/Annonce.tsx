@@ -12,9 +12,12 @@ import { DELAI, type Decisions } from "./useDecisions";
  */
 export function Annonce({
   decisions: d,
+  erreur: dire,
   rendre,
 }: {
   decisions: Decisions;
+  /** Une page qui n'a pas de ligne à rendre dit autrement qu'un envoi a échoué. */
+  erreur?: (statut: number) => string;
   rendre: (id?: string) => void;
 }) {
   const t = useTranslations("Decider");
@@ -77,7 +80,7 @@ export function Annonce({
         </div>
       ) : echec ? (
         <div className={r.annonce} data-echec>
-          <span role="alert">{erreur(echec.statut)}</span>
+          <span role="alert">{(dire ?? erreur)(echec.statut)}</span>
           <button type="button" onClick={passager ? d.reessayer : d.fermerEchec}>
             {passager ? t("reessayer") : t("compris")}
           </button>

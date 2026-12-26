@@ -11,7 +11,13 @@
 import { captureException } from "@sentry/nextjs";
 import { after } from "next/server";
 import { getPathname } from "@/i18n/navigation";
-import { clientSupabase, CompteIndisponible, origineRefusee, reponse } from "@/lib/compte/serveur";
+import {
+  clientSupabase,
+  CompteIndisponible,
+  origineRefusee,
+  refusDeGestion,
+  reponse,
+} from "@/lib/compte/serveur";
 import { regionParId } from "@/lib/contenu/regions";
 import { ouvrirFil } from "@/lib/contribuer/discord";
 import { fichesPubliees } from "@/lib/contribuer/fiches";
@@ -92,6 +98,8 @@ export async function POST(requete: Request) {
       })
       .single();
     if (error) {
+      const refuse = refusDeGestion(error);
+      if (refuse) return refuse;
       if (error.code === "54001") return reponse({ erreur: "trop" }, 429);
       if (error.code === "42501") return reponse({ erreur: "connexion" }, 401);
       throw new Error(`signaler : ${error.code ?? ""} ${error.message}`);

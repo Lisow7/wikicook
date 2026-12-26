@@ -30,7 +30,7 @@ export default async function PageParticipation({ params }: PageProps<"/[locale]
     <>
       <EnTetePage actif="carnet" retour="/carnet" libelleRetour={t("retour")} titre={t("titre")} />
       <main className={styles.page}>
-        <TextesDePage espaces={["Participation", "Signaler"]}>
+        <TextesDePage espaces={["Participation", "Signaler", "Motifs"]}>
           <Participation langue={locale} />
         </TextesDePage>
       </main>

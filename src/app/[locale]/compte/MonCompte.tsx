@@ -7,6 +7,7 @@ import { nomFournisseur } from "@/lib/compte/client";
 import { lireAnnonce, type Annonce } from "@/lib/compte/resume";
 import { useResume } from "@/lib/compte/useResume";
 import reglages from "../reglages/reglages.module.css";
+import { NomChange } from "./NomChange";
 import { SansCompte } from "./SansCompte";
 import styles from "./mon-compte.module.css";
 
@@ -74,6 +75,18 @@ export function MonCompte({ langue, table }: { langue: "fr" | "en"; table: React
       <p className={styles.annonce} role="status">
         {annonce && t(`annonces.${annonce}`)}
       </p>
+      {resume.renomme && (
+        <NomChange
+          key={resume.nom}
+          mesure={resume.renomme}
+          nom={resume.nom}
+          relire={relire}
+          fini={() => {
+            setAnnonce("nom");
+            relire();
+          }}
+        />
+      )}
       <div className={styles.colonnes}>
         <div>
           <div className={styles.identite}>

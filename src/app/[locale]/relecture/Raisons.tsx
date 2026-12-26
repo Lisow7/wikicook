@@ -18,12 +18,15 @@ export interface Raison {
 export function Raisons({
   titre,
   aide,
+  champ,
   raisons,
   choisir,
   fermer,
 }: {
   titre: string;
   aide: string;
+  /** Ce qu'on écrit, quand aucune raison n'est proposée. Par défaut : une question. */
+  champ?: string;
   raisons: Raison[];
   choisir: (message: string, raison?: Raison) => void;
   fermer: () => void;
@@ -79,7 +82,7 @@ export function Raisons({
           </ul>
         )}
         <div className={styles.champ}>
-          <label htmlFor={id}>{question ? t("votreQuestion") : t("phrase")}</label>
+          <label htmlFor={id}>{question ? (champ ?? t("votreQuestion")) : t("phrase")}</label>
           <textarea
             id={id}
             rows={question ? 3 : 2}
@@ -94,7 +97,7 @@ export function Raisons({
           />
           {vide ? (
             <p id={`${id}e`} className={styles.erreur} role="alert">
-              {t("questionVide")}
+              {t(champ ? "texteVide" : "questionVide")}
             </p>
           ) : null}
         </div>

@@ -6,10 +6,11 @@ import { CARNET_VIDE, lireCarnetDemandes, type CarnetDemandes } from "@/lib/doma
 
 const CLE = "wk-ardoise";
 
-export type Raison = "trop" | "robot" | "format" | "introuvable" | "indisponible" | "horsLigne";
+export type Raison =
+  "trop" | "robot" | "format" | "introuvable" | "pause" | "suspendu" | "indisponible" | "horsLigne";
 type Reponse<R> = { ok: true; corps: R } | { ok: false; raison: Raison };
 
-const RAISONS: readonly string[] = ["trop", "robot", "format", "introuvable"];
+const RAISONS: readonly string[] = ["trop", "robot", "format", "introuvable", "pause", "suspendu"];
 
 /** Ce qu'une demande est devenue : `published`, la recette est déjà sur le site. */
 export interface Demandee {

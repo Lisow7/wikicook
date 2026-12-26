@@ -5,9 +5,17 @@ import { useFormatter, useTranslations } from "next-intl";
 import styles from "../modifier/[region]/[slug]/editeur.module.css";
 import r from "./a-faire.module.css";
 import { Changements, DeuxTextes, useLibelle } from "./Difference";
+import { adresseGestion, Agir } from "./Agir";
 import { DemandeDePlat } from "./DemandeDePlat";
+import { Recours } from "./Recours";
 import { Raisons, type Raison } from "./Raisons";
-import type { Contestation, DemandeDeRecette, Proposition, Signalement } from "./types";
+import type {
+  Contestation,
+  DemandeDeRecette,
+  Proposition,
+  RecoursMesure,
+  Signalement,
+} from "./types";
 import type { Decision } from "./useDecisions";
 import { useEnvoi } from "./useEnvoi";
 
@@ -19,7 +27,8 @@ import { useEnvoi } from "./useEnvoi";
 export type Ligne =
   | { genre: "proposition"; id: string; p: Proposition }
   | { genre: "signalement"; id: string; s: Signalement }
-  | { genre: "plat"; id: string; d: DemandeDeRecette };
+  | { genre: "plat"; id: string; d: DemandeDeRecette }
+  | { genre: "mesure"; id: string; m: RecoursMesure };
 
 export const contestationDe = (l: Ligne): Contestation | undefined =>
   l.genre === "signalement"
@@ -36,11 +45,16 @@ const TRAITER_ILLICITE = ["retire", "modifie"] as const;
 /** La phrase d'une ligne : qui demande quoi, sur quelle fiche. */
 export function usePhrase() {
   const t = useTranslations("Relecture");
+  const tg = useTranslations("Gestion.recours");
   return (l: Ligne): string => {
     if (l.genre === "plat") return t("plat.phrase", { nom: l.d.nom });
+    if (l.genre === "mesure")
+      return tg(l.m.genre, { nom: l.m.pseudo, titre: l.m.titre ?? "", numero: l.m.numero ?? 0 });
     if (l.genre === "signalement") {
       const { s } = l;
       const quoi = t(`${s.genre === "illegal" ? "illicites" : "erreurs"}.${s.type}`);
+      if (s.mot)
+        return t(s.contestation ? "contesteMot" : "signaleMot", { quoi, titre: s.mot.nom });
       if (s.contestation)
         return s.titre
           ? t("contesteSignalement", { quoi, titre: s.titre })
@@ -68,6 +82,8 @@ export function usePhrase() {
 export function useReperes(maintenant: Date) {
   const t = useTranslations("Relecture");
   const tp = useTranslations("Participation");
+  const tg = useTranslations("Gestion");
+  const tm = useTranslations("Motifs");
   const libelle = useLibelle();
   const format = useFormatter();
   const age = (quand: string) => format.relativeTime(new Date(quand), maintenant);
@@ -75,6 +91,7 @@ export function useReperes(maintenant: Date) {
     const [genre = "", a = "", b = ""] = cible.split(":");
     if (genre === "etape") return tp("cibles.etape", { temps: a, etape: b });
     if (genre === "ingredient") return tp("cibles.ingredient", { nom: a.replace(/-/g, " ") });
+    if (genre === "mot") return t("lexique");
     const connus = ["entete", "temps", "sources", "photo", "page", "autre"];
     return connus.includes(genre) ? tp(`cibles.${genre}`) : cible;
   };
@@ -89,6 +106,21 @@ export function useReperes(maintenant: Date) {
   const reperes = (l: Ligne): string => {
     const contestation = contestationDe(l);
     if (contestation) return [age(contestation.conteste_le), refuse(contestation)].join(" · ");
+    if (l.genre === "mesure") {
+      const { fin, genre, motif } = l.m;
+      const jusque = fin
+        ? tg("fin.jusque", {
+            date: format.dateTime(new Date(fin), { day: "numeric", month: "long" }),
+          })
+        : tg("fin.sans");
+      return [
+        age(l.m.conteste_le),
+        genre === "suspension" ? jusque : "",
+        motif && tm.has(motif) ? tm(motif) : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+    }
     if (l.genre === "plat") {
       const { cree_le, pays, voix } = l.d;
       return [age(cree_le), t("plat.personnes", { n: voix }), pays ?? t("plat.sansPays")].join(
@@ -113,6 +145,7 @@ export function useReperes(maintenant: Date) {
 interface Props {
   langue: "fr" | "en";
   ligne: Ligne;
+  admin: boolean;
   maintenant: Date;
   /** La fiche publique, et l'éditeur : `null` pour une page qui n'est pas une fiche. */
   liens: { fiche: string | null; editeur: string | null };
@@ -121,11 +154,12 @@ interface Props {
   prendreEnCharge: (s: Signalement) => void;
 }
 
-type Feuille = "refuser" | "question" | "classer" | "traiter" | null;
+type Feuille = "refuser" | "question" | "classer" | "traiter" | "agir" | null;
 
 export function Demande({
   langue,
   ligne,
+  admin,
   maintenant,
   liens,
   touches,
@@ -173,9 +207,18 @@ export function Demande({
     const corrige = () =>
       illicite
         ? setFeuille("traiter")
-        : traiter("fixed", t("corrigeReponse"), t(essai ? "essai.corrige" : "corrige"));
+        : traiter(
+            "fixed",
+            t(s.mot ? "corrigeReponseMot" : "corrigeReponse"),
+            t(essai ? "essai.corrige" : "corrige"),
+          );
     // D'abord l'éditeur ; au retour, le même bouton dit que c'est fait.
     const aCorriger = liens.editeur && s.statut === "received";
+    // Un mot se corrige dans le dépôt : le bouton prend le signalement en charge.
+    const motACorriger = s.mot !== undefined && s.statut === "received";
+    // Un contenu illicite : l'administrateur agit ici, sans passer par l'éditeur.
+    const fiche = s.region && s.slug ? { region: s.region, slug: s.slug } : null;
+    const peutAgir = admin && fiche !== null;
     return (
       <>
         {meta}
@@ -198,6 +241,11 @@ export function Demande({
         ) : null}
         {reponseDeLaPersonne}
         {s.bandeau ? <p className={r.motif}>{t("bandeau")}</p> : null}
+        {s.mot && s.type === "allergene" ? (
+          <p className={r.motif}>
+            {t.rich("motAllergenes", { n: s.mot.recettes, b: (x) => <strong>{x}</strong> })}
+          </p>
+        ) : null}
         <div className={r.boutons}>
           <button
             type="button"
@@ -209,7 +257,29 @@ export function Demande({
             {contestation ? t("maintenir") : t("classer")}
             {lettre("R")}
           </button>
-          {aCorriger ? (
+          {peutAgir && illicite ? (
+            <button
+              type="button"
+              className={r.plein}
+              data-action="oui"
+              aria-keyshortcuts={raccourci("A")}
+              onClick={() => setFeuille("agir")}
+            >
+              {t("agir")}
+              {lettre("A")}
+            </button>
+          ) : motACorriger ? (
+            <button
+              type="button"
+              className={r.plein}
+              data-action="oui"
+              aria-keyshortcuts={raccourci("A")}
+              onClick={() => prendreEnCharge(s)}
+            >
+              {t("aCorrigerMot")}
+              {lettre("A")}
+            </button>
+          ) : aCorriger ? (
             <a
               className={r.plein}
               href={liens.editeur!}
@@ -243,8 +313,33 @@ export function Demande({
               <span className={styles.cache}> {t("nouvelOnglet")}</span>
             </a>
           ) : null}
+          {/* « Agir » a pris la place du bouton : réglé autrement, le signalement se ferme ici. */}
+          {peutAgir && illicite ? (
+            <button type="button" className={r.lien} onClick={corrige}>
+              {t("cEstCorrige")}
+            </button>
+          ) : peutAgir ? (
+            <button type="button" className={r.lien} onClick={() => setFeuille("agir")}>
+              {t("agir")}
+            </button>
+          ) : null}
+          {s.mot ? (
+            <a className={r.lien} href={s.mot.adresse} target="_blank" rel="noopener">
+              {t("voirMot")}
+              <span className={styles.cache}> {t("nouvelOnglet")}</span>
+            </a>
+          ) : null}
           {lienFiche}
         </div>
+        {feuille === "agir" && fiche ? (
+          <Agir
+            langue={langue}
+            fiche={fiche}
+            signalement={s.id}
+            decider={decider}
+            fermer={() => setFeuille(null)}
+          />
+        ) : null}
         {feuille === "classer" ? (
           <Raisons
             titre={contestation ? t("maintenirParce") : t("classerParce")}
@@ -279,6 +374,14 @@ export function Demande({
       <>
         {meta}
         <DemandeDePlat d={ligne.d} touches={touches} decider={decider} />
+      </>
+    );
+
+  if (ligne.genre === "mesure")
+    return (
+      <>
+        {meta}
+        <Recours langue={langue} m={ligne.m} touches={touches} decider={decider} />
       </>
     );
 
@@ -363,6 +466,11 @@ export function Demande({
             {t("question", { auteur: p.auteur })}
           </button>
         )}
+        {admin && !p.a_moi ? (
+          <a className={r.lien} href={adresseGestion(langue, { vue: "comptes", q: p.auteur })}>
+            {t("voirCompte", { auteur: p.auteur })}
+          </a>
+        ) : null}
         {lienFiche}
       </div>
       {feuille === "refuser" ? (

@@ -24,6 +24,8 @@ interface Props {
   langue: "fr" | "en";
   cleSite: string;
   fiche: { id: string; titre: string; adresse: string } | null;
+  /** Un mot du lexique : quatre choix et une phrase suffisent. */
+  mot?: { slug: string; nom: string; adresse: string };
   /** Sans fiche : les recettes proposées, avec l'adresse de leur formulaire. */
   recettes?: readonly { id: string; titre: string; adresse: string }[];
   cibles: readonly CibleAffichee[];
@@ -33,7 +35,7 @@ interface Props {
 }
 
 type Ecran = "choix" | "error" | "illegal" | "envoye" | "echec";
-type Echec = "trop" | "robot" | "indisponible" | "horsLigne" | "format";
+type Echec = "trop" | "robot" | "suspendu" | "indisponible" | "horsLigne" | "format";
 
 interface Brouillon {
   fiche: string | null;
@@ -104,6 +106,7 @@ export function Signaler({
   langue,
   cleSite,
   fiche,
+  mot,
   recettes = [],
   cibles,
   typesErreur,
@@ -111,8 +114,9 @@ export function Signaler({
   comments,
 }: Props) {
   const t = useTranslations("Signaler");
-  const [ecran, setEcran] = useState<Ecran>("choix");
-  const [b, setB] = useState<Brouillon>(() => vide(fiche?.id ?? null));
+  const page = mot ? `mot:${mot.slug}` : (fiche?.id ?? null);
+  const [ecran, setEcran] = useState<Ecran>(mot ? "error" : "choix");
+  const [b, setB] = useState<Brouillon>(() => vide(page));
   const [erreurs, setErreurs] = useState<Record<string, string>>({});
   const [envoi, setEnvoi] = useState(false);
   const [echec, setEchec] = useState<Echec>("indisponible");
@@ -128,10 +132,10 @@ export function Signaler({
 
   // Au chargement : brouillon gardé, puis paramètres de l'adresse (?genre=error&cible=etape:2:1).
   useEffect(() => {
-    let lu = vide(fiche?.id ?? null);
+    let lu = vide(page);
     try {
       const garde = JSON.parse(localStorage.getItem(CLE_BROUILLON) ?? "null") as Brouillon | null;
-      if (garde && garde.fiche === (fiche?.id ?? null)) lu = { ...lu, ...garde };
+      if (garde && garde.fiche === page) lu = { ...lu, ...garde };
     } catch {
       // Brouillon illisible : on repart de zéro.
     }
@@ -141,6 +145,8 @@ export function Signaler({
       lu.cible = cible;
       lu.ecrit = cibles.find((c) => c.valeur === cible)?.cite ?? lu.ecrit;
     }
+    const type = params.get("type");
+    if (type && typesErreur.includes(type)) lu.type = type;
     const genre = params.get("genre");
     /* eslint-disable react-hooks/set-state-in-effect -- état relu une fois de l'appareil et de l'adresse */
     setB(lu);
@@ -148,7 +154,7 @@ export function Signaler({
     /* eslint-enable react-hooks/set-state-in-effect */
     pret.current = true;
     void lireCompte().then((c) => setCompte(Boolean(c?.connecte)));
-  }, [fiche, cibles]);
+  }, [page, cibles, typesErreur]);
 
   // Le brouillon est gardé à chaque frappe, effacé une fois envoyé.
   useEffect(() => {
@@ -204,8 +210,9 @@ export function Signaler({
     const e: Record<string, string> = {};
     if (!b.cible && fiche) e.cible = t("champRequis");
     if (genre === "error") {
-      if (!fiche) e.recette = t("recetteRequise");
+      if (!fiche && !mot) e.recette = t("recetteRequise");
       if (!b.type) e.type = t("champRequis");
+      if (mot && b.type === "source" && b.juste.trim().length < 3) e.juste = t("sourceRequise");
     } else {
       if (!b.typeIllicite) e.typeIllicite = t("champRequis");
       if (b.explication.trim().length < 10) e.explication = t("explicationCourte");
@@ -236,7 +243,7 @@ export function Signaler({
     }
     setEnvoi(true);
     const jeton = await turnstile.obtenir();
-    const cible = b.cible || "page";
+    const cible = mot ? `mot:${mot.slug}` : b.cible || "page";
     const corps =
       genre === "error"
         ? {
@@ -287,7 +294,7 @@ export function Signaler({
       } catch {
         // Rien à faire.
       }
-      setB(vide(fiche?.id ?? null));
+      setB(vide(page));
       setBonneFoi(false);
       setEcran("envoye");
       return;
@@ -297,14 +304,21 @@ export function Signaler({
         ? navigator.onLine
           ? "indisponible"
           : "horsLigne"
-        : lu.erreur === "trop" || lu.erreur === "robot" || lu.erreur === "format"
+        : lu.erreur === "trop" ||
+            lu.erreur === "robot" ||
+            lu.erreur === "suspendu" ||
+            lu.erreur === "format"
           ? lu.erreur
           : "indisponible",
     );
     setEcran("echec");
   }
 
-  const retourFiche = fiche ? (
+  const retourFiche = mot ? (
+    <a href={mot.adresse} className={styles.contour}>
+      {t("retourMot")}
+    </a>
+  ) : fiche ? (
     <a href={fiche.adresse} className={styles.contour}>
       {t("retourFiche")}
     </a>
@@ -342,7 +356,9 @@ export function Signaler({
 
   const piedEnvoi = (texte: string) => (
     <div className={styles.pied}>
-      <p className={styles.aide}>{compte ? t("avecCompte") : t("sansCompte")}</p>
+      <p className={styles.aide}>
+        {compte ? t("avecCompte") : mot ? t("sansCompteMot") : t("sansCompte")}
+      </p>
       <div ref={turnstile.zone} className={styles.turnstile} aria-label={t("antiRobot")} />
       <button type="submit" className={styles.plein} disabled={envoi} aria-busy={envoi}>
         {envoi ? t("envoi") : texte}
@@ -394,6 +410,68 @@ export function Signaler({
         </ul>
         <p className={styles.info}>{t("gout")}</p>
       </div>
+    );
+  }
+
+  // Pot de miel : invisible pour les personnes, rempli par les robots naïfs.
+  const miel = (
+    <input
+      type="text"
+      name="site"
+      tabIndex={-1}
+      autoComplete="off"
+      aria-hidden="true"
+      className={styles.miel}
+      defaultValue=""
+    />
+  );
+
+  if (ecran === "error" && mot) {
+    return (
+      <form className={styles.ecran} onSubmit={(e) => void envoyer(e, "error")} noValidate>
+        <p className={styles.repere}>{t("dansLexique", { nom: mot.nom })}</p>
+        <h2 ref={titreEcran} tabIndex={-1} id="titre-mot" className={styles.titreForm}>
+          {t("motTitre")}
+        </h2>
+        <div
+          className={styles.cases}
+          role="radiogroup"
+          aria-labelledby="titre-mot"
+          aria-describedby={erreurs.type ? "err-type" : undefined}
+        >
+          {typesErreur.map((type, i) => (
+            <label key={type}>
+              <input
+                type="radio"
+                name="type"
+                data-champ={i === 0 ? "type" : undefined}
+                checked={b.type === type}
+                onChange={() => maj("type", type)}
+              />
+              <span>{t(`typesMot.${type}`)}</span>
+            </label>
+          ))}
+        </div>
+        {erreurs.type ? <Erreur id="err-type">{erreurs.type}</Erreur> : null}
+        <div className={styles.champ}>
+          <label htmlFor="champ-juste" className={styles.etiquette}>
+            {b.type === "source" ? t("jusSource") : t("juste")}
+          </label>
+          <textarea
+            id="champ-juste"
+            data-champ="juste"
+            value={b.juste}
+            onChange={(e) => maj("juste", e.target.value)}
+            maxLength={1000}
+            rows={3}
+            aria-invalid={Boolean(erreurs.juste)}
+            aria-describedby={erreurs.juste ? "err-juste" : undefined}
+          />
+          {erreurs.juste ? <Erreur id="err-juste">{erreurs.juste}</Erreur> : null}
+        </div>
+        {miel}
+        {piedEnvoi(t("envoyer"))}
+      </form>
     );
   }
 
@@ -501,16 +579,7 @@ export function Signaler({
             ))}
           </div>
         </fieldset>
-        {/* Pot de miel : invisible pour les personnes, rempli par les robots naïfs. */}
-        <input
-          type="text"
-          name="site"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          className={styles.miel}
-          defaultValue=""
-        />
+        {miel}
         {piedEnvoi(t("envoyer"))}
       </form>
     );
@@ -637,15 +706,7 @@ export function Signaler({
         </label>
         {erreurs.bonneFoi ? <Erreur id="err-bonneFoi">{erreurs.bonneFoi}</Erreur> : null}
         <p className={styles.aide}>{t("illiciteDonnees")}</p>
-        <input
-          type="text"
-          name="site"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          className={styles.miel}
-          defaultValue=""
-        />
+        {miel}
         {piedEnvoi(t("envoyerIllicite"))}
       </form>
     );
@@ -680,7 +741,7 @@ export function Signaler({
         <p className={styles.sousTitre}>
           {envoye.genre === "illegal"
             ? t("merciIllicite", { numero: envoye.numero })
-            : t("merciTexte")}
+            : t(mot ? "merciMot" : "merciTexte")}
         </p>
         <h3 className={styles.rubrique}>{t("code")}</h3>
         <p className={styles.code}>{envoye.code}</p>

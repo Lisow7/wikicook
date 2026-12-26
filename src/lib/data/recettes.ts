@@ -7,6 +7,7 @@ import { lireFiches } from "@/lib/contenu/lire";
 import { regionParSlug, type Langue } from "@/lib/contenu/regions";
 import { incoherences, schemaFiche, STATUTS, type Fiche } from "@/lib/contenu/schema";
 import { traduireFiche } from "@/lib/contenu/traduction";
+import { MOTIFS_RETRAIT, type MotifRetrait } from "@/lib/domain/gestion";
 import { lireBase } from "./base";
 import { textesAnglais } from "./traductions";
 
@@ -158,12 +159,41 @@ export async function fichesDeLaBase(): Promise<Fiche[] | null> {
   return [...fiches.values()];
 }
 
+export interface RecetteRetiree {
+  region: string;
+  slug: string;
+  titre: string;
+  motif: MotifRetrait;
+  le: string;
+}
+
+/**
+ * Les recettes retirées par l'administrateur (planche « Garder la main ») : elles quittent toutes les
+ * listes, et leur adresse dit pourquoi. Aucune si la base n'a pas encore cette fonction.
+ */
+export const recettesRetirees = cache(async (): Promise<RecetteRetiree[]> => {
+  const lignes = await lireBase("recettes_retirees", ETIQUETTE_FICHES, RELUES_APRES);
+  const retiree = z.object({
+    region: z.string(),
+    slug: z.string(),
+    titre: z.string(),
+    motif: z.enum(MOTIFS_RETRAIT),
+    le: z.string(),
+  });
+  return (lignes ?? []).flatMap((l) => {
+    const r = retiree.safeParse(l);
+    return r.success ? [r.data] : [];
+  });
+});
+
 /** Les originaux : les fiches de la base, plus celles du dépôt pas encore importées. */
 export const fichesOriginales = cache(async (): Promise<Fiche[]> => {
-  const depot = fichesDuDepot();
+  const cle = (f: { region: string; slug: string }) => `${f.region}/${f.slug}`;
+  // Une recette retirée ne doit pas revenir par son fichier.
+  const retirees = new Set((await recettesRetirees()).map(cle));
+  const depot = fichesDuDepot().filter((f) => !retirees.has(cle(f)));
   const base = await fichesDeLaBase();
   if (!base) return depot;
-  const cle = (f: Fiche) => `${f.region}/${f.slug}`;
   const enBase = new Set(base.map(cle));
   return [...base, ...depot.filter((f) => !enBase.has(cle(f)))];
 });
@@ -191,6 +221,11 @@ const parAdresse = (fiches: Fiche[], langue: Langue, slugRegion: string, slug: s
   const region = regionParSlug(langue, slugRegion);
   return fiches.find((f) => f.region === region?.id && f.slug === slug) ?? null;
 };
+
+export async function retireeParAdresse(langue: Langue, slugRegion: string, slug: string) {
+  const region = regionParSlug(langue, slugRegion);
+  return (await recettesRetirees()).find((r) => r.region === region?.id && r.slug === slug) ?? null;
+}
 
 export async function ficheParAdresse(langue: Langue, slugRegion: string, slug: string) {
   return parAdresse(await toutesLesFiches(langue), langue, slugRegion, slug);

@@ -81,7 +81,14 @@ type Ecran =
   | { e: "edition" }
   | { e: "envoi" }
   | { e: "conflit"; actuelle: Edition; gardes: Changement[]; conflits: Conflit[] }
-  | { e: "fini"; publie: boolean };
+  | { e: "fini"; publie: boolean }
+  | { e: "ferme"; ferme: Ferme };
+
+/** « Gestion » a fermé l'éditeur : pause pour tous, ou compte suspendu (jusqu'à `fin`). */
+interface Ferme {
+  pourquoi: "pause" | "suspendu";
+  fin: string | null;
+}
 
 type ErreurEnvoi =
   "" | "horsLigne" | "indisponible" | "trop" | "regles" | "refuse" | "motif" | "fiche";
@@ -150,6 +157,7 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
       });
       const lu = (await r.json().catch(() => ({}))) as Partial<Edition> & {
         compte?: Compte;
+        ferme?: Ferme | null;
         erreur?: string;
       };
       if (lu.compte) setCompte(lu.compte);
@@ -173,6 +181,16 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
       };
       setEdition(ed);
       const b = lireBrouillon(fiche.id);
+      if (lu.ferme) {
+        // Le brouillon se montre, mais ne part pas.
+        if (b) {
+          setEdition({ ...ed, base: b.base, contenu: b.depart });
+          setMotif(b.motif);
+        }
+        setContenu(structuredClone(b?.contenu ?? ed.contenu));
+        setEcran({ e: "ferme", ferme: lu.ferme });
+        return;
+      }
       if (b && JSON.stringify(b.contenu) !== JSON.stringify(ed.contenu)) setRetrouve(b);
       setContenu(structuredClone(ed.contenu));
       charge.current = true;
@@ -374,6 +392,10 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
       setEcran({ e: "conflit", actuelle: lu.actuelle, gardes, conflits });
       return;
     }
+    if (lu.erreur === "pause" || lu.erreur === "suspendu") {
+      setEcran({ e: "ferme", ferme: { pourquoi: lu.erreur, fin: null } });
+      return;
+    }
     if (lu.erreur === "fiche") setProblemes(lu.problemes ?? []);
     setDetailErreur(lu.detail ?? "");
     setErreurEnvoi(
@@ -546,6 +568,61 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
   }
 
   if (!contenu || !edition) return null;
+
+  if (ecran.e === "ferme") {
+    const { pourquoi, fin } = ecran.ferme;
+    const garde = liste.length > 0;
+    return (
+      <div>
+        <h2 ref={titreEcran} tabIndex={-1} className={styles.grandTitre}>
+          {t(`ferme.${pourquoi}`)}
+        </h2>
+        <p className={styles.sous}>
+          {pourquoi === "pause"
+            ? t(garde ? "ferme.pauseGarde" : "ferme.pauseTexte")
+            : fin
+              ? t("ferme.suspenduFin", {
+                  date: new Intl.DateTimeFormat(langue, { dateStyle: "long" }).format(
+                    new Date(fin),
+                  ),
+                })
+              : t("ferme.suspenduTexte")}
+        </p>
+        {pourquoi === "suspendu" ? (
+          <Link href="/participation" prefetch={false} className={styles.contour}>
+            {t("voirParticipation")}
+          </Link>
+        ) : null}
+        {garde ? (
+          <>
+            <h3 className={styles.rubrique}>
+              {t("ferme.votre")} <span>{t("ferme.pasEnvoyee")}</span>
+            </h3>
+            <ul className={styles.liste}>
+              {liste.map((c) => (
+                <li key={c.cle}>
+                  <strong>{libelleChangement(c)}</strong>
+                  <small>
+                    {texteCourt(c.avant) || "—"} → {texteCourt(c.apres) || t("retire")}
+                  </small>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+        {pourquoi === "pause" ? (
+          <div className={styles.info}>
+            <p>
+              <strong>{t("ferme.risque")}</strong> {t("ferme.risqueTexte")}
+            </p>
+            <a className={styles.contour} href={fiche.signaler}>
+              {t("ferme.signaler")}
+            </a>
+          </div>
+        ) : null}
+      </div>
+    );
+  }
 
   if (ecran.e === "conflit") {
     return (

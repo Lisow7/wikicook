@@ -7,20 +7,31 @@
  *   Une mise à jour du site est donc vue dès qu'il y a du réseau ;
  * - fichiers de /_next/static/ et /icones/ : leur nom change à chaque version, la copie suffit ;
  * - dessins et photos des plats (/dessins/, /photos/) : la copie tout de suite, remplacée en arrière-plan ;
+ * - page jamais ouverte et pas de réseau : « Pas de réseau », gardée dès l'installation ;
  * - jamais de copie de /api/, des requêtes autres que GET, des autres sites, ni d'une réponse
  *   « no-store » ou privée (CA11.6 : compte, carnet et relecture ne seront jamais gardés).
  */
 const VERSION = "1";
 const PAGES = `wikicook-pages-${VERSION}`;
 const FICHIERS = `wikicook-fichiers-${VERSION}`;
+const SECOURS = `wikicook-secours-${VERSION}`;
 const PAGES_MAX = 60;
 
-self.addEventListener("install", () => self.skipWaiting());
+/** Toujours sur l'appareil, dans les deux langues : « Pas de réseau » et le carnet. */
+const PAGES_DE_SECOURS = {
+  fr: ["/fr/hors-ligne", "/fr/carnet"],
+  en: ["/en/offline", "/en/notebook"],
+};
+
+self.addEventListener("install", (evenement) => {
+  void self.skipWaiting();
+  evenement.waitUntil(garderSecours());
+});
 
 self.addEventListener("activate", (evenement) => {
   evenement.waitUntil(
     (async () => {
-      const gardes = new Set([PAGES, FICHIERS]);
+      const gardes = new Set([PAGES, FICHIERS, SECOURS]);
       for (const nom of await caches.keys()) {
         if (nom.startsWith("wikicook-") && !gardes.has(nom)) await caches.delete(nom);
       }
@@ -50,6 +61,41 @@ async function limiter(nomCache, max) {
   for (const cle of cles.slice(0, Math.max(0, cles.length - max))) await cache.delete(cle);
 }
 
+/** Une page de secours sans ses styles ne servirait à rien : on garde aussi les fichiers qu'elle cite. */
+async function garderSecours() {
+  const secours = await caches.open(SECOURS);
+  const fichiers = await caches.open(FICHIERS);
+  await Promise.all(
+    Object.values(PAGES_DE_SECOURS)
+      .flat()
+      .map(async (adresse) => {
+        try {
+          const reponse = await fetch(adresse);
+          if (!gardable(reponse)) return;
+          const texte = await reponse.clone().text();
+          await secours.put(adresse, reponse);
+          for (const [url] of texte.matchAll(/\/_next\/static\/[\w./~-]+\.(?:css|js|woff2)/g)) {
+            if (await fichiers.match(url)) continue;
+            const fichier = await fetch(url);
+            if (gardable(fichier)) await fichiers.put(url, fichier);
+          }
+        } catch {
+          // Pas de réseau pendant l'installation : le navigateur montrera son propre message.
+        }
+      }),
+  );
+}
+
+async function pageDeSecours(requete) {
+  const secours = await caches.open(SECOURS);
+  const chemin = new URL(requete.url).pathname;
+  const langue = /^\/en(\/|$)/.test(chemin) ? "en" : "fr";
+  return (
+    (await secours.match(chemin)) ||
+    (requete.mode === "navigate" ? secours.match(PAGES_DE_SECOURS[langue][0]) : undefined)
+  );
+}
+
 async function reseauDAbord(requete) {
   const cache = await caches.open(PAGES);
   try {
@@ -62,6 +108,8 @@ async function reseauDAbord(requete) {
   } catch (erreur) {
     const copie = await cache.match(requete);
     if (copie) return copie;
+    const secours = await pageDeSecours(requete);
+    if (secours) return secours;
     throw erreur;
   }
 }

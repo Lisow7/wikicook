@@ -67,6 +67,12 @@ export async function PageMot({ e, locale }: { e: Entree; locale: Locale }) {
     ["bonASavoir", e.bon_a_savoir],
   ].flatMap(([cle, texte]) => (cle && texte ? [{ cle, texte }] : []));
 
+  const signaler = (type?: "source") => ({
+    pathname: "/signaler/lexique/[slug]" as const,
+    params: { slug: e.slug },
+    ...(type ? { query: { type } } : {}),
+  });
+
   return (
     <>
       <EnTete
@@ -281,10 +287,23 @@ export async function PageMot({ e, locale }: { e: Entree; locale: Locale }) {
                 </ul>
               </details>
             )}
-            <p className={`${styles.meta} ${mot.statut}`}>
-              {t(`statut.${e.statut}`)}
-              {e.sources.length === 0 && `, ${t("sansSource")}`}
-            </p>
+            <aside className={mot.erreur} aria-labelledby="erreur-mot">
+              <h2 id="erreur-mot">{t("erreur")}</h2>
+              <Link prefetch={false} href={signaler()}>
+                {t("signaler")}
+              </Link>
+            </aside>
+            {e.sources.length === 0 && (
+              <p className={`${styles.meta} ${mot.statut}`}>
+                {t.rich("sansSource", {
+                  lien: (texte) => (
+                    <Link prefetch={false} href={signaler("source")}>
+                      {texte}
+                    </Link>
+                  ),
+                })}
+              </p>
+            )}
             {locale !== e.langue && <p className={styles.meta}>{t("enFrancais")}</p>}
           </div>
         </div>
