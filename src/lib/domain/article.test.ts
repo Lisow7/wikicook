@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { lireLexique } from "../contenu/lireLexique.ts";
-import { avecArticle } from "./article.ts";
+import { avecArticle, enIncise } from "./article.ts";
 
 describe("avecArticle", () => {
   it.each([
@@ -220,4 +220,10 @@ describe("avecArticle", () => {
       ]
     `);
   });
+});
+
+it("un texte repris au milieu d'une phrase perd sa majuscule et son point", () => {
+  expect(enIncise("Beurre fondu.", "fr")).toBe("beurre fondu");
+  expect(enIncise("1 gousse d’ail", "fr")).toBe("1 gousse d’ail");
+  expect(enIncise("MSG", "en")).toBe("MSG");
 });

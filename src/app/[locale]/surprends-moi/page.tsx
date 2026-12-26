@@ -20,7 +20,7 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Surprise" });
   return {
-    title: t("titre"),
+    title: (await getTranslations({ locale, namespace: "Moteurs" }))("surprise"),
     description: t("description"),
     alternates: alternatesTraduites("/surprends-moi", locale),
   };

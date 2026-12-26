@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Appel } from "@/components/Demander/Appel";
+import { DonneesStructurees } from "@/components/DonneesStructurees/DonneesStructurees";
 import { EnTete } from "@/components/EnTete/EnTete";
 import { PasPourTable } from "@/components/Etiquette/PasPourTable";
 import { TableEvite } from "@/components/Etiquette/TableEvite";
@@ -21,7 +22,6 @@ import { pasPour } from "@/lib/domain/etiquettes";
 import { paysDe } from "@/lib/domain/pays";
 import { adresseAbsolue, alternatesTraduites } from "@/lib/referencement/adresses";
 import { listeJsonLd } from "@/lib/referencement/liste";
-import { serialiserJsonLd } from "@/lib/referencement/recette";
 import { Carte, type LigneDeCarte } from "./Carte";
 import styles from "./page.module.css";
 
@@ -32,7 +32,7 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Toutes" });
   return {
-    title: t("titre"),
+    title: (await getTranslations({ locale, namespace: "Moteurs" }))("toutes"),
     description: t("description"),
     alternates: alternatesTraduites("/recettes", locale),
   };
@@ -95,19 +95,13 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
       ? [adresseAbsolue(lien(region[locale].slug, f.slug), locale)]
       : [];
   });
-  const jsonLd = serialiserJsonLd(
-    listeJsonLd(t("titre"), adresseAbsolue("/recettes", locale), traduites),
-  );
 
   return (
     <>
       <EnTete actif="recettes" />
       <main className={styles.page}>
-        <script
-          type="application/ld+json"
-          // Exception justifiée (DECISIONS.md) : JSON sérialisé et échappé par serialiserJsonLd.
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: jsonLd }}
+        <DonneesStructurees
+          donnees={listeJsonLd(t("titre"), adresseAbsolue("/recettes", locale), traduites)}
         />
         <h1>{t("titre")}</h1>
         <TextesDePage espaces={["Toutes"]}>

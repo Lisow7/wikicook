@@ -19,7 +19,7 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Sauver" });
   return {
-    title: t("titre"),
+    title: (await getTranslations({ locale, namespace: "Moteurs" }))("sauver"),
     description: t("description"),
     alternates: alternatesTraduites("/sauver", locale),
   };

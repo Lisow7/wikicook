@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { DonneesStructurees } from "@/components/DonneesStructurees/DonneesStructurees";
 import { EnTete } from "@/components/EnTete/EnTete";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
 import { Picto } from "@/components/Etiquette/pictos";
@@ -17,6 +18,7 @@ import { lAccueil } from "@/lib/data/accueil";
 import { compterParChoix } from "@/lib/domain/choix";
 import { pasPour, REGIMES } from "@/lib/domain/etiquettes";
 import { alternatesTraduites } from "@/lib/referencement/adresses";
+import { siteJsonLd } from "@/lib/referencement/site";
 import { ChoixAccueil, Trouvees } from "./_accueil/ChoixAccueil";
 import { Plateau } from "./_accueil/Plateau";
 import { SousLaMain } from "./_accueil/SousLaMain";
@@ -27,7 +29,13 @@ export const revalidate = 86400;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(routing.locales, locale) ? { alternates: alternatesTraduites("/", locale) } : {};
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "Moteurs.accueil" });
+  return {
+    title: { absolute: t("titre") },
+    description: t("description"),
+    alternates: alternatesTraduites("/", locale),
+  };
 }
 
 /**
@@ -83,6 +91,7 @@ export default async function Accueil({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
+      <DonneesStructurees donnees={siteJsonLd()} />
       <EnTete actif="accueil" />
       <main className={styles.page}>
         <div className={styles.duo}>

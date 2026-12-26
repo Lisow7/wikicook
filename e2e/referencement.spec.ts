@@ -22,6 +22,50 @@ test.describe("référencement", () => {
     }
   });
 
+  test("chaque page du plan a son titre, sa description et son adresse", async ({ request }) => {
+    test.slow();
+    const xml = await (await request.get("/sitemap.xml")).text();
+    const adresses = [...xml.matchAll(/<loc>([^<]*)/g)].map((m) => m[1] ?? "");
+    const vus = new Map<string, string>();
+    const problemes: string[] = [];
+    for (let i = 0; i < adresses.length; i += 8) {
+      await Promise.all(
+        adresses.slice(i, i + 8).map(async (adresse) => {
+          const html = await (await request.get(new URL(adresse).pathname)).text();
+          const lire = (balise: RegExp) => balise.exec(html)?.[1] ?? "";
+          const langue = lire(/<html[^>]* lang="(\w+)"/);
+          for (const [nom, valeur] of [
+            ["titre", lire(/<title>([^<]*)/)],
+            ["description", lire(/<meta name="description" content="([^"]*)/)],
+          ] as const) {
+            const cle = `${langue} ${nom} ${valeur}`;
+            if (!valeur || vus.has(cle)) problemes.push(`${adresse} : ${nom} « ${valeur} »`);
+            vus.set(cle, adresse);
+          }
+          if (lire(/<link rel="canonical" href="([^"]*)/) !== adresse)
+            problemes.push(`${adresse} : adresse de référence`);
+          if (html.split("<h1").length !== 2) problemes.push(`${adresse} : un seul h1`);
+          if (!html.includes('property="og:image"'))
+            problemes.push(`${adresse} : image de partage`);
+        }),
+      );
+    }
+    expect(problemes).toEqual([]);
+  });
+
+  test("l'accueil donne le nom du site, et les cartes de partage existent", async ({
+    page,
+    request,
+  }) => {
+    for (const langue of ["fr", "en"]) {
+      await page.goto(`/${langue}`);
+      const bloc = await page.locator('script[type="application/ld+json"]').textContent();
+      expect(JSON.parse(bloc ?? "{}")["@graph"][0].name).toBe("WikiCook");
+      const carte = await request.get(`/images/partage/site-${langue}.png`);
+      expect(carte.headers()["content-type"]).toBe("image/png");
+    }
+  });
+
   test("les langues d'une page passent par les métadonnées, avec les slugs traduits", async ({
     page,
   }) => {
