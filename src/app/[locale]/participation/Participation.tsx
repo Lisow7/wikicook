@@ -289,9 +289,10 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
     <>
       {relecteur ? (
         <p>
-          <Link href="/relecture" prefetch={false} className={styles.lien}>
+          {/* Un chargement complet : la relecture a ses propres règles de sécurité (src/proxy.ts). */}
+          <a href={getPathname({ locale: langue, href: "/relecture" })} className={styles.lien}>
             {t("relecture")}
-          </Link>
+          </a>
         </p>
       ) : null}
       <Onglets

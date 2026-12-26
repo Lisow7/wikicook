@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { getPathname, Link } from "@/i18n/navigation";
 import { ecouter, lireCarnet, vivants, type Carnet } from "@/lib/appareil/carnet";
 import { synchroniser, type EtatSynchro } from "@/lib/appareil/synchro";
 import { lireCompte } from "@/lib/compte/client";
@@ -133,10 +133,11 @@ export function Synchro() {
         </div>
       )}
       {aFaire !== null && (
-        <Link href="/relecture" prefetch={false} className={styles.aFaire}>
+        // Un chargement complet : la relecture a ses propres règles de sécurité (src/proxy.ts).
+        <a href={getPathname({ locale, href: "/relecture" })} className={styles.aFaire}>
           {t("aFaire")}
           <b>{aFaire}</b>
-        </Link>
+        </a>
       )}
       <p className={styles.bandeau} data-synchro={etat}>
         {etat === "profil-a-creer" && (

@@ -53,6 +53,8 @@ jobs:
       - run: npm ci --ignore-scripts
       # Base locale (Postgres + API) avec le contenu importé : la recherche l'interroge (F4).
       # Mailpit garde les e-mails de connexion : le parcours « code par e-mail » se joue en vrai.
+      # Ces ports sont dans la plage que Linux distribue au hasard : sans cette ligne, l'un d'eux est parfois pris.
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - run: npx supabase start -x realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
         env:
           SUPABASE_TELEMETRY_DISABLED: "1"
