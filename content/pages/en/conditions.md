@@ -1,7 +1,7 @@
 ---
 titre: Terms of use
 description: The site’s rules, the licence for its texts and what we promise (or not).
-maj: 2026-12-25
+maj: 2026-12-26
 essentiel:
   - "WikiCook is **free**, and everything works **without an account**."
   - "What you write stays yours, but anyone can reuse it by crediting WikiCook (**CC BY-SA 4.0**)."
@@ -31,7 +31,9 @@ Any change affecting allergens, cooking, temperatures or certain amounts is revi
 
 Anyone can report a mistake or illegal content with the “Report” link, without an account. When we remove content, refuse a change or reject a report, we give the reason (EU Digital Services Act, article 17). You can challenge a decision for six months, with the “Challenge this” field in “My activity” or by writing to [contact@wikicook.fr](mailto:contact@wikicook.fr): it will be looked at again. Serious offences (a threat to people’s life or safety) are reported to the authorities.
 
-An account that repeatedly publishes clearly illegal content, or abuses reports, may be suspended after a warning.
+An account that repeatedly publishes advertising, insults or illegal content, damages recipes or abuses reports may be suspended, after a warning. **In serious cases** (advertising bot, threats, hate speech), the suspension is immediate. A suspended account can no longer publish anything, but it keeps its notebook and can still read the site. The person is told why and until when, and can challenge the decision for six months. An insulting or misleading display name may be changed.
+
+We may also pause contributions for everyone, for as long as it takes to stop an abuse. Reports stay open.
 
 ## Accounts
 

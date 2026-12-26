@@ -4,7 +4,13 @@
  */
 import { captureException } from "@sentry/nextjs";
 import { z } from "zod";
-import { clientSupabase, CompteIndisponible, origineRefusee, reponse } from "@/lib/compte/serveur";
+import {
+  clientSupabase,
+  CompteIndisponible,
+  origineRefusee,
+  refusDeGestion,
+  reponse,
+} from "@/lib/compte/serveur";
 import { ouvrirSession } from "@/lib/compte/session";
 
 const schema = z.strictObject({
@@ -29,6 +35,8 @@ export async function POST(requete: Request) {
     if (refus) return reponse({ erreur: refus }, refus === "trop" ? 429 : 403);
     const { data, error } = await client.rpc("voter_demande", { p_demande: d.id, p_oui: d.oui });
     if (error) {
+      const refuse = refusDeGestion(error);
+      if (refuse) return refuse;
       if (error.code === "54001") return reponse({ erreur: "trop" }, 429);
       if (error.code === "P0002") return reponse({ erreur: "introuvable" }, 404);
       throw new Error(`voter : ${error.code ?? ""} ${error.message}`);

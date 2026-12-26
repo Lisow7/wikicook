@@ -42,6 +42,12 @@
   --sur-nappe: #ffffff;
   --nappe-nuit: 0%;
 
+  /* Poêle de la page de panne (dessin) */
+  --fonte: #121417;
+  --fonte-bord: #4a4d52;
+  --brule: #6b3a12;
+  --charbon: #121417;
+
   /* Genres de résultats de recherche (texte, 4,5:1 au moins sur le fond) */
   --genre-recette: var(--safran-texte);
   --genre-ingredient: #00774b;
@@ -84,6 +90,8 @@
     --safran-texte: #f2b544;
     --nappe-nuit: 22%;
     --sur-safran: #131518;
+    --fonte: #3b4047;
+    --fonte-bord: #5a6068;
     --plein-fond: #ece9e2;
     --plein-texte: #131518;
     --etat-verifiee: #5fc29a;
@@ -107,6 +115,8 @@
   --safran-texte: #f2b544;
   --nappe-nuit: 22%;
   --sur-safran: #131518;
+  --fonte: #3b4047;
+  --fonte-bord: #5a6068;
   --plein-fond: #ece9e2;
   --plein-texte: #131518;
   --etat-verifiee: #5fc29a;

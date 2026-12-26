@@ -47,6 +47,25 @@ export interface Signalement {
   statut: "received" | "in_progress";
   cree_le: string;
   contestation?: Contestation;
+  /** Le signalement porte sur un mot du lexique, dont se servent `recettes` recettes. */
+  mot?: { nom: string; adresse: string; recettes: number };
+}
+
+/** Une décision de « Gestion » que la personne conteste ; pour l'administrateur seul. */
+export interface RecoursMesure {
+  id: string;
+  genre: "warning" | "suspension" | "rename" | "hidden" | "withdrawn";
+  compte: string;
+  pseudo: string;
+  motif: string | null;
+  message: string | null;
+  ancien_nom: string | null;
+  titre: string | null;
+  numero: number | null;
+  fin: string | null;
+  texte: string;
+  conteste_le: string;
+  decide_le: string;
 }
 
 /** Une recette demandée par des visiteurs : à lire (`pending`), ou déjà à l'ardoise. */
@@ -94,6 +113,9 @@ export interface Boite {
   total: number;
   directes: Directe[];
   demandes: DemandeDeRecette[];
+  mesures: RecoursMesure[];
+  /** « Gestion » et « Agir » ne se montrent qu'à l'administrateur. */
+  admin: boolean;
 }
 
 /** Une fiche dont on choisit la version à remettre en ligne. */

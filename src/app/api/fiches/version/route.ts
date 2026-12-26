@@ -1,6 +1,6 @@
 /**
  * Contenu d'une version publiée (planche J5 E2, comparer) : GET ?id=<uuid>.
- * Une version ne change jamais : la réponse se garde longtemps dans le navigateur.
+ * Une version ne change jamais, mais elle peut être masquée : la réponse ne se garde qu'une heure.
  */
 import { captureException } from "@sentry/nextjs";
 import { z } from "zod";
@@ -17,7 +17,7 @@ export async function GET(requete: Request) {
     return new Response(JSON.stringify({ contenu: data }), {
       headers: {
         "Content-Type": "application/json",
-        "Cache-Control": "private, max-age=31536000, immutable",
+        "Cache-Control": "private, max-age=3600",
       },
     });
   } catch (e) {

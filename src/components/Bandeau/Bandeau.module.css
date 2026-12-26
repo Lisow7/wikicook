@@ -1,0 +1,49 @@
+/* L'annonce : un aplat safran, au-dessus de l'en-tête. */
+.bandeau {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: 6px 6px 6px var(--e-5);
+  background: var(--safran);
+  color: var(--sur-safran);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.bandeau p {
+  flex: 1;
+  margin: 0;
+  padding: 6px 0;
+}
+
+/* Une zone de 44 px autour du mot, sans épaissir le bandeau. */
+.bandeau a {
+  display: inline-block;
+  margin: -12px 0;
+  padding: 12px 6px;
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.bandeau button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.bandeau :focus-visible {
+  outline-color: var(--sur-safran);
+}
+
+@media print {
+  .bandeau {
+    display: none;
+  }
+}

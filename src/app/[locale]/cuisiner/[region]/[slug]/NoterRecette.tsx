@@ -97,7 +97,8 @@ export function NoterRecette({ fiche, langue, cleSite, signaler }: Props) {
       return;
     }
     setEtat("saisie");
-    setErreur(code === "trop" ? t("trop") : code === "robot" ? t("robot") : t("indisponible"));
+    const connue = code === "trop" || code === "robot" || code === "suspendu";
+    setErreur(t(connue ? code : "indisponible"));
   }
 
   if (etat === "plusTard") return null;

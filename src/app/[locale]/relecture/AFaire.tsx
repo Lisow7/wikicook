@@ -43,6 +43,7 @@ const PREMIERES = 3;
 
 function groupeDe(l: Ligne): Groupe {
   if (l.genre === "plat") return "plats";
+  if (l.genre === "mesure") return "attend";
   if (l.genre === "signalement")
     return l.s.genre === "illegal"
       ? "illicite"
@@ -56,7 +57,9 @@ function groupeDe(l: Ligne): Groupe {
 /** Depuis quand la personne attend. */
 const creeLe = (l: Ligne) =>
   contestationDe(l)?.conteste_le ??
-  (l.genre === "signalement" ? l.s : l.genre === "proposition" ? l.p : l.d).cree_le;
+  (l.genre === "mesure"
+    ? l.m.conteste_le
+    : (l.genre === "signalement" ? l.s : l.genre === "proposition" ? l.p : l.d).cree_le);
 
 function adresses(langue: "fr" | "en", region: string | null, slug: string | null) {
   const reg = region ? regionParId(region) : undefined;
@@ -203,6 +206,7 @@ export function Liste({
       ...boite.demandes
         .filter((d) => d.statut === "pending")
         .map((d) => ({ genre: "plat" as const, id: d.id, d })),
+      ...boite.mesures.map((m) => ({ genre: "mesure" as const, id: m.id, m })),
     ];
     return toutesLignes
       .filter((l) => !caches.has(l.id))
@@ -322,6 +326,7 @@ export function Liste({
         key={l.id}
         langue={langue}
         ligne={l}
+        admin={boite.admin}
         maintenant={lueLe}
         liens={adresses(langue, region, slug)}
         touches={touches && grand}
@@ -506,7 +511,7 @@ export function Liste({
       />
     ) : ligne && grand ? (
       <>
-        {ligne.genre === "plat" ? null : (
+        {ligne.genre === "plat" || ligne.genre === "mesure" ? null : (
           <p className={r.meta}>{(ligne.genre === "signalement" ? ligne.s : ligne.p).titre}</p>
         )}
         <h2 className={r.titre} data-ligne={ligne.id} data-tete tabIndex={-1}>
@@ -533,6 +538,7 @@ export function Liste({
   return (
     <div ref={zone}>
       <Compteur nombre={nombre} />
+      {boite.admin ? <LienGestion langue={langue} /> : null}
       {grand ? (
         <div className={r.cadre}>
           <div className={r.cote}>{liste}</div>
@@ -556,6 +562,19 @@ export function Liste({
       )}
       <Annonce decisions={decisions} rendre={viser} />
     </div>
+  );
+}
+
+/** « Gestion », à droite du titre : pour l'administrateur seul. */
+function LienGestion({ langue }: { langue: "fr" | "en" }) {
+  const t = useTranslations("Relecture");
+  const place = document.getElementById("a-faire-gestion");
+  if (!place) return null;
+  return createPortal(
+    <a className={r.lien} href={getPathname({ locale: langue, href: "/relecture/gestion" })}>
+      {t("gestion")}
+    </a>,
+    place,
   );
 }
 

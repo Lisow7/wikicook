@@ -1,0 +1,94 @@
+/* Recette retirée : le motif et la date, puis d'autres recettes. */
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--e-8) var(--e-5);
+}
+
+.nom {
+  margin: 0;
+  color: var(--galet);
+  font-family: var(--police-chiffres);
+  font-size: 15px;
+}
+
+.page h1 {
+  margin: var(--e-2) 0 var(--e-3);
+  font-size: 36px;
+  text-wrap: balance;
+}
+
+.page h1 + p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: var(--e-5);
+  padding: 0 var(--e-5);
+  border-radius: var(--arrondi-bouton);
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page h2 {
+  margin: var(--e-8) 0 0;
+  padding-bottom: var(--e-2);
+  border-bottom: 1.5px solid var(--encre);
+  font-size: 22px;
+}
+
+.voisines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.voisines li {
+  border-bottom: 1px solid var(--filet);
+}
+
+.voisines a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  min-height: 72px;
+  color: var(--encre);
+  font: 650 20px var(--police-titre);
+  text-decoration: none;
+}
+
+.voisines a:hover {
+  text-decoration: underline;
+}
+
+.voisines img {
+  flex: none;
+  width: 64px;
+  height: auto;
+}
+
+.contact {
+  margin: var(--e-5) 0 0;
+  color: var(--galet);
+  font-size: 15px;
+}
+
+.contact a {
+  color: var(--encre);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 600px) {
+  .bouton {
+    display: inline-flex;
+  }
+}

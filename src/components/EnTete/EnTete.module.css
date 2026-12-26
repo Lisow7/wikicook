@@ -11,6 +11,17 @@
   grid-template-columns: var(--zone-tactile) 1fr var(--zone-tactile);
 }
 
+/* Un lien à droite : la colonne prend sa largeur, le titre garde le reste. */
+.haut:has(.droite) {
+  grid-template-columns: var(--zone-tactile) 1fr auto;
+}
+
+.droite {
+  min-width: var(--zone-tactile);
+  padding-inline-end: var(--e-3);
+  text-align: end;
+}
+
 /* Très grand texte sur un petit écran : « Se connecter » passe à la ligne, sans déborder. */
 .telephone {
   display: flex;
@@ -137,6 +148,15 @@
   .page[data-colonne="file"] {
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: var(--e-1);
+  }
+
+  .page[data-colonne="file"]:has(.droite) {
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+
+  .page[data-colonne] .droite {
+    padding-inline-start: var(--e-6);
+    text-align: start;
   }
 
   .page[data-colonne] .icone {

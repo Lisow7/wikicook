@@ -105,3 +105,36 @@
     align-items: start;
   }
 }
+
+/* « Votre nom a été changé » : au-dessus de tout, tant que la personne n'en a pas choisi d'autre. */
+.nomChange {
+  max-width: 640px;
+  margin: var(--e-4) 0 var(--e-5);
+  padding: var(--e-4);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: var(--surface);
+  line-height: 1.45;
+}
+
+.nomChange h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.nomChange > p {
+  margin: var(--e-2) 0 0;
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: var(--e-4);
+}
+
+.nomChange .boutons button {
+  flex: 1 1 140px;
+  min-height: 56px;
+  margin: 0;
+}

@@ -6,7 +6,9 @@ import { Onglets } from "@/components";
 import { getPathname, Link } from "@/i18n/navigation";
 import { regionParId } from "@/lib/contenu/regions";
 import type { MaDemande } from "@/lib/domain/demandes";
+import type { MaMesure } from "@/lib/domain/gestion";
 import { Contester, type Recours } from "./Contester";
+import { Mesures } from "./Mesures";
 import styles from "./participation.module.css";
 
 interface Ligne {
@@ -15,6 +17,8 @@ interface Ligne {
   region: string | null;
   slug: string | null;
   titre: string | null;
+  /** Un mot du lexique, dans chaque langue. */
+  mot?: { fr: string; en: string };
   cible: string;
   type: string;
   statut: "received" | "in_progress" | "fixed" | "refused";
@@ -64,6 +68,10 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
   const [etat, setEtat] = useState<Etat>({ etat: "chargement" });
   const [relecteur, setRelecteur] = useState(false);
   const [contributions, setContributions] = useState<Contribution[]>([]);
+  const [mesures, setMesures] = useState<{ liste: MaMesure[]; lueLe: number }>({
+    liste: [],
+    lueLe: 0,
+  });
   const [demandes, setDemandes] = useState<MaDemande[]>([]);
 
   const charger = useCallback(async () => {
@@ -80,12 +88,14 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
         relecteur?: boolean;
         propositions?: Contribution[];
         demandes?: MaDemande[];
+        mesures?: MaMesure[];
         signalements: Ligne[];
       };
       setEtat({ etat: "pret", code: lu.code, compte: Boolean(lu.compte), lignes: lu.signalements });
       setRelecteur(Boolean(lu.relecteur));
       setContributions(lu.propositions ?? []);
       setDemandes(lu.demandes ?? []);
+      setMesures({ liste: lu.mesures ?? [], lueLe: Date.now() });
     } catch {
       setEtat({ etat: "erreur" });
     }
@@ -103,6 +113,7 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
     const [genre, a = "", b = ""] = cible.split(":");
     if (genre === "etape") return t("cibles.etape", { temps: a, etape: b });
     if (genre === "ingredient") return t("cibles.ingredient", { nom: a.replace(/-/g, " ") });
+    if (genre === "mot") return t("cibles.mot");
     const connus = ["entete", "temps", "sources", "photo", "page", "autre"];
     return connus.includes(genre ?? "") ? t(`cibles.${genre}`) : cible;
   };
@@ -148,12 +159,12 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
                   </span>
                 </p>
                 <h3 className={styles.titre}>
-                  {l.titre ?? t("page")} · {ou(l.cible)}
+                  {l.titre ?? l.mot?.[langue] ?? t("page")} · {ou(l.cible)}
                 </h3>
                 <p className={styles.type}>
                   {l.genre === "illegal"
                     ? `${t("illicite")} · ${ts(`typesIllicite.${l.type}`)}`
-                    : ts(`typesErreur.${l.type}`)}
+                    : ts(`${l.cible.startsWith("mot:") ? "typesMot" : "typesErreur"}.${l.type}`)}
                 </p>
                 {l.reponse ? (
                   <p className={styles.reponse} data-statut={l.statut}>
@@ -295,6 +306,7 @@ export function Participation({ langue }: { langue: "fr" | "en" }) {
           </a>
         </p>
       ) : null}
+      <Mesures mesures={mesures.liste} maintenant={mesures.lueLe} langue={langue} />
       <Onglets
         libelle={t("titre")}
         onglets={[
