@@ -28,6 +28,22 @@ test("une page qui casse le dit, et propose de continuer", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Ma participation" })).toBeVisible();
 });
 
+test("la panne garde la langue, le thème et la taille du texte", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("wk-theme", "sombre");
+    localStorage.setItem("wk-texte", "grande");
+  });
+  await page.route(/\/api\/participation/, (r) =>
+    r.fulfill({ json: { code: null, compte: true, signalements: null } }),
+  );
+  await page.goto("/en/my-activity");
+  await expect(page.getByRole("heading", { name: "Something burned." })).toBeFocused();
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("lang", "en");
+  await expect(html).toHaveAttribute("data-theme", "sombre");
+  await expect(html).toHaveAttribute("data-texte", "grande");
+});
+
 test("sans réseau : une page claire, qui mène au carnet", async ({ page }) => {
   await page.goto("/fr/hors-ligne");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pas de réseau.");
