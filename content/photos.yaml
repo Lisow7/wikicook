@@ -56,6 +56,18 @@
     - 53
     - 53
   zoom: 1.3
+- slug: bibimbap
+  auteur: Daderot
+  titre: OkDol bibimbap, beef - Boston, MA
+  licence: CC0
+  lien_licence: https://creativecommons.org/publicdomain/zero/1.0/
+  page: https://commons.wikimedia.org/wiki/File:OkDol_bibimbap,_beef_-_Boston,_MA.jpg
+  alt:
+    fr: Un bol en pierre avec du bœuf, des pousses, des épinards, des carottes et un œuf au plat au jaune coulant
+    en: A stone bowl with beef, bean sprouts, spinach, carrots and a fried egg with a runny yolk
+  en_plus:
+    fr: de la courgette
+    en: courgette
 - slug: biryani-de-poulet
   auteur: Rittik Sarkar
   titre: Cafe Adda Special Chicken Biriyani
@@ -224,6 +236,22 @@
   en_plus:
     fr: des graines sur le pain
     en: seeds on the bread
+- slug: chili-con-carne
+  auteur: cyclonebill
+  titre: Flickr - cyclonebill - Chili con carne
+  licence: CC BY-SA 2.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Chili_con_carne.jpg
+  alt:
+    fr: Du bœuf haché et des haricots rouges et blancs dans une sauce épaisse, vus de près dans la cocotte
+    en: Minced beef with red and white beans in a thick sauce, seen up close in the pot
+  centre:
+    - 48
+    - 30
+  zoom: 1.2
+  en_plus:
+    fr: des haricots blancs
+    en: white beans
 - slug: cookies-pepites-chocolat
   auteur: Rebecca Siegel
   titre: Browned butter chocolate chip cookies (7133349441)
@@ -443,6 +471,19 @@
   alt:
     fr: Un ragoût d’herbes vert sombre avec de l’agneau et des haricots rouges, dans une assiette fleurie
     en: A dark green herb stew with lamb and red kidney beans, in a flowered dish
+- slug: goulash
+  auteur: m.louis
+  titre: Hungarian Gulyás
+  licence: CC BY-SA 2.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:Hungarian_Guly%C3%A1s.jpg
+  alt:
+    fr: Une assiette creuse de soupe au paprika, avec des morceaux de bœuf, des pommes de terre, des carottes et des poivrons
+    en: A bowl of paprika soup with pieces of beef, potatoes, carrots and peppers
+  centre:
+    - 50
+    - 49
+  zoom: 1.08
 - slug: gratin-dauphinois
   auteur: Ludovic Péron
   titre: Gratin dauphinois
@@ -658,6 +699,15 @@
   centre:
     - 50
     - 45
+- slug: moussaka
+  auteur: Robert Kindermann aka RobertK
+  titre: MussakasMeMelitsanesKePatates01
+  licence: CC BY-SA 2.5
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.5
+  page: https://commons.wikimedia.org/wiki/File:MussakasMeMelitsanesKePatates01.JPG
+  alt:
+    fr: "Une part de moussaka aux pommes de terre, aux aubergines et à la viande hachée, sous une béchamel épaisse et dorée"
+    en: "A slice of moussaka: potatoes, aubergines and minced meat under a thick golden béchamel"
 - slug: mousse-au-chocolat
   auteur: Marianne Casamance
   titre: Lafare - Bistrot de Pays 6
@@ -752,6 +802,15 @@
   centre:
     - 55
     - 50
+- slug: paella-valenciana
+  auteur: Jan Harenburg
+  titre: 01 Paella Valenciana original
+  licence: CC BY-SA 4.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/4.0
+  page: https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg
+  alt:
+    fr: Une grande poêle de riz doré au safran, avec des morceaux de viande et des haricots plats verts
+    en: A large pan of golden saffron rice with pieces of meat and flat green beans
 - slug: palak-paneer
   auteur: Arkapriya Das
   titre: Creamy yummy palang paneer
@@ -973,6 +1032,22 @@
   alt:
     fr: Une casserole de risotto crémeux, jaune de safran
     en: A pan of creamy risotto, yellow with saffron
+- slug: riz-jollof
+  auteur: U.S. Department of Agriculture (USDA)
+  titre: MyPlate gov Cultural Food (20241025-USDA-FNS-UNK-0041)
+  licence: Domaine public
+  lien_licence: https://creativecommons.org/publicdomain/mark/1.0/
+  page: https://commons.wikimedia.org/wiki/File:MyPlate_gov_Cultural_Food_(20241025-USDA-FNS-UNK-0041).jpg
+  alt:
+    fr: Du riz rouge orangé à la tomate dans une assiette blanche, avec des morceaux de poulet
+    en: Orange-red tomato rice on a white plate, with pieces of chicken
+  centre:
+    - 47
+    - 100
+  zoom: 1.5
+  en_plus:
+    fr: du poulet, des carottes et des petits pois
+    en: chicken, carrots and peas
 - slug: riz-saute-aux-oeufs
   auteur: Peachyeung316
   titre: Fried rice in home
@@ -989,6 +1064,18 @@
   en_plus:
     fr: une lamelle de gingembre
     en: a slice of ginger
+- slug: salade-nicoise
+  auteur: cyclonebill
+  titre: Flickr - cyclonebill - Salade niçoise (2)
+  licence: CC BY-SA 2.0
+  lien_licence: https://creativecommons.org/licenses/by-sa/2.0
+  page: https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Salade_ni%C3%A7oise_(2).jpg
+  alt:
+    fr: Des tomates, des œufs durs, du thon en miettes, des filets d’anchois et des olives noires
+    en: Tomatoes, hard-boiled eggs, flaked tuna, anchovy fillets and black olives
+  en_plus:
+    fr: de la salade verte et de l’oignon rouge
+    en: lettuce and red onion
 - slug: samosas
   auteur: Vis M
   titre: Samosa 13
