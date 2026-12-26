@@ -54,9 +54,9 @@ create function pg_temp.ouvertes(p_role text) returns setof text language sql as
 $$;
 select set_eq(
   $$select pg_temp.ouvertes('anon')$$,
-  $$values ('ardoise'), ('avec_ce_que_jai'), ('avis_fiches'), ('essayer_code'), ('fiches_en_alerte'),
-           ('fiches_publiees'), ('historique_fiche'), ('inactif_prevenu'), ('inactifs_a_prevenir'),
-           ('normaliser'), ('notes_publiques'), ('rechercher'), ('resume_relecture'),
+  $$values ('ardoise'), ('avec_ce_que_jai'), ('avis_fiches'), ('essayer_code'), ('etat_du_site'),
+           ('fiches_en_alerte'), ('fiches_publiees'), ('historique_fiche'), ('inactif_prevenu'), ('inactifs_a_prevenir'),
+           ('normaliser'), ('notes_publiques'), ('recettes_retirees'), ('rechercher'), ('resume_relecture'),
            ('se_desabonner'), ('version_fiche')$$,
   'sans compte, seulement ces fonctions'
 );
@@ -73,7 +73,15 @@ select set_eq(
            ('publiees_sans_relecture'), ('rattacher_anonyme'), ('restaurer_version'),
            ('resume_compte'), ('retirer_proposition'), ('signalements_relecture'), ('signaler'),
            ('supprimer_mon_compte'), ('traiter_signalement'), ('verifier_fiche'),
-           ('verifier_version'), ('voter_demande')$$,
+           ('verifier_version'), ('voter_demande'),
+           -- « Garder la main » : la personne lit ses décisions…
+           ('lire_mesure'), ('mes_mesures'),
+           -- … et l'administrateur seul agit (gestion.test.sql vérifie le refus des autres).
+           ('avertir_compte'), ('avis_mesure'), ('cible_moderation'), ('compte_modere'),
+           ('comptes_moderes'), ('contenus_retires'), ('decider_recours'), ('demasquer_version'),
+           ('ecrits_du_compte'), ('gestion'), ('journal_decisions'), ('lever_suspension'),
+           ('masquer_version'), ('publier_annonce'), ('recours_mesures'), ('regler_contributions'),
+           ('remettre_recette'), ('renommer_compte'), ('retirer_recette'), ('suspendre_compte')$$,
   'avec une session, seulement celles-ci en plus'
 );
 select is_empty(
