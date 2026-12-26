@@ -128,9 +128,11 @@
     container-type: inline-size;
   }
 
-  /* Petit écran et texte agrandi : les mots rétrécissent un peu plutôt que de se toucher. */
+  /* Petit écran et texte agrandi : les mots rétrécissent un peu plutôt que de se toucher.
+     Avant l'arrivée de la police du site, celle du téléphone est ramenée à la même hauteur (0,5). */
   .rail .nom {
-    font-size: clamp(10px, 3.7cqi, 14px);
+    font-size: clamp(9.5px, 3.7cqi, 14px);
+    font-size-adjust: 0.5;
     white-space: nowrap;
   }
 

@@ -185,6 +185,21 @@ for (const colorScheme of ["light", "dark"] as const) {
   });
 }
 
+// Connexion lente ou police du site refusée : le texte s'affiche avec celle de l'appareil, plus large.
+test("texte très grand, sans la police du site : rien ne sort de l'écran", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("wk-texte", "tres-grande"));
+  await page.route(/\.woff2/, (route) => route.abort());
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const adresse of ["/fr", "/fr/recettes", "/fr/recettes/asie-du-sud/dal-tadka"]) {
+    await page.goto(adresse);
+    await page.addStyleTag({ content: '* { font-family: "DejaVu Sans", sans-serif !important }' });
+    const trop = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(trop, adresse).toBeLessThanOrEqual(0);
+  }
+});
+
 test("texte très grand : rien ne sort de l'écran", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("wk-texte", "tres-grande"));
   for (const width of [360, 1200])

@@ -178,8 +178,9 @@
   }
 
   .droite {
+    flex-wrap: wrap;
     grid-column: 2;
-    gap: var(--e-4);
+    gap: 0 var(--e-4);
   }
 
   .droite:empty {

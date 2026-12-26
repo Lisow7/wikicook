@@ -130,6 +130,7 @@
 
 .surprise b {
   display: block;
+  overflow-wrap: anywhere;
   font: 650 24px/1.1 var(--police-titre);
 }
 

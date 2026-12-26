@@ -39,7 +39,9 @@
 
 .telephone {
   display: flex;
-  gap: var(--e-3);
+  /* Texte agrandi : « pour 4 » passe dessous plutôt que de sortir de l'écran. */
+  flex-wrap: wrap;
+  gap: 0 var(--e-3);
   align-items: center;
   width: 100%;
   min-height: 48px;
