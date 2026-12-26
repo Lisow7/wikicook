@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EnTetePage } from "@/components/EnTete/EnTetePage";
@@ -24,6 +25,8 @@ export default async function PageEssai({ params }: PageProps<"/[locale]/relectu
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  // Rendue à chaque visite : ses scripts portent le nonce de la réponse (src/proxy.ts).
+  await connection();
   const t = await getTranslations("BacASable");
   const lexique = leLexique("fr")
     .entrees.filter((e) => estIngredient(e.categorie))

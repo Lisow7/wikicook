@@ -1,7 +1,7 @@
 ---
 titre: Vos données
 description: Ce que WikiCook garde, pourquoi, combien de temps, et comment tout effacer.
-maj: 2026-12-25
+maj: 2026-12-26
 essentiel:
   - "**Sans compte, rien ne quitte votre téléphone** : carnet, table et réglages restent dessus."
   - "**Avec un compte** : votre adresse e-mail, le nom affiché que vous choisissez et votre carnet."
@@ -53,7 +53,7 @@ Quelques e-mails de sécurité partent toujours, sans publicité : votre adres
 
 ### Erreurs techniques et sécurité
 
-Quand une page plante, un rapport d’erreur part chez Sentry, sans adresse IP ni identité, gardé 30 jours. Les journaux techniques de l’hébergeur sont gardés quelques jours. L’anti-robot de Cloudflare (Turnstile) lit des informations techniques du navigateur (adresse IP, type de navigateur) seulement pour distinguer un humain d’un robot. **Pourquoi** : la sécurité du site (intérêt légitime).
+Quand une page plante, un rapport d’erreur part chez Sentry, sans adresse IP ni identité, gardé 30 jours. Les journaux techniques de l’hébergeur sont gardés quelques jours. L’anti-robot de Cloudflare (Turnstile) lit des informations techniques du navigateur (adresse IP, type de navigateur) seulement pour distinguer un humain d’un robot. Pour qu’on ne devine pas votre code de connexion, nous comptons les codes essayés pour votre compte ; ce compteur est effacé au bout de deux jours. **Pourquoi** : la sécurité du site (intérêt légitime).
 
 ### Sauvegardes
 

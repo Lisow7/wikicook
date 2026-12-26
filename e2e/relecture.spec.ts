@@ -641,3 +641,30 @@ test("tout est fait, et la panne se rattrape", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("À faire");
   await sansViolation(page, "vide");
 });
+
+test("un script glissé dans la page ne se lance pas", async ({ page }) => {
+  const erreurs: string[] = [];
+  page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
+  for (const adresse of [RELECTURE, "/fr/relecture/essai", "/en/review", "/en/review/practice"]) {
+    const reponse = await page.goto(adresse);
+    const csp = reponse?.headers()["content-security-policy"] ?? "";
+    expect(csp).toMatch(/script-src 'self' 'nonce-[^']+' 'strict-dynamic'/);
+    expect(/script-src [^;]+/.exec(csp)?.[0]).not.toContain("unsafe-inline");
+    // Une réponse de la relecture ne se garde nulle part.
+    expect(reponse?.headers()["cache-control"]).toContain("no-store");
+    // Le script du <head> et React tournent : la page n'a rien perdu.
+    await expect(page.locator("html")).toHaveAttribute("data-moment", /./);
+    expect(erreurs.filter((e) => /Content Security Policy/i.test(e))).toEqual([]);
+
+    await page.evaluate(() => {
+      document.body.insertAdjacentHTML("beforeend", '<img src="data:," onerror="window.pris = 1">');
+      const s = document.createElement("div");
+      s.innerHTML = '<a href="javascript:window.pris = 1" id="piege">piège</a>';
+      document.body.append(s);
+      document.getElementById("piege")?.click();
+    });
+    await expect.poll(() => erreurs.some((e) => /Content Security Policy/i.test(e))).toBe(true);
+    expect(await page.evaluate(() => "pris" in window)).toBe(false);
+    erreurs.length = 0;
+  }
+});
