@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { DonneesStructurees } from "@/components/DonneesStructurees/DonneesStructurees";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { CATEGORIES, type Categorie } from "@/lib/contenu/lexique";
 import { entreesDe, leLexique } from "@/lib/data/lexique";
+import { adresseAbsolue } from "@/lib/referencement/adresses";
+import { ariane } from "@/lib/referencement/ariane";
 import styles from "./Cadre.module.css";
 
 /**
@@ -31,6 +34,23 @@ export async function Cadre({
   const lien = (c: Categorie) => ({ pathname: "/lexique/[slug]" as const, params: { slug: c } });
   return (
     <>
+      <DonneesStructurees
+        donnees={ariane([
+          [t("titre"), adresseAbsolue("/lexique", locale)],
+          [t(`categories.${categorie}`), adresseAbsolue(lien(categorie), locale)],
+          ...(mot && adresse
+            ? [
+                [
+                  mot,
+                  adresseAbsolue(
+                    { pathname: "/lexique/[slug]", params: { slug: adresse } },
+                    locale,
+                  ),
+                ] as const,
+              ]
+            : []),
+        ])}
+      />
       <div className={styles.cadre}>
         <nav className={styles.cote} aria-labelledby="cote-lexique">
           <p id="cote-lexique">

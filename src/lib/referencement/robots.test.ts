@@ -10,7 +10,7 @@ describe("reglesRobots", () => {
     const { rules } = reglesRobots(true);
     expect(rules).toEqual([
       { userAgent: [...ROBOTS_ENTRAINEMENT], disallow: "/" },
-      { userAgent: "*", allow: "/", disallow: ["/api/", "/*/compte", "/*/carnet", "/*/recherche"] },
+      { userAgent: "*", allow: "/", disallow: ["/api/"] },
     ]);
     expect(reglesRobots(true).sitemap).toBe("https://wikicook.fr/sitemap.xml");
   });

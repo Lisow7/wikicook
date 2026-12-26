@@ -1,6 +1,6 @@
 {
   "Meta": {
-    "description": "World recipes, checked and adapted to your table."
+    "description": "Recipes from around the world, explained step by step and sourced: allergens flagged, amounts for your table, and what to use when an ingredient is missing."
   },
   "Accueil": {
     "titre": "What are we cooking<moment></moment>?",
@@ -1922,5 +1922,58 @@
     "fermer": "Close",
     "raccourci": "Too salty, too runny, burnt: what to do right now.",
     "voir": "{nom}? See what to do"
+  },
+  "Moteurs": {
+    "accueil": {
+      "titre": "WikiCook: world recipes, sources and substitutes",
+      "description": "Recipes from around the world, explained step by step and sourced: allergens flagged, amounts for your table, and what to use when an ingredient is missing."
+    },
+    "recette": {
+      "titre": "{plat} recipe ({pays})",
+      "sansPays": "{plat} recipe",
+      "description": "{accroche} Prep and cooking: {duree}, serves {n}. With ingredients, steps, allergens and sources.",
+      "portions": "{n, plural, one {# serving} other {# servings}}",
+      "type": {
+        "entree": "Starter",
+        "plat": "Main course",
+        "dessert": "Dessert",
+        "accompagnement": "Side dish",
+        "boisson": "Drink",
+        "base": "Basic"
+      }
+    },
+    "region": {
+      "europe": "European recipes",
+      "mediterranee": "Mediterranean recipes",
+      "moyen-orient": "Middle Eastern recipes",
+      "afrique": "African recipes",
+      "asie-du-sud": "South Asian recipes",
+      "asie-de-l-est": "East Asian recipes",
+      "asie-du-sud-est": "Southeast Asian recipes",
+      "ameriques": "Recipes from the Americas"
+    },
+    "regionDescription": "{titre}: {exemples}… {n, plural, one {# dish} other {# dishes}} explained step by step, with sources, allergens and typical ingredients.",
+    "regionVide": "{titre}: typical ingredients and words to know, with what to use instead.",
+    "toutes": "All world recipes, by country, time and diet",
+    "avec": {
+      "titre": "What can I cook with what I have? Recipes by ingredient",
+      "description": "Tell us what is in your kitchen: WikiCook finds the world recipes you can make, what is missing and what to use instead."
+    },
+    "lexique": {
+      "titre": "Cooking glossary: ingredients, spices, techniques",
+      "description": "Cooking words explained simply: what they are, their other names, how to store them and what to use instead."
+    },
+    "categorie": {
+      "titre": "{nom}: cooking glossary",
+      "description": "{nom}: {exemples}… {n, plural, one {# word} other {# words}} explained simply, with their other names and, where it applies, what to use instead."
+    },
+    "mot": {
+      "titre": "{nom}: definition",
+      "avecRemplacement": "{nom}: definition and substitutes",
+      "description": "{definition} To replace {nom}: {options}."
+    },
+    "surprise": "What to eat tonight? A random world recipe",
+    "sauver": "Rescue a dish: too salty, burnt, too runny",
+    "partage": "Recipes from around the world, sourced and adapted to your table."
   }
 }

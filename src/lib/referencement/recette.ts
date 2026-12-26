@@ -1,19 +1,13 @@
 /**
  * Données structurées schema.org/Recipe d'une fiche (CA1.7).
  * Exigences Google (recette) : `name` et `image` obligatoires ; le reste est recommandé.
- * Pas de `aggregateRating` tant qu'il n'y a aucun avis : une note vide est refusée par Google.
+ * `aggregateRating` seulement quand la page montre la note (3 avis au moins) : jamais de note vide.
  */
 import { doseAffichee, etapeEnTexte, segmenterEtape } from "@/lib/domain/doses";
 import type { Fiche } from "@/lib/contenu/schema";
-
-const TYPES: Record<Fiche["type"], string> = {
-  entree: "Entrée",
-  plat: "Plat principal",
-  dessert: "Dessert",
-  accompagnement: "Accompagnement",
-  boisson: "Boisson",
-  base: "Base",
-};
+import { ATTENTE_MAX, dureesDe } from "@/lib/domain/choix";
+import type { imagesDeRecette } from "./images";
+import { EDITEUR } from "./site";
 
 /** Durée ISO 8601 (« PT1H5M »), format attendu par schema.org. */
 export function dureeIso(minutes: number): string {
@@ -23,7 +17,21 @@ export function dureeIso(minutes: number): string {
   return `PT${h ? `${h}H` : ""}${m ? `${m}M` : ""}`;
 }
 
-export function recetteJsonLd(fiche: Fiche, adresse: string, images: string[], site: string) {
+type Contexte = {
+  adresse: string;
+  images: ReturnType<typeof imagesDeRecette>;
+  /** « Plat principal », « Main course » : dans la langue de la fiche. */
+  type: string;
+  /** « 4 portions » */
+  portions: string;
+  /** La moyenne montrée sur la page, s'il y en a une. */
+  note?: { moyenne: number; avis: number };
+};
+
+export function recetteJsonLd(fiche: Fiche, { adresse, images, type, portions, note }: Contexte) {
+  const { minutes, attente } = dureesDe(fiche);
+  // Google : un mot-clé ne répète ni le type du plat ni sa cuisine.
+  const dejaDits = new Set([type, fiche.origine[0]].map((x) => x?.toLowerCase()));
   const ingredients = fiche.ingredients.flatMap((g) =>
     g.liste.map((i) => {
       const d = doseAffichee(i, 1, fiche.langue);
@@ -42,14 +50,23 @@ export function recetteJsonLd(fiche: Fiche, adresse: string, images: string[], s
     image: images,
     url: adresse,
     inLanguage: fiche.langue,
-    author: { "@type": "Organization", name: site, url: new URL(adresse).origin },
+    author: EDITEUR,
+    ...(fiche.majLe && { dateModified: fiche.majLe }),
     prepTime: dureeIso(fiche.preparation_min),
     cookTime: dureeIso(fiche.cuisson_min),
-    totalTime: dureeIso(fiche.preparation_min + fiche.cuisson_min),
-    recipeYield: [String(fiche.portions), `${fiche.portions} portions`],
-    recipeCategory: TYPES[fiche.type],
+    // Marinade ou repos compris, comme « + repos » sur la page.
+    totalTime: dureeIso(minutes + (attente > ATTENTE_MAX ? attente : 0)),
+    recipeYield: [String(fiche.portions), portions],
+    recipeCategory: type,
     recipeCuisine: fiche.origine[0],
-    keywords: fiche.mots_cles.join(", "),
+    keywords: fiche.mots_cles.filter((m) => !dejaDits.has(m.toLowerCase())).join(", "),
+    ...(note && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: Math.round(note.moyenne * 10) / 10,
+        ratingCount: note.avis,
+      },
+    }),
     recipeIngredient: ingredients,
     recipeInstructions: fiche.temps.map((t) => ({
       "@type": "HowToSection",
@@ -70,17 +87,4 @@ export function recetteJsonLd(fiche: Fiche, adresse: string, images: string[], s
       }),
     })),
   };
-}
-
-/**
- * Sérialise pour une balise <script type="application/ld+json"> : `<`, `>` et `&` sont échappés,
- * ainsi qu'U+2028 et U+2029, pour qu'aucun texte ne puisse fermer la balise (XSS).
- */
-export function serialiserJsonLd(donnees: unknown): string {
-  return JSON.stringify(donnees)
-    .replace(/</g, "\\u003c")
-    .replace(/>/g, "\\u003e")
-    .replace(/&/g, "\\u0026")
-    .replace(/\u2028/g, "\\u2028")
-    .replace(/\u2029/g, "\\u2029");
 }

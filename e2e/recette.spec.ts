@@ -121,20 +121,22 @@ test("téléphone : onglets ; dès 600 px : côte à côte", async ({ page, view
 });
 
 test("les données structurées Recipe sont complètes", async ({ page, request }) => {
-  const brut = await page.locator('script[type="application/ld+json"]').textContent();
-  const ld = JSON.parse(brut ?? "{}");
+  const blocs = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const [ld, fil] = blocs.map((b) => JSON.parse(b));
   expect(ld["@type"]).toBe("Recipe");
   expect(ld.name).toBe("Dal tadka");
   expect(ld.recipeIngredient).toHaveLength(19);
   expect(ld.recipeInstructions).toHaveLength(3);
-  // La photo du plat d'abord, puis l'image fabriquée pour le partage.
-  const types = [];
-  for (const adresse of ld.image) {
-    const image = await request.get(new URL(adresse).pathname);
+  expect(fil["@type"]).toBe("BreadcrumbList");
+  // La photo du plat, dans les trois formats que Google demande, puis celle des liens partagés.
+  const partage = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(ld.image.map((i: { url: string }) => i.url)).toContain(partage);
+  expect(ld.image).toHaveLength(3);
+  for (const { url } of ld.image) {
+    const image = await request.get(new URL(url).pathname);
     expect(image.status()).toBe(200);
-    types.push(image.headers()["content-type"]);
+    expect(image.headers()["content-type"]).toBe("image/jpeg");
   }
-  expect(types).toEqual(["image/webp", "image/png"]);
 });
 
 test("aucune violation d'accessibilité, en clair et en sombre, onglets ouverts", async ({

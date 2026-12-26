@@ -15,10 +15,10 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/lexique">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Lexique" });
+  const t = await getTranslations({ locale, namespace: "Moteurs.lexique" });
   return {
     title: t("titre"),
-    description: t("accroche"),
+    description: t("description"),
     alternates: alternatesTraduites("/lexique", locale as Locale),
   };
 }

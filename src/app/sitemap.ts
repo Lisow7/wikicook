@@ -5,13 +5,15 @@ import { pageFixe } from "@/lib/contenu/lirePagesFixes";
 import { PAGES_FIXES } from "@/lib/contenu/pagesFixes";
 import { regionParId, REGIONS, type Langue } from "@/lib/contenu/regions";
 import { leLexique } from "@/lib/data/lexique";
+import { photoDe } from "@/lib/data/photos";
 import { toutesLesFiches } from "@/lib/data/recettes";
 import { lesSoucis } from "@/lib/data/soucis";
 import { ligneOriginale, lignesTraduites, type HrefPage } from "@/lib/referencement/adresses";
+import { imageDePartage } from "@/lib/referencement/images";
 
 /** Fiche ou mot, lu dans sa version anglaise : encore en français, il n'a que son adresse. */
-const lignesDe = (href: HrefPage, langue: Langue) =>
-  langue === "en" ? lignesTraduites(href) : [ligneOriginale(href, langue)];
+const lignesDe = (href: HrefPage, langue: Langue, plus?: Parameters<typeof lignesTraduites>[1]) =>
+  langue === "en" ? lignesTraduites(href, plus) : [ligneOriginale(href, langue, plus)];
 
 /**
  * Plan du site pour les moteurs : seulement les pages publiques et indexables.
@@ -32,12 +34,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...anglaises.flatMap((f) => {
       const region = regionParId(f.region);
       if (!region) return [];
+      const photo = photoDe(f.slug);
       return lignesDe(
         (l) => ({
           pathname: "/recettes/[region]/[slug]",
           params: { region: region[l].slug, slug: f.slug },
         }),
         f.langue,
+        {
+          ...(f.majLe && { lastModified: f.majLe }),
+          ...(photo && { images: [imageDePartage(f, photo).url] }),
+        },
       );
     }),
     ...lignesTraduites("/sauver"),
@@ -51,10 +58,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...leLexique("en").entrees.flatMap((e) =>
       lignesDe({ pathname: "/lexique/[slug]", params: { slug: e.slug } }, e.langue),
     ),
-    ...PAGES_FIXES.flatMap((id) =>
-      routing.locales.every((l) => pageFixe(id, l).traduite)
-        ? lignesTraduites(`/${id}`)
-        : [ligneOriginale(`/${id}`, "fr")],
-    ),
+    ...PAGES_FIXES.flatMap((id) => {
+      const plus = { lastModified: pageFixe(id, "fr").entete.maj };
+      return routing.locales.every((l) => pageFixe(id, l).traduite)
+        ? lignesTraduites(`/${id}`, plus)
+        : [ligneOriginale(`/${id}`, "fr", plus)];
+    }),
   ];
 }

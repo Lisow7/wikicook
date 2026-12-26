@@ -37,9 +37,10 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/avec-ce-que-j-ai">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Avec" });
+  const t = await getTranslations({ locale, namespace: "Moteurs.avec" });
   return {
     title: t("titre"),
+    description: t("description"),
     alternates: alternatesTraduites("/avec-ce-que-j-ai", locale as Locale),
   };
 }
