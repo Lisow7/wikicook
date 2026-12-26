@@ -1,7 +1,7 @@
 ---
 titre: Conditions d’utilisation
 description: Les règles du site, la licence des textes et ce que nous promettons (ou pas).
-maj: 2026-12-25
+maj: 2026-12-26
 essentiel:
   - "WikiCook est **gratuit**, et tout marche **sans compte**."
   - "Ce que vous écrivez reste à vous, mais tout le monde peut le réutiliser en citant WikiCook (**CC BY-SA 4.0**)."
@@ -31,7 +31,9 @@ Toute modification touchant aux allergènes, aux cuissons, aux températures ou 
 
 Chacun peut signaler une erreur ou un contenu illicite avec le lien « Signaler », sans compte. Quand nous retirons un contenu, refusons une modification ou rejetons un signalement, nous en donnons le motif (règlement européen sur les services numériques, article 17). Vous pouvez contester une décision pendant six mois, avec le champ « Contester » de « Ma participation » ou en écrivant à [contact@wikicook.fr](mailto:contact@wikicook.fr) : une autre lecture est faite. Les infractions graves (menace pour la vie ou la sécurité de personnes) sont signalées aux autorités.
 
-Un compte qui publie de façon répétée des contenus manifestement illicites, ou qui abuse des signalements, peut être suspendu après avertissement.
+Un compte qui publie plusieurs fois de la publicité, des insultes ou des contenus illicites, qui abîme des recettes ou qui abuse des signalements peut être suspendu, après un avertissement. **Dans les cas graves** (robot publicitaire, menaces, propos haineux), la suspension est immédiate. Un compte suspendu ne peut plus rien publier, mais garde son carnet et la lecture du site. La personne sait pourquoi et jusqu’à quand, et peut contester pendant six mois. Un nom affiché insultant ou trompeur peut être changé.
+
+Nous pouvons aussi mettre les contributions en pause pour tout le monde, le temps d’arrêter un abus. Les signalements restent ouverts.
 
 ## Comptes
 

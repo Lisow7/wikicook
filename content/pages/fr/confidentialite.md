@@ -45,11 +45,15 @@ Vos modifications publiées restent sur le wiki après la suppression du compte,
 
 Votre nom et votre adresse e-mail sont demandés (règlement européen sur les services numériques, article 16). Seul l’administrateur les lit. **Combien de temps** : un an après la décision, pour pouvoir répondre en cas de contestation, puis ils sont effacés.
 
+### Décisions sur un compte
+
+Si nous envoyons un avertissement, suspendons un compte, changeons un nom affiché ou retirons un texte, nous gardons la décision, son motif, sa durée, votre contestation et notre réponse. Vous les lisez dans « Ma participation ». Le texte masqué ou retiré n’est plus public : seul l’administrateur peut encore le lire. **Pourquoi** : vous donner le motif et traiter votre contestation (obligation légale), arrêter les abus (intérêt légitime). **Combien de temps** : un an après la fin de la décision, ou jusqu’à la suppression du compte.
+
 ### E-mails
 
 Le code de connexion vous est envoyé par e-mail. Les e-mails « signalement corrigé » et « réponse à mes modifications » ne partent que si vous les avez activés (consentement), et chacun contient un lien pour ne plus les recevoir. Vous pouvez aussi les couper dans [Mon compte > E-mails](/fr/reglages/emails).
 
-Quelques e-mails de sécurité partent toujours, sans publicité : votre adresse a changé, quelqu’un a voulu la mettre sur un autre compte, votre compte est supprimé, ou il va l’être parce que vous ne venez plus. **Pourquoi** : protéger votre compte (intérêt légitime).
+Quelques e-mails de sécurité partent toujours, sans publicité : votre adresse a changé, quelqu’un a voulu la mettre sur un autre compte, votre compte est supprimé, il va l’être parce que vous ne venez plus, ou nous avons pris une décision sur votre compte ou l’un de vos textes. **Pourquoi** : protéger votre compte (intérêt légitime).
 
 ### Erreurs techniques et sécurité
 

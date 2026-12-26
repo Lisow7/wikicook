@@ -45,11 +45,15 @@ Your published changes stay on the wiki after the account is deleted, signed “
 
 Your name and email address are requested (EU Digital Services Act, article 16). Only the administrator reads them. **For how long**: one year after the decision, so we can respond if it is challenged, then they are erased.
 
+### Decisions about an account
+
+If we send a warning, suspend an account, change a display name or remove a text, we keep the decision, its reason, how long it lasts, your challenge and our answer. You can read them in “My activity”. The hidden or removed text is no longer public: only the administrator can still read it. **Why**: to give you the reason and deal with your challenge (legal obligation), and to stop abuse (legitimate interest). **For how long**: one year after the decision ends, or until the account is deleted.
+
 ### Emails
 
 The sign-in code is sent to you by email. The “report fixed” and “reply to my changes” emails are only sent if you turned them on (consent), and each one contains a link to stop receiving them. You can also turn them off in [My account > Emails](/en/settings/emails).
 
-A few security emails are always sent, with no advertising: your address has changed, someone tried to put it on another account, your account has been deleted, or it is about to be because you no longer visit. **Why**: to protect your account (legitimate interest).
+A few security emails are always sent, with no advertising: your address has changed, someone tried to put it on another account, your account has been deleted, it is about to be because you no longer visit, or we have made a decision about your account or one of your texts. **Why**: to protect your account (legitimate interest).
 
 ### Technical errors and security
 
