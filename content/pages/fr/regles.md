@@ -1,7 +1,7 @@
 ---
 titre: Règles de la communauté
 description: Trois règles pour écrire sur WikiCook, et comment les modifications sont relues.
-maj: 2026-12-17
+maj: 2026-12-26
 ---
 
 ## Les trois règles
@@ -33,5 +33,9 @@ Une étape = une action. Un verbe à l’infinitif en tête, un repère à la fi
 ## Les nouveaux comptes
 
 Pendant leurs 7 premiers jours, toutes les modifications d’un compte sont relues et les liens externes sont refusés. Ce n’est pas de la méfiance : c’est la meilleure protection contre le spam.
+
+## Sur Discord
+
+Le [serveur Discord de WikiCook](https://wikicook.fr/discord) sert à discuter, demander un coup de main et préparer une recette à plusieurs. Il est facultatif, réservé aux 15 ans et plus, et ses règles sont affichées à l’arrivée. Le wiki, lui, se modifie seulement ici : une recette postée sur Discord n’est jamais recopiée sans l’accord de son auteur, et une erreur se signale depuis la fiche.
 
 Voir aussi : [Comment on vérifie](/fr/comment-on-verifie), [conditions d’utilisation](/fr/conditions).

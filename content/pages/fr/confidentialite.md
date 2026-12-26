@@ -1,7 +1,7 @@
 ---
 titre: Vos données
 description: Ce que WikiCook garde, pourquoi, combien de temps, et comment tout effacer.
-maj: 2026-12-25
+maj: 2026-12-26
 essentiel:
   - "**Sans compte, rien ne quitte votre téléphone** : carnet, table et réglages restent dessus."
   - "**Avec un compte** : votre adresse e-mail, le nom affiché que vous choisissez et votre carnet."
@@ -50,6 +50,10 @@ Votre nom et votre adresse e-mail sont demandés (règlement européen sur les s
 Le code de connexion vous est envoyé par e-mail. Les e-mails « signalement corrigé » et « réponse à mes modifications » ne partent que si vous les avez activés (consentement), et chacun contient un lien pour ne plus les recevoir. Vous pouvez aussi les couper dans [Mon compte > E-mails](/fr/reglages/emails).
 
 Quelques e-mails de sécurité partent toujours, sans publicité : votre adresse a changé, quelqu’un a voulu la mettre sur un autre compte, votre compte est supprimé, ou il va l’être parce que vous ne venez plus. **Pourquoi** : protéger votre compte (intérêt légitime).
+
+### Notre serveur Discord
+
+Le [serveur Discord de WikiCook](https://wikicook.fr/discord) est facultatif : le site marche entièrement sans lui. Discord y applique ses propres règles et sa [politique de confidentialité](https://discord.com/privacy). Notre équipe y voit votre pseudo et ce que vous écrivez dans les salons, et s’en sert seulement pour animer et modérer le serveur (intérêt légitime). Vos messages restent jusqu’à ce que vous, ou nous, les effacions. Rien n’est relié à votre compte WikiCook.
 
 ### Erreurs techniques et sécurité
 

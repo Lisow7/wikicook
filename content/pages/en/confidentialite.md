@@ -1,7 +1,7 @@
 ---
 titre: Your data
 description: What WikiCook keeps, why, for how long, and how to erase it all.
-maj: 2026-12-25
+maj: 2026-12-26
 essentiel:
   - "**Without an account, nothing leaves your phone**: notebook, table and settings stay on it."
   - "**With an account**: your email address, the display name you choose and your notebook."
@@ -50,6 +50,10 @@ Your name and email address are requested (EU Digital Services Act, article 16).
 The sign-in code is sent to you by email. The “report fixed” and “reply to my changes” emails are only sent if you turned them on (consent), and each one contains a link to stop receiving them. You can also turn them off in [My account > Emails](/en/settings/emails).
 
 A few security emails are always sent, with no advertising: your address has changed, someone tried to put it on another account, your account has been deleted, or it is about to be because you no longer visit. **Why**: to protect your account (legitimate interest).
+
+### Our Discord server
+
+The [WikiCook Discord server](https://wikicook.fr/discord) is optional: the site works entirely without it. Discord applies its own rules and [privacy policy](https://discord.com/privacy) there. Our team sees your username and what you write in the channels, and uses this only to run and moderate the server (legitimate interest). Your messages stay until you, or we, delete them. Nothing is linked to your WikiCook account.
 
 ### Technical errors and security
 

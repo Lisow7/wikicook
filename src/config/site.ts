@@ -12,3 +12,10 @@ export const URL_DU_SITE = "https://wikicook.fr";
  * Commande à la fois robots.txt et la balise `robots` de chaque page (voir le layout).
  */
 export const OUVERT_AUX_MOTEURS = false;
+
+/**
+ * Code de l'invitation permanente du serveur Discord (la fin de discord.gg/…). Vide : le pied de page
+ * ne montre pas le lien et /discord n'existe pas. On ne donne que wikicook.fr/discord : si
+ * l'invitation change, seul ce code change.
+ */
+export const INVITATION_DISCORD: string = "";

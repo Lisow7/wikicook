@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { INVITATION_DISCORD, URL_DU_SITE } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import styles from "./PiedDePage.module.css";
 
@@ -52,6 +53,11 @@ export function PiedDePage({ memePage }: { memePage: ComponentProps<typeof Link>
                 </Link>
               </li>
             ))}
+            {INVITATION_DISCORD && (
+              <li>
+                <a href={`${URL_DU_SITE}/discord`}>{t("discord")}</a>
+              </li>
+            )}
           </ul>
         </nav>
         <nav aria-label={t("legal")}>

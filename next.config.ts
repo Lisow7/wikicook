@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { redirectionDiscord } from "./src/config/discord";
 import { redirectionsDomaine } from "./src/config/domaine";
 
 const enDev = process.env.NODE_ENV === "development";
@@ -58,7 +59,7 @@ const nextConfig: NextConfig = {
     sri: { algorithm: "sha256" },
   },
   async redirects() {
-    return redirectionsDomaine(process.env);
+    return [...redirectionsDomaine(process.env), ...redirectionDiscord()];
   },
   async rewrites() {
     // Une recette pas encore dessinée montre l'assiette vide, partout où son dessin est attendu.

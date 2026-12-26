@@ -1,7 +1,7 @@
 ---
 titre: Community rules
 description: Three rules for writing on WikiCook, and how changes are reviewed.
-maj: 2026-12-18
+maj: 2026-12-26
 ---
 
 ## The three rules
@@ -33,5 +33,9 @@ One step = one action. A verb first, a cue at the end: “Fry the onion over med
 ## New accounts
 
 During their first 7 days, all of an account’s changes are reviewed and external links are refused. This is not distrust: it is the best protection against spam.
+
+## On Discord
+
+The [WikiCook Discord server](https://wikicook.fr/discord) is for chatting, asking for a hand and preparing a recipe together. It is optional, for people aged 15 or over, and its rules are shown when you arrive. The wiki itself is only edited here: a recipe posted on Discord is never copied without its author’s consent, and a mistake is reported from the recipe page.
 
 See also: [How we check](/en/how-we-check), [terms of use](/en/terms).
