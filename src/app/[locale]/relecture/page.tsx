@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EnTetePage } from "@/components/EnTete/EnTetePage";
@@ -22,6 +23,8 @@ export default async function PageRelecture({ params }: PageProps<"/[locale]/rel
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  // Rendue à chaque visite : ses scripts portent le nonce de la réponse (src/proxy.ts).
+  await connection();
   const t = await getTranslations("Relecture");
   return (
     <>

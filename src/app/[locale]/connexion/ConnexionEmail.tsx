@@ -7,7 +7,7 @@ import { lireCompte } from "@/lib/compte/client";
 import { useTurnstile } from "@/lib/contribuer/useTurnstile";
 import styles from "../compte/compte.module.css";
 
-type Erreur = "" | "format" | "faux" | "trop" | "robot" | "indisponible";
+type Erreur = "" | "format" | "faux" | "trop" | "essais" | "robot" | "indisponible";
 const ATTENTE_S = 60;
 
 async function poster(route: string, corps: unknown) {

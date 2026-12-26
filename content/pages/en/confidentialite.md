@@ -1,7 +1,7 @@
 ---
 titre: Your data
 description: What WikiCook keeps, why, for how long, and how to erase it all.
-maj: 2026-12-25
+maj: 2026-12-26
 essentiel:
   - "**Without an account, nothing leaves your phone**: notebook, table and settings stay on it."
   - "**With an account**: your email address, the display name you choose and your notebook."
@@ -53,7 +53,7 @@ A few security emails are always sent, with no advertising: your address has cha
 
 ### Technical errors and security
 
-When a page crashes, an error report is sent to Sentry, without IP address or identity, and kept for 30 days. The host’s technical logs are kept for a few days. Cloudflare’s anti-bot check (Turnstile) reads technical information from the browser (IP address, browser type) only to tell a human from a bot. **Why**: the security of the site (legitimate interest).
+When a page crashes, an error report is sent to Sentry, without IP address or identity, and kept for 30 days. The host’s technical logs are kept for a few days. Cloudflare’s anti-bot check (Turnstile) reads technical information from the browser (IP address, browser type) only to tell a human from a bot. To stop anyone guessing your sign-in code, we count the codes tried for your account; this counter is erased after two days. **Why**: the security of the site (legitimate interest).
 
 ### Backups
 
