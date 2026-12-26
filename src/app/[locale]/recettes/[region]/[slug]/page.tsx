@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { NOM_DU_SITE } from "@/config/site";
+import { ecrireDuree, ecrireDureeRecette, ecrireRepos } from "@/i18n/duree";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { regionParId } from "@/lib/contenu/regions";
@@ -37,10 +38,9 @@ import { Verifiee } from "@/components/Etiquette/Verifiee";
 import { Photo } from "@/components/Photo/Photo";
 import { Plat } from "@/components/Plat/Plat";
 import { ActionsFiche } from "./ActionsFiche";
-import { ecrireDuree } from "@/i18n/duree";
 import { paysDe } from "@/lib/domain/pays";
-import { dureesDe } from "@/lib/domain/choix";
 import { avecArticle } from "@/lib/domain/article";
+import { dureesDe, joursAvant } from "@/lib/domain/choix";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { Allergenes } from "./Allergenes";
 import { Astuces } from "./Astuces";
@@ -124,7 +124,10 @@ async function liensLexique(fiche: Fiche, locale: Locale): Promise<LiensLexique>
           })}
         >
           {contient.map((a) => (
-            <Picto key={a} nom={a} taille={20} />
+            <span key={a}>
+              <Picto nom={a} taille={20} />
+              {tl(`allergene.${a}`)}
+            </span>
           ))}
         </span>
       ),
@@ -156,13 +159,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const reference = adresseAbsolue(hrefFiche(fiche), fiche.langue);
   // Dans la langue du texte : une fiche pas encore traduite se présente en français partout.
   const t = await getTranslations({ locale: fiche.langue, namespace: "Moteurs.recette" });
-  const duree = await ecrireDuree(fiche.langue);
+  const duree = await ecrireDureeRecette(fiche.langue);
   const pays = paysDe(fiche.origine, fiche.langue)[0];
   return {
     title: pays ? t("titre", { plat: fiche.titre, pays }) : t("sansPays", { plat: fiche.titre }),
     description: t("description", {
       accroche: fiche.accroche,
-      duree: duree(dureesDe(fiche).minutes),
+      duree: duree(dureesDe(fiche)),
       n: fiche.portions,
     }),
     // Une seule version existe ? C'est elle que les moteurs doivent retenir (CA14.4).
@@ -228,6 +231,9 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
     params: { region: region[locale].slug, slug: fiche.slug },
   } as const;
   const { preparation_min: preparation, cuisson_min: cuisson } = fiche;
+  const duree = await ecrireDuree();
+  const repos = (await ecrireRepos())(dureesDe(fiche));
+  const veille = joursAvant(dureesDe(fiche));
 
   return (
     <>
@@ -334,17 +340,15 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
                   <li>
                     <Etiquette genre="pratique" picto={<Picto nom="horloge" />}>
                       <span aria-hidden="true" className={styles.total}>
-                        {t("minutes", { n: preparation + cuisson })}
+                        {duree(preparation + cuisson)}
                       </span>
                       <span aria-hidden="true" className={styles.detail}>
-                        {[preparation, cuisson]
-                          .filter(Boolean)
-                          .map((n) => t("minutes", { n }))
-                          .join(" + ")}
+                        {[preparation, cuisson].filter(Boolean).map(duree).join(" + ")}
                       </span>
                       <span className={styles.lecteur}>
                         {t("durees", { preparation, cuisson })}
                       </span>
+                      {repos && ` ${repos}`}
                     </Etiquette>
                   </li>
                   <li>
@@ -381,6 +385,7 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
                     </li>
                   )}
                 </ul>
+                {veille > 0 && <p className={styles.veille}>{t("veille", { n: veille })}</p>}
                 {/* Mode cuisine (F3) : dans le menu du bas sur téléphone, ici dès 600 px. Pas de
                     préchargement : son JS (étoiles et anti-robot compris) compterait dans le
                     budget de la fiche. */}
@@ -464,6 +469,16 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
               }}
               astuces={<Astuces fiche={fiche} />}
             />
+
+            {/* Là où l'on arrive après avoir lu ou cuisiné ; le menu « Plus » les garde aussi. */}
+            <section className={styles.erreur} aria-labelledby="titre-erreur">
+              <h2 id="titre-erreur">{t("erreurTitre")}</h2>
+              <p>{t("erreurTexte")}</p>
+              <div>
+                <a href={adresse("/signaler/[region]/[slug]")}>{t("signaler")}</a>
+                <a href={adresse("/modifier/[region]/[slug]")}>{t("modifier")}</a>
+              </div>
+            </section>
 
             {/* Ouvertes depuis « Plus » ; toujours imprimées. */}
             <section

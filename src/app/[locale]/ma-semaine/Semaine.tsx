@@ -17,6 +17,7 @@ import {
   type RecetteCourses,
   type Semaine as SemaineGardee,
 } from "@/lib/appareil/carnet";
+import { useMessagePassager } from "@/lib/appareil/message";
 import { estEvite } from "@/lib/appareil/eviter";
 import { marquerSemaine } from "@/lib/appareil/prevue";
 import { choisirPersonnes, lirePersonnes } from "@/lib/appareil/table";
@@ -103,11 +104,7 @@ export function Semaine({
     };
   }, []);
 
-  useEffect(() => {
-    if (!message) return;
-    const minuterie = setTimeout(() => setMessage(null), 6000);
-    return () => clearTimeout(minuterie);
-  }, [message]);
+  useMessagePassager(message, () => setMessage(null));
 
   const soirs: Soirs = semaine?.soirs ?? SEMAINE_LIBRE;
   const trouver = (soir: Soir) => plats.find((p) => p.id === soir?.fiche);
@@ -348,7 +345,7 @@ export function Semaine({
         )}
       </dialog>
 
-      <div className={styles.toast} role="status">
+      <div className={styles.toast} data-message role="status">
         {message && (
           <p>
             <span>{message.texte}</span>

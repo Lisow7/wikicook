@@ -12,10 +12,12 @@ import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { EtiquettesBilan } from "@/components/Etiquette/EtiquettesBilan";
 import { Picto } from "@/components/Etiquette/pictos";
 import { LimiteTable } from "@/components/Etiquette/TableEvite";
+import { ecrireDureeRecette } from "@/i18n/duree";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { estIngredient, type Entree } from "@/lib/contenu/lexique";
 import { REGIONS, regionParSlug } from "@/lib/contenu/regions";
+import { dureesDe } from "@/lib/domain/choix";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { leLexique } from "@/lib/data/lexique";
 import { toutesLesFiches } from "@/lib/data/recettes";
@@ -74,6 +76,7 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
   if (!region) notFound();
   const t = await getTranslations("Region");
   const tr = await getTranslations("Recette");
+  const duree = await ecrireDureeRecette();
 
   const fiches = (await toutesLesFiches(locale)).filter((f) => f.region === region.id);
   const adresse = adresseAbsolue(
@@ -132,7 +135,7 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
                     <ul className={etiquette.liste}>
                       <li>
                         <Etiquette genre="pratique" picto={<Picto nom="horloge" />}>
-                          {tr("minutes", { n: f.preparation_min + f.cuisson_min })}
+                          {duree(dureesDe(f))}
                         </Etiquette>
                       </li>
                       <EtiquettesBilan bilan={bilan} />

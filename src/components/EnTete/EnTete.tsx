@@ -40,6 +40,14 @@ export function EnTete({ retour, ...props }: Props) {
               {NOM_DU_SITE}
               <span aria-hidden="true">.</span>
             </Link>
+            <Link
+              prefetch={false}
+              href="/aide"
+              className={styles.aide}
+              aria-current={props.actif === "aide" ? "page" : undefined}
+            >
+              {t("aide")}
+            </Link>
             <LiensCompte />
           </>
         )}

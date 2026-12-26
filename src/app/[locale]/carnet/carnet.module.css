@@ -98,7 +98,7 @@
   min-height: 1.5em;
   margin: var(--e-3) 0 0;
   color: var(--galet);
-  font: 13px/1.5 var(--police-chiffres);
+  font: 14px/1.5 var(--police-chiffres);
 }
 
 .bandeau a {
@@ -135,7 +135,7 @@
 .compte {
   margin: var(--e-3) 0 0;
   color: var(--galet);
-  font: 13px/1.5 var(--police-chiffres);
+  font: 14px/1.5 var(--police-chiffres);
 }
 
 .haut .compte {
@@ -408,7 +408,7 @@
   color: var(--galet);
   font-family: var(--police-chiffres);
   font-weight: 400;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .article {

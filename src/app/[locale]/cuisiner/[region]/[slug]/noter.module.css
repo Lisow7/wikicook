@@ -45,7 +45,7 @@
 
 .rang label:has(input:focus-visible),
 .puces label:has(input:focus-visible) {
-  outline: 3px solid var(--safran);
+  outline: 3px solid var(--anneau);
   outline-offset: 2px;
 }
 
@@ -78,7 +78,7 @@
 .motifs small {
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
 }
 

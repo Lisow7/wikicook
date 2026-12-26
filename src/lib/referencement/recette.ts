@@ -4,8 +4,8 @@
  * `aggregateRating` seulement quand la page montre la note (3 avis au moins) : jamais de note vide.
  */
 import { doseAffichee, etapeEnTexte, segmenterEtape } from "@/lib/domain/doses";
+import { dureesDe, dureeTotale } from "@/lib/domain/choix";
 import type { Fiche } from "@/lib/contenu/schema";
-import { ATTENTE_MAX, dureesDe } from "@/lib/domain/choix";
 import type { imagesDeRecette } from "./images";
 import { EDITEUR } from "./site";
 
@@ -29,7 +29,6 @@ type Contexte = {
 };
 
 export function recetteJsonLd(fiche: Fiche, { adresse, images, type, portions, note }: Contexte) {
-  const { minutes, attente } = dureesDe(fiche);
   // Google : un mot-clé ne répète ni le type du plat ni sa cuisine.
   const dejaDits = new Set([type, fiche.origine[0]].map((x) => x?.toLowerCase()));
   const ingredients = fiche.ingredients.flatMap((g) =>
@@ -54,8 +53,8 @@ export function recetteJsonLd(fiche: Fiche, { adresse, images, type, portions, n
     ...(fiche.majLe && { dateModified: fiche.majLe }),
     prepTime: dureeIso(fiche.preparation_min),
     cookTime: dureeIso(fiche.cuisson_min),
-    // Marinade ou repos compris, comme « + repos » sur la page.
-    totalTime: dureeIso(minutes + (attente > ATTENTE_MAX ? attente : 0)),
+    // Le temps total compte aussi l'attente (marinade, trempage), comme sur la page.
+    totalTime: dureeIso(dureeTotale(dureesDe(fiche))),
     recipeYield: [String(fiche.portions), portions],
     recipeCategory: type,
     recipeCuisine: fiche.origine[0],

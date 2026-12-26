@@ -1,14 +1,12 @@
-/* Une seule ligne qui défile sur téléphone : le plateau reste dans le premier écran.
+/* Toutes visibles : une ligne qui défile en cachait la moitié sans le dire.
    36 px à l'œil, 44 px au doigt, toute la surface coche la case. */
 .choix {
   display: flex;
+  flex-wrap: wrap;
   gap: 0 var(--e-2);
   min-width: 0;
-  margin: var(--e-2) calc(-1 * var(--e-5)) 0;
-  padding: 0 var(--e-5);
-  overflow-x: auto;
-  scroll-padding-inline: var(--e-5);
-  scrollbar-width: none;
+  margin: var(--e-2) 0 0;
+  padding: 0;
   border: 0;
 }
 
@@ -52,13 +50,13 @@
 
 /* À l'intérieur du bord : la ligne qui défile couperait un contour extérieur. */
 .choix input:focus-visible + span[data-genre] {
-  outline: 3px solid var(--safran);
+  outline: 3px solid var(--anneau);
   outline-offset: 0;
 }
 
 .choix small {
   color: var(--galet);
-  font: 400 13px var(--police-chiffres);
+  font: 400 14px var(--police-chiffres);
 }
 
 .choix input:checked + span small {

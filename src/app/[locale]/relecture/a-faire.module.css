@@ -547,7 +547,7 @@ label.version {
     display: block;
     margin: var(--e-4) 0 0;
     color: var(--galet);
-    font: 13px/1.5 var(--police-chiffres);
+    font: 14px/1.5 var(--police-chiffres);
   }
 
   .panneau kbd {
@@ -556,7 +556,7 @@ label.version {
     padding: 0 7px;
     border: 1px solid currentcolor;
     border-radius: 5px;
-    font: 13px/1.5 var(--police-chiffres);
+    font: 14px/1.5 var(--police-chiffres);
   }
 }
 

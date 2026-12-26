@@ -10,11 +10,13 @@ import { LimiteTable } from "@/components/Etiquette/TableEvite";
 import { Plat } from "@/components/Plat/Plat";
 import { ChoixIngredients, type Choisi } from "@/components/Recherche/ChoixIngredients";
 import styles from "@/components/Recherche/Recherche.module.css";
+import { ecrireDureeRecette } from "@/i18n/duree";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { alternatesTraduites } from "@/lib/referencement/adresses";
 import { estIngredient } from "@/lib/contenu/lexique";
 import { regionParId } from "@/lib/contenu/regions";
+import { dureesParAdresse } from "@/lib/data/durees";
 import { bilansParAdresse } from "@/lib/data/etiquettes";
 import { entreeParSlug } from "@/lib/data/lexique";
 import { trouveesDansLaLangue } from "@/lib/data/resultats";
@@ -92,6 +94,8 @@ export default async function PageAvec({
 
   // Étiquettes rouges de « ma table » : dans la page de tous, montrées sur l'appareil.
   const bilans = await bilansParAdresse(resultats ?? []);
+  const durees = await dureesParAdresse();
+  const duree = await ecrireDureeRecette();
   const action = getPathname({ locale, href: "/avec-ce-que-j-ai" });
   const fleche = <span className={styles.fleche}> → </span>;
 
@@ -151,10 +155,17 @@ export default async function PageAvec({
                         <Plat petit slug={r.slug} />
                         <span className={styles.ligne}>
                           <span className={styles.titre}>{r.titre}</span>
-                          {bilan && <Signes bilan={bilan} dessous />}
                         </span>
                         <span className={styles.sousTitre}>
-                          {[region?.[locale].nom, t("minutes", { n: r.minutes })]
+                          {[
+                            region?.[locale].nom,
+                            duree(
+                              durees.get(`${r.region_id}/${r.slug}`) ?? {
+                                minutes: r.minutes,
+                                attente: 0,
+                              },
+                            ),
+                          ]
                             .filter(Boolean)
                             .join(" · ")}
                         </span>
@@ -190,6 +201,7 @@ export default async function PageAvec({
                             ].join(" · ")}
                           </span>
                         )}
+                        {bilan && <Signes bilan={bilan} dessous />}
                         {bilan && <PasPourTable bilan={bilan} />}
                       </Link>
                     </li>

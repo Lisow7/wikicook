@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { avertirTemps, calculerDose, ecrireQuantite, facteurPortions, type Dose } from "./portions";
+import {
+  avertirTemps,
+  calculerDose,
+  ecrireMinutes,
+  ecrireQuantite,
+  facteurPortions,
+  type Dose,
+} from "./portions";
 
 const dose = (quantite: number, unite: Dose["unite"], regle: Dose["regle"] = "cuisine"): Dose => ({
   quantite,
@@ -116,5 +123,11 @@ describe("ecrireQuantite", () => {
     expect(ecrireQuantite(1.5, "kg", "fr")).toBe("1,5");
     expect(ecrireQuantite(10.5, "cl", "en")).toBe("10.5");
     expect(ecrireQuantite(3.667, "g", "fr")).toBe("3,667");
+  });
+});
+
+describe("ecrireMinutes", () => {
+  it("passe aux heures dès 60 min : « 720 min » ne parle à personne", () => {
+    expect([40, 60, 65, 720].map(ecrireMinutes)).toEqual(["40 min", "1 h", "1 h 05", "12 h"]);
   });
 });

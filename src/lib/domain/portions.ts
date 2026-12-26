@@ -126,3 +126,10 @@ export function ecrireQuantite(valeur: number, unite: string, langue: "fr" | "en
   const decimale = String(propre(valeur));
   return langue === "fr" ? decimale.replace(".", ",") : decimale;
 }
+
+/** « 40 min », « 1 h 05 », « 12 h » : le même texte en français et en anglais. */
+export function ecrireMinutes(n: number): string {
+  if (n < 60) return `${n} min`;
+  const m = n % 60;
+  return `${Math.floor(n / 60)} h${m ? ` ${String(m).padStart(2, "0")}` : ""}`;
+}

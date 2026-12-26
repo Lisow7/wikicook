@@ -12,7 +12,7 @@
   list-style: none;
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .ariane li {
@@ -144,16 +144,82 @@
   margin-top: var(--e-3);
 }
 
+/* Le mot sous le dessin : un allergène ne se devine pas. */
 .pictos {
   display: flex;
-  gap: 3px;
+  gap: 6px;
+}
+
+.pictos > span {
+  display: grid;
+  justify-items: center;
+  max-width: 64px;
+  font: 600 14px/1.1 var(--police-texte);
+  text-align: center;
+}
+
+.veille {
+  width: fit-content;
+  margin: var(--e-3) 0 0;
+  padding: 9px var(--e-3);
+  border-radius: var(--arrondi-champ);
+  background: var(--safran);
+  color: var(--sur-safran);
+  font-weight: 700;
+}
+
+.erreur {
+  max-width: 640px;
+  margin-top: var(--e-8);
+  padding: var(--e-5);
+  border-radius: var(--arrondi-bouton);
+  background: var(--surface-2);
+}
+
+.erreur h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.erreur p {
+  margin: 6px 0 14px;
+}
+
+.erreur div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.erreur a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: var(--surface);
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.erreur a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media print {
+  .erreur {
+    display: none;
+  }
 }
 
 .meta {
   display: block;
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .sources li {
@@ -318,7 +384,7 @@
 .reprendreSurTitre {
   display: block;
   font-family: var(--police-chiffres);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .reprendreTitre {
@@ -351,7 +417,7 @@
   background: transparent;
   color: inherit;
   font-family: var(--police-chiffres);
-  font-size: 12px;
+  font-size: 14px;
   text-decoration: underline;
   cursor: pointer;
 }

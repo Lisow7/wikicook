@@ -3,6 +3,7 @@
 import NextLink from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { useMessagePassager } from "@/lib/appareil/message";
 import { partagerPage } from "@/lib/appareil/partager";
 import { signalerNouveau } from "@/lib/appareil/pastille";
 import {
@@ -99,11 +100,7 @@ export function ActionsFiche({
     };
   }, []);
 
-  useEffect(() => {
-    if (!message) return;
-    const minuterie = setTimeout(() => setMessage(null), 6000);
-    return () => clearTimeout(minuterie);
-  }, [message]);
+  useMessagePassager(message, () => setMessage(null));
 
   useEffect(() => {
     // Les <details> fermés ne s'impriment pas : on les ouvre juste avant l'impression.
@@ -215,19 +212,15 @@ export function ActionsFiche({
           {panier}
           <span>{t("auxCourses")}</span>
         </button>
-        <button
-          type="button"
-          className={styles.icone}
-          aria-label={tr("partager")}
-          onClick={() => void partager()}
-        >
+        <button type="button" className={styles.bouton} onClick={() => void partager()}>
           <Icone>
             <path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8" />
           </Icone>
+          <span>{tr("partager")}</span>
         </button>
         <button
           type="button"
-          className={styles.icone}
+          className={styles.bouton}
           popoverTarget={PLUS}
           aria-haspopup="dialog"
           aria-label={tr("plusActions")}
@@ -235,6 +228,7 @@ export function ActionsFiche({
           <Icone>
             <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3" />
           </Icone>
+          <span>{tr("plusCourt")}</span>
         </button>
       </div>
 
@@ -290,7 +284,7 @@ export function ActionsFiche({
         </ul>
       </div>
 
-      <div className={styles.toast} role="status">
+      <div className={styles.toast} data-message role="status">
         {message && (
           <p>
             <span>{message.texte}</span>

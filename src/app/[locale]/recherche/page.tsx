@@ -19,6 +19,7 @@ import demander from "@/components/Demander/Demander.module.css";
 import { Casserole } from "@/components/Sauver/Casserole";
 import { Recents } from "@/components/Recherche/Recents";
 import styles from "@/components/Recherche/Recherche.module.css";
+import { ecrireDureeRecette } from "@/i18n/duree";
 import { getPathname, Link } from "@/i18n/navigation";
 import { TextesDePage } from "@/i18n/TextesDePage";
 import { routing, type Locale } from "@/i18n/routing";
@@ -30,12 +31,13 @@ import { cleSiteTurnstile } from "@/lib/contribuer/turnstile";
 import { ardoise } from "@/lib/data/ardoise";
 import { estGenre, nettoyer, RechercheIndisponible, type Resultat } from "@/lib/data/recherche";
 import { chercher } from "@/lib/data/resultats";
+import { dureesParAdresse } from "@/lib/data/durees";
 import { bilanDe, bilanEntree, bilansParAdresse } from "@/lib/data/etiquettes";
 import { entreeParSlug, leLexique } from "@/lib/data/lexique";
 import { toutesLesFiches } from "@/lib/data/recettes";
 import { lesSoucis } from "@/lib/data/soucis";
 import { ALLERGENES, type Entree } from "@/lib/contenu/lexique";
-import { dureesDe, estRapide } from "@/lib/domain/choix";
+import { dureesDe, dureeTotale, estRapide } from "@/lib/domain/choix";
 import { pasPour, remplacementPour, type Bilan } from "@/lib/domain/etiquettes";
 import { avecArticle } from "@/lib/domain/article";
 import { demandeVisee, type DemandeAffichee } from "@/lib/domain/demandes";
@@ -110,13 +112,18 @@ export default async function PageRecherche({
   const bilanTrouve = (r: Resultat) =>
     r.genre === "recette" ? bilans.get(`${r.region_id}/${r.slug}`) : undefined;
 
+  // La base ne compte que la cuisine : l'attente vient de la fiche, pour l'affichage et le filtre.
+  const durees = await dureesParAdresse();
+  const dureeTrouvee = (r: Resultat) =>
+    durees.get(`${r.region_id}/${r.slug}`) ?? { minutes: Number(r.donnees.minutes), attente: 0 };
+
   const totaux = new Map<Genre, number>();
   for (const r of tous) totaux.set(r.genre, Number(r.total));
   const total = [...totaux.values()].reduce((a, b) => a + b, 0);
   const filtres = genre === "recette";
   const garder = (max: number | null, reg: string | null) =>
     duGenre.filter(
-      (r) => (!max || Number(r.donnees.minutes) <= max) && (!reg || r.region_id === reg),
+      (r) => (!max || dureeTotale(dureeTrouvee(r)) <= max) && (!reg || r.region_id === reg),
     );
   const liste = garder(temps, region);
   // Seulement les choix qui mènent à une recette, et celui déjà posé pour pouvoir le retirer.
@@ -248,7 +255,13 @@ export default async function PageRecherche({
                   <ul className={page.liste} data-liste-table>
                     <LimiteTable bilans={liste.map(bilanTrouve)} />
                     {liste.map((r) => (
-                      <LigneResultat key={r.slug} r={r} locale={locale} bilan={bilanTrouve(r)} />
+                      <LigneResultat
+                        key={r.slug}
+                        r={r}
+                        locale={locale}
+                        bilan={bilanTrouve(r)}
+                        durees={dureeTrouvee(r)}
+                      />
                     ))}
                   </ul>
                 </>
@@ -257,12 +270,15 @@ export default async function PageRecherche({
                   const groupe = tous.filter((r) => r.genre === g);
                   return (
                     <section key={g} aria-labelledby={`groupe-${g}`}>
-                      <h2 id={`groupe-${g}`} className={styles.groupe}>
-                        {t(`genres_.${g}`)}
+                      <div className={styles.groupe}>
+                        <h2 id={`groupe-${g}`}>{t(`genres_.${g}`)}</h2>
                         {(totaux.get(g) ?? 0) > groupe.length && (
-                          <a href={lien({ genre: g })}>{t("toutVoir")}</a>
+                          <a href={lien({ genre: g })}>
+                            {t("toutVoir")}
+                            <span className={styles.lecteur}> : {t(`genres_.${g}`)}</span>
+                          </a>
                         )}
-                      </h2>
+                      </div>
                       <ul className={page.liste} data-liste-table>
                         {groupe.map((r) => (
                           <LigneResultat
@@ -270,6 +286,7 @@ export default async function PageRecherche({
                             r={r}
                             locale={locale}
                             bilan={bilanTrouve(r)}
+                            durees={dureeTrouvee(r)}
                           />
                         ))}
                       </ul>
@@ -383,15 +400,24 @@ async function Reconnu({ r, q }: { r: Resultat; q: string }) {
   return <p className={styles.meta}>{t("reconnu", { nom: r.nom_trouve, titre: r.titre })}</p>;
 }
 
-async function LigneResultat({ r, locale, bilan }: { r: Resultat; locale: Locale; bilan?: Bilan }) {
+async function LigneResultat({
+  r,
+  locale,
+  bilan,
+  durees,
+}: {
+  r: Resultat;
+  locale: Locale;
+  bilan?: Bilan;
+  durees: { minutes: number; attente: number };
+}) {
   const t = await getTranslations("Recherche");
+  const duree = await ecrireDureeRecette();
   const d = r.donnees;
   const recette = r.genre === "recette";
   const entree = r.genre === "ingredient" ? entreeParSlug(r.slug, locale) : undefined;
   const detail = {
-    recette: [String(d.origine ?? "").split(" · ")[0], t("minutes", { n: Number(d.minutes) })]
-      .filter(Boolean)
-      .join(" · "),
+    recette: [String(d.origine ?? "").split(" · ")[0], duree(durees)].filter(Boolean).join(" · "),
     ingredient: r.sous_titre,
     mot: r.sous_titre,
     // « Quinoa (300 g → 300 g) » : la même dose des deux côtés se dit en deux mots.
@@ -417,10 +443,10 @@ async function LigneResultat({ r, locale, bilan }: { r: Resultat; locale: Locale
               : r.titre}
           </span>
           {autreNom && <small>{autreNom}</small>}
-          {bilan && <Signes bilan={bilan} dessous />}
           {entree && <Signes bilan={bilanEntree(entree)} />}
         </span>
         {detail && <span className={`${styles.sousTitre} ${page.detail}`}>{detail}</span>}
+        {bilan && <Signes bilan={bilan} dessous />}
         {bilan && <PasPourTable bilan={bilan} />}
       </Link>
     </li>
@@ -582,6 +608,7 @@ async function Eviter({
 /** Rien : on le dit, et on propose tout de suite de quoi cuisiner. */
 async function AucunResultat({ q, action, locale }: { q: string; action: string; locale: Locale }) {
   const t = await getTranslations("Recherche");
+  const duree = await ecrireDureeRecette();
   const mots = [...new Set(q.split(" "))].filter((m) => m.length >= 3);
   const rapides = (await toutesLesFiches(locale))
     .map((f) => ({ ...f, ...dureesDe(f), bilan: bilanDe(f) }))
@@ -627,9 +654,7 @@ async function AucunResultat({ q, action, locale }: { q: string; action: string;
                 <span className={styles.ligne}>
                   <span className={styles.titre}>{f.titre}</span>
                 </span>
-                <span className={`${styles.sousTitre} ${page.detail}`}>
-                  {t("minutes", { n: f.minutes })}
-                </span>
+                <span className={`${styles.sousTitre} ${page.detail}`}>{duree(f)}</span>
                 <PasPourTable bilan={f.bilan} />
               </Link>
             </li>

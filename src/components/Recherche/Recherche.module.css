@@ -26,7 +26,7 @@
 }
 
 .champ:focus-within {
-  outline: 3px solid var(--safran);
+  outline: 3px solid var(--anneau);
   outline-offset: 2px;
 }
 
@@ -83,7 +83,7 @@
   margin: var(--e-3) 0 0;
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .reconnu b,
@@ -136,7 +136,7 @@
   justify-content: space-between;
   gap: var(--e-2);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .genre[data-genre="recette"] {
@@ -181,7 +181,7 @@
 
 .sousTitre {
   color: var(--galet);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.4;
 }
 
@@ -201,10 +201,11 @@
   margin: var(--e-6) 0 0;
   padding-bottom: var(--e-1);
   border-bottom: 1.5px solid var(--encre);
-  color: var(--galet);
-  font-family: var(--police-chiffres);
-  font-size: 13px;
-  font-weight: 400;
+}
+
+.groupe h2 {
+  margin: 0;
+  font-size: 22px;
 }
 
 .groupe a {
@@ -213,6 +214,7 @@
   min-height: var(--zone-tactile);
   margin: calc(-1 * var(--e-3)) 0;
   color: var(--encre);
+  font-weight: 700;
 }
 
 .groupe + .resultats {
@@ -321,7 +323,7 @@
 
 .jauge > span:last-child {
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .manques {
@@ -428,5 +430,5 @@
   margin-top: var(--e-4);
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }

@@ -20,7 +20,7 @@
 .meta {
   margin: var(--e-2) 0 0;
   color: var(--galet);
-  font: 13px/1.5 var(--police-chiffres);
+  font: 14px/1.5 var(--police-chiffres);
 }
 
 .tete {
@@ -62,7 +62,7 @@
 
 .categorie small {
   color: var(--galet);
-  font: 13px var(--police-chiffres);
+  font: 14px var(--police-chiffres);
 }
 
 .categorie p {

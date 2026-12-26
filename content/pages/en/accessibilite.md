@@ -1,7 +1,7 @@
 ---
 titre: Accessibility
 description: Where WikiCook stands for disabled people, and how to tell us about a barrier.
-maj: 2026-12-18
+maj: 2026-12-26
 ---
 
 ## Where we stand
@@ -13,7 +13,8 @@ No full audit has been carried out by an outside body yet, so we cannot claim th
 ## What is there for you
 
 - Light or dark theme, your choice or your device’s setting.
-- Text enlarged up to 125%, on top of your browser’s zoom.
+- Text enlarged up to 125% in the settings, on top of zoom. If you have made your browser’s font larger, the site follows it.
+- Stronger contrast if you have asked for it in your device’s settings.
 - Cooking mode by touch, keyboard or screen reader, with the steps read aloud.
 - Fonts chosen for legibility (Atkinson Hyperlegible).
 - Contrasting colours, never the only way information is given.
