@@ -868,6 +868,7 @@
       "format": "This address looks incomplete. Please check it.",
       "faux": "This code doesn’t work: it’s wrong or has expired. Check the digits, or ask for a new one.",
       "trop": "Too many attempts for now. Try again in an hour.",
+      "essais": "Too many attempts with a code. Open the “Sign me in” link in the email, or try again later.",
       "robot": "The anti-bot check failed. Please try again.",
       "indisponible": "Sending failed. Try again in a moment, or continue with Google or Discord.",
       "origine": "The request was refused. Reload the page."

@@ -868,6 +868,7 @@
       "format": "Cette adresse ne semble pas complète. Vérifiez-la.",
       "faux": "Ce code ne marche pas : il est faux ou a expiré. Vérifiez les chiffres, ou demandez-en un nouveau.",
       "trop": "Trop d’essais pour l’instant. Réessayez dans une heure.",
+      "essais": "Trop d’essais avec un code. Ouvrez le lien « Me connecter » de l’e-mail, ou réessayez plus tard.",
       "robot": "La vérification anti-robot n’a pas abouti. Réessayez.",
       "indisponible": "L’envoi n’a pas marché. Réessayez dans un moment, ou continuez avec Google ou Discord.",
       "origine": "La demande a été refusée. Rechargez la page."
