@@ -189,8 +189,40 @@
   font-size: 14px;
 }
 
+.erreur {
+  margin-top: 22px;
+  padding: var(--e-4);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  background: var(--surface);
+}
+
+.erreur h2 {
+  margin: 0;
+  font: 700 18px/1.4 var(--police-texte);
+}
+
+.erreur a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: var(--e-3);
+  border: 1.5px solid var(--encre);
+  border-radius: var(--arrondi-bouton);
+  color: var(--encre);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+
 .statut {
   margin-top: 14px;
+  font: 15px/1.5 var(--police-texte);
+}
+
+.statut a {
+  color: inherit;
 }
 
 @media (min-width: 600px) {
@@ -229,6 +261,10 @@
 }
 
 @media print {
+  .erreur {
+    display: none;
+  }
+
   .pli summary::after {
     content: none;
   }

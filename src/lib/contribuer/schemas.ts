@@ -6,6 +6,7 @@ import {
   LIMITES,
   TYPES_ERREUR,
   TYPES_ILLICITE,
+  TYPES_MOT,
 } from "@/lib/domain/signalement";
 
 /** Revalidation côté serveur de tout ce qu'envoie le formulaire « Signaler » (SPEC § 8.2). */
@@ -32,7 +33,7 @@ const commun = {
 export const schemaSignalement = z.discriminatedUnion("genre", [
   z.strictObject({
     genre: z.literal("error"),
-    type: z.enum(TYPES_ERREUR),
+    type: z.enum([...TYPES_ERREUR, ...TYPES_MOT]),
     ecrit: texte(LIMITES.texte),
     juste: texte(LIMITES.texte),
     comment: z.array(z.enum(COMMENT_SAIT)).max(3).default([]),

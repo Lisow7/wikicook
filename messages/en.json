@@ -483,12 +483,8 @@
     "voirAussi": "See also",
     "ailleurs": "Around the world",
     "sources": "Sources",
-    "statut": {
-      "brouillon": "Draft",
-      "a_relire": "To review"
-    },
     "nomsWikidata": "Names in other languages copied from Wikidata on {date}",
-    "sansSource": "no source yet",
+    "sansSource": "No source yet for this word. <lien>Know a good one?</lien>",
     "remplacerDose": "Swap {dose}",
     "enBref": "At a glance",
     "sansAllergene": "None of the 14 major allergens. Always check the label.",
@@ -506,7 +502,9 @@
     "partager": "Share",
     "lienCopie": "Link copied.",
     "partageImpossible": "Copy the page address to share it.",
-    "memeQuantite": "same amount"
+    "memeQuantite": "same amount",
+    "erreur": "A mistake on this page?",
+    "signaler": "Report"
   },
   "Region": {
     "recettes": "{n, plural, =0 {Recipes} one {# recipe} other {# recipes}}",
@@ -1162,7 +1160,21 @@
     "quelleRecette": "Which recipe?",
     "quelleRecetteExemple": "E.g. dal tadka",
     "quelleRecetteAide": "Type two letters, then pick from the list.",
-    "recetteRequise": "Pick a recipe from the list."
+    "recetteRequise": "Pick a recipe from the list.",
+    "titrePageMot": "Report a problem: {nom}",
+    "dansLexique": "{nom}, in the glossary",
+    "motTitre": "What’s wrong?",
+    "retourMot": "Back to the word",
+    "merciMot": "A reviewer will look at it. You’ll find the answer in your reports.",
+    "sansCompteMot": "No account: a tracking code will be created on this device.",
+    "jusSource": "Its address, or its title and author",
+    "sourceRequise": "Write the address or title of the source.",
+    "typesMot": {
+      "definition": "The definition is wrong",
+      "allergene": "The allergen or diet is wrong",
+      "remplacement": "The replacement doesn’t work",
+      "source": "I have a source to suggest"
+    }
   },
   "Participation": {
     "titre": "My activity",

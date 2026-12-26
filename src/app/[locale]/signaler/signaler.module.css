@@ -169,6 +169,30 @@
   border: 0;
 }
 
+.cases {
+  margin-top: var(--e-3);
+  border-top: 1.5px solid var(--encre);
+}
+
+.cases label {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--filet);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.cases input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--encre);
+}
+
 .puces {
   display: flex;
   flex-wrap: wrap;

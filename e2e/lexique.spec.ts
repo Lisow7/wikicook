@@ -133,3 +133,12 @@ for (const schema of ["light", "dark"] as const) {
     }
   });
 }
+
+test("un mot se signale : lequel, ce qui ne va pas, et une source s'ajoute", async ({ page }) => {
+  await page.goto("/fr/lexique/ghee");
+  await page.getByRole("link", { name: "Signaler", exact: true }).click();
+  await expect(page).toHaveURL(/\/fr\/signaler\/lexique\/ghee/);
+  await expect(page.getByText("ghee, dans le lexique")).toBeVisible();
+  await page.getByText("La définition est fausse").click();
+  await expect(page.getByRole("radio", { name: "La définition est fausse" })).toBeChecked();
+});

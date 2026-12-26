@@ -483,12 +483,8 @@
     "voirAussi": "Voir aussi",
     "ailleurs": "Ailleurs dans le monde",
     "sources": "Sources",
-    "statut": {
-      "brouillon": "Brouillon",
-      "a_relire": "À relire"
-    },
     "nomsWikidata": "Noms dans d’autres langues copiés de Wikidata le {date}",
-    "sansSource": "sans source pour l’instant",
+    "sansSource": "Pas encore de source pour ce mot. <lien>Vous en connaissez une ?</lien>",
     "remplacerDose": "Remplacer {dose}",
     "enBref": "En bref",
     "sansAllergene": "Aucun des 14 allergènes majeurs. Vérifiez toujours l’étiquette.",
@@ -506,7 +502,9 @@
     "partager": "Partager",
     "lienCopie": "Lien copié.",
     "partageImpossible": "Copiez l’adresse de la page pour la partager.",
-    "memeQuantite": "même quantité"
+    "memeQuantite": "même quantité",
+    "erreur": "Une erreur sur cette page ?",
+    "signaler": "Signaler"
   },
   "Region": {
     "recettes": "{n, plural, =0 {Recettes} one {# recette} other {# recettes}}",
@@ -1162,7 +1160,21 @@
     "quelleRecette": "Quelle recette ?",
     "quelleRecetteExemple": "Ex. : dal tadka",
     "quelleRecetteAide": "Tapez deux lettres, puis choisissez dans la liste.",
-    "recetteRequise": "Choisissez une recette de la liste."
+    "recetteRequise": "Choisissez une recette de la liste.",
+    "titrePageMot": "Signaler un problème : {nom}",
+    "dansLexique": "{nom}, dans le lexique",
+    "motTitre": "Qu’est-ce qui ne va pas ?",
+    "retourMot": "Revenir au mot",
+    "merciMot": "Un relecteur va regarder. La réponse arrivera dans vos signalements.",
+    "sansCompteMot": "Sans compte : un code de suivi sera créé sur cet appareil.",
+    "jusSource": "Son adresse, ou son titre et son auteur",
+    "sourceRequise": "Écrivez l’adresse ou le titre de la source.",
+    "typesMot": {
+      "definition": "La définition est fausse",
+      "allergene": "L’allergène ou le régime est faux",
+      "remplacement": "Le remplacement ne marche pas",
+      "source": "J’ai une source à proposer"
+    }
   },
   "Participation": {
     "titre": "Ma participation",
