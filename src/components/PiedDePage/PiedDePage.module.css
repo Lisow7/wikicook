@@ -49,15 +49,22 @@
   min-height: 48px;
   margin: 0;
   padding: 0 var(--e-4);
-  border: 1.5px solid var(--plein-fond);
+  border: 1.5px solid;
   border-radius: var(--arrondi-bouton);
   font-weight: 700;
 }
 
+/* Couleur de la marque Discord, la même en clair et en sombre (blanc dessus : 4,6:1). */
 .rejoindre {
-  background: var(--plein-fond);
-  color: var(--plein-texte);
+  border-color: #5865f2;
+  background: #5865f2;
+  color: #fff;
   text-decoration: none;
+}
+
+.rejoindre:hover {
+  border-color: #4752c4;
+  background: #4752c4;
 }
 
 .don {
