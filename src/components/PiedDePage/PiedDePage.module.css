@@ -34,17 +34,35 @@
   text-underline-offset: 3px;
 }
 
+/* Discord et dons : l'un sous l'autre au téléphone, côte à côte dès qu'il y a la place. */
+.boutons {
+  display: grid;
+  gap: var(--e-3);
+  margin-top: var(--e-4);
+}
+
+.rejoindre,
 .don {
   display: flex;
   gap: var(--e-3);
   align-items: center;
   min-height: 48px;
-  margin: var(--e-4) 0 0;
+  margin: 0;
   padding: 0 var(--e-4);
-  border: 1.5px dashed var(--galet);
+  border: 1.5px solid var(--plein-fond);
   border-radius: var(--arrondi-bouton);
-  color: var(--galet);
   font-weight: 700;
+}
+
+.rejoindre {
+  background: var(--plein-fond);
+  color: var(--plein-texte);
+  text-decoration: none;
+}
+
+.don {
+  border: 1.5px dashed var(--galet);
+  color: var(--galet);
 }
 
 .bientot {
@@ -79,19 +97,29 @@
   }
 
   .soutien {
-    max-width: 480px;
+    max-width: 560px;
+  }
+
+  .boutons:has(.rejoindre) {
+    grid-template-columns: auto 1fr;
   }
 }
 
 @media (min-width: 1200px) {
   .pied {
     display: grid;
-    grid-template-columns: 2fr 1.3fr 1.3fr;
-    gap: 40px;
+    grid-template-columns: auto 520px auto;
+    gap: 24px;
+    justify-content: space-between;
     align-items: start;
   }
 
-  .don,
+  .colonnes {
+    grid-template-columns: auto auto;
+    gap: var(--e-5);
+  }
+
+  .boutons,
   .contact {
     margin-top: 0;
   }

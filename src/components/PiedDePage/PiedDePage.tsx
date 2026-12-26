@@ -20,6 +20,22 @@ const coeur = (
   </svg>
 );
 
+const bulle = (
+  <svg
+    aria-hidden="true"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
+  </svg>
+);
+
 /**
  * Pied de page (planche J6, B1) : en bas de chaque page de lecture, jamais en mode cuisine.
  * Aucun JavaScript : liens simples, non préchargés (budget de la fiche).
@@ -75,11 +91,19 @@ export function PiedDePage({ memePage }: { memePage: ComponentProps<typeof Link>
       </div>
       {/* Dons : bouton visible mais inactif tant que le site n'est pas complet (choix de Lisow). */}
       <div className={styles.soutien}>
-        <p className={styles.don} aria-disabled="true">
-          {coeur}
-          <span>{t("soutenir")}</span>
-          <span className={styles.bientot}>{t("bientot")}</span>
-        </p>
+        <div className={styles.boutons}>
+          {INVITATION_DISCORD && (
+            <a className={styles.rejoindre} href={`${URL_DU_SITE}/discord`}>
+              {bulle}
+              <span>{t("rejoindre")}</span>
+            </a>
+          )}
+          <p className={styles.don} aria-disabled="true">
+            {coeur}
+            <span>{t("soutenir")}</span>
+            <span className={styles.bientot}>{t("bientot")}</span>
+          </p>
+        </div>
         <p className={styles.petit}>{t("dons")}</p>
       </div>
       <div>
