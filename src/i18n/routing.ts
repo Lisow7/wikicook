@@ -57,6 +57,7 @@ export const routing = defineRouting({
     "/comment-on-verifie": { fr: "/comment-on-verifie", en: "/how-we-check" },
     "/securite-en-cuisine": { fr: "/securite-en-cuisine", en: "/kitchen-safety" },
     "/accessibilite": { fr: "/accessibilite", en: "/accessibility" },
+    "/aide": { fr: "/aide", en: "/help" },
     "/a-propos": { fr: "/a-propos", en: "/about" },
     "/cuisiner/[region]/[slug]": {
       fr: "/cuisiner/[region]/[slug]",

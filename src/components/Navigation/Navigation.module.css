@@ -99,7 +99,7 @@
 .menu small {
   margin-left: auto;
   color: var(--galet);
-  font: 400 13px var(--police-chiffres);
+  font: 400 14px var(--police-chiffres);
 }
 
 /* --- Menu en bas du téléphone --- */
@@ -128,9 +128,11 @@
     container-type: inline-size;
   }
 
-  /* Petit écran et texte agrandi : les mots rétrécissent un peu plutôt que de se toucher. */
+  /* Petit écran et texte agrandi : les mots rétrécissent un peu plutôt que de se toucher.
+     Avant l'arrivée de la police du site, celle du téléphone est ramenée à la même hauteur (0,5). */
   .rail .nom {
-    font-size: clamp(9.5px, 3.7cqi, 12px);
+    font-size: clamp(9.5px, 3.7cqi, 14px);
+    font-size-adjust: 0.5;
     white-space: nowrap;
   }
 
@@ -155,6 +157,13 @@
   .entree[data-actif] {
     border-top-color: var(--safran);
     font-weight: 700;
+  }
+
+  /* Contraste élevé de Windows : un trait transparent y redevient visible, sur toutes les entrées. */
+  @media (forced-colors: active) {
+    .entree:not([aria-current], [data-actif]) {
+      border-top-color: Canvas;
+    }
   }
 
   .icone {
@@ -245,7 +254,7 @@
     width: 76px;
     min-height: 58px;
     padding: 0;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.2;
   }
 
@@ -288,7 +297,7 @@
     width: 66px;
     margin-top: auto;
     color: var(--encre);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.2;
     text-align: center;
@@ -452,7 +461,7 @@
   }
 
   .recherche form:focus-within {
-    outline: 3px solid var(--safran);
+    outline: 3px solid var(--anneau);
     outline-offset: 2px;
   }
 
@@ -493,7 +502,7 @@
     border: 1px solid var(--filet);
     border-radius: 5px;
     color: var(--galet);
-    font: 13px/1.5 var(--police-chiffres);
+    font: 14px/1.5 var(--police-chiffres);
   }
 
   .panneau {
@@ -558,5 +567,32 @@
 
   :global(body):has(.rail) {
     padding: 0;
+  }
+}
+
+/* Petit ordinateur : les mots se rapprochent un peu, la recherche garde sa place. */
+@media (min-width: 1200px) and (max-width: 1319.98px) {
+  .ligne {
+    gap: var(--e-3);
+    padding: 0 var(--e-6);
+  }
+
+  .marque {
+    margin-right: 0;
+  }
+}
+
+/* Texte agrandi : la barre passe sur deux lignes plutôt que de sortir de l'écran, et défile avec la
+   page pour ne pas lui prendre sa hauteur. */
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+  :global(html[data-texte]) .barre {
+    position: static;
+  }
+
+  :global(html[data-texte]) .ligne {
+    flex-wrap: wrap;
+    row-gap: 0;
+    height: auto;
+    min-height: 64px;
   }
 }

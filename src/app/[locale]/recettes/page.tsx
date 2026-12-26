@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Appel } from "@/components/Demander/Appel";
+import { DonneesStructurees } from "@/components/DonneesStructurees/DonneesStructurees";
 import { EnTete } from "@/components/EnTete/EnTete";
 import { PasPourTable } from "@/components/Etiquette/PasPourTable";
 import { TableEvite } from "@/components/Etiquette/TableEvite";
 import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { Plat } from "@/components/Plat/Plat";
-import { ecrireDuree } from "@/i18n/duree";
+import { ecrireDureeRecette } from "@/i18n/duree";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { TextesDePage } from "@/i18n/TextesDePage";
@@ -21,7 +22,6 @@ import { pasPour } from "@/lib/domain/etiquettes";
 import { paysDe } from "@/lib/domain/pays";
 import { adresseAbsolue, alternatesTraduites } from "@/lib/referencement/adresses";
 import { listeJsonLd } from "@/lib/referencement/liste";
-import { serialiserJsonLd } from "@/lib/referencement/recette";
 import { Carte, type LigneDeCarte } from "./Carte";
 import styles from "./page.module.css";
 
@@ -32,7 +32,7 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Toutes" });
   return {
-    title: t("titre"),
+    title: (await getTranslations({ locale, namespace: "Moteurs" }))("toutes"),
     description: t("description"),
     alternates: alternatesTraduites("/recettes", locale),
   };
@@ -48,7 +48,7 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
   setRequestLocale(locale);
   const t = await getTranslations("Toutes");
   const te = await getTranslations("Etiquettes");
-  const duree = await ecrireDuree();
+  const duree = await ecrireDureeRecette();
 
   const fiches = await toutesLesFiches(locale);
   const plats = fiches
@@ -76,10 +76,7 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
               <span>
                 <span className={styles.nom}>
                   <b lang={f.langue === locale ? undefined : f.langue}>{f.titre}</b>
-                  <span>
-                    {duree(minutes)}
-                    {longue > 0 && ` ${t("repos")}`}
-                  </span>
+                  <span>{duree({ minutes, attente })}</span>
                 </span>
                 <small>{pays.join(", ") || f.origine[0]}</small>
                 <PasPourTable discret bilan={bilan} />
@@ -98,19 +95,13 @@ export default async function PageRecettes({ params }: PageProps<"/[locale]/rece
       ? [adresseAbsolue(lien(region[locale].slug, f.slug), locale)]
       : [];
   });
-  const jsonLd = serialiserJsonLd(
-    listeJsonLd(t("titre"), adresseAbsolue("/recettes", locale), traduites),
-  );
 
   return (
     <>
       <EnTete actif="recettes" />
       <main className={styles.page}>
-        <script
-          type="application/ld+json"
-          // Exception justifiée (DECISIONS.md) : JSON sérialisé et échappé par serialiserJsonLd.
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: jsonLd }}
+        <DonneesStructurees
+          donnees={listeJsonLd(t("titre"), adresseAbsolue("/recettes", locale), traduites)}
         />
         <h1>{t("titre")}</h1>
         <TextesDePage espaces={["Toutes"]}>

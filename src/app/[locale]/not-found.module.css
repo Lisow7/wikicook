@@ -72,9 +72,17 @@
 }
 
 .page > a {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   min-height: var(--zone-tactile);
   color: var(--encre);
   font-weight: 700;
+}
+
+/* Le menu du bas ou le rail les montrent déjà. */
+@media (max-width: 1199.98px) {
+  .menu a:not(.marque) {
+    display: none;
+  }
 }

@@ -11,16 +11,12 @@
 }
 
 /* --- Types, « Filtrer » et tri --- */
-/* `relative` : le texte pour lecteurs d'écran reste dans la rangée qui défile. */
 .types {
   position: relative;
   display: flex;
-  gap: var(--e-2);
-  margin: var(--e-2) calc(-1 * var(--e-5)) 0;
-  padding: 0 var(--e-5);
-  overflow-x: auto;
-  scroll-padding-inline: var(--e-5);
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  gap: 0 var(--e-2);
+  margin: var(--e-2) 0 0;
 }
 
 .choix {
@@ -34,7 +30,7 @@
 
 .choix small {
   color: var(--galet);
-  font: 400 13px var(--police-chiffres);
+  font: 400 14px var(--police-chiffres);
 }
 
 .choix[aria-pressed="true"] small {
@@ -111,13 +107,16 @@
 /* --- La carte --- */
 .section h2 {
   display: flex;
-  gap: var(--e-3);
+  flex-wrap: wrap;
+  gap: 0 var(--e-3);
   align-items: baseline;
   justify-content: space-between;
   margin: 26px 0 var(--e-1);
   padding-top: var(--e-3);
   border-top: 2px solid var(--encre);
   font-size: 30px;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .section h2 small {
@@ -126,6 +125,7 @@
 }
 
 .plats {
+  container-type: inline-size;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -167,6 +167,17 @@
   flex: none;
   order: 2;
   font: 400 15px var(--police-chiffres);
+}
+
+/* Texte agrandi sur téléphone : la durée passe sous le nom plutôt que de sortir de l'écran. */
+@container (max-width: 260px) {
+  .nom {
+    flex-wrap: wrap;
+  }
+
+  .nom::after {
+    display: none;
+  }
 }
 
 .plat img {
@@ -287,13 +298,6 @@
   .page {
     max-width: 48rem;
     padding: var(--e-5) 40px var(--e-8);
-  }
-
-  .types {
-    flex-wrap: wrap;
-    gap: 0 var(--e-2);
-    margin-inline: 0;
-    padding: 0;
   }
 }
 

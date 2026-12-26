@@ -65,6 +65,7 @@ import {
   type Minuteur,
 } from "@/lib/domain/minuteurs";
 import { etapeParlee } from "@/lib/domain/parole";
+import { ecrireMinutes } from "@/lib/domain/portions";
 import { FeuilleMinuteurs } from "./FeuilleMinuteurs";
 import { PastilleMinuteur } from "./PastilleMinuteur";
 import styles from "./ModeCuisine.module.css";
@@ -380,7 +381,7 @@ export function ModeCuisine({
     const m = creerMinuteur(debut.toString(36), numero, libelle, minutes * MINUTE, debut);
     setMaintenant(debut);
     setMinuteurs((ms) => [...ms.filter((x) => etat(x, debut) !== "fini"), m].slice(-MINUTEURS_MAX));
-    setAnnonce(t("annonceLance", { libelle: libelleMinuteur(m), n: minutes }));
+    setAnnonce(t("annonceLance", { libelle: libelleMinuteur(m), duree: ecrireMinutes(minutes) }));
     if (notif === "default") setNotif(await demanderNotifications());
   }
 
@@ -438,13 +439,18 @@ export function ModeCuisine({
           </NextLink>
         )}
         <h1 className={styles.titreBarre}>
-          {fin
-            ? t("termine", { titre: recette.titre })
-            : t("progression", { titre: recette.titre, n: Math.min(ecran, total), total })}
+          {fin ? (
+            t("termine", { titre: recette.titre })
+          ) : etape ? (
+            <>
+              <span className={styles.lecteur}>{recette.titre} · </span>
+              {t("progression", { n: ecran, total })}
+            </>
+          ) : (
+            recette.titre
+          )}
         </h1>
-        <span className={styles.ecran} data-etat={ecranAllume}>
-          {ecranAllume === "oui" ? `● ${t("ecranAllume")}` : `○ ${t("ecranNormal")}`}
-        </span>
+        <span className={styles.ecran}>{ecranAllume === "oui" && `● ${t("ecranAllume")}`}</span>
       </header>
       <div className={styles.progression} aria-hidden="true">
         <span style={{ width: `${progression}%` }} />
@@ -589,7 +595,7 @@ export function ModeCuisine({
             <div className={styles.etape}>
               <p className={styles.surTitre}>
                 {t("etape", { n: etape.numero, temps: etape.temps })}
-                {etape.duree_min !== undefined && ` · ${t("minutes", { n: etape.duree_min })}`}
+                {etape.duree_min !== undefined && ` · ${ecrireMinutes(etape.duree_min)}`}
               </p>
               <p className={styles.texteEtape} lang={recette.langue}>
                 {morceaux.map((s, k) =>
@@ -636,7 +642,20 @@ export function ModeCuisine({
                         className={i === 0 ? styles.lancerPrincipal : styles.lancerAutre}
                         onClick={() => void lancer(etape.numero, etape.temps, c.minutes)}
                       >
-                        <span className={styles.lancerDuree}>{t("lancer", { n: c.minutes })}</span>
+                        <span className={styles.lancerDuree}>
+                          <svg
+                            aria-hidden="true"
+                            width="26"
+                            height="26"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                          >
+                            <path d="M12 9v4.5l2.5 2M9.5 2.5h5M4.5 13.5a7.5 7.5 0 1 0 15 0 7.5 7.5 0 1 0-15 0" />
+                          </svg>
+                          {t("lancer", { duree: ecrireMinutes(c.minutes) })}
+                        </span>
                         {c.precision && <span className={styles.mono}>{c.precision}</span>}
                       </button>
                     ))}

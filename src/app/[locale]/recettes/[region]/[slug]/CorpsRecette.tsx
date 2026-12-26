@@ -14,8 +14,14 @@ import {
   PERSONNES_MIN,
   retenirPersonnes,
 } from "@/lib/appareil/table";
-import { couperGuet, doseAffichee, segmenterEtape, type LangueFiche } from "@/lib/domain/doses";
-import { avertirTemps } from "@/lib/domain/portions";
+import {
+  couperGuet,
+  doseAffichee,
+  enToutesLettres,
+  segmenterEtape,
+  type LangueFiche,
+} from "@/lib/domain/doses";
+import { avertirTemps, ecrireMinutes } from "@/lib/domain/portions";
 import type { Fiche } from "@/lib/contenu/schema";
 import styles from "./CorpsRecette.module.css";
 import { useFiche } from "./Vivante";
@@ -155,6 +161,7 @@ export function CorpsRecette({
           <ul className={styles.ingredients} lang={fiche.langue}>
             {g.liste.map((i) => {
               const d = doseAffichee(i, facteur, fiche.langue);
+              const lue = enToutesLettres(d.quantite);
               return (
                 <li
                   key={i.id}
@@ -162,7 +169,16 @@ export function CorpsRecette({
                   data-cause={allumes?.includes(i.id) || undefined}
                   data-efface={(allumes && !allumes.includes(i.id)) || undefined}
                 >
-                  <span className={styles.quantite}>{d.quantite}</span>
+                  <span className={styles.quantite}>
+                    {lue === d.quantite ? (
+                      lue
+                    ) : (
+                      <>
+                        <span aria-hidden="true">{d.quantite}</span>
+                        <span className={styles.lecteur}>{lue}</span>
+                      </>
+                    )}
+                  </span>
                   <span>
                     {lexique[i.id] ? (
                       <NextLink
@@ -208,7 +224,7 @@ export function CorpsRecette({
           <section key={tps.titre} aria-labelledby={`temps-${ti + 1}`}>
             <h3 id={`temps-${ti + 1}`} className={styles.temps}>
               <span lang={fiche.langue}>{t("temps", { n: ti + 1, titre: tps.titre })}</span>
-              <span className={styles.duree}>{t("minutes", { n: tps.duree_min })}</span>
+              <span className={styles.duree}>{ecrireMinutes(tps.duree_min)}</span>
             </h3>
             <ol className={styles.etapes} start={debut} lang={fiche.langue}>
               {tps.etapes.map((e, ei) => {
@@ -236,7 +252,7 @@ export function CorpsRecette({
                       )}
                     </span>
                     <span className={styles.duree}>
-                      {e.duree_min !== undefined && t("minutes", { n: e.duree_min })}
+                      {e.duree_min !== undefined && ecrireMinutes(e.duree_min)}
                     </span>
                   </li>
                 );
@@ -288,6 +304,7 @@ function FeuilleRemplacer({ id, mot }: { id: string; mot: LiensLexique[string] }
         >
           <path d="M4 8h15l-4-4M20 16H5l4 4" />
         </svg>
+        {t("remplacerCourt")}
       </button>
       <div
         id={id}

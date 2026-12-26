@@ -1,18 +1,20 @@
 import { useLocale, useTranslations } from "next-intl";
 import { NOM_DU_SITE } from "@/config/site";
+import { Rail } from "@/components/Navigation/Rail";
 import { getPathname, Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import styles from "./not-found.module.css";
 
 /**
- * Page introuvable : un menu, la recherche et une sortie. Écrit à part, sans `EnTete` : ce fichier
- * compte dans le JavaScript de toutes les pages, et `EnTete` y ajouterait 7 Ko.
+ * Page introuvable : le menu habituel, la recherche et deux sorties. Sans `EnTete` : ce fichier
+ * compte dans le JavaScript de toutes les pages, et sa recherche y ajouterait 7 Ko.
  */
 export default function Introuvable() {
   const t = useTranslations("Introuvable");
   const locale = useLocale() as Locale;
   return (
     <>
+      <Rail />
       <nav aria-label={t("menu")} className={styles.menu}>
         <Link href="/" prefetch={false} className={styles.marque}>
           {NOM_DU_SITE}
@@ -37,6 +39,9 @@ export default function Introuvable() {
         </form>
         <Link href="/" prefetch={false}>
           {t("retour")}
+        </Link>
+        <Link href="/aide" prefetch={false}>
+          {t("aide")}
         </Link>
       </main>
     </>

@@ -33,7 +33,10 @@ async function fauxTurnstile(page: Page) {
 test("la fiche mène à « Signaler », qui propose les deux chemins", async ({ page }) => {
   await page.goto("/fr/recettes/asie-du-sud/dal-tadka");
   await page.getByRole("button", { name: "Plus d’actions" }).click();
-  await page.getByRole("link", { name: /Signaler un problème/ }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("link", { name: /Signaler un problème/ })
+    .click();
   await expect(page).toHaveURL(FICHE);
   await expect(page.getByRole("heading", { name: /Que voulez-vous signaler/ })).toBeVisible();
   await expect(page.getByText("Sur la recette Dal tadka.")).toBeVisible();

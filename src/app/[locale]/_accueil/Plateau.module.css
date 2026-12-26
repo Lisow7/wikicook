@@ -8,8 +8,10 @@
   --axe: 372px;
   --rayon: 254px;
 
+  --haut: 226px;
+
   position: relative;
-  height: 404px;
+  min-height: 404px;
   overflow: hidden;
   transition: background-color 0.5s;
 }
@@ -73,11 +75,11 @@
   transform: scale(0.62);
 }
 
+/* Dans le flux : un texte agrandi allonge le plateau au lieu d’être coupé. */
 .devant {
-  position: absolute;
-  top: 226px;
-  right: 0;
-  left: 0;
+  container-type: inline-size;
+  position: relative;
+  padding: var(--haut) 0 var(--e-4);
   color: var(--sur-safran);
   text-align: center;
   pointer-events: none;
@@ -123,7 +125,8 @@
 
 .actions {
   display: flex;
-  gap: var(--e-2);
+  flex-wrap: wrap;
+  gap: var(--e-2) clamp(5px, 2cqi, 10px);
   align-items: center;
   justify-content: center;
 }
@@ -143,9 +146,19 @@
   cursor: pointer;
 }
 
+/* Les flèches : deux gros boutons ronds, impossibles à manquer. */
+.actions .fleche {
+  flex: none;
+  width: clamp(46px, 13.4cqi, 54px);
+  height: clamp(46px, 13.4cqi, 54px);
+  border-radius: 50%;
+  background: var(--sur-safran);
+  color: var(--safran);
+}
+
 .actions a,
 .actions .hasard {
-  padding: 0 13px;
+  padding: 0 clamp(9px, 2.9cqi, 13px);
   border: 1.5px solid var(--sur-safran);
   border-radius: var(--arrondi-bouton);
 }
@@ -176,11 +189,9 @@
     --axe: 480px;
     --rayon: 340px;
 
-    height: 470px;
-  }
+    --haut: 290px;
 
-  .devant {
-    top: 290px;
+    min-height: 470px;
   }
 
   .devant h2 {
@@ -207,11 +218,9 @@
     --cote: 300px;
     --axe: 510px;
 
-    height: 560px;
-  }
+    --haut: 346px;
 
-  .devant {
-    top: 346px;
+    min-height: 560px;
   }
 }
 
@@ -219,5 +228,13 @@
 @media (forced-colors: active) {
   .bois {
     border: 2px solid;
+  }
+}
+
+/* Petit téléphone ou texte agrandi : « Au hasard » passe dessous, les flèches restent aux bords. */
+@container (max-width: 365px) {
+  .actions .hasard {
+    order: 1;
+    min-width: 60%;
   }
 }

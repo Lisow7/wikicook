@@ -16,6 +16,7 @@
   --safran: #e9a21b; /* aplats seulement, texte encre dessus */
   --safran-texte: #8a5700; /* liens et repères, 5,2:1 */
   --sur-safran: #121417;
+  --anneau: var(--safran-texte); /* repère du clavier : 5,2:1 (le safran vif n'a que 1,9:1) */
 
   /* Bloc plein (bouton « plein », puce active) : encre en clair, recomposé en sombre */
   --plein-fond: #121417;
@@ -116,4 +117,14 @@
   --genre-remplacement: #e89aa8;
   --genre-mot: #8db8ea;
   --genre-region: #5ec4d2;
+}
+
+/* « Augmenter le contraste » dans les réglages du téléphone ou de l'ordinateur : le texte
+   secondaire et les filets prennent la couleur du texte. */
+@media (prefers-contrast: more) {
+  :root:root {
+    --galet: var(--encre);
+    --filet: var(--encre);
+    --anneau: var(--encre);
+  }
 }

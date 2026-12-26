@@ -102,7 +102,7 @@
 }
 
 .recettes [data-minutes] {
-  font: 400 13px var(--police-chiffres);
+  font: 400 14px var(--police-chiffres);
 }
 
 /* La cloche de « Surprends-moi » : elle bouge un peu quand on s'approche. */
@@ -130,6 +130,7 @@
 
 .surprise b {
   display: block;
+  overflow-wrap: anywhere;
   font: 650 24px/1.1 var(--police-titre);
 }
 
@@ -178,8 +179,8 @@
   position: relative;
   display: block;
   box-sizing: border-box;
-  height: 108px;
-  padding: var(--e-5) var(--marge) 0;
+  min-height: 108px;
+  padding: var(--e-5) var(--marge) var(--e-3);
   overflow: hidden;
   text-decoration: none;
 }

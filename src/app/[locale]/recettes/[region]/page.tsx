@@ -5,21 +5,26 @@ import { PiedDePage } from "@/components/PiedDePage/PiedDePage";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
+import { DonneesStructurees } from "@/components/DonneesStructurees/DonneesStructurees";
 import { EnTete } from "@/components/EnTete/EnTete";
 import { Etiquette } from "@/components/Etiquette/Etiquette";
 import etiquette from "@/components/Etiquette/Etiquette.module.css";
 import { EtiquettesBilan } from "@/components/Etiquette/EtiquettesBilan";
 import { Picto } from "@/components/Etiquette/pictos";
 import { LimiteTable } from "@/components/Etiquette/TableEvite";
+import { ecrireDureeRecette } from "@/i18n/duree";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { estIngredient, type Entree } from "@/lib/contenu/lexique";
 import { REGIONS, regionParSlug } from "@/lib/contenu/regions";
+import { dureesDe } from "@/lib/domain/choix";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { leLexique } from "@/lib/data/lexique";
 import { toutesLesFiches } from "@/lib/data/recettes";
 import { pasPour } from "@/lib/domain/etiquettes";
-import { alternatesTraduites } from "@/lib/referencement/adresses";
+import { adresseAbsolue, alternatesTraduites } from "@/lib/referencement/adresses";
+import { ariane } from "@/lib/referencement/ariane";
+import { listeJsonLd } from "@/lib/referencement/liste";
 import styles from "./page.module.css";
 
 // Pages entièrement statiques : une adresse inconnue donne la page 404.
@@ -40,8 +45,21 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!hasLocale(routing.locales, locale)) return {};
   const r = regionParSlug(locale, region);
   if (!r) return {};
+  const t = await getTranslations({ locale, namespace: "Moteurs" });
+  const titre = t(`region.${r.id}`);
+  const plats = (await toutesLesFiches(locale)).filter((f) => f.region === r.id);
   return {
-    title: r[locale].nom,
+    title: titre,
+    description: plats.length
+      ? t("regionDescription", {
+          titre,
+          n: plats.length,
+          exemples: plats
+            .slice(0, 4)
+            .map((f) => f.titre)
+            .join(", "),
+        })
+      : t("regionVide", { titre }),
     alternates: alternatesTraduites(
       (l) => ({ pathname: "/recettes/[region]", params: { region: r[l].slug } }),
       locale,
@@ -58,8 +76,15 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
   if (!region) notFound();
   const t = await getTranslations("Region");
   const tr = await getTranslations("Recette");
+  const duree = await ecrireDureeRecette();
 
   const fiches = (await toutesLesFiches(locale)).filter((f) => f.region === region.id);
+  const adresse = adresseAbsolue(
+    { pathname: "/recettes/[region]", params: { region: slug } },
+    locale,
+  );
+  // Une fiche pas encore traduite n'a que son adresse d'origine : elle n'est pas dans cette liste.
+  const adresses = fiches.filter((f) => f.langue === locale).map((f) => `${adresse}/${f.slug}`);
   const mots = leLexique(locale).entrees.filter((e) => e.regions.includes(region.id));
   const ingredients = mots.filter((e) => estIngredient(e.categorie));
   const gestes = mots.filter((e) => !estIngredient(e.categorie));
@@ -68,6 +93,15 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
 
   return (
     <>
+      <DonneesStructurees
+        donnees={ariane([
+          [tr("accueil"), adresseAbsolue("/", locale)],
+          [region[locale].nom, adresse],
+        ])}
+      />
+      {adresses.length > 0 && (
+        <DonneesStructurees donnees={listeJsonLd(region[locale].nom, adresse, adresses)} />
+      )}
       <EnTete
         actif="regions"
         bande={`var(--region-${region.id})`}
@@ -101,7 +135,7 @@ export default async function PageRegion({ params }: { params: Promise<Params> }
                     <ul className={etiquette.liste}>
                       <li>
                         <Etiquette genre="pratique" picto={<Picto nom="horloge" />}>
-                          {tr("minutes", { n: f.preparation_min + f.cuisson_min })}
+                          {duree(dureesDe(f))}
                         </Etiquette>
                       </li>
                       <EtiquettesBilan bilan={bilan} />

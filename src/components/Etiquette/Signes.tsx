@@ -5,8 +5,8 @@ import { Picto } from "./pictos";
 import styles from "./Signes.module.css";
 
 /**
- * Les allergènes au bout d'une ligne de liste (planche F16, C2 et C4) : le dessin seul, gris pour des
- * traces possibles. Quand « ma table » en évite un, son nom s'écrit en rouge.
+ * Les allergènes au bout d'une ligne de liste (planche F16, C2 et C4) : le dessin et son nom, gris
+ * pour des traces possibles, rouges quand « ma table » les évite.
  * `dessous` : la ligne porte déjà l'étiquette rouge (`PasPourTable`), le dessin s'efface devant elle.
  */
 export async function Signes({ bilan, dessous }: { bilan: Bilan; dessous?: boolean }) {
@@ -30,11 +30,7 @@ export async function Signes({ bilan, dessous }: { bilan: Bilan; dessous?: boole
           <span key={allergene} data-pas-pour={allergene} data-genre={genre} title={lu}>
             <Picto nom={allergene} taille={22} />
             <span className={etiquette.lecteur}>{lu}</span>
-            {!dessous && (
-              <span aria-hidden="true" className={etiquette.siEvite}>
-                {genre === "traces" ? lu : nom}
-              </span>
-            )}
+            <span aria-hidden="true">{genre === "traces" ? lu : nom.toLocaleLowerCase()}</span>
           </span>
         );
       })}

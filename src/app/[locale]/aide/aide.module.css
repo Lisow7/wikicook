@@ -1,0 +1,158 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--e-4) var(--e-5) var(--e-8);
+}
+
+.page h1 {
+  margin: 0;
+  font-size: 38px;
+}
+
+.page h2 {
+  margin: var(--e-6) 0 0;
+  font-size: 26px;
+  scroll-margin-top: var(--e-4);
+}
+
+.page p {
+  margin: var(--e-2) 0 0;
+}
+
+.page p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  color: var(--encre);
+  font-weight: 700;
+}
+
+.taille {
+  margin-top: var(--e-4);
+  padding: var(--e-1) var(--e-4);
+  border-radius: var(--arrondi-bouton);
+  background: var(--surface-2);
+}
+
+.taille fieldset {
+  border-bottom: 0;
+}
+
+.taille legend {
+  font-weight: 700;
+}
+
+.taille label {
+  min-height: 50px;
+  padding: 2px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.envies,
+.signes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.envies a {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  align-content: center;
+  min-height: 64px;
+  padding: 10px 30px 10px 0;
+  border-bottom: 1px solid var(--filet);
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.envies a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.envies a::after {
+  position: absolute;
+  top: calc(50% - 6px);
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.envies strong {
+  font-size: 18px;
+}
+
+.envies span {
+  color: var(--galet);
+}
+
+.signes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: var(--e-3) var(--e-4);
+  margin-top: var(--e-4);
+}
+
+.signes li {
+  display: flex;
+  gap: var(--e-2);
+  align-items: center;
+}
+
+.signes svg {
+  flex: none;
+}
+
+.reperes {
+  margin: var(--e-5) 0 0;
+  border-top: 1.5px solid var(--encre);
+}
+
+.reperes > div {
+  display: grid;
+  gap: 6px;
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.reperes dd {
+  margin: 0;
+}
+
+.remplacer {
+  display: flex;
+  gap: var(--e-2);
+  align-items: center;
+  color: var(--genre-remplacement);
+  font-weight: 700;
+}
+
+@media (min-width: 600px) {
+  .page {
+    padding-top: var(--e-6);
+  }
+
+  .reperes > div {
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+  }
+}
+
+@media (min-width: 900px) {
+  .envies {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--e-8);
+  }
+
+  .page {
+    max-width: 900px;
+  }
+}

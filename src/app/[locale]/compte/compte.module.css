@@ -64,7 +64,7 @@
   border: 1.5px solid var(--encre);
   border-radius: 50%;
   font-family: var(--police-titre);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .logoCarre {
@@ -152,7 +152,7 @@
   display: block;
   margin-top: var(--e-1);
   color: var(--galet);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .case {
@@ -239,7 +239,7 @@
   color: var(--galet);
   font-family: var(--police-chiffres);
   font-weight: 400;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .liste {
@@ -278,7 +278,7 @@ a.contour {
   align-items: center;
   margin: var(--e-5) 0 0;
   color: var(--galet);
-  font: 12px var(--police-chiffres);
+  font: 14px var(--police-chiffres);
 }
 
 .ou::before,

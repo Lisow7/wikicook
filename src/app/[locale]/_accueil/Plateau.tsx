@@ -16,6 +16,8 @@ export interface PlatDuPlateau {
   titre: string;
   lieu: string;
   minutes: number;
+  /** « 1 h 25 + repos ». */
+  duree: string;
   region: string;
   href: string;
   /** Étiquettes de l'accueil auxquelles il répond : « rapide vegan ». */
@@ -194,12 +196,17 @@ export function Plateau({ plats }: { plats: PlatDuPlateau[] }) {
         <h2>{plat.titre}</h2>
         <p data-pas-pour={plat.pasPour}>
           <span className={styles.infos}>
-            {plat.lieu} · {t("minutes", { n: plat.minutes })}
+            {plat.lieu} · {plat.duree}
           </span>
           <span className={styles.pasPour}>{t("pasPourTable")}</span>
         </p>
         <div className={styles.actions}>
-          <button type="button" aria-label={t("precedent")} onClick={() => suivant(-1)}>
+          <button
+            type="button"
+            className={styles.fleche}
+            aria-label={t("precedent")}
+            onClick={() => suivant(-1)}
+          >
             <Dessin taille={26}>
               <path d="M15 5l-7 7 7 7" />
             </Dessin>
@@ -211,7 +218,12 @@ export function Plateau({ plats }: { plats: PlatDuPlateau[] }) {
           <button type="button" className={styles.hasard} onClick={auHasard}>
             {t("auHasard")}
           </button>
-          <button type="button" aria-label={t("suivant")} onClick={() => suivant(1)}>
+          <button
+            type="button"
+            className={styles.fleche}
+            aria-label={t("suivant")}
+            onClick={() => suivant(1)}
+          >
             <Dessin taille={26}>
               <path d="M9 5l7 7-7 7" />
             </Dessin>

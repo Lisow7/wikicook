@@ -47,7 +47,7 @@
   height: 76px;
   border: 5px solid var(--fond);
   border-radius: var(--arrondi-pilule);
-  outline: 2px solid var(--safran);
+  outline: 2px solid var(--anneau);
   background: var(--safran);
   color: var(--sur-safran);
   font: 650 36px/1 var(--police-titre);

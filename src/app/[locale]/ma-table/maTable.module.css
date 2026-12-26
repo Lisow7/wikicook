@@ -9,7 +9,7 @@
   margin-bottom: var(--e-1);
   padding: 0;
   color: var(--galet);
-  font: 13px/1.5 var(--police-chiffres);
+  font: 14px/1.5 var(--police-chiffres);
 }
 
 .groupe label {
@@ -27,7 +27,7 @@
 }
 
 .groupe label:has(input:focus-visible) {
-  outline: 3px solid var(--safran);
+  outline: 3px solid var(--anneau);
   outline-offset: -1px;
   border-radius: var(--arrondi-champ);
 }

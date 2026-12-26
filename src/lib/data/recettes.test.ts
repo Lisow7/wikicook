@@ -25,10 +25,12 @@ describe("fiche lue en base", () => {
       ligne(JSON.parse(JSON.stringify(dal)), {
         statut: "verified",
         verifiee_le: "2027-01-05T09:00:00+00:00",
+        maj_le: "2027-01-06T09:00:00+00:00",
       }),
     );
     expect(verifiee?.statut).toBe("verifiee");
     expect(verifiee?.verifieeLe).toBe("2027-01-05T09:00:00+00:00");
+    expect(verifiee?.majLe).toBe("2027-01-06T09:00:00+00:00");
     expect(f).not.toHaveProperty("verifieeLe");
   });
 

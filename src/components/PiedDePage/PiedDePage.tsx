@@ -28,6 +28,7 @@ export function PiedDePage({ memePage }: { memePage: ComponentProps<typeof Link>
   const t = useTranslations("Pied");
   const langue = useLocale();
   const wiki = [
+    ["/aide", t("aide")],
     ["/comment-on-verifie", t("verifier")],
     ["/securite-en-cuisine", t("securite")],
     ["/regles", t("regles")],

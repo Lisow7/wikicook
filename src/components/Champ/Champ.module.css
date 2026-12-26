@@ -11,7 +11,7 @@
   margin: 0;
   color: var(--galet);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .saisie {
@@ -59,7 +59,7 @@ textarea.saisie {
 .etatModifie {
   color: var(--safran-texte);
   font-family: var(--police-chiffres);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .etatModifie::before {

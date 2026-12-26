@@ -31,6 +31,18 @@
   text-decoration: none;
 }
 
+.aide {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  margin-left: auto;
+  padding: 0 var(--e-3);
+  color: var(--encre);
+  font-size: 16px;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
 .marque span {
   color: var(--safran);
 }
@@ -45,15 +57,22 @@
   color: var(--encre);
 }
 
+/* Une fiche y pose ses actions (ActionsFiche) : un long nom de région passe sur deux lignes. */
 .retour {
   display: inline-flex;
+  max-width: calc(100% - var(--place-actions, 0px));
   gap: 2px;
   align-items: center;
   min-height: var(--zone-tactile);
   padding-right: var(--e-2);
   color: var(--encre);
   font-size: 16px;
+  line-height: 1.15;
   text-decoration: none;
+}
+
+.retour svg {
+  flex: none;
 }
 
 .lecteur {
@@ -71,6 +90,22 @@
   font-size: 21px;
   font-weight: 650;
   text-align: center;
+}
+
+/* Très petit téléphone : la marque, l'aide et le compte tiennent sur une ligne. */
+@media (max-width: 359.98px) {
+  .telephone .marque {
+    margin-left: var(--e-2);
+    font-size: 22px;
+  }
+
+  .aide {
+    padding: 0 var(--e-2);
+  }
+
+  .telephone > a > span > svg {
+    display: none;
+  }
 }
 
 /* Dès 600 px : le rail ou la barre remplacent l'en-tête du téléphone (planche F12). */

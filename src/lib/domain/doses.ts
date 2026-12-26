@@ -83,6 +83,15 @@ export function doseAffichee(
   };
 }
 
+/** « 1 c. à soupe » → « 1 cuillère à soupe » : un lecteur d'écran épelle l'abréviation. */
+export function enToutesLettres(quantite: string): string {
+  const s = /^[1½¼¾]\s/.test(quantite) ? "" : "s";
+  return quantite
+    .replace("c. à", `cuillère${s} à`)
+    .replace("tbsp", `tablespoon${s}`)
+    .replace("tsp", `teaspoon${s}`);
+}
+
 // « de yaourt » : un « y » suivi d’une voyelle ne s’élide pas.
 const VOYELLE = /^(?:[aeiouàâäéèêëîïôöûüœæ]|y(?![aeiou]))/i;
 

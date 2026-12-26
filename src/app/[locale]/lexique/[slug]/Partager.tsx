@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useMessagePassager } from "@/lib/appareil/message";
 import { partagerPage } from "@/lib/appareil/partager";
 import styles from "./Partager.module.css";
 
@@ -14,11 +15,7 @@ export function Partager({
 }) {
   const [message, setMessage] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!message) return;
-    const minuterie = setTimeout(() => setMessage(null), 4000);
-    return () => clearTimeout(minuterie);
-  }, [message]);
+  useMessagePassager(message, () => setMessage(null));
 
   return (
     <>
@@ -42,7 +39,7 @@ export function Partager({
           <path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8" />
         </svg>
       </button>
-      <div role="status" className={styles.message}>
+      <div role="status" className={styles.message} data-message>
         {message && <p>{message}</p>}
       </div>
     </>
