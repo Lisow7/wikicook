@@ -79,7 +79,7 @@ temps:
         duree_min: 5
       - texte: Fermer avec un torchon sous le couvercle et cuire à feu très doux, jusqu’à ce que la vapeur sente le safran et que le poulet se détache de l’os.
         duree_min: 30
-        note: replier les coins du torchon sur le couvercle, loin du feu
+        note: "replier les coins du torchon sur le couvercle, loin du feu · avec une sonde : 74 °C au plus épais"
       - texte: Laisser reposer hors du feu, sans ouvrir.
         duree_min: 10
 

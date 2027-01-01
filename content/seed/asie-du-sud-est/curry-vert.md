@@ -49,6 +49,7 @@ temps:
         duree_min: 3
       - texte: Laisser mijoter à feu doux, jusqu’à ce que le poulet soit tendre et cuit à cœur.
         duree_min: 12
+        note: "avec une sonde : 74 °C au plus épais"
       - texte: Ajouter {aubergine} et cuire, jusqu’à ce que les morceaux soient tendres, mais encore entiers.
         duree_min: 4
       - texte: Couper le feu, puis ajouter {poivron} et {basilic-thai}, jusqu’à ce que le basilic flétrisse.

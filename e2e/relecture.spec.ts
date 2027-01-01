@@ -273,7 +273,7 @@ test("refuser : un geste pour le motif ; une autre décision envoie la première
     id: PROPOSITIONS[0]!.id,
     decision: "refused",
     motif:
-      "Risque pour la santé. La cuisson, la dose ou l’allergène pose un risque. Le ghee contient du lait.",
+      "Risque pour la santé. Merci pour votre proposition. Nous ne pouvons pas la publier, car la cuisson, la dose ou l’allergène pourrait rendre quelqu’un malade. Nos repères sont sur la page Sécurité en cuisine. Le ghee contient du lait.",
   });
   await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
   await expect.poll(() => envois.length).toBe(2);
@@ -364,7 +364,8 @@ test("un refus contesté revient, avec le premier motif et la réponse", async (
         corps: {
           id: PROPOSITIONS[1]?.id,
           decision: "refused",
-          motif: "Erreur. Ce changement introduit une erreur dans la recette.",
+          motif:
+            "Erreur. Merci d’avoir pris le temps. Avec ce changement, la recette ne marcherait plus comme prévu. Si vous l’avez cuisinée ainsi, racontez-nous comment et proposez-la à nouveau.",
         },
       },
     ]);

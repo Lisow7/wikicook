@@ -61,6 +61,7 @@ temps:
         note: la pâte d’arachide attache vite au fond
       - texte: Ajouter {carotte}, puis 10 min plus tard {patate-douce} et {pomme-de-terre}, jusqu’à ce que les légumes soient tendres sous le couteau.
         duree_min: 30
+        note: "avec une sonde : 74 °C au plus épais"
       - texte: Retirer le piment et le laurier, goûter, puis servir sur {riz}.
         note: la sauce nappe la cuillère, un peu d’huile rouge perle en surface
 

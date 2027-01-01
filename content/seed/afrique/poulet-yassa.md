@@ -58,6 +58,7 @@ temps:
         note: sans couper le piment
       - texte: Remettre le poulet, couvrir et mijoter à feu doux, jusqu’à ce que la chair se détache de l’os et que le jus soit clair.
         duree_min: 30
+        note: "avec une sonde : 74 °C au plus épais"
       - texte: Cuire {riz} à part, puis servir le poulet dessus, avec beaucoup d’oignons.
         duree_min: 15
 

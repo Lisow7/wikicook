@@ -55,7 +55,7 @@ temps:
     etapes:
       - texte: Verser {eau}, ajouter {haricot-blanc} et {safran}, puis mijoter, jusqu’à ce que la viande soit tendre.
         duree_min: 30
-        note: goûter le sel ici
+        note: "goûter le sel ici · avec une sonde : 74 °C au plus épais"
   - titre: Le riz
     duree_min: 25
     etapes:

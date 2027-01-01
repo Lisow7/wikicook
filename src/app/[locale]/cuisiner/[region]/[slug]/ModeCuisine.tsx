@@ -44,6 +44,7 @@ import {
   choixMinuteurs,
   deroule,
   ecranValide,
+  enListe,
   repere,
   type EtapeCuisine,
 } from "@/lib/domain/cuisine";
@@ -65,7 +66,7 @@ import {
   type Minuteur,
 } from "@/lib/domain/minuteurs";
 import { etapeParlee } from "@/lib/domain/parole";
-import { ecrireMinutes } from "@/lib/domain/portions";
+import { avertirTemps, ecrireMinutes } from "@/lib/domain/portions";
 import { FeuilleMinuteurs } from "./FeuilleMinuteurs";
 import { PastilleMinuteur } from "./PastilleMinuteur";
 import styles from "./ModeCuisine.module.css";
@@ -422,6 +423,29 @@ export function ModeCuisine({
   const progression = fin ? 100 : Math.round((Math.min(ecran, total) / total) * 100);
   const enCours = minuteurs.filter((m) => etat(m, maintenant) !== "fini");
 
+  const aPeser = [...parId.keys()];
+
+  /** Une ligne à cocher, avant de commencer (étape 0) ou dans une étape. */
+  function aCocher(numero: number, id: string) {
+    const ingredient = parId.get(id);
+    if (!ingredient) return null;
+    const cle = `${numero}:${id}`;
+    const dose = doseAffichee(ingredient, facteur, recette.langue);
+    const precision = [ingredient.detail, ingredient.facultatif && t("facultatif")]
+      .filter(Boolean)
+      .join(" · ");
+    return (
+      <label key={cle} className={styles.ingredient}>
+        <input type="checkbox" checked={coches.includes(cle)} onChange={() => basculerCoche(cle)} />
+        <span className={styles.nomIngredient} lang={recette.langue}>
+          {dose.nom.charAt(0).toUpperCase() + dose.nom.slice(1)}
+          {precision && <small>{precision}</small>}
+        </span>
+        <span className={styles.dose}>{dose.quantite}</span>
+      </label>
+    );
+  }
+
   const morceaux = etape ? segments(etape) : [];
   const guet = couperGuet(morceaux); // à retirer du texte avant l'affichage
 
@@ -573,17 +597,29 @@ export function ModeCuisine({
                 </button>
               </div>
             </div>
+            <div aria-live="polite">
+              {avertirTemps(facteur) && <p className={styles.avertir}>{t("avertirTemps")}</p>}
+            </div>
             {recette.materiel.length > 0 && (
               <>
                 <h3 className={styles.rubrique}>{t("materiel")}</h3>
-                <ul className={styles.liste} lang={recette.langue}>
-                  {recette.materiel.map((m) => (
-                    <li key={m}>{m.charAt(0).toUpperCase() + m.slice(1)}</li>
-                  ))}
-                </ul>
+                <p className={styles.conseil} lang={recette.langue}>
+                  {enListe(recette.materiel)}
+                </p>
               </>
             )}
-            <p className={styles.conseil}>{t("miseEnPlace")}</p>
+            <fieldset className={styles.peser}>
+              <legend className={styles.rubrique}>
+                {t("peser")}{" "}
+                <span aria-live="polite">
+                  {t("peses", {
+                    n: aPeser.filter((id) => coches.includes(`0:${id}`)).length,
+                    total: aPeser.length,
+                  })}
+                </span>
+              </legend>
+              <div>{aPeser.map((id) => aCocher(0, id))}</div>
+            </fieldset>
             <p className={styles.astuce}>
               <strong>{t("mainsSales")}</strong> {t("mainsSalesTexte")}
             </p>
@@ -665,25 +701,7 @@ export function ModeCuisine({
             {etape.ingredients.length > 0 && (
               <fieldset className={styles.ingredients}>
                 <legend className={styles.lecteur}>{t("ingredientsEtape")}</legend>
-                {etape.ingredients.flatMap((id) => {
-                  const ingredient = parId.get(id);
-                  if (!ingredient) return [];
-                  const cle = `${etape.numero}:${id}`;
-                  const dose = doseAffichee(ingredient, facteur, recette.langue);
-                  return [
-                    <label key={cle} className={styles.ingredient}>
-                      <input
-                        type="checkbox"
-                        checked={coches.includes(cle)}
-                        onChange={() => basculerCoche(cle)}
-                      />
-                      <span className={styles.nomIngredient} lang={recette.langue}>
-                        {dose.nom.charAt(0).toUpperCase() + dose.nom.slice(1)}
-                      </span>
-                      <span className={styles.dose}>{dose.quantite}</span>
-                    </label>,
-                  ];
-                })}
+                {etape.ingredients.map((id) => aCocher(etape.numero, id))}
               </fieldset>
             )}
           </>

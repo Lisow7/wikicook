@@ -1,7 +1,7 @@
 ---
 titre: Terms of use
 description: The site’s rules, the licence for its texts and what we promise (or not).
-maj: 2026-12-26
+maj: 2027-01-01
 essentiel:
   - "WikiCook is **free**, and everything works **without an account**."
   - "What you write stays yours, but anyone can reuse it by crediting WikiCook (**CC BY-SA 4.0**)."
@@ -20,6 +20,16 @@ With an account, you can suggest changes. By sending them, you accept the [commu
 **To cite a recipe**: its title, “WikiCook”, the page address and the CC BY-SA 4.0 licence. The recipe’s history lists its contributors.
 
 You guarantee that your texts are written in your own words, not copied from a book, a website or a video, and that the sources you cite are real.
+
+## Reusing the recipes
+
+All published recipes can be reused, even for a paid project. Credit WikiCook with a link, and keep the same licence, CC BY-SA 4.0. Each photo has its own licence, written underneath.
+
+[Download a copy of the recipes](https://github.com/Lisow7/wikicook/archive/refs/heads/copie-fiches.zip)
+
+## If WikiCook were to close
+
+This copy would stay free: anyone could carry on with the recipes elsewhere. We would announce it on the site, and your personal data would be deleted.
 
 ## Allergies and safety
 

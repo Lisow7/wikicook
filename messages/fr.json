@@ -211,7 +211,8 @@
     },
     "pauseTitre": "Les contributions sont en pause.",
     "pauseTexte": "Une erreur dans cette recette ? Vous pouvez toujours la signaler.",
-    "toutRelire": "En ce moment, chaque modification est relue avant de paraître."
+    "toutRelire": "En ce moment, chaque modification est relue avant de paraître.",
+    "materiel": "Matériel"
   },
   "Etiquettes": {
     "contient": "Contient",
@@ -258,7 +259,9 @@
     },
     "tracesTable": "{allergene}, traces possibles : {liste}",
     "inconnusTable": "Allergènes inconnus : {liste}",
-    "tracesDe": "Traces : {allergene}"
+    "tracesDe": "Traces : {allergene}",
+    "alcool": "Avec de l’alcool",
+    "alcoolReste": "Même après une longue cuisson, il reste un peu d’alcool : à éviter pendant la grossesse et pour les enfants."
   },
   "Cuisine": {
     "titrePage": "Cuisiner : {titre}",
@@ -276,7 +279,6 @@
     "plus": "Une personne de plus",
     "pourPersonnes": "{n, plural, one {Pour # personne} other {Pour # personnes}}",
     "materiel": "Sortez le matériel",
-    "miseEnPlace": "Sortez aussi tous les ingrédients et pesez-les avant d’allumer le feu : certains gestes vont très vite.",
     "mainsSales": "Mains sales ?",
     "mainsSalesTexte": "Touchez la moitié droite de l’écran pour avancer, la moitié gauche pour revenir.",
     "etape": "Étape {n} · {temps}",
@@ -339,14 +341,18 @@
     "cestPret": "C’est prêt.",
     "pourLesRestes": "Pour les restes",
     "installerTitre": "Garder WikiCook sur l’écran d’accueil ?",
-    "installerTexte": "Les recettes ouvertes marchent sans réseau, et les minuteurs peuvent prévenir écran verrouillé.",
+    "installerTexte": "Les recettes ouvertes marchent sans réseau. Pendant un minuteur, gardez WikiCook ouvert : écran verrouillé, il peut ne pas sonner.",
     "installer": "Installer",
     "nonMerci": "Non merci",
     "installerIphone": "Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».",
     "revenirFiche": "Revenir à la recette",
     "retourEtape": "Étape {n}",
     "zoneGestes": "Étape en cours",
-    "navEtapes": "Changer d’étape"
+    "navEtapes": "Changer d’étape",
+    "peser": "Sortez et pesez",
+    "peses": "{n} sur {total}",
+    "facultatif": "facultatif",
+    "avertirTemps": "Les quantités ont beaucoup changé. Prenez un récipient adapté, et fiez-vous aux repères plutôt qu’aux durées."
   },
   "Recherche": {
     "libelle": "Rechercher une recette, un ingrédient ou un mot",
@@ -736,7 +742,9 @@
     "cuisineLigne": "{date} · pour {n}",
     "fois": "{n, plural, one {# fois} other {# fois}}",
     "erreurStockage": "Ce navigateur refuse de garder des données (navigation privée ?). Le carnet ne sera pas retenu.",
-    "imprimer": "Imprimer"
+    "imprimer": "Imprimer",
+    "iphoneTitre": "Ne perdez pas ce carnet",
+    "iphoneTexte": "Sans compte, l’iPhone peut l’effacer si vous ne revenez pas pendant une semaine. Avec un compte, il reste et vous suit partout."
   },
   "MaTable": {
     "titre": "Ma table",
@@ -1411,7 +1419,7 @@
     "publie": "C’est publié.",
     "publieTexte": "La recette est mise à jour dans quelques secondes. Merci !",
     "enRelecture": "Envoyé en relecture.",
-    "enRelectureTexte": "Un relecteur va regarder. La recette publique ne change pas d’ici là. Vous suivrez la décision dans « Ma participation ».",
+    "enRelectureTexte": "Merci ! Un relecteur va regarder. La recette publique ne change pas d’ici là.",
     "voirFiche": "Voir la recette",
     "voirParticipation": "Voir ma participation",
     "conflitTitre": "La recette a changé pendant que vous écriviez.",
@@ -1480,6 +1488,12 @@
       "risque": "Un risque pour la santé ?",
       "risqueTexte": "Les signalements restent ouverts.",
       "signaler": "Signaler une erreur"
+    },
+    "prevenir": {
+      "titre": "Prévenez-moi par e-mail de la réponse",
+      "aide": "Un seul e-mail par réponse. Jamais de publicité.",
+      "note": "C’est noté. Vous pouvez changer d’avis dans Mon compte.",
+      "erreur": "Pas enregistré. Réessayez dans un moment."
     }
   },
   "Relecture": {
@@ -1593,11 +1607,11 @@
       "spam": "Spam ou hors sujet"
     },
     "refusTextes": {
-      "erreur": "Ce changement introduit une erreur dans la recette.",
-      "source": "Pouvez-vous citer une source qui confirme ce changement ?",
-      "sante": "La cuisson, la dose ou l’allergène pose un risque.",
-      "copie": "Merci de l’écrire avec vos propres mots.",
-      "spam": "Ce changement sort du sujet de la fiche."
+      "erreur": "Merci d’avoir pris le temps. Avec ce changement, la recette ne marcherait plus comme prévu. Si vous l’avez cuisinée ainsi, racontez-nous comment et proposez-la à nouveau.",
+      "source": "Merci, l’idée est intéressante. Il nous manque une source pour la publier : un livre, un site ou une vidéo suffit. Ajoutez-la et renvoyez votre modification.",
+      "sante": "Merci pour votre proposition. Nous ne pouvons pas la publier, car la cuisson, la dose ou l’allergène pourrait rendre quelqu’un malade. Nos repères sont sur la page Sécurité en cuisine.",
+      "copie": "Merci pour cet ajout. Le texte ressemble trop à celui d’un autre site, et nous n’avons pas le droit de le copier. Réécrivez-le avec vos mots, en citant la source, et renvoyez-le.",
+      "spam": "Merci de votre passage. Ce texte ne parle pas de cette recette, nous ne l’avons donc pas publié. Une idée pour un autre plat ? Demandez-le à l’ardoise."
     },
     "retirer": "Retirer",
     "retiree": "Votre proposition est retirée.",

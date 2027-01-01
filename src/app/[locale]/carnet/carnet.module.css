@@ -90,6 +90,11 @@
   text-decoration: none;
 }
 
+:global(html:not([data-iphone])) .partout p + p,
+:global(html[data-iphone]) .partout p:first-child {
+  display: none;
+}
+
 :global(html[data-compte]) .partout {
   display: none;
 }

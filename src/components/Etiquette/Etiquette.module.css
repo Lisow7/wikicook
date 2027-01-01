@@ -58,6 +58,11 @@
   border: 1px solid var(--filet);
 }
 
+/* Sans groupe qui l'annonce : elle doit se reconnaître comme un bouton. */
+.etiquette[data-genre="touche"] {
+  font-weight: 700;
+}
+
 .etiquette[data-genre="eviter"] {
   border-color: var(--etat-urgent);
   background: var(--etat-urgent);

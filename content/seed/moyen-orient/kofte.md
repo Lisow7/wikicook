@@ -59,6 +59,7 @@ temps:
         duree_min: 5
       - texte: Retourner, jusqu’à ce que le centre ne soit plus rose et que le jus soit clair.
         duree_min: 5
+        note: "avec une sonde : 71 °C au centre"
       - texte: Servir avec {yaourt} et {pain}.
         duree_min: 2
 

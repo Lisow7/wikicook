@@ -10,6 +10,7 @@ wikidata: "Q1045910"
 regions: [asie-de-l-est]
 vegetarien: true
 vegan: true
+alcool: true
 conservation: "Ouvert, au réfrigérateur, plusieurs mois."
 remplacer:
   - par: [sucre, vin-blanc]
@@ -17,4 +18,9 @@ remplacer:
     pour: "2 c. à soupe"
     ratio: "1 c. à café de sucre"
     effet: "Goût proche, moins rond. Le vin contient des sulfites."
+  - par: [sucre, vinaigre-de-riz]
+    texte: "Sucre et un filet de vinaigre de riz"
+    pour: "2 c. à soupe"
+    ratio: "1 c. à soupe de sucre, 1 c. à café de vinaigre"
+    effet: "Sans alcool, un peu moins rond."
 voir_aussi: []

@@ -7,7 +7,10 @@ export default function manifest(): MetadataRoute.Manifest {
     name: NOM_DU_SITE,
     short_name: NOM_DU_SITE,
     description: "Les recettes du monde, sourcées et adaptées à votre table.",
-    start_url: "/fr",
+    // L'identité ne change pas : une application déjà installée reste la même.
+    id: "/fr",
+    // Sans langue : le site ouvre la dernière choisie.
+    start_url: "/",
     scope: "/",
     display: "standalone",
     background_color: "#efede8",

@@ -57,10 +57,13 @@ export type LiensLexique = Record<
 export function CorpsRecette({
   fiche,
   lexique,
+  materiel,
   astuces,
 }: {
   fiche: DonneesCorps;
   lexique: LiensLexique;
+  /** Sous les ingrédients, rendu par le serveur. */
+  materiel: ReactNode;
   /** Troisième onglet, rendu par le serveur. */
   astuces: ReactNode;
 }) {
@@ -212,6 +215,7 @@ export function CorpsRecette({
           </ul>
         </section>
       ))}
+      {materiel}
     </>
   );
 

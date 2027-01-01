@@ -1,10 +1,10 @@
 ---
 titre: Règles de la communauté
-description: Trois règles pour écrire sur WikiCook, et comment les modifications sont relues.
-maj: 2026-12-17
+description: Quatre règles pour écrire sur WikiCook, et comment les modifications sont relues.
+maj: 2027-01-01
 ---
 
-## Les trois règles
+## Les quatre règles
 
 ### 1. Avec vos mots
 
@@ -17,6 +17,12 @@ Chaque modification dit en une phrase ce qui change et pourquoi : « La cuis
 ### 3. La sécurité est relue
 
 Allergènes, temps de cuisson, températures, doses de sel, d’alcool ou de piment, et recettes sensibles : ces modifications attendent un relecteur avant d’être publiées. Les autres sont publiées tout de suite.
+
+### 4. Il n’y a pas une seule « vraie » recette
+
+Un plat change d’une ville à l’autre, et d’une famille à l’autre. Plusieurs pays peuvent aussi le revendiquer.
+
+La fiche suit une version et dit laquelle. Les autres vont dans « Variantes », chacune avec sa source. On n’efface pas la version des autres pour mettre la sienne.
 
 ## Ce qui n’a pas sa place ici
 
