@@ -62,7 +62,7 @@ temps:
         duree_min: 20
       - texte: Retourner le riz sans gratter le fond, recouvrir et cuire encore, jusqu’à ce que les grains soient tendres et détachés.
         duree_min: 10
-        note: "ajouter 2 ou 3 c. à soupe d’eau si le riz est encore ferme"
+        note: "ajouter un peu d’eau si le riz est encore ferme"
       - texte: Retirer le laurier et servir.
 
 conservation:

@@ -69,7 +69,7 @@ temps:
         duree_min: 5
 
 conservation:
-  - 2 jours au réfrigérateur, refroidie en moins d’une heure.
+  - 1 jour au réfrigérateur, refroidie en moins d’une heure.
   - Pour réchauffer, 5 min à la poêle avec un filet d’eau, bien chaud à cœur.
 
 si_ca_rate:

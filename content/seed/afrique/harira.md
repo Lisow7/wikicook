@@ -71,7 +71,7 @@ temps:
         duree_min: 2
 
 conservation:
-  - "3 jours au réfrigérateur : elle épaissit, rallongez-la d’un peu d’eau."
+  - "1 jour au réfrigérateur, à cause du riz : elle épaissit, rallongez-la d’un peu d’eau."
   - 3 mois au congélateur, avant d’ajouter le riz et la farine.
   - Pour réchauffer, 10 min à feu doux en remuant souvent.
 

@@ -48,7 +48,7 @@ temps:
         duree_min: 90
       - texte: Ajouter {champignon-de-paris} pour les dernières minutes, jusqu’à ce que les champignons soient tendres.
         duree_min: 5
-      - texte: Sortir la viande et les légumes à l’écumoire, puis mesurer 75 cl de bouillon.
+      - texte: Sortir la viande et les légumes à l’écumoire, puis mesurer 12 cl de bouillon par personne.
         duree_min: 5
         note: garder le reste pour une soupe
   - titre: La sauce

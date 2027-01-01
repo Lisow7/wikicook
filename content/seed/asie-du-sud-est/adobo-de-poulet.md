@@ -58,6 +58,7 @@ temps:
 
 conservation:
   - "4 jours au réfrigérateur : il est meilleur le lendemain."
+  - "Le riz cuit à part : 1 jour, refroidi vite."
   - 2 mois au congélateur.
   - Pour réchauffer, 10 min à feu doux à couvert, bien chaud à cœur.
 

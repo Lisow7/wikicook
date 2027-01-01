@@ -66,6 +66,7 @@ temps:
 
 conservation:
   - 3 jours au réfrigérateur, souvent meilleur réchauffé.
+  - "Le riz cuit à part : 1 jour, refroidi vite."
   - 3 mois au congélateur, sans les pommes de terre, qui deviennent granuleuses.
   - "Pour réchauffer, ajoutez un peu d’eau : la sauce épaissit en refroidissant."
 

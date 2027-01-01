@@ -57,6 +57,7 @@ temps:
 
 conservation:
   - 3 jours au réfrigérateur ; le goût s’arrondit le lendemain.
+  - "Le riz cuit à part : 1 jour, refroidi vite."
   - 2 mois au congélateur, sans les aubergines, qui deviennent spongieuses.
 
 si_ca_rate:

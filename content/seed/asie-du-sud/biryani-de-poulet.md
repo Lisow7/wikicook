@@ -84,7 +84,7 @@ temps:
         duree_min: 10
 
 conservation:
-  - 2 jours au réfrigérateur, refroidi en moins d’une heure.
+  - 1 jour au réfrigérateur, refroidi en moins d’une heure.
   - 2 mois au congélateur, en parts.
   - Pour réchauffer, 15 min au four à 160 °C, couvert, avec une cuillère d’eau, bien chaud à cœur.
 
