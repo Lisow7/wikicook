@@ -27,6 +27,22 @@ function configuration(): { url: string; cle: string } {
   return { url, cle };
 }
 
+/** Au-delà, Supabase est en panne : mieux vaut le dire que laisser la page attendre. */
+const DELAI_MAX = 8_000;
+
+async function avecDelai(ressource: RequestInfo | URL, options?: RequestInit): Promise<Response> {
+  const delai = AbortSignal.timeout(DELAI_MAX);
+  const signal = options?.signal ? AbortSignal.any([options.signal, delai]) : delai;
+  try {
+    return await fetch(ressource, { ...options, signal });
+  } catch (e) {
+    // Supabase retente trois fois une lecture qui échoue, sauf si elle a été abandonnée : sans ce
+    // changement de nom, l'attente passerait de 8 à près de 40 secondes.
+    if (delai.aborted) throw new DOMException("Supabase ne répond pas", "AbortError");
+    throw e;
+  }
+}
+
 export async function clientSupabase() {
   const { url, cle } = configuration();
   const magasin = await cookies();
@@ -46,14 +62,29 @@ export async function clientSupabase() {
       },
     },
     auth: { flowType: "pkce" },
+    global: { fetch: avecDelai },
   });
 }
 
-/** La personne connectée, vérifiée auprès de Supabase (jamais seulement le cookie), ou null. */
-export async function utilisateur(client: Awaited<ReturnType<typeof clientSupabase>>) {
+/**
+ * La session ouverte, anonyme ou non, vérifiée auprès de Supabase, ou null s'il n'y en a pas. Une
+ * panne lève une erreur : la prendre pour « pas connecté » ferait perdre sa session à un membre.
+ */
+export async function personne(
+  client: Awaited<ReturnType<typeof clientSupabase>>,
+): Promise<User | null> {
   const { data, error } = await client.auth.getUser();
-  if (error || !data.user || data.user.is_anonymous) return null;
-  return data.user;
+  if (!error) return data.user;
+  // Session absente, expirée ou refusée : Supabase a bien répondu (4xx, sauf « trop de demandes »).
+  const { status = 0 } = error;
+  if (status >= 400 && status < 500 && status !== 408 && status !== 429) return null;
+  throw new Error(`session : ${status} ${error.code ?? error.name}`);
+}
+
+/** La personne connectée à un vrai compte (jamais une session anonyme), ou null. */
+export async function utilisateur(client: Awaited<ReturnType<typeof clientSupabase>>) {
+  const qui = await personne(client);
+  return qui && !qui.is_anonymous ? qui : null;
 }
 
 /**

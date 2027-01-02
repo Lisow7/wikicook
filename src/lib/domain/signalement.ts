@@ -169,6 +169,7 @@ export function estUrgent(genre: "error" | "illegal", type: string): boolean {
 const LIBELLES_ALERTE: Record<string, string> = {
   allergene_retire: "Allergène retiré",
   ingredient_non_relie: "Ingrédient pas relié au lexique",
+  ingredient_renomme: "Ingrédient renommé",
   cuisson_baisse: "Cuisson baissée de plus de 25 %",
   temperature_baisse: "Température baissée de plus de 25 %",
 };

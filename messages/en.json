@@ -1444,6 +1444,7 @@
       "securite": "a removed allergen",
       "allergenes": "allergens",
       "ingredient_inconnu": "an ingredient outside the glossary",
+      "ingredient_renomme": "an ingredient with a new name",
       "cuisson": "cooking",
       "dosage": "a dose of salt, alcohol or chilli",
       "fiche_sensible": "a sensitive recipe",
@@ -1453,6 +1454,7 @@
     "alertes": {
       "allergene_retire": "Allergen removed: {detail}. This change will be reviewed before being published.",
       "ingredient_non_relie": "Ingredient not linked to the glossary: {detail}. Its allergens are unknown.",
+      "ingredient_renomme": "Renamed ingredient: {detail}. Check that its allergens are still right.",
       "cuisson_baisse": "Cooking reduced by more than 25%: {detail}.",
       "temperature_baisse": "Temperature reduced by more than 25%: {detail}."
     },
@@ -1461,6 +1463,7 @@
       "ingredient": "Ingredient",
       "etape": "Step",
       "temps": "Part",
+      "etapes": "All the steps",
       "source": "Source",
       "autre": "Other"
     },
@@ -1587,6 +1590,7 @@
     "alertes": {
       "allergene_retire": "Allergen removed: {detail}.",
       "ingredient_non_relie": "Ingredient not linked to the glossary: {detail}. Its allergens are unknown.",
+      "ingredient_renomme": "Renamed ingredient: {detail}. Check that its allergens are still right.",
       "cuisson_baisse": "Cooking time cut by more than 25%: {detail}.",
       "temperature_baisse": "Temperature cut by more than 25%: {detail}."
     },

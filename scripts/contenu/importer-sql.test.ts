@@ -29,6 +29,8 @@ describe("import SQL", () => {
     expect(sql).toContain("select public.recalculer_derives(id) from public.recipes;");
     // Une fiche modifiée dans le site n'est plus écrasée par le fichier du dépôt.
     expect(sql).toContain("public.fiche_importee(");
+    // Un texte masqué par l'administrateur n'est pas remis en ligne.
+    expect(sql).toContain("and v.hidden_at is null;");
     expect(sql).toContain("insert into public.search_entries");
     expect(sql).toContain("'asa-foetida'");
     // Les mots retirés du contenu sont retirés de la base.

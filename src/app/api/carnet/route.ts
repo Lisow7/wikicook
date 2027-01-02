@@ -7,6 +7,7 @@ import { carnetValide } from "@/lib/appareil/carnet";
 import {
   clientSupabase,
   CompteIndisponible,
+  erreurBase,
   noterVisite,
   origineRefusee,
   reponse,
@@ -35,11 +36,12 @@ export async function POST(requete: Request) {
     const client = await clientSupabase();
     const moi = await utilisateur(client);
     if (!moi) return reponse({ erreur: "connexion" }, 401);
-    const { data: profil } = await client
+    const { data: profil, error: illisible } = await client
       .from("profiles")
       .select("*")
       .eq("id", moi.id)
       .maybeSingle();
+    if (illisible) throw erreurBase("carnet, profil", illisible);
     if (!profil) return reponse({ erreur: "profil" }, 403);
     await noterVisite(client, profil.vu_le);
 

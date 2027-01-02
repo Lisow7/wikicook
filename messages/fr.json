@@ -1444,6 +1444,7 @@
       "securite": "un allergène retiré",
       "allergenes": "les allergènes",
       "ingredient_inconnu": "un ingrédient hors lexique",
+      "ingredient_renomme": "un ingrédient qui change de nom",
       "cuisson": "la cuisson",
       "dosage": "une dose de sel, d’alcool ou de piment",
       "fiche_sensible": "une recette sensible",
@@ -1453,6 +1454,7 @@
     "alertes": {
       "allergene_retire": "Allergène retiré : {detail}. Ce changement sera relu avant d’être publié.",
       "ingredient_non_relie": "Ingrédient pas relié au lexique : {detail}. Ses allergènes sont inconnus.",
+      "ingredient_renomme": "Ingrédient renommé : {detail}. Vérifiez que ses allergènes sont toujours les bons.",
       "cuisson_baisse": "Cuisson baissée de plus de 25 % : {detail}.",
       "temperature_baisse": "Température baissée de plus de 25 % : {detail}."
     },
@@ -1461,6 +1463,7 @@
       "ingredient": "Ingrédient",
       "etape": "Étape",
       "temps": "Temps",
+      "etapes": "Toutes les étapes",
       "source": "Source",
       "autre": "Autre"
     },
@@ -1587,6 +1590,7 @@
     "alertes": {
       "allergene_retire": "Allergène retiré : {detail}.",
       "ingredient_non_relie": "Ingrédient pas relié au lexique : {detail}. Ses allergènes sont inconnus.",
+      "ingredient_renomme": "Ingrédient renommé : {detail}. Vérifiez que ses allergènes sont toujours les bons.",
       "cuisson_baisse": "Cuisson baissée de plus de 25 % : {detail}.",
       "temperature_baisse": "Température baissée de plus de 25 % : {detail}."
     },

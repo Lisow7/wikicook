@@ -55,6 +55,22 @@ test("avant de commencer : la liste se coche, et les grandes quantités prévien
   await sansViolation(page, "avant de commencer");
 });
 
+test("écran qui peut s'éteindre : dit à la première étape, sans bouger l'ouverture", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "wakeLock", {
+      value: { request: () => Promise.reject(new Error("refusé")) },
+    }),
+  );
+  await page.goto(CUISINER);
+  await expect(page.locator("[data-pret]")).toBeVisible();
+  const message = page.getByText(/^L’écran peut s’éteindre/);
+  await expect(message).toHaveCount(0);
+  await suivante(page).click();
+  await expect(message).toBeVisible();
+});
+
 test("l'étape dit comment préparer l'ingrédient", async ({ page }) => {
   await page.goto("/fr/cuisiner/asie-du-sud/butter-chicken");
   const oignon = page.getByRole("checkbox", { name: /Oignon/ }).first();

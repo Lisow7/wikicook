@@ -70,6 +70,30 @@ describe("remplacementPour", () => {
     expect(remplacementPour(trouver("ghee")!, "vegetarien", trouver)?.texte).toBeDefined();
   });
 
+  it("dans tout le lexique, ne propose jamais un ingrédient inconnu ou qui ne convient pas", () => {
+    const essais = entrees.flatMap((e) =>
+      ([...ALLERGENES, "vegan", "vegetarien"] as const).map((evite) => ({
+        evite,
+        par: remplacementPour(e, evite, trouver)?.par ?? [],
+      })),
+    );
+    expect(essais.filter((x) => x.par.length > 0).length).toBeGreaterThan(100);
+    const faux = essais.flatMap(({ evite, par }) =>
+      par.filter((slug) => {
+        const r = trouver(slug);
+        if (!r) return true;
+        if (evite === "vegan" || evite === "vegetarien") return r[evite] !== true;
+        const { contient = [], peut_contenir = [] } = r.allergenes ?? {};
+        return contient.includes(evite) || peut_contenir.includes(evite);
+      }),
+    );
+    expect(faux).toEqual([]);
+    // Un remplacement que le lexique ne connaît pas n'est jamais proposé.
+    const ghee = trouver("ghee")!;
+    const seul = { ...ghee, remplacer: [{ ...ghee.remplacer[0]!, par: ["inconnu"] }] };
+    expect(remplacementPour(seul, "vegan", trouver)).toBeUndefined();
+  });
+
   it("propose un remplacement dont tous les ingrédients sont connus et sans l'allergène", () => {
     expect(remplacementPour(trouver("asa-foetida")!, "gluten", trouver)?.texte).toBe(
       "1 gousse d’ail en plus",

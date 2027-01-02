@@ -2,7 +2,7 @@
 -- Rôles essayés : visiteur (anon), compte anonyme, membre, nouveau membre, relecteur, admin.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(56);
+select plan(66);
 
 -- Personnes : a = membre ancien, n = nouveau membre, r = relecteur, z = admin, x = compte anonyme.
 insert into auth.users (id, email, is_anonymous) values
@@ -47,12 +47,16 @@ insert into fx select 'huile', jsonb_set(c, '{ingredients,0,liste,1}', '{"id": "
 insert into fx select 'rapide', jsonb_set(c, '{temps,0,etapes,0,duree_min}', '20') from fx where nom = 'faute';
 insert into fx select 'sale', jsonb_set(c, '{ingredients,0,liste,2,quantite}', '2') from fx where nom = 'faute';
 insert into fx select 'inconnu', jsonb_set(c, '{ingredients,0,liste,0,id}', '"mystere"') from fx where nom = 'faute';
+insert into fx select 'renomme', jsonb_set(c, '{ingredients,0,liste,1,nom}', '"huile de sésame"') from fx where nom = 'faute';
+insert into fx select 'four', jsonb_set(c, '{temps,0,etapes,0,texte}', '"Cuire {toor-dal} dans le {ghee} avec le {sel} à 180 °C."') from fx where nom = 'faute';
+insert into fx select 'tiede', jsonb_set(c, '{temps,0,etapes,0,texte}', '"Cuire {toor-dal} dans le {ghee} avec le {sel} à 60 °C."') from fx where nom = 'faute';
+insert into fx select 'traces', jsonb_set(c, '{ingredients,0,liste,0}', '{"id": "toor-dal", "lexique": "huile-neutre", "nom": "toor dal", "quantite": 200, "unite": "g"}') from fx where nom = 'faute';
 insert into fx select 'lien', jsonb_set(c, '{temps,0,etapes,0,texte}', '"Voir https://pub.test"') from fx where nom = 'v1';
 
 insert into public.recipes (slug, region_id, servings, prep_min, cook_min, level, price)
   values ('dal-essai', 'essai', 4, 10, 40, 'easy', 1);
 insert into public.recipe_versions (recipe_id, reason, content, sources, content_hash)
-  select r.id, 'import', fx.c, fx.c -> 'sources', repeat('a', 64) from public.recipes r, fx where r.slug = 'dal-essai' and fx.nom = 'v1';
+  select r.id, 'Import de la fiche d’amorçage', fx.c, fx.c -> 'sources', repeat('a', 64) from public.recipes r, fx where r.slug = 'dal-essai' and fx.nom = 'v1';
 update public.recipes r set current_version_id = v.id from public.recipe_versions v where v.recipe_id = r.id;
 grant select on fx to anon, authenticated;
 
@@ -106,7 +110,7 @@ select is((select status from public.proposer_modification(pg_temp.fiche(), pg_t
   'published', 'une petite correction est publiée tout de suite');
 select is((select content #>> '{temps,0,etapes,0,texte}' from public.recipe_versions where id = pg_temp.courante()),
   'Cuire {toor-dal} dans le {ghee} avec le {sel}, ciselé.', 'la fiche publique a changé');
-select throws_ok($$select public.proposer_modification(pg_temp.fiche(), (select id from public.recipe_versions where reason = 'import'), (select c from fx where nom = 'huile'), (select c -> 'sources' from fx where nom = 'huile'), 'Vieille base')$$,
+select throws_ok($$select public.proposer_modification(pg_temp.fiche(), (select id from public.recipe_versions where recipe_id = pg_temp.fiche() and reason = 'Import de la fiche d’amorçage'), (select c from fx where nom = 'huile'), (select c -> 'sources' from fx where nom = 'huile'), 'Vieille base')$$,
   '40001', null, 'partir d’une version dépassée est signalé (conflit)');
 
 create temp table res as
@@ -132,6 +136,14 @@ select is((select urgency from public.classer_modification((select c from fx whe
 select is((select alerts -> 0 ->> 'code' from public.classer_modification((select c from fx where nom = 'faute'), (select c from fx where nom = 'rapide'), false)), 'cuisson_baisse', 'alerte « cuisson baissée »');
 select ok((select 'dosage' = any (categories) from public.classer_modification((select c from fx where nom = 'faute'), (select c from fx where nom = 'sale'), false)), 'une dose de sel changée est relue');
 select ok((select 'ingredient_inconnu' = any (categories) from public.classer_modification((select c from fx where nom = 'faute'), (select c from fx where nom = 'inconnu'), false)), 'un ingrédient hors lexique est relu');
+select is((select categories from public.classer_modification((select c from fx where nom = 'faute'), (select c from fx where nom = 'renomme'), false)), array['ingredient_renomme'], 'un ingrédient renommé sous le même lien est relu');
+select is((select alerts -> 0 ->> 'detail' from public.classer_modification((select c from fx where nom = 'faute'), (select c from fx where nom = 'renomme'), false)), 'ghee → huile de sésame', 'l’alerte montre les deux noms');
+select is((select urgency from public.classer_modification((select c from fx where nom = 'faute'), (select c from fx where nom = 'renomme'), false)), 1::smallint, 'et passe en tête de file');
+select is((select categories from public.classer_modification((select c from fx where nom = 'v1'), (select c from fx where nom = 'faute'), false)), '{}'::text[], 'une faute corrigée dans une étape ne passe pas en relecture');
+select is((select categories from public.classer_modification((select c from fx where nom = 'four'), (select c from fx where nom = 'tiede'), false)), array['cuisson'], 'une température changée est relue');
+select is((select alerts -> 0 ->> 'code' from public.classer_modification((select c from fx where nom = 'four'), (select c from fx where nom = 'tiede'), false)), 'temperature_baisse', '180 → 60 °C : alerte « température baissée »');
+select is((select alerts from public.classer_modification((select c from fx where nom = 'tiede'), (select c from fx where nom = 'four'), false)), '[]'::jsonb, 'une température plus haute est relue sans alerte');
+select is((select categories from public.classer_modification((select c from fx where nom = 'faute'), (select c from fx where nom = 'traces'), false)), array['allergenes'], 'des traces d’allergène ajoutées sont relues');
 select ok((select 'fiche_sensible' = any (categories) from public.classer_modification((select c from fx where nom = 'v1'), (select c from fx where nom = 'faute'), true)), 'sur une fiche sensible, tout est relu');
 
 -- ---------- Nouveau membre ----------
@@ -167,7 +179,7 @@ select throws_ok($$select public.decider_proposition((select proposal_id from re
 -- ---------- Admin ----------
 select pg_temp.qui('00000000-0000-0000-0000-0000000000d1');
 select is((select count(*)::int from public.audit_log), 1, 'l’admin lit le journal');
-select lives_ok($$select public.restaurer_version((select id from public.recipe_versions where reason = 'import'), 'Retour à l’import')$$, 'un relecteur restaure une version');
+select lives_ok($$select public.restaurer_version((select id from public.recipe_versions where recipe_id = pg_temp.fiche() and reason = 'Import de la fiche d’amorçage'), 'Retour à l’import')$$, 'un relecteur restaure une version');
 select is((select content #>> '{ingredients,0,liste,1,nom}' from public.recipe_versions where id = pg_temp.courante()), 'ghee', 'la restauration crée une version identique');
 
 -- Admin seul relecteur : il peut valider sa propre modification, et c'est marqué.
@@ -177,6 +189,13 @@ create temp table res3 as
     (select c from fx where nom = 'rapide'), (select c -> 'sources' from fx where nom = 'rapide'), 'Cuisson plus courte');
 select lives_ok($$select public.decider_proposition((select proposal_id from res3), 'validated')$$, 'l’admin seul relecteur valide sa modification');
 select ok((select self_review from public.reviews where proposal_id = (select proposal_id from res3)), 'l’auto-relecture est marquée');
+
+-- La personne qui a restauré supprime son compte : sa version reste protégée de l'import.
+reset role;
+update public.recipe_versions set author_id = null, proposal_id = null, verified = false where id = pg_temp.courante();
+select ok(not public.fiche_importee(pg_temp.fiche()), 'une version sans auteur qui ne vient pas de l’import n’est pas écrasée');
+update public.recipes set current_version_id = (select id from public.recipe_versions where recipe_id = pg_temp.fiche() and reason = 'Import de la fiche d’amorçage') where slug = 'dal-essai';
+select ok(public.fiche_importee(pg_temp.fiche()), 'la version importée, elle, suit toujours le dépôt');
 
 select * from finish();
 rollback;

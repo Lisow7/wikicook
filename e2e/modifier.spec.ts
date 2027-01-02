@@ -258,3 +258,93 @@ test("une base en panne n'est pas prise pour une absence de compte", async ({ pa
   await expect(page.locator("main").getByRole("alert")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Modifier demande un compte" })).toHaveCount(0);
 });
+
+test("un ingrédient remplacé perd son ancien lien, et les étapes suivent", async ({ page }) => {
+  await serveur(page, MEMBRE);
+  await page.route("**/api/fiches/apercu", (r) => json(r, { categories: [], alertes: [] }));
+  let envoye: { contenu: typeof DAL } | null = null;
+  await page.route("**/api/fiches/proposer", (r) => {
+    envoye = r.request().postDataJSON() as { contenu: typeof DAL };
+    return json(r, { statut: "pending" });
+  });
+  await page.goto(EDITEUR);
+  await page.getByRole("button", { name: "Modifier sel" }).click();
+  const feuille = page.getByRole("dialog");
+  await expect(feuille.getByLabel("Relié au lexique")).not.toHaveValue("");
+  await feuille.getByLabel("Nom affiché").fill("sauce de poisson maison");
+  await feuille.getByLabel("Relié au lexique").fill("");
+  await feuille.getByRole("button", { name: "Garder" }).click();
+  await page.getByRole("button", { name: "Publier…" }).click();
+  await page.getByLabel("Pourquoi ? (obligatoire)").fill("Autre façon de saler.");
+  await page.getByRole("button", { name: "Publier", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Envoyé en relecture." })).toBeVisible();
+  const contenu = envoye!.contenu;
+  const change = contenu.ingredients
+    .flatMap((g) => g.liste)
+    .find((i) => i.nom === "sauce de poisson maison")!;
+  // Le lexique retrouve un ingrédient par son lien, sinon par son identifiant : les deux changent.
+  expect(change.id).not.toBe("sel");
+  expect(change.lexique).toBeUndefined();
+  const etapes = JSON.stringify(contenu.temps);
+  expect(etapes).not.toContain("{sel}");
+  expect(etapes).toContain(`{${change.id}}`);
+});
+
+test("deux brouillons : écrire sans répondre au bandeau ne perd ni l'un ni l'autre", async ({
+  page,
+}) => {
+  await serveur(page, MEMBRE);
+  await page.goto(EDITEUR);
+  await changerAccroche(page, "Premier brouillon.");
+  await expect(page.getByText(/brouillon gardé sur cet appareil/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/Brouillon retrouvé du/)).toBeVisible();
+  await changerAccroche(page, "Second brouillon.");
+  await expect(page.getByText(/brouillon gardé sur cet appareil/)).toBeVisible();
+  await page.reload();
+  const accroche = page.getByLabel("Accroche");
+  await page.getByRole("button", { name: "Reprendre" }).click();
+  await page.getByRole("tab", { name: "Infos" }).click();
+  await expect(accroche).toHaveValue("Second brouillon.");
+  // Le premier attend toujours : le reprendre met le second de côté, sans le jeter.
+  await page.getByRole("button", { name: "Reprendre" }).click();
+  await expect(accroche).toHaveValue("Premier brouillon.");
+  await page.getByRole("button", { name: "Reprendre" }).click();
+  await expect(accroche).toHaveValue("Second brouillon.");
+});
+
+test("une étape retirée par quelqu'un d'autre : on choisit la liste entière", async ({ page }) => {
+  await serveur(page, MEMBRE);
+  await page.route("**/api/fiches/apercu", (r) => json(r, { categories: [], alertes: [] }));
+  const leur = structuredClone(DAL);
+  leur.temps[0]!.etapes.pop();
+  const envois: { contenu: typeof DAL }[] = [];
+  await page.route("**/api/fiches/proposer", (r) => {
+    envois.push(r.request().postDataJSON() as { contenu: typeof DAL });
+    if (envois.length > 1) return json(r, { statut: "pending" });
+    const actuelle = {
+      recette: RECETTE,
+      base: "33333333-3333-4333-8333-333333333333",
+      contenu: leur,
+      versions: 4,
+    };
+    return json(r, { erreur: "conflit", actuelle }, 409);
+  });
+  await page.goto(EDITEUR);
+  await page.getByRole("tab", { name: "Étapes" }).click();
+  await page
+    .getByRole("textbox", { name: "Étape 1", exact: true })
+    .fill("Rincer longuement {toor-dal}.");
+  await page.getByRole("button", { name: "Publier…" }).click();
+  await page.getByLabel("Pourquoi ? (obligatoire)").fill("Étape plus claire.");
+  await page.getByRole("button", { name: "Publier", exact: true }).click();
+  await expect(page.getByText("Toutes les étapes").first()).toBeVisible();
+  await sansViolation(page, "conflit d'étapes");
+  await page.getByRole("radio", { name: /La vôtre/ }).check();
+  await page.getByRole("button", { name: "Continuer avec ces choix" }).click();
+  await page.getByRole("button", { name: "Publier…" }).click();
+  await page.getByRole("button", { name: "Publier", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Envoyé en relecture." })).toBeVisible();
+  // Jamais un mélange des deux listes : exactement la nôtre.
+  expect(envois[1]!.contenu.temps).toEqual(envois[0]!.contenu.temps);
+});

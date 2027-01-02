@@ -1,6 +1,6 @@
 import "server-only";
 import { getPathname } from "@/i18n/navigation";
-import { utilisateur, type clientSupabase } from "@/lib/compte/serveur";
+import { erreurBase, utilisateur, type clientSupabase } from "@/lib/compte/serveur";
 import { rattacher } from "@/lib/contribuer/rattacher";
 
 type Client = Awaited<ReturnType<typeof clientSupabase>>;
@@ -17,11 +17,12 @@ export async function destinationApresConnexion(
 ): Promise<string | null> {
   const moi = await utilisateur(client);
   if (!moi) return null;
-  const { data: profil } = await client
+  const { data: profil, error } = await client
     .from("profiles")
     .select("id")
     .eq("id", moi.id)
     .maybeSingle();
+  if (error) throw erreurBase("profil", error);
   if (!profil) {
     const bienvenue = getPathname({ locale: langue, href: "/compte/bienvenue" });
     return suite ? `${bienvenue}?suite=${encodeURIComponent(suite)}` : bienvenue;
