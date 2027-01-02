@@ -490,7 +490,8 @@ export function ModeCuisine({
           <span>{t("horsLigneTexte")}</span>
         </p>
       )}
-      {ecranAllume === "non" && !fin && (
+      {/* Dès la première étape : à l'ouverture, ce message tardif pousserait toute la page. */}
+      {ecranAllume === "non" && etape && (
         <p className={styles.aide} role="status">
           {t("ecranImpossible")}
         </p>
