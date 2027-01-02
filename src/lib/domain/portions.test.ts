@@ -20,6 +20,10 @@ describe("facteurPortions", () => {
     expect(facteurPortions(4, 2)).toBe(0.5);
   });
 
+  it("accepte une seule personne", () => {
+    expect(facteurPortions(4, 1)).toBe(0.25);
+  });
+
   it("refuse les portions nulles, négatives ou décimales", () => {
     expect(() => facteurPortions(0, 4)).toThrow(RangeError);
     expect(() => facteurPortions(4, -1)).toThrow(RangeError);

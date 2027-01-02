@@ -5,6 +5,9 @@
  * Une fiche est découpée en « éléments » comparables un à un : chaque champ d'en-tête, chaque
  * ingrédient (par son identifiant), chaque étape (par sa place), chaque source (par son lien),
  * le reste en bloc. Seuls les éléments touchés des deux côtés demandent un choix.
+ *
+ * Une étape n'a que sa place pour la reconnaître. Dès qu'une étape est ajoutée ou retirée, les
+ * places ne se correspondent plus : la fusion prend alors toutes les étapes d'un même côté.
  */
 
 export type Json = null | boolean | number | string | Json[] | { [cle: string]: Json };
@@ -20,7 +23,8 @@ export const CHAMPS_INFOS = [
   "prix",
 ] as const;
 
-export type GenreElement = "info" | "ingredient" | "etape" | "temps" | "source" | "autre";
+export type GenreElement =
+  "info" | "ingredient" | "etape" | "temps" | "etapes" | "source" | "autre";
 
 export interface Element {
   cle: string;
@@ -41,8 +45,17 @@ function objets(v: Json | undefined): { [cle: string]: Json }[] {
     : [];
 }
 
+const TOUTES_LES_ETAPES = "etapes:toutes";
+
+/** Nombre d'étapes de chaque temps : « 2,1 ». */
+function places(f: FicheJson): string {
+  return objets(f.temps)
+    .map((t) => objets(t.etapes).length)
+    .join();
+}
+
 /** Les éléments d'une fiche, dans l'ordre d'affichage. */
-export function elements(f: FicheJson): Map<string, Element> {
+export function elements(f: FicheJson, etapesEnBloc = false): Map<string, Element> {
   const m = new Map<string, Element>();
   for (const c of CHAMPS_INFOS)
     m.set(`info:${c}`, { cle: `info:${c}`, genre: "info", valeur: f[c] });
@@ -57,7 +70,11 @@ export function elements(f: FicheJson): Map<string, Element> {
       });
     }
   });
-  objets(f.temps).forEach((t, ti) => {
+  if (etapesEnBloc) {
+    const valeur = objets(f.temps).filter((t) => objets(t.etapes).length > 0);
+    m.set(TOUTES_LES_ETAPES, { cle: TOUTES_LES_ETAPES, genre: "etapes", valeur });
+  }
+  (etapesEnBloc ? [] : objets(f.temps)).forEach((t, ti) => {
     m.set(`temps:${ti + 1}`, {
       cle: `temps:${ti + 1}`,
       genre: "temps",
@@ -118,9 +135,10 @@ export function comparerTrois(
   mienne: FicheJson,
   leur: FicheJson,
 ): { gardes: Changement[]; conflits: Conflit[] } {
-  const b = elements(base);
-  const m = elements(mienne);
-  const l = elements(leur);
+  const enBloc = new Set([base, mienne, leur].map(places)).size > 1;
+  const b = elements(base, enBloc);
+  const m = elements(mienne, enBloc);
+  const l = elements(leur, enBloc);
   const gardes: Changement[] = [];
   const conflits: Conflit[] = [];
   for (const c of [...new Set([...b.keys(), ...m.keys(), ...l.keys()])]) {
@@ -186,19 +204,12 @@ export function fusionner(
           t.duree_min = valeur.duree_min;
       }
     } else if (genre === "etape") {
+      // Même nombre d'étapes partout (sinon : « etapes ») : chacune est remplacée à sa place.
       const [ti, ei] = id.split(":").map(Number);
-      const temps = objets(resultat.temps);
-      let t = temps[(ti ?? 1) - 1];
-      if (!t) {
-        const modele = objets(mienne.temps)[(ti ?? 1) - 1];
-        t = { titre: modele?.titre ?? "", duree_min: modele?.duree_min ?? 0, etapes: [] };
-        temps.push(t);
-      }
-      const etapes = objets(t.etapes);
-      if (valeur === undefined) etapes.splice((ei ?? 1) - 1, 1);
-      else etapes[(ei ?? 1) - 1] = valeur as { [cle: string]: Json };
-      t.etapes = etapes.filter(Boolean);
-      resultat.temps = temps.filter((x) => objets(x.etapes).length > 0);
+      const etapes = objets(resultat.temps)[(ti ?? 1) - 1]?.etapes;
+      if (Array.isArray(etapes) && valeur !== undefined) etapes[(ei ?? 1) - 1] = valeur;
+    } else if (genre === "etapes") {
+      resultat.temps = valeur ?? [];
     } else if (genre === "source") {
       const sources = objets(resultat.sources).filter((s) => s.url !== id);
       if (valeur !== undefined) sources.push(valeur as { [cle: string]: Json });

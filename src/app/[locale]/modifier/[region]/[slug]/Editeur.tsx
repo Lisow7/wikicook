@@ -98,17 +98,45 @@ function cleBrouillon(fiche: string) {
   return `wk-modifier:${fiche}`;
 }
 
-function lireBrouillon(fiche: string): Brouillon | null {
+/** Brouillons retrouvés mais pas encore repris ni jetés : gardés à part du travail en cours. */
+function cleAnciens(fiche: string) {
+  return `wk-modifier-anciens:${fiche}`;
+}
+const MAX_BROUILLONS = 3;
+
+function lireCle(cle: string): unknown {
   try {
-    const b = JSON.parse(localStorage.getItem(cleBrouillon(fiche)) ?? "null") as Brouillon | null;
-    return b &&
-      typeof b.base === "string" &&
-      typeof b.contenu === "object" &&
-      typeof b.depart === "object"
-      ? b
-      : null;
+    return JSON.parse(localStorage.getItem(cle) ?? "null");
   } catch {
     return null;
+  }
+}
+
+/** Tous les brouillons de cette fiche, le plus récent d'abord. */
+function lireBrouillons(fiche: string): Brouillon[] {
+  const anciens = lireCle(cleAnciens(fiche));
+  const lus = [lireCle(cleBrouillon(fiche)), ...(Array.isArray(anciens) ? anciens : [])];
+  return (lus as (Brouillon | null)[]).filter(
+    (b): b is Brouillon =>
+      typeof b?.base === "string" &&
+      typeof b.contenu === "object" &&
+      b.contenu !== null &&
+      typeof b.depart === "object" &&
+      b.depart !== null,
+  );
+}
+
+/** Écrit les brouillons ; faux si l'appareil n'a rien pu garder (stockage plein ou interdit). */
+function garderBrouillons(fiche: string, courant: Brouillon | null, anciens: Brouillon[]) {
+  const ecrire = (cle: string, v: unknown) =>
+    v ? localStorage.setItem(cle, JSON.stringify(v)) : localStorage.removeItem(cle);
+  try {
+    // Les anciens d'abord : si la place manque, celui qu'on a retrouvé n'est pas encore remplacé.
+    ecrire(cleAnciens(fiche), anciens.length > 0 ? anciens.slice(0, MAX_BROUILLONS) : null);
+    ecrire(cleBrouillon(fiche), courant);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -118,6 +146,7 @@ function texteCourt(v: Json | undefined): string {
   if (Array.isArray(v)) return v.map(texteCourt).join(", ");
   if (typeof v.texte === "string") return v.texte;
   if (typeof v.nom === "string") return `${v.quantite ?? ""} ${v.nom}`.trim();
+  if (Array.isArray(v.etapes)) return `${v.titre ?? ""} (${v.etapes.map(texteCourt).join(" / ")})`;
   if (typeof v.titre === "string") return v.titre;
   return JSON.stringify(v);
 }
@@ -133,7 +162,9 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
     essai ? structuredClone(essai.contenu) : null,
   );
   const [motif, setMotif] = useState("");
-  const [retrouve, setRetrouve] = useState<Brouillon | null>(null);
+  const [retrouves, setRetrouves] = useState<Brouillon[]>([]);
+  const retrouve = retrouves[0];
+  const [garde, setGarde] = useState(false);
   const [accepte, setAccepte] = useState(false);
   const [accepteErreur, setAccepteErreur] = useState(false);
   const [feuille, setFeuille] = useState<{ groupe: number; id: string | null } | null>(null);
@@ -181,8 +212,9 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
         versions: lu.versions ?? 1,
       };
       setEdition(ed);
-      const b = lireBrouillon(fiche.id);
+      const brouillons = lireBrouillons(fiche.id);
       if (lu.ferme) {
+        const b = brouillons[0];
         // Le brouillon se montre, mais ne part pas.
         if (b) {
           setEdition({ ...ed, base: b.base, contenu: b.depart });
@@ -192,7 +224,8 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
         setEcran({ e: "ferme", ferme: lu.ferme });
         return;
       }
-      if (b && JSON.stringify(b.contenu) !== JSON.stringify(ed.contenu)) setRetrouve(b);
+      const publie = JSON.stringify(ed.contenu);
+      setRetrouves(brouillons.filter((b) => JSON.stringify(b.contenu) !== publie));
       setContenu(structuredClone(ed.contenu));
       charge.current = true;
       setEcran(lu.compte.regles ? { e: "edition" } : { e: "regles" });
@@ -207,28 +240,24 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
     if (lire) void charger();
   }, [charger, lire]);
 
-  // Le brouillon est gardé sur l'appareil à chaque changement (F3).
+  // Le brouillon est gardé sur l'appareil à chaque changement (F3). Un brouillon retrouvé, tant
+  // qu'il n'est ni repris ni jeté, reste à côté : le nouveau travail ne l'efface pas.
   useEffect(() => {
-    if (!charge.current || !edition || !contenu || retrouve) return;
+    if (!charge.current || !edition || !contenu) return;
     const modifie =
       JSON.stringify(contenu) !== JSON.stringify(edition.contenu) || motif.trim() !== "";
-    try {
-      if (modifie) {
-        const b: Brouillon = {
-          base: edition.base,
-          depart: edition.contenu,
-          contenu,
-          motif,
-          le: new Date().toISOString(),
-        };
-        localStorage.setItem(cleBrouillon(fiche.id), JSON.stringify(b));
-      } else {
-        localStorage.removeItem(cleBrouillon(fiche.id));
-      }
-    } catch {
-      // Stockage plein ou interdit : l'éditeur marche quand même.
-    }
-  }, [contenu, motif, edition, fiche.id, retrouve]);
+    const courant: Brouillon = {
+      base: edition.base,
+      depart: edition.contenu,
+      contenu,
+      motif,
+      le: new Date().toISOString(),
+    };
+    const ecrit = modifie
+      ? garderBrouillons(fiche.id, courant, retrouves)
+      : garderBrouillons(fiche.id, retrouves[0] ?? null, retrouves.slice(1));
+    setGarde(ecrit);
+  }, [contenu, motif, edition, fiche.id, retrouves]);
 
   useEffect(() => {
     if (ecran.e !== "chargement") titreEcran.current?.focus();
@@ -249,6 +278,23 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
       for (const i of g.liste) m.set(i.id, i as unknown as Json);
     return m;
   }, [edition]);
+
+  /** Reprend le brouillon retrouvé ; ce qui vient d'être écrit prend sa place, rien n'est perdu. */
+  function reprendre(b: Brouillon) {
+    if (!edition || !contenu) return;
+    const enCours: Brouillon = {
+      base: edition.base,
+      depart: edition.contenu,
+      contenu,
+      motif,
+      le: new Date().toISOString(),
+    };
+    setRetrouves((r) => [...(liste.length > 0 || motif.trim() ? [enCours] : []), ...r.slice(1)]);
+    // Repris sur sa propre version de départ : un conflit éventuel se règle à l'envoi.
+    setEdition({ ...edition, base: b.base, contenu: b.depart });
+    setContenu(b.contenu);
+    setMotif(b.motif);
+  }
 
   function maj(change: (c: FicheJson) => void) {
     setContenu((c) => {
@@ -274,7 +320,18 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
       if (!g) return;
       if (i.id) {
         const k = g.liste.findIndex((x) => x.id === i.id);
-        if (k >= 0) g.liste[k] = { ...g.liste[k], ...i, id: i.id } as IngredientEdite;
+        if (k < 0) return;
+        // Rien de l'ancien ingrédient ne reste : un champ vidé (précision, lien au lexique) est vide.
+        // L'identifiant sert de lien quand il n'y en a pas : sans lien, il en faut un nouveau, sinon
+        // l'ingrédient garderait les allergènes de l'ancien.
+        const ancien = g.liste[k];
+        const delie = !i.lexique && lexique.some((e) => e.slug === (ancien?.lexique ?? i.id));
+        const autres = new Set([...ids, ...lexique.map((e) => e.slug)]);
+        const id = delie ? identifiant(i.nom, autres) : i.id;
+        g.liste[k] = { ...i, id } as IngredientEdite;
+        if (id !== i.id)
+          for (const tp of c.temps as unknown as TempsJ[])
+            for (const e of tp.etapes) e.texte = renommerDose(e.texte, i.id, id);
       } else {
         const id = identifiant(i.lexique ?? i.nom, new Set(ids));
         g.liste.push({ ...i, id } as IngredientEdite);
@@ -429,6 +486,7 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
     if (c.genre === "info") return `${t("elements.info")}\u202f: ${t(`champs.${a}`)}`;
     if (c.genre === "etape") return `${t("elements.etape")} ${a}.${b}`;
     if (c.genre === "temps") return t("temps", { numero: a ?? "" });
+    if (c.genre === "etapes") return t("elements.etapes");
     return t(`elements.${c.genre}`);
   };
 
@@ -1164,33 +1222,14 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
                 timeStyle: "short",
               }).format(new Date(retrouve.le)),
             })}{" "}
-            <button
-              type="button"
-              className={styles.lien}
-              onClick={() => {
-                // Repris sur sa propre version de départ : un conflit éventuel se règle à l'envoi.
-                setEdition((ed) =>
-                  ed ? { ...ed, base: retrouve.base, contenu: retrouve.depart } : ed,
-                );
-                setContenu(retrouve.contenu);
-                setMotif(retrouve.motif);
-                setRetrouve(null);
-              }}
-            >
+            <button type="button" className={styles.lien} onClick={() => reprendre(retrouve)}>
               {t("reprendre")}
             </button>{" "}
             ·{" "}
             <button
               type="button"
               className={styles.lien}
-              onClick={() => {
-                try {
-                  localStorage.removeItem(cleBrouillon(fiche.id));
-                } catch {
-                  // Rien à faire.
-                }
-                setRetrouve(null);
-              }}
+              onClick={() => setRetrouves((r) => r.slice(1))}
             >
               {t("jeter")}
             </button>
@@ -1222,7 +1261,7 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
       <div className={styles.barre}>
         <p className={styles.aide}>
           {t("nbModifications", { nombre: liste.length })}
-          {liste.length > 0 && !essai ? ` · ${t("brouillonGarde")}` : ""}
+          {liste.length > 0 && garde ? ` · ${t("brouillonGarde")}` : ""}
         </p>
         <button
           type="button"

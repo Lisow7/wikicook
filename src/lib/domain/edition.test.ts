@@ -125,6 +125,71 @@ describe("fusion quand la fiche a changé entre-temps (F2)", () => {
     expect(f.portions).toBe(6);
   });
 
+  describe("étapes ajoutées ou retirées", () => {
+    const avec = (titre: string, ...temps: string[][]): FicheJson => ({
+      ...copie(),
+      titre,
+      temps: temps.map((etapes, i) => ({
+        titre: `T${i + 1}`,
+        duree_min: 5,
+        etapes: etapes.map((texte) => ({ texte })),
+      })),
+    });
+    const textes = (f: FicheJson) => (f.temps as Temps).map((t) => t.etapes.map((e) => e.texte));
+    const depart = avec("Avant", ["a", "b", "c", "d"], ["e", "f"]);
+
+    it("retire exactement les étapes que j'ai retirées", () => {
+      const leur = avec("Après", ["a", "b", "c", "d"], ["e", "f"]);
+      for (const restantes of [
+        [
+          ["a", "d"],
+          ["e", "f"],
+        ],
+        [
+          ["a", "b"],
+          ["e", "f"],
+        ],
+        [["b"], ["f"]],
+        [["a", "b", "c", "d"]],
+      ]) {
+        const f = fusionner(depart, avec("Avant", ...restantes), leur, {});
+        expect(textes(f)).toEqual(restantes);
+        expect(f.titre).toBe("Après");
+      }
+    });
+
+    it("garde les étapes retirées par l'autre quand je n'y ai pas touché", () => {
+      const f = fusionner(
+        depart,
+        avec("Le mien", ["a", "b", "c", "d"], ["e", "f"]),
+        avec("Avant", ["a", "d"], ["e", "f"]),
+        {},
+      );
+      expect(textes(f)).toEqual([
+        ["a", "d"],
+        ["e", "f"],
+      ]);
+      expect(f.titre).toBe("Le mien");
+    });
+
+    it("touchées des deux côtés : un seul choix, toutes les miennes ou toutes les leurs", () => {
+      const mienne = avec("Avant", ["a", "c", "d"], ["e", "f"]);
+      const leur = avec("Avant", ["a", "b", "c corrigé", "d"], ["e", "f"]);
+      const { conflits } = comparerTrois(depart, mienne, leur);
+      expect(conflits.map((c) => c.cle)).toEqual(["etapes:toutes"]);
+      const choisir = (cote: "mienne" | "leur") =>
+        textes(fusionner(depart, mienne, leur, { "etapes:toutes": cote }));
+      expect(choisir("mienne")).toEqual([
+        ["a", "c", "d"],
+        ["e", "f"],
+      ]);
+      expect(choisir("leur")).toEqual([
+        ["a", "b", "c corrigé", "d"],
+        ["e", "f"],
+      ]);
+    });
+  });
+
   it("met un ingrédient ajouté dans le dernier groupe si le sien a disparu", () => {
     const mienne = copie();
     (mienne.ingredients as Groupes)[1]!.liste.push({ id: "cumin", nom: "cumin" });
