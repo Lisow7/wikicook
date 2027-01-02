@@ -23,6 +23,7 @@ ingredients:
   - groupe: Les haricots et la viande
     liste:
       - { id: haricot-noir, nom: haricots noirs secs, quantite: 500, unite: g }
+      - { id: eau, nom: eau, quantite: 2.5, unite: l }
       - { id: porc, nom: travers ou échine de porc, detail: en gros morceaux, quantite: 600, unite: g }
       - { id: saucisse-fumee, nom: saucisse fumée, detail: en rondelles, quantite: 400, unite: g }
       - { id: lardons, nom: lardons fumés, quantite: 200, unite: g }
@@ -53,7 +54,7 @@ temps:
   - titre: La cuisson
     duree_min: 150
     etapes:
-      - texte: Couvrir les haricots de 2,5 l d’eau fraîche et cuire à gros bouillons, jusqu’à ce que l’écume disparaisse.
+      - texte: Couvrir les haricots avec {eau} et cuire à gros bouillons, jusqu’à ce que l’écume disparaisse.
         duree_min: 10
         note: écumer
       - texte: Ajouter {porc}, {lardons} et {laurier}, puis mijoter à couvert, jusqu’à ce que les haricots s’écrasent sous la langue.
@@ -78,6 +79,7 @@ temps:
 
 conservation:
   - "4 jours au réfrigérateur : elle est meilleure le lendemain."
+  - "Le riz cuit à part : 1 jour, refroidi vite."
   - 3 mois au congélateur, sans les accompagnements.
   - Pour réchauffer, 15 min à feu doux avec un peu d’eau, bien chaude à cœur.
 

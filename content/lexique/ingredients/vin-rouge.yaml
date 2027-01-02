@@ -14,6 +14,7 @@ allergenes:
   note: "Presque tous les vins contiennent des sulfites. Certains sont clarifiés à l’œuf ou au lait : lisez l’étiquette."
 vegetarien: true
 vegan: false
+alcool: true
 conservation: "Ouvert, 3 jours au réfrigérateur, bouchon remis."
 bon_a_savoir: "Certains vins sont clarifiés avec des produits d’origine animale. Même longuement mijoté, un plat au vin garde un peu d’alcool."
 remplacer:

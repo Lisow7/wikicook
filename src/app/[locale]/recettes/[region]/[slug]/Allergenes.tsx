@@ -9,6 +9,7 @@ import {
   attentionDe,
   notePour,
   remplacementPour,
+  remplacementSansAlcool,
   REGIMES,
   type Allergene,
   type AllergeneFiche,
@@ -42,6 +43,8 @@ export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan 
       return i && e ? [{ i, e }] : [];
     });
 
+  const minuscule = (x: string) => x.charAt(0).toLocaleLowerCase(fiche.langue) + x.slice(1);
+
   /** Que mettre à la place, ingrédient par ingrédient : « ghee → huile neutre ». */
   function solutions(ids: string[], evite: Allergene | Regime) {
     const lignes = new Map(
@@ -51,7 +54,7 @@ export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan 
         if (!r) return [];
         // Le remplaçant peut apporter un autre allergène (arachide → tahini, du sésame) : on le dit.
         const autres = new Set(r.par.flatMap((slug) => trouver(slug)?.allergenes?.contient ?? []));
-        const vers = r.texte.charAt(0).toLocaleLowerCase(fiche.langue) + r.texte.slice(1);
+        const vers = minuscule(r.texte);
         const liste = [...autres].map((a) => tl(`allergene.${a}`).toLocaleLowerCase()).join(", ");
         return [[i.nom, liste ? `${vers} (${t("contientListe", { liste })})` : vers] as const];
       }),
@@ -128,23 +131,53 @@ export async function Allergenes({ fiche, bilan }: { fiche: Fiche; bilan: Bilan 
     })),
   };
 
+  const alcool = bilan.alcool.length
+    ? [
+        {
+          cle: "alcool",
+          ids: bilan.alcool,
+          texte: (
+            <>
+              {lire(bilan.alcool).map(({ i, e }) => {
+                const r = i.facultatif
+                  ? { texte: t("facultatif"), effet: "" }
+                  : remplacementSansAlcool(i.nom, fiche.remplacer, e, trouver);
+                return (
+                  r && (
+                    <p key={i.id}>
+                      {i.nom} → <strong>{minuscule(r.texte)}</strong>
+                      {r.effet && `. ${r.effet}`}
+                    </p>
+                  )
+                );
+              })}
+              <p>{t("alcoolReste")}</p>
+            </>
+          ),
+        },
+      ]
+    : [];
+
   return (
     <>
       <Etiquettes
         groupes={[groupe("contient"), groupe("traces"), attention].filter((g) => g.liste.length)}
-        // Sans étiquette dans la fiche : ouvert depuis l'avertissement « Pas pour votre table ».
-        regimes={REGIMES.filter((r) => bilan.refuse[r].length > 0).map((r) => ({
-          cle: r,
-          ids: bilan.refuse[r],
-          texte: (
-            <>
-              <p>
-                <strong>{t(`refuse.${r}`, { liste: noms(bilan.refuse[r]).join(", ") })}</strong>
-              </p>
-              {solutions(bilan.refuse[r], r)}
-            </>
-          ),
-        }))}
+        // Sans étiquette ici : ouvert depuis « Pas pour votre table » ou « Avec de l'alcool ».
+        regimes={[
+          ...alcool,
+          ...REGIMES.filter((r) => bilan.refuse[r].length > 0).map((r) => ({
+            cle: r,
+            ids: bilan.refuse[r],
+            texte: (
+              <>
+                <p>
+                  <strong>{t(`refuse.${r}`, { liste: noms(bilan.refuse[r]).join(", ") })}</strong>
+                </p>
+                {solutions(bilan.refuse[r], r)}
+              </>
+            ),
+          })),
+        ]}
       />
       {!bilan.contient.length && !bilan.traces.length && !bilan.inconnus.length && (
         <p className={styles.rien}>{t("aucun")}</p>

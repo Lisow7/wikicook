@@ -77,3 +77,9 @@ export function repere(texte: string): string | null {
   const m = texte.match(/(?:jusqu[’']à ce qu(?:e |[’'])|\buntil )([^.;]+?)(?:[.;]|$)/i);
   return m?.[1] ? m[1].trim() : null;
 }
+
+/** Le matériel, sur une ligne : « Cocotte, saladier, passoire ». */
+export function enListe(mots: readonly string[]): string {
+  const ligne = mots.join(", ");
+  return ligne.charAt(0).toLocaleUpperCase("fr") + ligne.slice(1);
+}

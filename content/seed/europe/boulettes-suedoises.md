@@ -58,7 +58,7 @@ temps:
     etapes:
       - texte: Dorer les boulettes dans {beurre} à feu moyen, en deux fois, jusqu’à ce que le centre ne soit plus rose.
         duree_min: 12
-        note: puis réserver
+        note: "puis réserver · avec une sonde : 71 °C au centre"
       - texte: Faire fondre {beurre-sauce} dans la même poêle, ajouter {farine-de-ble} et remuer, jusqu’à ce que le mélange blondisse.
         duree_min: 2
       - texte: Verser {bouillon} en fouettant, puis {creme} et {sauce-soja}, jusqu’à ce que la sauce nappe la cuillère.

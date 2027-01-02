@@ -64,6 +64,8 @@ textes:
     en: "Grill the patties in the very hot pan with {huile-neutre} until brown marks appear."
   - fr: "Retourner, jusqu’à ce que le centre ne soit plus rose et que le jus soit clair."
     en: "Turn over and cook until the centres are no longer pink and the juices run clear."
+  - fr: "avec une sonde : 71 °C au centre"
+    en: "with a probe: 71 °C in the centre"
   - fr: "Servir avec {yaourt} et {pain}."
     en: "Serve with {yaourt} and {pain}."
   - fr: "3 jours au réfrigérateur, cuites."

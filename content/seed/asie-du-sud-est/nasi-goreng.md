@@ -46,6 +46,7 @@ temps:
         duree_min: 1
       - texte: Ajouter {poulet} et sauter, jusqu’à ce que la viande soit blanche à cœur.
         duree_min: 3
+        note: "avec une sonde : 74 °C au plus épais"
       - texte: Ajouter le riz et {kecap-manis}, puis sauter sans arrêt, jusqu’à ce que le riz soit brûlant, brillant et un peu caramélisé.
         duree_min: 3
       - texte: Goûter et ajouter {sel} si besoin.

@@ -51,6 +51,7 @@ temps:
         duree_min: 3
       - texte: Ajouter la marinade, {eau}, {laurier}, {poivre-noir} et {sucre}, puis mijoter à couvert, jusqu’à ce que la viande soit tendre et cuite à cœur.
         duree_min: 30
+        note: "avec une sonde : 74 °C au plus épais"
       - texte: Bouillir à découvert, jusqu’à ce que la sauce soit brillante et nappe la viande.
         duree_min: 12
       - texte: Cuire {riz} pendant ce temps, jusqu’à ce que l’eau soit absorbée.
@@ -58,6 +59,7 @@ temps:
 
 conservation:
   - "4 jours au réfrigérateur : il est meilleur le lendemain."
+  - "Le riz cuit à part : 1 jour, refroidi vite."
   - 2 mois au congélateur.
   - Pour réchauffer, 10 min à feu doux à couvert, bien chaud à cœur.
 

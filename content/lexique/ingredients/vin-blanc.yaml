@@ -14,6 +14,7 @@ allergenes:
   note: "Presque tous les vins contiennent des sulfites ; certains sont clarifiés avec du blanc d’œuf ou de la caséine."
 vegetarien: true
 vegan: false
+alcool: true
 conservation: "Ouvert, 3 jours au réfrigérateur."
 bon_a_savoir: "La cuisson ne fait pas disparaître tout l’alcool."
 remplacer:

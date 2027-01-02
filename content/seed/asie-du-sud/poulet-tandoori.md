@@ -61,6 +61,7 @@ temps:
         duree_min: 15
       - texte: Retourner et badigeonner avec {beurre}, jusqu’à ce que le jus soit clair près de l’os.
         duree_min: 15
+        note: "avec une sonde : 74 °C au plus épais"
       - texte: Finir sous le gril, jusqu’à ce que les bords noircissent par endroits.
         duree_min: 4
       - texte: Laisser reposer avant de servir.

@@ -33,6 +33,7 @@ ingredients:
       - { id: poivre-noir, nom: poivre noir moulu, quantite: 1, unite: c_cafe, regle: a_gouter }
       - { id: sel, nom: sel, quantite: 1, unite: c_soupe, regle: a_gouter }
       - { id: coriandre, nom: coriandre et persil, detail: en bouquet, quantite: 20, unite: g }
+      - { id: eau-bouillon, lexique: eau, nom: eau, quantite: 3, unite: l }
       - { id: pois-chiche, nom: pois chiches cuits, quantite: 240, unite: g }
   - groupe: Les légumes
     liste:
@@ -55,7 +56,7 @@ temps:
     etapes:
       - texte: Faire revenir {agneau} avec {oignon}, {tomate}, {huile-d-olive}, {gingembre-moulu}, {curcuma}, {safran}, {poivre-noir} et {sel}, jusqu’à ce que la viande soit dorée et la sauce épaisse.
         duree_min: 15
-      - texte: Couvrir avec 3 l d’eau, ajouter {coriandre} et mijoter, jusqu’à ce que la viande commence à s’attendrir.
+      - texte: Couvrir avec {eau-bouillon}, ajouter {coriandre} et mijoter, jusqu’à ce que la viande commence à s’attendrir.
         duree_min: 40
   - titre: La semoule et les légumes
     duree_min: 75

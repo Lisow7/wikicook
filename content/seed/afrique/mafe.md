@@ -61,11 +61,13 @@ temps:
         note: la pâte d’arachide attache vite au fond
       - texte: Ajouter {carotte}, puis 10 min plus tard {patate-douce} et {pomme-de-terre}, jusqu’à ce que les légumes soient tendres sous le couteau.
         duree_min: 30
+        note: "avec une sonde : 74 °C au plus épais"
       - texte: Retirer le piment et le laurier, goûter, puis servir sur {riz}.
         note: la sauce nappe la cuillère, un peu d’huile rouge perle en surface
 
 conservation:
   - 3 jours au réfrigérateur, souvent meilleur réchauffé.
+  - "Le riz cuit à part : 1 jour, refroidi vite."
   - 3 mois au congélateur, sans les pommes de terre, qui deviennent granuleuses.
   - "Pour réchauffer, ajoutez un peu d’eau : la sauce épaissit en refroidissant."
 

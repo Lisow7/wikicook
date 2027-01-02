@@ -52,6 +52,10 @@ export function Cote({
         <p>
           <strong>{t("partoutTitre")}</strong> {t("partoutTexte")}
         </p>
+        {/* Safari efface les données d'un site pas ouvert depuis 7 jours : `data-iphone`, même règle. */}
+        <p>
+          <strong>{t("iphoneTitre")}</strong> {t("iphoneTexte")}
+        </p>
         <Link prefetch={false} href="/connexion">
           {tc("seConnecter")}
         </Link>

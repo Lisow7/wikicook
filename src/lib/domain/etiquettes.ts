@@ -9,7 +9,10 @@ export type Allergene = (typeof ALLERGENES)[number];
 export const REGIMES = ["vegetarien", "vegan"] as const;
 export type Regime = (typeof REGIMES)[number];
 
-type EntreeLexique = Pick<Entree, "nom" | "allergenes" | "vegetarien" | "vegan" | "remplacer">;
+type EntreeLexique = Pick<
+  Entree,
+  "nom" | "allergenes" | "vegetarien" | "vegan" | "alcool" | "remplacer"
+>;
 type Trouver = (slug: string) => EntreeLexique | undefined;
 /** Un ingrédient de la fiche : son `id`, et l'adresse de son entrée du lexique. */
 export type IngredientFiche = { id: string; entree: string; facultatif?: boolean };
@@ -26,6 +29,8 @@ export type Bilan = {
   regime: Regime | null;
   /** Ingrédients qui ne conviennent pas à chaque régime (ceux du lexique seulement). */
   refuse: Record<Regime, string[]>;
+  /** Ingrédients alcoolisés : il en reste même après une longue cuisson. */
+  alcool: string[];
 };
 
 /** `ordre` : la liste des 14 allergènes, dans l'ordre du règlement européen. */
@@ -59,6 +64,7 @@ export function bilanEtiquettes(
     inconnus: connus.filter(({ e }) => !e).map(({ i }) => i.id),
     regime: tous("vegan") ? "vegan" : tous("vegetarien") ? "vegetarien" : null,
     refuse: { vegetarien: refuse("vegetarien"), vegan: refuse("vegan") },
+    alcool: connus.filter(({ e }) => e?.alcool).map(({ i }) => i.id),
   };
 }
 
@@ -95,6 +101,28 @@ export function remplacementPour(
     entree.remplacer.find((r) => r.par.length > 0 && r.par.every(convient)) ??
     entree.remplacer.find((r) => r.omettre)
   );
+}
+
+/** Écrit dans l'effet d'un remplacement, en français ou en anglais (texte normalisé). */
+const SANS_ALCOOL = /\bsans (alcool|vin)\b|\balcohol.free\b|\bwithout wine\b/;
+
+/**
+ * Que mettre à la place d'un ingrédient alcoolisé : d'abord ce que dit la fiche, écrit pour ce plat,
+ * sinon le lexique, sans y prendre un autre alcool (le mirin se remplace aussi par du vin blanc).
+ */
+export function remplacementSansAlcool(
+  nom: string,
+  deLaFiche: readonly { de: string; vers: string; effet: string }[],
+  entree: EntreeLexique,
+  trouver: Trouver,
+): { texte: string; effet: string } | undefined {
+  const r = deLaFiche.find(
+    (x) =>
+      ` ${normaliser(nom)} `.includes(` ${normaliser(x.de)} `) &&
+      SANS_ALCOOL.test(normaliser(x.effet)),
+  );
+  if (r) return { texte: r.vers, effet: r.effet };
+  return entree.remplacer.find((x) => !x.par.some((slug) => trouver(slug)?.alcool));
 }
 
 /** Comment une note du lexique parle de chaque allergène (texte normalisé). */

@@ -70,6 +70,7 @@ temps:
         note: "attention à la vapeur : ne remplissez pas le mixeur"
       - texte: Ajouter le poulet et son jus, puis mijoter à feu doux, jusqu’à ce que la chair soit blanche à cœur.
         duree_min: 10
+        note: "avec une sonde : 74 °C au plus épais"
       - texte: Ajouter {creme}, {sucre}, {fenugrec} et le reste du beurre, jusqu’à ce que la sauce brille.
         duree_min: 2
 

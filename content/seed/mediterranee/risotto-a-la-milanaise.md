@@ -58,7 +58,7 @@ temps:
         duree_min: 2
 
 conservation:
-  - 2 jours au réfrigérateur, refroidi en moins d’une heure.
+  - 1 jour au réfrigérateur, refroidi en moins d’une heure.
   - "Il ne se réchauffe pas bien : faites-en des boulettes ou une galette à la poêle, bien chaudes à cœur."
 
 si_ca_rate:

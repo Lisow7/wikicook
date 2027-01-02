@@ -129,6 +129,13 @@
   line-height: 1.4;
 }
 
+.materiel {
+  margin: 0;
+  padding: var(--e-3) 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
 .ingredients,
 .etapes {
   margin: 0;

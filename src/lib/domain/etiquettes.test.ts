@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { lireFiches } from "@/lib/contenu/lire";
 import { ALLERGENES } from "@/lib/contenu/lexique";
+import { entreeDe } from "@/lib/contenu/schema";
 import { lireLexique } from "@/lib/contenu/lireLexique";
 import {
   attentionDe,
@@ -11,6 +12,7 @@ import {
   notePour,
   pasPour,
   remplacementPour,
+  remplacementSansAlcool,
 } from "./etiquettes";
 
 const { entrees } = lireLexique(join(process.cwd(), "content", "lexique"));
@@ -179,5 +181,60 @@ describe("attentionDe", () => {
     const fragiles = conseils.filter((c) => /enceinte|fragile/.test(c));
     expect(fragiles.length).toBeGreaterThan(3);
     for (const c of fragiles) expect(["oeuf", "cru", "cuire"], c).toContain(attentionDe(c));
+  });
+});
+
+describe("alcool", () => {
+  const fiches = lireFiches(join(process.cwd(), "content", "seed"));
+  const avec = fiches.flatMap((f) => {
+    const liste = f.ingredients.flatMap((g) => g.liste).filter((i) => trouver(entreeDe(i))?.alcool);
+    return liste.length ? [{ f, liste }] : [];
+  });
+
+  it("le bilan nomme les ingrédients alcoolisés", () => {
+    expect(bilan("ail", "vin-rouge", "mirin").alcool).toEqual(["vin-rouge", "mirin"]);
+    expect(bilan("ail", "vinaigre").alcool).toEqual([]);
+  });
+
+  it("chaque recette concernée propose une version sans alcool, dans les deux langues", () => {
+    expect(avec.length).toBeGreaterThanOrEqual(12);
+    for (const { f, liste } of avec)
+      for (const i of liste.filter((x) => !x.facultatif)) {
+        const r = remplacementSansAlcool(i.nom, f.remplacer, trouver(entreeDe(i))!, trouver);
+        expect(r, `${f.slug} : ${i.nom}`).toBeDefined();
+        expect(r!.texte, f.slug).not.toMatch(/\b(vin (rouge|blanc)|bière|cidre)\b/);
+      }
+  });
+
+  it("préfère le remplacement écrit pour le plat à celui du lexique", () => {
+    const deLaFiche = [
+      { de: "vin blanc", vers: "cidre brut", effet: "Plus doux." },
+      { de: "vin blanc", vers: "eau et un filet de citron", effet: "Sans alcool." },
+    ];
+    const vin = trouver("vin-blanc")!;
+    expect(remplacementSansAlcool("vin blanc sec", deLaFiche, vin, trouver)?.texte).toBe(
+      "eau et un filet de citron",
+    );
+    expect(
+      remplacementSansAlcool(
+        "dry white wine",
+        [{ de: "white wine", vers: "stock", effet: "Alcohol-free." }],
+        vin,
+        trouver,
+      )?.texte,
+    ).toBe("stock");
+    expect(remplacementSansAlcool("mirin", [], trouver("mirin")!, trouver)?.texte).toBe(
+      "Sucre et un filet de vinaigre de riz",
+    );
+  });
+});
+
+describe("températures", () => {
+  it("toute recette de poulet donne 74 °C pour ceux qui ont une sonde", () => {
+    for (const f of lireFiches(join(process.cwd(), "content", "seed"))) {
+      const poulet = f.ingredients.some((g) => g.liste.some((i) => entreeDe(i) === "poulet"));
+      const notes = f.temps.flatMap((t) => t.etapes.map((e) => e.note ?? "")).join("\n");
+      if (poulet) expect(notes, f.slug).toMatch(/avec une sonde\s: 74\s°C/);
+    }
   });
 });

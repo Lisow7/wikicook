@@ -55,7 +55,7 @@ temps:
     etapes:
       - texte: Cuire sur la grille du four à 210 °C, jusqu’à ce que le jus soit clair près de l’os.
         duree_min: 45
-        note: badigeonner une fois de marinade, à mi-cuisson
+        note: "badigeonner une fois de marinade, à mi-cuisson · avec une sonde : 74 °C au plus épais"
       - texte: Finir sous le gril, jusqu’à ce que la peau noircisse par endroits.
         duree_min: 4
       - texte: Laisser reposer avant de servir.

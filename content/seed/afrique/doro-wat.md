@@ -59,6 +59,7 @@ temps:
     etapes:
       - texte: Ajouter le poulet, {eau} et {sel}, puis mijoter à couvert, jusqu’à ce que la viande se détache de l’os.
         duree_min: 40
+        note: "avec une sonde : 74 °C au plus épais"
       - texte: Cuire {oeuf} dans l’eau bouillante, jusqu’à ce que le jaune soit ferme.
         duree_min: 10
         note: puis écaler et entailler

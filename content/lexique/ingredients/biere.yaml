@@ -15,6 +15,7 @@ allergenes:
   note: "Contient de l’orge, donc du gluten. Certaines sont clarifiées avec de la colle de poisson et ne sont pas véganes."
 vegetarien: true
 vegan: true
+alcool: true
 conservation: "Au frais et à l’abri de la lumière."
 remplacer:
   - par: [eau]

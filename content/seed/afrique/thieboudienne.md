@@ -80,7 +80,7 @@ temps:
     etapes:
       - texte: Rincer {riz}, jusqu’à ce que l’eau soit presque claire.
         duree_min: 3
-      - texte: Cuire le riz à feu doux et à couvert dans 90 cl de bouillon, jusqu’à ce que tout soit absorbé.
+      - texte: Cuire le riz à feu doux et à couvert dans 15 cl de bouillon par personne, jusqu’à ce que tout soit absorbé.
         duree_min: 20
       - texte: Laisser à feu doux sans remuer, jusqu’à ce qu’une croûte se forme au fond.
         duree_min: 5
@@ -88,7 +88,7 @@ temps:
         duree_min: 2
 
 conservation:
-  - 2 jours au réfrigérateur, refroidi en moins d’une heure.
+  - 1 jour au réfrigérateur, refroidi en moins d’une heure.
   - Pour réchauffer, 10 min à couvert avec un peu de bouillon, bien chaud à cœur.
 
 si_ca_rate:
