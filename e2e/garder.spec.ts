@@ -240,3 +240,43 @@ test("ailleurs, le carnet garde sa phrase habituelle", async ({ page }) => {
   await expect(page.getByText("Retrouvez ce carnet partout")).toBeVisible();
   await expect(page.getByText("Ne perdez pas ce carnet")).toBeHidden();
 });
+
+test("courses cochées très vite : aucun geste perdu", async ({ page }) => {
+  await page.goto(DAL);
+  await page
+    .getByRole("button", { name: /^Ajouter aux courses/ })
+    .filter({ visible: true })
+    .click();
+  await page.getByRole("link", { name: "Voir" }).click();
+  const cases = page.locator("main").getByRole("checkbox");
+  await expect(cases.first()).toBeVisible();
+  const nombre = await cases.count();
+  expect(nombre).toBeGreaterThan(3);
+  // Tous les clics dans le même tour de boucle, avant la moindre écriture.
+  await cases.evaluateAll((l) => l.forEach((c) => (c as HTMLInputElement).click()));
+  const cochees = page.getByRole("checkbox", { checked: true });
+  await expect(cochees).toHaveCount(nombre);
+  // L'écriture suit l'affichage de quelques millisecondes : on la laisse finir avant de recharger.
+  await page.waitForTimeout(500);
+  await page.reload();
+  await expect(cochees).toHaveCount(nombre);
+});
+
+test("une lecture ratée sur l'appareil n'efface pas le carnet", async ({ page }) => {
+  await page.goto(DAL);
+  await garder(page).click();
+  await expect(page.getByText("Gardée dans votre carnet.")).toBeVisible();
+
+  // Sur une autre recette, toutes les lectures du stockage échouent, puis on garde quand même.
+  await page.goto("/fr/recettes");
+  await page.addInitScript(() => {
+    if (!location.pathname.includes("/houmous")) return;
+    IDBObjectStore.prototype.get = () => {
+      throw new DOMException("lecture impossible", "UnknownError");
+    };
+  });
+  await page.goto("/fr/recettes/moyen-orient/houmous");
+  await garder(page).click();
+  await page.goto("/fr/carnet?onglet=favoris");
+  await expect(page.getByRole("link", { name: /Dal tadka/ })).toBeVisible();
+});

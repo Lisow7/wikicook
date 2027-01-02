@@ -49,6 +49,36 @@ export async function ecrire(cle: string, valeur: unknown): Promise<boolean> {
   }
 }
 
+/**
+ * Lit, transforme et réécrit en une seule transaction : deux gestes rapprochés, deux onglets ou la
+ * synchronisation passent l'un après l'autre. Si la lecture échoue, rien n'est écrit et l'erreur
+ * remonte : une lecture ratée ne doit jamais passer pour un stockage vide.
+ */
+export async function changer<T>(cle: string, transformer: (v: unknown) => T): Promise<T> {
+  const base = await ouvrir();
+  try {
+    return await new Promise<T>((resolve, reject) => {
+      const transaction = base.transaction(MAGASIN, "readwrite");
+      const magasin = transaction.objectStore(MAGASIN);
+      let nouveau: T;
+      transaction.oncomplete = () => resolve(nouveau);
+      transaction.onabort = () => reject(transaction.error ?? new Error("Écriture annulée"));
+      const lecture = magasin.get(cle);
+      lecture.onsuccess = () => {
+        try {
+          nouveau = transformer(lecture.result ?? null);
+          magasin.put(nouveau, cle);
+        } catch (e) {
+          reject(e);
+          transaction.abort();
+        }
+      };
+    });
+  } finally {
+    base.close();
+  }
+}
+
 /** Tout ce qui est gardé sur l'appareil, clé par clé (pour « Télécharger mes données »). */
 export async function toutLire(): Promise<Record<string, unknown>> {
   try {

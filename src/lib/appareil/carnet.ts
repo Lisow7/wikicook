@@ -7,7 +7,7 @@
  * Ce qu'on relit est vérifié genre par genre, car le stockage du navigateur peut contenir n'importe quoi.
  */
 import { recetteValide, type RecetteEnCours } from "./cuisine";
-import { ecrire, lire } from "./stockage";
+import { changer, ecrire, lire } from "./stockage";
 import { personnesValides } from "./table";
 
 export const GENRES = [
@@ -316,21 +316,35 @@ export function ecouter(f: Ecouteur): () => void {
   return () => ecouteurs.delete(f);
 }
 
+/** Dernier carnet connu : ce que la page montre si l'appareil refuse de lire ou d'écrire. */
+let connu: Carnet = {};
+
 export async function lireCarnet(): Promise<Carnet> {
-  return carnetValide(await lire(CLE));
+  const lu = await lire(CLE);
+  if (lu !== null) connu = carnetValide(lu);
+  return lu === null ? {} : connu;
 }
 
-/** Lit, applique la modification et réécrit. Renvoie le nouveau carnet (même si l'écriture échoue). */
+/**
+ * Lit, applique la modification et réécrit, d'un seul tenant. Renvoie le nouveau carnet. Si l'appareil
+ * ne répond pas, un second essai ; s'il échoue aussi, la page montre le geste, mais rien n'est écrit
+ * par-dessus le carnet gardé.
+ */
 export async function modifier(
   transformer: (c: Carnet, maintenant: number) => Carnet,
 ): Promise<Carnet> {
-  const nouveau = transformer(await lireCarnet(), Date.now());
-  await ecrire(CLE, nouveau);
+  const ecrireUneFois = () =>
+    changer(CLE, (lu) => transformer(carnetValide(lu), Date.now())) as Promise<Carnet>;
+  const nouveau = await ecrireUneFois()
+    .catch(ecrireUneFois)
+    .catch(() => transformer(connu, Date.now()));
+  connu = nouveau;
   ecouteurs.forEach((f) => f(nouveau));
   return nouveau;
 }
 
 export async function remplacerCarnet(carnet: Carnet): Promise<void> {
   await ecrire(CLE, carnet);
+  connu = carnet;
   ecouteurs.forEach((f) => f(carnet));
 }

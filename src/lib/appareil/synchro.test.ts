@@ -7,6 +7,11 @@ vi.mock("./stockage", () => ({
     memoire.set(cle, structuredClone(v));
     return Promise.resolve(true);
   },
+  changer: (cle: string, transformer: (v: unknown) => unknown) => {
+    const nouveau = transformer(structuredClone(memoire.get(cle)) ?? null);
+    memoire.set(cle, structuredClone(nouveau));
+    return Promise.resolve(nouveau);
+  },
 }));
 
 const { lireCarnet } = await import("./carnet");
