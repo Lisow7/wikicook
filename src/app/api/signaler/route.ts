@@ -14,10 +14,13 @@ import { getPathname } from "@/i18n/navigation";
 import {
   clientSupabase,
   CompteIndisponible,
+  erreurBase,
   origineRefusee,
   refusDeGestion,
+  personne,
   reponse,
 } from "@/lib/compte/serveur";
+import { ouvrirSession } from "@/lib/compte/session";
 import { regionParId } from "@/lib/contenu/regions";
 import { ouvrirFil } from "@/lib/contribuer/discord";
 import { fichesPubliees } from "@/lib/contribuer/fiches";
@@ -55,16 +58,9 @@ export async function POST(requete: Request) {
 
   try {
     const client = await clientSupabase();
-    const { data: lu } = await client.auth.getUser();
-    if (!lu.user) {
-      const { error } = await client.auth.signInAnonymously({
-        options: { captchaToken: s.jeton },
-      });
-      if (error)
-        return reponse(
-          { erreur: error.status === 429 ? "trop" : "robot" },
-          error.status === 429 ? 429 : 403,
-        );
+    if (!(await personne(client))) {
+      const refus = await ouvrirSession(client, s.jeton);
+      if (refus) return reponse({ erreur: refus }, refus === "trop" ? 429 : 403);
     } else if (!(await verifierTurnstile(s.jeton, ipDe(requete)))) {
       return reponse({ erreur: "robot" }, 403);
     }
@@ -72,12 +68,13 @@ export async function POST(requete: Request) {
     let recette: string | null = null;
     if (s.fiche) {
       const [region, slug] = s.fiche.split("/");
-      const { data } = await client
+      const { data, error } = await client
         .from("recipes")
         .select("id")
         .eq("region_id", region)
         .eq("slug", slug)
         .maybeSingle();
+      if (error) throw erreurBase("signaler, recette", error);
       recette = (data as { id: string } | null)?.id ?? null;
     }
 

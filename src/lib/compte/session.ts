@@ -1,5 +1,5 @@
 import "server-only";
-import type { clientSupabase } from "./serveur";
+import { personne, type clientSupabase } from "./serveur";
 
 type Client = Awaited<ReturnType<typeof clientSupabase>>;
 
@@ -12,10 +12,10 @@ export async function ouvrirSession(
   client: Client,
   jeton: string,
 ): Promise<null | "robot" | "trop"> {
-  const { data } = await client.auth.getUser();
-  if (data.user) return null;
+  if (await personne(client)) return null;
   if (!jeton) return "robot";
   const { error } = await client.auth.signInAnonymously({ options: { captchaToken: jeton } });
   if (!error) return null;
+  if (!error.status || error.status >= 500) throw new Error(`session anonyme : ${error.status}`);
   return error.status === 429 ? "trop" : "robot";
 }

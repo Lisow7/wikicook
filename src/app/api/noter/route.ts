@@ -8,6 +8,7 @@ import { z } from "zod";
 import {
   clientSupabase,
   CompteIndisponible,
+  erreurBase,
   origineRefusee,
   refusDeGestion,
   reponse,
@@ -38,12 +39,13 @@ export async function POST(requete: Request) {
     const refus = await ouvrirSession(client, d.jeton);
     if (refus) return reponse({ erreur: refus }, refus === "trop" ? 429 : 403);
     const [region, slug] = d.fiche.split("/");
-    const { data: rec } = await client
+    const { data: rec, error: panne } = await client
       .from("recipes")
       .select("id")
       .eq("region_id", region)
       .eq("slug", slug)
       .maybeSingle();
+    if (panne) throw erreurBase("noter, recette", panne);
     const recette = (rec as { id: string } | null)?.id;
     if (!recette) return reponse({ erreur: "introuvable" }, 404);
     const { error } = await client.rpc("noter", {

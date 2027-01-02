@@ -7,6 +7,7 @@ import { captureException } from "@sentry/nextjs";
 import {
   clientSupabase,
   CompteIndisponible,
+  erreurBase,
   origineRefusee,
   reponse,
   utilisateur,
@@ -18,11 +19,13 @@ export async function POST(requete: Request) {
     const client = await clientSupabase();
     const moi = await utilisateur(client);
     if (!moi) return reponse({ ok: true });
-    const { data: profil } = await client
+    const { data: profil, error: illisible } = await client
       .from("profiles")
       .select("id")
       .eq("id", moi.id)
       .maybeSingle();
+    // La suppression est définitive : au moindre doute sur le profil, on ne supprime rien.
+    if (illisible) throw erreurBase("annuler, profil", illisible);
     if (profil) return reponse({ erreur: "compte-cree" }, 409);
     const { error } = await client.rpc("supprimer_mon_compte");
     if (error) throw new Error(`annuler : ${error.code ?? ""} ${error.message}`);
