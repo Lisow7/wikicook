@@ -63,6 +63,7 @@ temps:
         note: en deux fois, sans serrer
       - texte: Retourner, jusqu’à ce que le jus de la viande soit clair.
         duree_min: 4
+        note: "avec une sonde : 74 °C au plus épais"
       - texte: Laisser reposer sur la planche, puis couper en fines lanières.
         duree_min: 5
   - titre: Le montage

@@ -211,7 +211,8 @@
     },
     "pauseTitre": "Contributions are paused.",
     "pauseTexte": "A mistake in this recipe? You can still report it.",
-    "toutRelire": "At the moment, every edit is reviewed before it appears."
+    "toutRelire": "At the moment, every edit is reviewed before it appears.",
+    "materiel": "Equipment"
   },
   "Etiquettes": {
     "contient": "Contains",
@@ -258,7 +259,9 @@
     },
     "tracesTable": "{allergene}, possible traces: {liste}",
     "inconnusTable": "Allergens unknown: {liste}",
-    "tracesDe": "Traces: {allergene}"
+    "tracesDe": "Traces: {allergene}",
+    "alcool": "With alcohol",
+    "alcoolReste": "Even after long cooking, a little alcohol remains: avoid it during pregnancy and for children."
   },
   "Cuisine": {
     "titrePage": "Cook: {titre}",
@@ -276,7 +279,6 @@
     "plus": "One person more",
     "pourPersonnes": "{n, plural, one {For # person} other {For # people}}",
     "materiel": "Get your equipment out",
-    "miseEnPlace": "Get all the ingredients out and weigh them before you turn on the heat: some steps go very fast.",
     "mainsSales": "Messy hands?",
     "mainsSalesTexte": "Tap the right half of the screen to go forward, the left half to go back.",
     "etape": "Step {n} · {temps}",
@@ -339,14 +341,18 @@
     "cestPret": "It’s ready.",
     "pourLesRestes": "For the leftovers",
     "installerTitre": "Keep WikiCook on your home screen?",
-    "installerTexte": "Recipes you opened work offline, and timers can alert you with the screen locked.",
+    "installerTexte": "Recipes you opened work offline. While a timer is running, keep WikiCook open: with the screen locked, it may not ring.",
     "installer": "Install",
     "nonMerci": "No thanks",
     "installerIphone": "On iPhone: tap Share, then “Add to Home Screen”.",
     "revenirFiche": "Back to the recipe",
     "retourEtape": "Step {n}",
     "zoneGestes": "Current step",
-    "navEtapes": "Change step"
+    "navEtapes": "Change step",
+    "peser": "Get out and weigh",
+    "peses": "{n} of {total}",
+    "facultatif": "optional",
+    "avertirTemps": "The quantities have changed a lot. Use a suitable pan, and rely on the cues rather than the timings."
   },
   "Recherche": {
     "libelle": "Search a recipe, an ingredient or a word",
@@ -736,7 +742,9 @@
     "cuisineLigne": "{date} · for {n}",
     "fois": "{n, plural, one {# time} other {# times}}",
     "erreurStockage": "This browser refuses to keep data (private browsing?). Your notebook will not be kept.",
-    "imprimer": "Print"
+    "imprimer": "Print",
+    "iphoneTitre": "Don’t lose this notebook",
+    "iphoneTexte": "Without an account, your iPhone may erase it if you don’t come back for a week. With an account, it stays and follows you everywhere."
   },
   "MaTable": {
     "titre": "My table",
@@ -1411,7 +1419,7 @@
     "publie": "Published.",
     "publieTexte": "The recipe is updated in a few seconds. Thank you!",
     "enRelecture": "Sent for review.",
-    "enRelectureTexte": "A reviewer will look at it. The public recipe does not change until then. You will see the decision in “My activity”.",
+    "enRelectureTexte": "Thank you! A reviewer will look at it. The public recipe does not change until then.",
     "voirFiche": "See the recipe",
     "voirParticipation": "See my activity",
     "conflitTitre": "The recipe changed while you were writing.",
@@ -1480,6 +1488,12 @@
       "risque": "A health risk?",
       "risqueTexte": "Reports stay open.",
       "signaler": "Report a mistake"
+    },
+    "prevenir": {
+      "titre": "Email me the answer",
+      "aide": "One email per answer. Never any ads.",
+      "note": "Noted. You can change your mind in My account.",
+      "erreur": "Not saved. Try again in a moment."
     }
   },
   "Relecture": {
@@ -1593,11 +1607,11 @@
       "spam": "Spam or off topic"
     },
     "refusTextes": {
-      "erreur": "This change introduces a mistake in the recipe.",
-      "source": "Can you name a source that confirms this change?",
-      "sante": "The cooking, the amount or the allergen is a risk.",
-      "copie": "Please write it in your own words.",
-      "spam": "This change is off topic for the recipe."
+      "erreur": "Thank you for taking the time. With this change, the recipe would no longer work as intended. If you have cooked it this way, tell us how and suggest it again.",
+      "source": "Thank you, this is an interesting idea. We need a source to publish it: a book, a website or a video is enough. Add it and send your change again.",
+      "sante": "Thank you for your suggestion. We can’t publish it, because the cooking, the amount or the allergen could make someone ill. Our guidelines are on the Kitchen safety page.",
+      "copie": "Thank you for this addition. The text is too close to another site’s, and we are not allowed to copy it. Rewrite it in your own words, name the source, and send it again.",
+      "spam": "Thank you for stopping by. This text is not about this recipe, so we have not published it. An idea for another dish? Ask for it on the chalkboard."
     },
     "retirer": "Withdraw",
     "retiree": "Your suggestion is withdrawn.",

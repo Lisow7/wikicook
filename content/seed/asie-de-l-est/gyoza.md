@@ -64,7 +64,7 @@ temps:
         note: en deux fois
       - texte: Verser {eau}, couvrir aussitôt et cuire, jusqu’à ce que l’eau soit évaporée.
         duree_min: 5
-        note: la moitié de l’eau par poêlée
+        note: "la moitié de l’eau par poêlée · avec une sonde : 71 °C au centre"
       - texte: Découvrir, jusqu’à ce que le dessous soit de nouveau croustillant.
         duree_min: 2
       - texte: Mélanger {soja-sauce} et {vinaigre-de-riz} pour la sauce.

@@ -29,6 +29,7 @@ ingredients:
   - groupe: La base
     liste:
       - { id: lentilles-brunes, nom: lentilles brunes ou vertes, quantite: 200, unite: g }
+      - { id: eau, nom: eau, quantite: 1.2, unite: l }
       - { id: riz, nom: riz blanc, quantite: 250, unite: g }
       - { id: macaroni, nom: macaronis, quantite: 200, unite: g }
       - { id: pois-chiche, nom: pois chiches cuits, quantite: 240, unite: g }
@@ -55,14 +56,14 @@ temps:
   - titre: La sauce
     duree_min: 25
     etapes:
-      - texte: Chauffer {ail} dans 2 c. à soupe de l’huile des oignons, jusqu’à ce que l’ail blondisse.
+      - texte: Chauffer {ail} dans un peu de l’huile des oignons, jusqu’à ce que l’ail blondisse.
         duree_min: 1
       - texte: Ajouter {tomate}, {concentre-de-tomate}, {vinaigre}, {coriandre-en-poudre} et {piment-de-cayenne}, puis mijoter, jusqu’à ce que la sauce nappe la cuillère.
         duree_min: 20
   - titre: La base
     duree_min: 45
     etapes:
-      - texte: Cuire {lentilles-brunes} dans 1,2 l d’eau, jusqu’à ce qu’elles soient presque tendres.
+      - texte: Cuire {lentilles-brunes} dans {eau}, jusqu’à ce qu’elles soient presque tendres.
         duree_min: 15
       - texte: Ajouter {riz}, {sel} et {cumin}, couvrir et cuire à feu doux, jusqu’à ce que l’eau soit absorbée.
         duree_min: 15
@@ -72,7 +73,7 @@ temps:
         duree_min: 3
 
 conservation:
-  - 3 jours au réfrigérateur, oignons à part, au sec.
+  - 1 jour au réfrigérateur, oignons à part, au sec.
   - Refroidissez le riz en moins de 1 h et mettez-le vite au frais.
   - Pour réchauffer, 5 min à la poêle avec un peu d’eau, bien chaud à cœur.
 

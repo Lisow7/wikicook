@@ -198,3 +198,22 @@ test("une fiche inconnue donne la page introuvable", async ({ page }) => {
   const reponse = await page.goto("/fr/recettes/asie-du-sud/inconnue");
   expect(reponse?.status()).toBe(404);
 });
+
+test("l'alcool et le matériel sont sur la fiche, avec un remplacement sans alcool", async ({
+  page,
+}) => {
+  await page.goto("/fr/recettes/europe/coq-au-vin");
+  await page.getByRole("button", { name: "Avec de l’alcool" }).click();
+  const explication = page.locator("#explication");
+  await expect(explication).toContainText("bouillon de volaille et 2 c. à soupe de vinaigre");
+  await expect(explication).toContainText("il reste un peu d’alcool");
+  await expect(page.getByRole("region", { name: "Matériel" })).toContainText(/Cocotte/);
+  await page.goto("/fr/recettes/asie-du-sud/dal-tadka");
+  await expect(page.getByRole("button", { name: "Avec de l’alcool" })).toHaveCount(0);
+});
+
+test("le matériel s'imprime avec les ingrédients", async ({ page }) => {
+  await page.goto("/fr/recettes/asie-du-sud/butter-chicken");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByRole("region", { name: "Matériel" })).toBeVisible();
+});

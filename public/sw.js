@@ -114,6 +114,19 @@ async function reseauDAbord(requete) {
   }
 }
 
+/** L'application installée s'ouvre sur « / » : sans réseau, l'accueil gardé, dans sa langue. */
+async function accueil(requete) {
+  try {
+    return await fetch(requete);
+  } catch {
+    const gardees = await (await caches.open(PAGES)).keys();
+    const derniere = gardees
+      .map((r) => new URL(r.url).pathname)
+      .findLast((c) => /^\/(fr|en)$/.test(c));
+    return Response.redirect(derniere || "/fr");
+  }
+}
+
 async function copieDAbord(requete) {
   const cache = await caches.open(FICHIERS);
   const copie = await cache.match(requete);
@@ -142,6 +155,7 @@ self.addEventListener("fetch", (evenement) => {
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
   if (estFichier(url)) evenement.respondWith(copieDAbord(requete));
   else if (estImageDePlat(url)) evenement.respondWith(copiePuisReseau(requete));
+  else if (url.pathname === "/") evenement.respondWith(accueil(requete));
   else if (estPagePublique(url)) evenement.respondWith(reseauDAbord(requete));
 });
 

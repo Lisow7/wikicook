@@ -60,7 +60,7 @@ temps:
         note: ils brûlent en quelques secondes
       - texte: Saisir le poulet à feu très vif, jusqu’à ce que la viande soit dorée et ne soit plus rose.
         duree_min: 4
-        note: en deux fois si le wok est petit
+        note: "en deux fois si le wok est petit · avec une sonde : 74 °C au plus épais"
       - texte: Ajouter {ail}, {gingembre} et {ciboule}, jusqu’à ce que l’ail embaume.
         duree_min: 1
       - texte: Remuer la sauce, la verser d’un coup et mélanger, jusqu’à ce qu’elle soit brillante et nappe la viande.

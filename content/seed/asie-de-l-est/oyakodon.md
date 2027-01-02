@@ -47,7 +47,7 @@ temps:
         duree_min: 2
       - texte: Ajouter {poulet} et cuire à feu moyen-doux, jusqu’à ce que la chair soit blanche à cœur.
         duree_min: 5
-        note: retourner à mi-cuisson
+        note: "retourner à mi-cuisson · avec une sonde : 74 °C au plus épais"
   - titre: L’œuf
     duree_min: 3
     etapes:

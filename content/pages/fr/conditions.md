@@ -1,7 +1,7 @@
 ---
 titre: Conditions d’utilisation
 description: Les règles du site, la licence des textes et ce que nous promettons (ou pas).
-maj: 2026-12-26
+maj: 2027-01-01
 essentiel:
   - "WikiCook est **gratuit**, et tout marche **sans compte**."
   - "Ce que vous écrivez reste à vous, mais tout le monde peut le réutiliser en citant WikiCook (**CC BY-SA 4.0**)."
@@ -20,6 +20,16 @@ Avec un compte, vous pouvez proposer des modifications. En les envoyant, vous ac
 **Pour citer une recette** : son titre, « WikiCook », l’adresse de la page et la licence CC BY-SA 4.0. L’historique de la recette donne la liste des contributeurs.
 
 Vous garantissez que vos textes sont écrits avec vos mots, sans copie d’un livre, d’un site ou d’une vidéo, et que les sources citées sont réelles.
+
+## Réutiliser les recettes
+
+Toutes les recettes publiées peuvent être reprises, même pour un projet payant. Citez WikiCook avec un lien, et gardez la même licence, CC BY-SA 4.0. Les photos ont chacune leur licence, écrite dessous.
+
+[Télécharger une copie des recettes](https://github.com/Lisow7/wikicook/archive/refs/heads/copie-fiches.zip)
+
+## Si WikiCook s’arrêtait
+
+Cette copie resterait libre : n’importe qui pourrait reprendre les recettes ailleurs. Nous préviendrions sur le site, et vos données personnelles seraient effacées.
 
 ## Allergies et sécurité
 

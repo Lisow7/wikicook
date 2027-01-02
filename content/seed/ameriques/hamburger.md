@@ -48,6 +48,7 @@ temps:
         duree_min: 4
       - texte: Retourner, poser {cheddar} et finir la cuisson, jusqu’à ce que le jus soit clair et le fromage fondu.
         duree_min: 4
+        note: "avec une sonde : 71 °C au centre"
   - titre: Le montage
     duree_min: 10
     etapes:
@@ -85,7 +86,7 @@ variantes:
     texte: Faites huit petites boules, écrasez-les très fin dès qu’elles touchent la poêle, 1 min 30 par face.
 
 conseils:
-  - "Pour les enfants, les femmes enceintes et les personnes âgées ou fragiles, cuisez le steak haché à cœur : 70 °C, sans partie rose."
+  - "Pour les enfants, les femmes enceintes et les personnes âgées ou fragiles, cuisez le steak haché à cœur : 71 °C, sans partie rose."
 
 sources:
   - titre: Classic Beef Burgers

@@ -153,10 +153,24 @@ test("une dose changée passe tout le bloc en relecture", async ({ page }) => {
   await expect(
     page.getByText("Tant que ce n’est pas relu, la recette publique ne change pas."),
   ).toBeVisible();
+  let choix: unknown = null;
+  await page.route("**/api/compte/avis", (r) => {
+    if (r.request().method() === "GET")
+      return json(r, { email: "a@exemple.fr", signalement: false, modifications: false });
+    choix = r.request().postDataJSON();
+    return json(r, { signalement: false, modifications: true });
+  });
   await page.getByLabel("Pourquoi ? (obligatoire)").fill("Un peu plus de sel pour 4.");
   await page.getByRole("button", { name: "Publier", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Envoyé en relecture." })).toBeVisible();
   await expect(page.getByRole("link", { name: "Voir ma participation" })).toBeVisible();
+  // La réponse par e-mail : jamais cochée d'avance, enregistrée tout de suite.
+  const prevenir = page.getByRole("checkbox", { name: /Prévenez-moi par e-mail/ });
+  await expect(prevenir).not.toBeChecked();
+  await prevenir.check();
+  await expect(page.getByText("C’est noté. Vous pouvez changer d’avis")).toBeVisible();
+  expect(choix).toEqual({ modifications: true });
+  await sansViolation(page, "envoyé en relecture");
 });
 
 test("la fiche a changé entre-temps : rien n'est écrasé sans choix", async ({ page }) => {

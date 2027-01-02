@@ -44,9 +44,11 @@ import { Plat } from "@/components/Plat/Plat";
 import { ActionsFiche } from "./ActionsFiche";
 import { paysDe } from "@/lib/domain/pays";
 import { avecArticle } from "@/lib/domain/article";
+import { enListe } from "@/lib/domain/cuisine";
 import { dureesDe, joursAvant } from "@/lib/domain/choix";
 import { bilanDe } from "@/lib/data/etiquettes";
 import { Allergenes } from "./Allergenes";
+import { QueFaire } from "./Etiquettes";
 import { Astuces } from "./Astuces";
 import { CorpsRecette, type LiensLexique } from "./CorpsRecette";
 import { PourMaTable } from "./PourMaTable";
@@ -54,6 +56,7 @@ import { Reprendre } from "./Reprendre";
 import { Retiree } from "./Retiree";
 import { Vivante } from "./Vivante";
 import styles from "./page.module.css";
+import corps from "./CorpsRecette.module.css";
 import actions from "./ActionsFiche.module.css";
 
 // Pages entièrement statiques : une adresse inconnue donne la page 404.
@@ -412,6 +415,13 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
                     </li>
                   )}
                 </ul>
+                {bilan.alcool.length > 0 && (
+                  <QueFaire cle="alcool" ids={bilan.alcool} className={etiquette.bouton}>
+                    <Etiquette genre="touche" picto={<Picto nom="bouteille" />}>
+                      {te("alcool")}
+                    </Etiquette>
+                  </QueFaire>
+                )}
                 {veille > 0 && <p className={styles.veille}>{t("veille", { n: veille })}</p>}
                 {/* Mode cuisine (F3) : dans le menu du bas sur téléphone, ici dès 600 px. Pas de
                     préchargement : son JS (étoiles et anti-robot compris) compterait dans le
@@ -494,6 +504,18 @@ export default async function PageRecette({ params }: { params: Promise<Params> 
                 ingredients: fiche.ingredients,
                 temps: fiche.temps,
               }}
+              materiel={
+                fiche.materiel.length > 0 && (
+                  <section aria-labelledby="titre-materiel">
+                    <h3 id="titre-materiel" className={corps.groupe}>
+                      {t("materiel")}
+                    </h3>
+                    <p className={corps.materiel} lang={fiche.langue}>
+                      {enListe(fiche.materiel)}
+                    </p>
+                  </section>
+                )
+              }
               astuces={<Astuces fiche={fiche} />}
             />
 

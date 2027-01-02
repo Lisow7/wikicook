@@ -72,6 +72,8 @@ textes:
     en: "Fry {echalote}, {ail}, {sambal-oelek} and {pate-de-crevettes} in the wok with {huile-neutre}, over a high heat, until fragrant."
   - fr: "Ajouter {poulet} et sauter, jusqu’à ce que la viande soit blanche à cœur."
     en: "Add {poulet} and stir-fry until the meat is white all the way through."
+  - fr: "avec une sonde : 74 °C au plus épais"
+    en: "with a probe: 74 °C at the thickest part"
   - fr: "Ajouter le riz et {kecap-manis}, puis sauter sans arrêt, jusqu’à ce que le riz soit brûlant, brillant et un peu caramélisé."
     en: "Add the rice and {kecap-manis}, then stir-fry without stopping until the rice is piping hot, glossy and slightly caramelised."
   - fr: "Goûter et ajouter {sel} si besoin."

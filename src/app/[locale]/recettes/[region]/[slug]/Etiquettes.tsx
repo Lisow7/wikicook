@@ -18,20 +18,23 @@ export type GroupeEtiquettes = {
   liste: (Explication & { etiquette: ReactNode; pasPour?: string })[];
 };
 
-/** Bouton de l'avertissement « Pas pour votre table » : ouvre l'explication et y descend. */
+/** Bouton (« Pas pour votre table », « Avec de l'alcool ») : ouvre l'explication et y descend. */
 export function QueFaire({
   cle,
   ids,
+  className,
   children,
 }: {
   cle: string;
   ids: string[];
+  className?: string;
   children: ReactNode;
 }) {
   const { choisir } = useFiche();
   return (
     <button
       type="button"
+      className={className}
       onClick={() => {
         choisir({ cle, ids });
         requestAnimationFrame(() =>

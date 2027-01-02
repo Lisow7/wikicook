@@ -46,6 +46,26 @@ export function unitesSeparees(arbre: Arbre, prefixe = ""): string[] {
   });
 }
 
+const MESURE =
+  /\d[\d\s.,½¼¾]*(?:kg|g|ml|cl|l|c\.\sà\s(?:soupe|café)|cuillères?|pincées?|verres?)(?!\p{L})/u;
+
+/**
+ * Une mesure écrite en toutes lettres dans une étape ne change pas avec le nombre de portions :
+ * elle doit être un ingrédient (« {eau} ») ou se dire « par personne ».
+ */
+export function mesuresFixes(temps: Fiche["temps"]): string[] {
+  return temps.flatMap((t, i) =>
+    t.etapes.flatMap(({ texte, note = "" }, j) =>
+      [texte, note]
+        .filter((s) => MESURE.test(s ?? "") && !/par\spersonne/.test(s ?? ""))
+        .map(
+          (s) =>
+            `temps.${i}.etapes.${j} : mesure qui ne suit pas les portions (« ${MESURE.exec(s)?.[0]} »)`,
+        ),
+    ),
+  );
+}
+
 export function verifierFiche(fiche: Fiche): string[] {
   // Les adresses et identifiants ne sont pas du texte affiché.
   const { sources, ...reste } = fiche;
@@ -53,7 +73,7 @@ export function verifierFiche(fiche: Fiche): string[] {
     ...reste,
     sources: sources.map(({ titre, auteur }) => ({ titre, auteur })),
   });
-  return [...fautes(arbre), ...unitesSeparees(arbre)].map(
+  return [...fautes(arbre), ...unitesSeparees(arbre), ...mesuresFixes(fiche.temps)].map(
     (f) => `${fiche.region}/${fiche.slug} › ${f}`,
   );
 }

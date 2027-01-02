@@ -1,10 +1,10 @@
 ---
 titre: Community rules
-description: Three rules for writing on WikiCook, and how changes are reviewed.
-maj: 2026-12-18
+description: Four rules for writing on WikiCook, and how changes are reviewed.
+maj: 2027-01-01
 ---
 
-## The three rules
+## The four rules
 
 ### 1. In your own words
 
@@ -17,6 +17,12 @@ Each change says in one sentence what changes and why: “The pressure-cooker me
 ### 3. Safety is reviewed
 
 Allergens, cooking times, temperatures, amounts of salt, alcohol or chilli, and sensitive recipes: these changes wait for a reviewer before they are published. Other changes are published straight away.
+
+### 4. There is no single “true” recipe
+
+A dish changes from one town to the next, and from one family to the next. Several countries may also claim it.
+
+The recipe follows one version and says which. The others go under “Variations”, each with its source. Nobody erases other people’s version to put their own.
 
 ## What has no place here
 

@@ -221,3 +221,22 @@ test("en anglais : adresses traduites", async ({ page }) => {
   await page.getByRole("link", { name: /My data/ }).click();
   await expect(page).toHaveURL("/en/settings/data");
 });
+
+test.describe("sur iPhone, dans Safari", () => {
+  test.use({
+    userAgent:
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  });
+
+  test("le carnet prévient qu'il peut être effacé", async ({ page }) => {
+    await page.goto("/fr/carnet");
+    await expect(page.getByText("Ne perdez pas ce carnet")).toBeVisible();
+    await expect(page.getByText("Retrouvez ce carnet partout")).toBeHidden();
+  });
+});
+
+test("ailleurs, le carnet garde sa phrase habituelle", async ({ page }) => {
+  await page.goto("/fr/carnet");
+  await expect(page.getByText("Retrouvez ce carnet partout")).toBeVisible();
+  await expect(page.getByText("Ne perdez pas ce carnet")).toBeHidden();
+});

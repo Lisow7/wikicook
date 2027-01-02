@@ -48,7 +48,7 @@ temps:
         duree_min: 1
       - texte: Mêler les pommes de terre aux œufs et laisser reposer, jusqu’à ce qu’elles soient bien imprégnées.
         duree_min: 2
-      - texte: Chauffer 1 cuillère à soupe de l’huile gardée, puis y verser le mélange à feu moyen, jusqu’à ce que les bords soient pris et le centre encore tremblant.
+      - texte: Chauffer un peu de l’huile gardée, puis y verser le mélange à feu moyen, jusqu’à ce que les bords soient pris et le centre encore tremblant.
         duree_min: 4
       - texte: Retourner la tortilla à l’aide de l’assiette, puis la glisser dans la poêle, jusqu’à ce que l’autre face soit dorée.
         duree_min: 2

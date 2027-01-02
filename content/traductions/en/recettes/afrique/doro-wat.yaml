@@ -62,6 +62,8 @@ textes:
     en: "Simmering"
   - fr: "Ajouter le poulet, {eau} et {sel}, puis mijoter à couvert, jusqu’à ce que la viande se détache de l’os."
     en: "Add the chicken, {eau} and {sel}, then simmer, covered, until the meat comes away from the bone."
+  - fr: "avec une sonde : 74 °C au plus épais"
+    en: "with a probe: 74 °C at the thickest part"
   - fr: "Cuire {oeuf} dans l’eau bouillante, jusqu’à ce que le jaune soit ferme."
     en: "Cook {oeuf} in boiling water until the yolks are firm."
   - fr: "puis écaler et entailler"

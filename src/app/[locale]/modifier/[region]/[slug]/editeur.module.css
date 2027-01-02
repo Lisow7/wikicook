@@ -288,6 +288,12 @@
   accent-color: var(--plein-fond);
 }
 
+.case small {
+  display: block;
+  color: var(--galet);
+  font-size: 15px;
+}
+
 .regles {
   margin: var(--e-5) 0 0;
   padding: 0;

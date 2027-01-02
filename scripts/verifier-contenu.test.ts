@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Photo } from "../src/lib/contenu/photos.ts";
-import { textes, unitesSeparees, verifierPhotos } from "./verifier-contenu.mts";
+import { mesuresFixes, textes, unitesSeparees, verifierPhotos } from "./verifier-contenu.mts";
 
 describe("vérification du contenu", () => {
   it("ne garde que les textes d'une fiche", () => {
@@ -20,6 +20,19 @@ describe("vérification du contenu", () => {
     expect(unitesSeparees({ note: "8 min en autocuiseur" })).toEqual([]);
     expect(unitesSeparees({ a: { b: "2 gousses" } })).toEqual([]);
     expect(unitesSeparees({ note: "2 clémentines" })).toEqual([]);
+  });
+
+  it("refuse une mesure qui ne suit pas le nombre de portions", () => {
+    const temps = (texte: string, note?: string) =>
+      [{ titre: "Le riz", etapes: [{ texte, note }] }] as unknown as Parameters<
+        typeof mesuresFixes
+      >[0];
+    expect(mesuresFixes(temps("Cuire le riz dans 90 cl de bouillon."))).toHaveLength(1);
+    expect(mesuresFixes(temps("Couvrir de 2,5 l d’eau."))).toHaveLength(1);
+    expect(mesuresFixes(temps("Laisser cuire.", "ajouter 2 c. à soupe d’eau"))).toHaveLength(1);
+    expect(mesuresFixes(temps("Couvrir avec {eau}."))).toEqual([]);
+    expect(mesuresFixes(temps("Verser 15 cl de bouillon par personne."))).toEqual([]);
+    expect(mesuresFixes(temps("Étaler des disques de 9 cm, puis cuire à 180 °C."))).toEqual([]);
   });
 
   it("demande à chaque photo sa recette, ses images légères et son crédit", () => {

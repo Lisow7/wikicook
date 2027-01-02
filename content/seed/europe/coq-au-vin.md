@@ -69,7 +69,7 @@ temps:
         duree_min: 5
       - texte: Couvrir et mijoter à feu doux, jusqu’à ce que la chair se détache presque de l’os.
         duree_min: 60
-        note: 2 h pour un vrai coq
+        note: "2 h pour un vrai coq · avec une sonde : 74 °C au plus épais"
       - texte: Ajouter la garniture et laisser mijoter à découvert, jusqu’à ce que la sauce nappe la cuillère.
         duree_min: 15
       - texte: Parsemer de {persil-plat} et servir.

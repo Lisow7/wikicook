@@ -68,7 +68,7 @@ temps:
         duree_min: 10
       - texte: Frire quatre nems à la fois, jusqu’à ce qu’ils soient bien dorés et que la farce soit cuite à cœur.
         duree_min: 7
-        note: sans qu’ils se touchent
+        note: "sans qu’ils se touchent · avec une sonde : 71 °C au centre"
       - texte: Mélanger {nuoc}, {sucre-sauce}, {eau}, {piment-rouge} et le jus de {citron-vert}, jusqu’à ce que le sucre soit fondu.
         duree_min: 3
       - texte: Servir avec {laitue} et {menthe}, pour enrouler chaque nem avant de le tremper dans la sauce.

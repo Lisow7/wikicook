@@ -27,12 +27,38 @@ test("la fiche ouvre le mode cuisine, qui commence par « Avant de commencer »"
   await expect(page).toHaveURL(CUISINER);
   await expect(titre(page)).toHaveText("Dal tadka");
   await expect(page.getByText("Sortez le matériel")).toBeVisible();
-  await expect(page.getByText("Petite poêle")).toBeVisible();
+  await expect(page.getByText(/petite poêle/i)).toBeVisible();
   await suivante(page).click();
   await expect(titre(page)).toHaveText("Dal tadka · Étape 1 sur 12");
   await expect(page.getByText("Rincer 200 g de toor dal")).toBeVisible();
   // Le repère à guetter est sur sa propre ligne, sans répéter la phrase.
   await expect(page.getByText(/^jusqu’à ce que l’eau soit presque claire$/)).toBeVisible();
+});
+
+test("avant de commencer : la liste se coche, et les grandes quantités préviennent", async ({
+  page,
+}) => {
+  await page.goto(CUISINER);
+  const liste = page.getByRole("group", { name: /^Sortez et pesez/ });
+  await expect(liste.getByText(/^0 sur \d+$/)).toBeVisible();
+  const premier = liste.getByRole("checkbox").first();
+  await premier.check();
+  await expect(liste.getByText(/^1 sur \d+$/)).toBeVisible();
+  // La coche est gardée avec la recette en cours.
+  await page.reload();
+  await expect(premier).toBeChecked();
+  const avertissement = page.getByText(/^Les quantités ont beaucoup changé/);
+  await expect(avertissement).toBeHidden();
+  const plus = page.getByRole("button", { name: "Une personne de plus" });
+  for (let i = 0; i < 5; i++) await plus.click();
+  await expect(avertissement).toBeVisible();
+  await sansViolation(page, "avant de commencer");
+});
+
+test("l'étape dit comment préparer l'ingrédient", async ({ page }) => {
+  await page.goto("/fr/cuisiner/asie-du-sud/butter-chicken");
+  const oignon = page.getByRole("checkbox", { name: /Oignon/ }).first();
+  await expect(oignon).toHaveAccessibleName(/haché|émincé|en /);
 });
 
 test("les doses suivent le nombre de personnes choisi avant de commencer", async ({ page }) => {
@@ -268,6 +294,9 @@ test("hors connexion, la recette déjà ouverte reste cuisinable", async ({ page
 test("l'application est installable : manifeste et icônes", async ({ request }) => {
   const manifeste = await (await request.get("/manifest.webmanifest")).json();
   expect(manifeste.display).toBe("standalone");
+  // S'ouvre dans la dernière langue choisie, sans devenir une autre application.
+  expect(manifeste.start_url).toBe("/");
+  expect(manifeste.id).toBe("/fr");
   for (const icone of manifeste.icons) {
     const r = await request.get(icone.src);
     expect(r.status()).toBe(200);

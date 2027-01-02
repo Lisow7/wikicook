@@ -44,6 +44,7 @@ const AUTRES = {
     </>
   ),
   feuille: <path d="M5 19C5 10 10 5 20 4c0 10-5 15-13 14M5 21c1-5 4-8 9-10" />,
+  bouteille: <path d="M10 2h4v5l2 4v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V11l2-4zM8 14h8" />,
   froid: <path d="M7 3h10v18H7zM7 10h10M10 6v1.5M10 13v3" />,
   gel: <path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9" />,
   piment: <path d="M16 7c0 8-5 13-12 13 5-2 7-6 7-11 0-2 1-3 2.5-3S16 6 16 7zM14 6c0-2 1-3 3-3" />,

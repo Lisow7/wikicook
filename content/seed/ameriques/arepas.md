@@ -41,7 +41,7 @@ temps:
     etapes:
       - texte: Pocher {poulet} dans l’eau frémissante salée, jusqu’à ce que la chair soit blanche à cœur.
         duree_min: 18
-        note: puis effilocher
+        note: "puis effilocher · avec une sonde : 74 °C au plus épais"
       - texte: Écraser {avocat} avec le jus de {citron-vert}, {oignon}, {coriandre} et {sel-garniture}, puis mélanger au poulet.
         duree_min: 5
   - titre: Les arepas

@@ -48,6 +48,7 @@ temps:
         duree_min: 1
       - texte: Remettre le poulet avec {eau}, couvrir et mijoter à feu doux, jusqu’à ce que la chair se détache de l’os et que le jus soit clair.
         duree_min: 40
+        note: "avec une sonde : 74 °C au plus épais"
   - titre: La finition
     duree_min: 15
     etapes:

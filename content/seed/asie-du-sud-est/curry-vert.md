@@ -49,6 +49,7 @@ temps:
         duree_min: 3
       - texte: Laisser mijoter à feu doux, jusqu’à ce que le poulet soit tendre et cuit à cœur.
         duree_min: 12
+        note: "avec une sonde : 74 °C au plus épais"
       - texte: Ajouter {aubergine} et cuire, jusqu’à ce que les morceaux soient tendres, mais encore entiers.
         duree_min: 4
       - texte: Couper le feu, puis ajouter {poivron} et {basilic-thai}, jusqu’à ce que le basilic flétrisse.
@@ -57,6 +58,7 @@ temps:
 
 conservation:
   - 3 jours au réfrigérateur ; le goût s’arrondit le lendemain.
+  - "Le riz cuit à part : 1 jour, refroidi vite."
   - 2 mois au congélateur, sans les aubergines, qui deviennent spongieuses.
 
 si_ca_rate:

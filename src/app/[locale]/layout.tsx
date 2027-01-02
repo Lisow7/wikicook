@@ -53,7 +53,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       images: [imageDuSite(hasLocale(routing.locales, locale) ? locale : routing.defaultLocale)],
     },
     // Rien n'est indexé avant l'ouverture publique ; les pages privées gardent leur propre « noindex ».
-    robots: OUVERT_AUX_MOTEURS ? { index: true, follow: true } : { index: false, follow: false },
+    robots: OUVERT_AUX_MOTEURS
+      ? { index: true, follow: true, "max-image-preview": "large" }
+      : { index: false, follow: false },
     // Application installable (CA11.1) : icône d'écran d'accueil de l'iPhone.
     icons: { apple: "/icones/icone-apple-180.png" },
     appleWebApp: { capable: true, title: NOM_DU_SITE, statusBarStyle: "default" },

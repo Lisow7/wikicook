@@ -19,6 +19,7 @@ import {
   type Json,
 } from "@/lib/domain/edition";
 import { FeuilleIngredient, type EntreeLexique, type IngredientEdite } from "./FeuilleIngredient";
+import { Prevenir } from "./Prevenir";
 import styles from "./editeur.module.css";
 
 /**
@@ -555,6 +556,7 @@ export function Editeur({ langue, fiche, lexique, essai }: Props) {
           {ecran.publie ? t("publie") : t("enRelecture")}
         </h2>
         <p className={styles.sous}>{ecran.publie ? t("publieTexte") : t("enRelectureTexte")}</p>
+        {!ecran.publie && <Prevenir />}
         <div className={styles.pile}>
           <a className={styles.contour} href={fiche.adresse}>
             {t("voirFiche")}

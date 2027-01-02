@@ -72,6 +72,7 @@ temps:
         duree_min: 30
       - texte: Cuire à la vapeur dans un panier huilé, jusqu’à ce que la pâte soit brillante et la farce cuite à cœur.
         duree_min: 12
+        note: "avec une sonde : 74 °C au centre"
 
 conservation:
   - 2 jours au réfrigérateur, cuits.

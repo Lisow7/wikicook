@@ -104,6 +104,8 @@ export const schemaEntree = z.strictObject({
     .optional(),
   vegetarien: z.boolean().optional(),
   vegan: z.boolean().optional(),
+  /** Contient de l’alcool : il en reste même après une longue cuisson. */
+  alcool: z.boolean().optional(),
   /** Placard de base : jamais compté comme manquant dans « avec ce que j'ai ». */
   placard: z.boolean().default(false),
   choisir: texte.optional(),

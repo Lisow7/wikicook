@@ -62,7 +62,7 @@ temps:
         note: avec un yaourt ou une salade de tomates et concombre
 
 conservation:
-  - 4 jours au réfrigérateur, se mange aussi froide ou tiède.
+  - 1 jour au réfrigérateur, refroidie en moins d’une heure.
   - Les oignons croustillants à part, dans une boîte ouverte.
   - 3 mois au congélateur, sans les oignons.
 
