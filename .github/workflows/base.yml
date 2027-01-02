@@ -1,18 +1,12 @@
 name: Base de données
 
-# Sur une PR : les migrations sont appliquées à une base jetable, puis vérifiées. Aucun secret.
+# Sur chaque PR, sans filtre de fichiers : ce contrôle est obligatoire, et un contrôle sauté bloquerait
+# la fusion sans fin. Les migrations sont appliquées à une base jetable, puis vérifiées. Aucun secret.
 # La base en ligne est sauvegardée et mise à jour depuis un dépôt privé séparé, à partir de main.
 
 on:
   pull_request:
     branches: [dev, main]
-    paths:
-      - "supabase/**"
-      - "content/**"
-      - "src/lib/contenu/**"
-      - "scripts/contenu/**"
-      - "scripts/base/**"
-      - ".github/workflows/base.yml"
 
 permissions:
   contents: read

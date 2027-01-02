@@ -77,6 +77,10 @@ values (${litteral(d.genre)}, ${litteral(d.slug)}, ${litteral(d.titre)}, ${litte
 export function sqlFiche(fiche: Fiche): string {
   const hash = empreinte(fiche);
   const slug = litteral(fiche.slug);
+  // Ce texte précis a été masqué par l'administrateur : l'import ne le remet pas en ligne.
+  const pasMasquee = (id: string) => `not exists (
+  select 1 from public.recipe_versions m
+  where m.recipe_id = ${id} and m.content_hash = ${litteral(hash)} and m.hidden_at is not null)`;
   return `
 insert into public.recipes (slug, region_id, status, servings, prep_min, cook_min, level, price)
 values (${slug}, ${litteral(fiche.region)}, ${litteral(STATUTS[fiche.statut])},
@@ -86,7 +90,7 @@ on conflict (slug) do update set
   region_id = excluded.region_id, servings = excluded.servings,
   prep_min = excluded.prep_min, cook_min = excluded.cook_min, level = excluded.level,
   price = excluded.price
-where public.fiche_importee(public.recipes.id);
+where public.fiche_importee(public.recipes.id) and ${pasMasquee("public.recipes.id")};
 
 insert into public.recipe_versions (recipe_id, reason, content, sources, content_hash)
 select id, 'Import de la fiche d’amorçage', ${litteral(JSON.stringify(fiche))}::jsonb,
@@ -97,7 +101,8 @@ on conflict (recipe_id, content_hash) do nothing;
 update public.recipes r set current_version_id = v.id
 from public.recipe_versions v
 where r.slug = ${slug} and v.recipe_id = r.id and v.content_hash = ${litteral(hash)}
-  and r.current_version_id is distinct from v.id and public.fiche_importee(r.id);
+  and r.current_version_id is distinct from v.id and public.fiche_importee(r.id)
+  and v.hidden_at is null;
 `;
 }
 
